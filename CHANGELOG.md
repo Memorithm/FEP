@@ -15,6 +15,7 @@ Première version de publication.
 - σ₅(K) exact pour tout K : 8 (K impair ≥ 11), 6 (K pair ≥ 6), 7 (K = 7, 9).
 - σ₆(K) calculé pour K ≤ 48 (10 impair, 9 pair) ; conjecture pour tout K.
 - Position dans la théorie des spectres associatifs (Csákány–Waldhauser) ; s₄(f_K) = 5 pour tout K ≥ 4.
+- Conjecture (statut C) : s_n(f_K) = C_{n−1} pour tout K ≥ 4 et tout n ≥ 2 (antiassociativité), vérifiée pour n ≤ 5 et petits K seulement.
 
 ### Rédaction
 - Noyau réécrit : constantes nommées (τ, ϱ, φ₀, ω), arrondis explicites, fonction de pas unique u_K.
