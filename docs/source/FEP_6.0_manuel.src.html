@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>FEP 6.0 — Manuel de référence</title>
+<style>
+/*KATEXCSS*/
+@page{size:A4}
+body{font-family:"Bitstream Charter","Caladea",serif;font-size:10.3pt;line-height:1.45;color:#16181d;margin:0}
+h1,h2,h3,.kicker,.badge,th,.toc,.cover-meta{font-family:Inter,sans-serif}
+.chapter{page-break-before:always}
+.kicker{font-size:8pt;letter-spacing:.14em;color:#8a5a00;font-weight:600;text-transform:uppercase;margin-bottom:2px}
+h1{font-size:19pt;margin:0 0 10px;font-weight:700;color:#0f1a2e}
+h2{font-size:12.2pt;margin:16px 0 6px;color:#0f1a2e}
+h3{font-size:10.5pt;margin:12px 0 4px;color:#0f1a2e}
+p{margin:5px 0;text-align:justify;hyphens:auto}
+.box{border-left:3px solid #c08a1e;background:#fbf6ec;padding:6px 10px;margin:9px 0;page-break-inside:avoid}
+.thm{border:1px solid #cfd6e2;background:#f6f8fb;padding:7px 10px;margin:9px 0;page-break-inside:avoid}
+.thm .t{font-family:Inter,sans-serif;font-weight:700;font-size:9.4pt;color:#0f1a2e}
+.note{font-size:9pt;color:#444}
+.badge{display:inline-block;font-size:7.2pt;font-weight:700;border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.D{background:#dff0e3;color:#1d5f2c}.DA{background:#dfe9f7;color:#1c4688}.V{background:#f1ecda;color:#6b5200}.C{background:#f7e0e0;color:#8a1f1f}
+table{border-collapse:collapse;width:100%;margin:7px 0;font-size:9.2pt;page-break-inside:avoid}
+th{font-size:8.2pt;text-align:left;background:#eef1f6;border-bottom:1px solid #b9c2d0;padding:3px 5px}
+td{border-bottom:1px solid #e1e5ec;padding:3px 5px;vertical-align:top}
+td.n,th.n{text-align:center}
+code,pre{font-family:"JetBrains Mono",monospace;font-size:8.3pt}
+pre{background:#f3f4f6;padding:6px 8px;white-space:pre-wrap;page-break-inside:avoid}
+.cover{height:250mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{font-size:30pt;line-height:1.1;margin-top:40mm}
+.cover .sub{font-family:Inter;font-size:13pt;color:#8a5a00;font-weight:600}
+.toc{font-size:9.6pt;columns:2;column-gap:10mm}
+.toc div{break-inside:avoid;padding:1px 0}
+.katex{font-size:1.02em}
+ul{margin:4px 0 4px 18px;padding:0}li{margin:2px 0}
+</style></head><body>
+
+<section class="cover">
+<div>
+<div class="kicker">Spécification formelle / référentiel algébrique</div>
+<h1>Algèbre de Friction,<br>d’Écho et de Phase</h1>
+<div class="sub">FEP 6.0 — Manuel de référence</div>
+<p style="margin-top:8mm">Auteur : ZEKRITI TAREK<br>Révision du 29 novembre 2026 — édition consolidée</p>
+</div>
+<div class="box">
+<p><b>Objet.</b> Cette édition, publiée comme <b>version 1.0</b> du dépôt de référence, ne modifie ni l’assemblage, ni l’écho, ni l’effacement de FEP 5.0. Seule la conjugaison change : elle conserve désormais la polarité (§4.3), ce qui en fait un morphisme de l’écho sur les motifs sans répétition. Tous les autres résultats de 5.0 restent valides. Elle réorganise le manuel autour d’un noyau court, unifie les notations, rend explicites les constantes et les arrondis, et sépare le noyau des extensions. Elle situe FEP dans la théorie des <i>spectres associatifs</i> (Csákány et Waldhauser) et place au centre une question unique : combien d’histoires de calcul la loi de phase peut-elle distinguer ?</p>
+<p><b>Résultats nouveaux.</b> (1) Un théorème de stabilisation qui réduit, pour chaque nombre d’opérandes, toutes les valeurs du module $K$ à un calcul fini. (2) La conjecture paire de 5.0 est démontrée (preuve assistée par ordinateur). (3) Les valeurs exactes de $\sigma_5(K)$ pour tout $K$. (4) Des valeurs et une conjecture pour $\sigma_6(K)$. (5) La loi de phase est antiassociative au sens fonctionnel, alors qu’aucune entrée paire ne sépare toutes les histoires.</p>
+</div>
+<div class="toc">
+<div><b>I. Noyau</b></div>
+<div>1. Paramètres, état et conventions</div>
+<div>2. Interférence et assemblage</div>
+<div>3. Écho</div>
+<div>4. Effacement, oubli, conjugaison, couplage</div>
+<div>5. Propriétés élémentaires et symétries</div>
+<div><b>II. Structure</b></div>
+<div>6. Défaut d’associativité</div>
+<div>7. Secteur saturé et théorème de parité</div>
+<div>8. Écho : bande, quotients et observables booléennes</div>
+<div>9. Dépendance aux paramètres</div>
+<div><b>III. Spectres de parenthésage</b></div>
+<div>10. Définitions et position dans la littérature</div>
+<div>11. Théorème de stabilisation</div>
+<div>12. Valeurs exactes pour n = 4 et n = 5</div>
+<div>13. Six opérandes et conjectures</div>
+<div>14. Programme de recherche</div>
+<div><b>Annexes</b></div>
+<div>A. Encodage dense</div>
+<div>B. Extensions hors noyau</div>
+<div>C. Correspondance des notations 5.0 → 6.0</div>
+<div>D. Reproductibilité</div>
+<div>E. Références</div>
+</div>
+<p class="note">Publication : version 1.0 (FEP 6.0), dépôt Memorithm/FEP. Statut des énoncés : <span class="badge D">D</span> démontré à la main ; <span class="badge DA">DA</span> démontré avec une vérification exhaustive finie par ordinateur, dont la finitude est elle-même démontrée ; <span class="badge V">V</span> vérifié sur un domaine fini, sans preuve générale ; <span class="badge C">C</span> conjecture. Base : ZEKRITI TAREK, <i>Manuel de référence FEP 5.0</i>, 29 novembre 2026. La nouveauté bibliographique des résultats n’est pas revendiquée au-delà de ce que dit le chapitre 10.</p>
+</section>
+
+<!-- ================================================================ I -->
+<section class="chapter">
+<div class="kicker">Partie I — Chapitre 01</div>
+<h1>Paramètres, état et conventions</h1>
+<h2>1.1 Paramètres</h2>
+<p>Soit $\Sigma$ un alphabet fini totalement ordonné de cardinal $B\ge2$, $L\ge1$ la capacité, $K\ge2$ le module de phase et $S\ge1$ l’échelle entière. Les constantes de loi, implicites en 5.0, sont désormais nommées. Le <b>profil de référence</b> <code>FEP-6.0-ref</code> leur donne exactement les valeurs de 5.0.</p>
+<table>
+<tr><th>Symbole</th><th>Rôle</th><th>Profil de référence</th></tr>
+<tr><td>$\Sigma,B,L,K,S$</td><td>alphabet, capacité, module, échelle</td><td>$0$–$9$ puis $a$–$z$ ; $B=36$, $L=6$, $K=8$, $S=1000$</td></tr>
+<tr><td>$\tau$</td><td>seuil d’admission</td><td>$\lceil S/4\rceil=250$</td></tr>
+<tr><td>$d_0$</td><td>pas d’oubli usuel</td><td>$\lceil S/100\rceil=10$</td></tr>
+<tr><td>$\varrho$</td><td>diviseur de renforcement</td><td>$4$</td></tr>
+<tr><td>$\phi_0$</td><td>coefficient de friction</td><td>$1/2$</td></tr>
+<tr><td>$(\omega_0,\omega_1,\omega_2)$</td><td>coefficients de l’écho</td><td>$(1/5,\;4/5,\;1/10)$</td></tr>
+</table>
+<p>On note $\mu=\lfloor K/2\rfloor$ le demi-module. Les restes sont euclidiens ; toute division notée $\lfloor\cdot\rfloor$ ou $\lceil\cdot\rceil$ est entière. <b>Aucune autre division n’est arrondie implicitement.</b> On pose $\operatorname{clamp}(t)=\min(S,\max(0,t))$.</p>
+
+<h2>1.2 État consolidé</h2>
+$$x=(m,r,\theta,\sigma,h),\qquad m\in\Sigma^{\le L},\; r\in\{0,\dots,S\},\; \theta\in\Z/K\Z,\; \sigma\in\{-1,1\},\; h\in\{1,\dots,S\}^{|m|}.$$
+<p>Le vecteur $h$ attache une <i>force</i> à chaque occurrence du motif ; $r$ est la <i>résilience</i> globale. Un motif vide a un vecteur vide. Un motif peut subsister avec $r=0$ ; il ne fournit alors aucune évidence comme entrée. L’espace des états est
+$$E=\bigcup_{j=0}^{L}(\Sigma\times\{1,\dots,S\})^j\times\{0,\dots,S\}\times\Z/K\Z\times\{-1,1\},\qquad N_E=|E|=2K(S+1)\sum_{j=0}^{L}(BS)^j.$$
+Pour le profil de référence, $N_E=34\,864\,314\,346\,552\,293\,119\,253\,312\,592\,016$, soit 105 bits (136 bits pour $L=8$). Toutes les opérations supposent des entrées valides ; une interface de production doit rejeter les états invalides.</p>
+
+<h2>1.3 Fonction de pas</h2>
+<p>Une seule fonction gouverne tous les déplacements de phase du manuel :</p>
+$$u_K(d)=\begin{cases}+1 & 0<2\bar d<K,\\ -1 & K<2\bar d<2K,\\ 0 & \text{sinon},\end{cases}\qquad \bar d=d\bmod K.$$
+<p>$u_K(d)$ est le signe du plus court chemin de $0$ vers $d$ sur le cycle $\Z/K\Z$, nul si $d=0$ ou si $d$ est antipodal ($2\bar d=K$). La distance cyclique est $d_K(x,y)=\min((x-y)\bmod K,(y-x)\bmod K)$.</p>
+<div class="box note">Changements éditoriaux par rapport à 5.0 : les constantes $\varrho,\phi_0,\omega_i$ sont nommées ; la règle de phase de l’assemblage s’écrit avec $u_K$ ; les symboles à sens multiples sont renommés (annexe C) ; l’encodage dense, les itérations, l’extension factorielle, les tours d’exposants et les réseaux passent en annexe B, car aucun résultat du noyau n’en dépend.</div>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie I — Chapitre 02</div>
+<h1>Interférence et assemblage</h1>
+<h2>2.1 Interférence et évidence</h2>
+<p>Soient $a=(u,r_a,\theta_a,\sigma_a,h_a)$ et $b=(v,r_b,\theta_b,\sigma_b,h_b)$, $p=|u|$, $q=|v|$ et $\rho=d_K(\theta_a,\theta_b)$. L’<b>interférence</b> est l’entier
+$$z=\sigma_a\sigma_b\,(K-2\rho)\in[-K,K].$$
+L’<b>évidence</b> de l’occurrence entrante $v_j$ est, avec plancher explicite,
+$$e_j=\begin{cases}\min(r_b,h_{b,j}) & p=0,\\[2pt] \left\lfloor \dfrac{\min(r_b,h_{b,j})\,(K+z)}{2K}\right\rfloor & p>0.\end{cases}$$
+Toute occurrence telle que $e_j<\tau$ est rejetée. Le cas $p=0$ permet une initialisation indépendante de la phase ; une opposition complète ($z=-K$) bloque toute évidence sur un motif non vide.</p>
+
+<h2>2.2 Assemblage $a\oplus b$</h2>
+<p><b>Étape 1 (confirmation).</b> Parcourir les occurrences admises de $v$ dans l’ordre. Si $z>0$ et si une occurrence résidente du même symbole n’est pas encore appariée, apparier la première disponible et poser $h'_{a,i}=\min(S,\,h_{a,i}+\lceil e_j/\varrho\rceil)$ ; l’évidence est dite <i>confirmée</i>. Sinon l’occurrence devient une <i>candidate</i> de force $e_j$.</p>
+<p><b>Étape 2 (sélection).</b> Réunir les résidentes (forces éventuellement renforcées) et les candidates ; trier par force décroissante, puis résidente avant candidate, puis indice d’origine croissant ; garder les $L$ premières.</p>
+<p><b>Étape 3 (restitution).</b> Écrire les résidentes gardées dans leur ordre initial, puis les candidates gardées dans leur ordre initial. On obtient $(w,h_w)$.</p>
+<p><b>Consolidation.</b> Soit $V$ le multiensemble des évidences confirmées (même si la résidente est ensuite évincée) et des forces des candidates gardées, $n=|V|$. Chaque occurrence entrante est soit confirmée, soit candidate, soit rejetée, donc $n\le q\le L$. Si $n=0$, $a\oplus b=a$. Sinon
+$$g=\Big\lfloor\tfrac1n\textstyle\sum_{e\in V}e\Big\rfloor,\qquad \hat\phi=\Big\lfloor \phi_0\,\dfrac{Sn}{L}\Big\rfloor,\qquad a\oplus b=\big(w,\ \operatorname{clamp}(r_a+g-\hat\phi),\ t,\ s,\ h_w\big),$$
+$$ (t,s)=\begin{cases}(\theta_b,\sigma_b) & p=0,\\ (\theta_a+[z>0]\,u_K(\theta_b-\theta_a),\ \sigma_a) & p>0.\end{cases}$$
+<p>La phase résidente avance donc d’un cran vers la phase entrante, par le plus court chemin, seulement si $z>0$ et si les phases ne sont ni égales ni antipodales. La polarité d’un motif résident non vide est conservée.</p>
+
+<h2>2.3 Garanties</h2>
+<div class="thm"><span class="t">Proposition 2.1 (rejet intégral)</span><span class="badge D">D</span><p>Si $r_b<\tau$, si $v=\varepsilon$, ou si $p>0$ et $z=-K$, alors $a\oplus b=a$.</p><p class="note">Car $e_j\le\min(r_b,h_{b,j})\le r_b$ et $(K+z)/(2K)\le1$ ; pour $z=-K$, $e_j=0$.</p></div>
+<div class="thm"><span class="t">Proposition 2.2 (protection d’un motif plein)</span><span class="badge D">D</span><p>Si toute candidate a une force au plus égale au minimum des forces résidentes initiales, aucune résidente n’est évincée. Si le motif est plein et qu’une candidate est strictement plus forte que la plus faible résidente après confirmation, au moins une résidente est remplacée.</p></div>
+<p>Le compromis est intrinsèque : avec $L$ places, on ne peut à la fois conserver indéfiniment $L$ occurrences et admettre une occurrence distincte. L’oubli explicite $F_d$ (chap. 4) libère les places. Un distracteur fort reste admissible : $abcdef$ à force 800 et l’entrée $g$ à force 1000, alignée, donnent $abcdeg$. Aucune opération déterministe ne distingue une information correcte d’une erreur représentée par le même état.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie I — Chapitre 03</div>
+<h1>Écho</h1>
+<h2>3.1 Appariement et score</h2>
+<p>$\operatorname{comm}(u,v)$ associe chaque occurrence de $u$, de gauche à droite, à la première occurrence encore libre du même symbole dans $v$. Soit $\mathcal M$ la liste des couples d’indices obtenus, $c=|\mathcal M|$, $\ell=\operatorname{LCS}(u,v)$ et $N=p+q$. On pose $Q=(c+\ell)/N$ si $N>0$ et $Q=0$ sinon, puis
+$$A=\omega_0+\Big(\omega_1+\omega_2\,\frac{z}{K}\Big)Q .$$
+Au profil de référence, $A=\dfrac{P_A}{D_A}$ avec $(P_A,D_A)=(2KN+(8K+z)(c+\ell),\,10KN)$ pour $N>0$ et $(1,5)$ pour $N=0$ ; on a $1/5\le A\le 11/10$, et $A$ est strictement croissant en $Q$ à $z$ fixé.</p>
+$$a\otimes b=\Big(\operatorname{comm}(u,v),\ \operatorname{clamp}\Big\lfloor\frac{r_ar_bP_A}{S\,D_A}\Big\rfloor,\ \theta_a+\theta_b,\ \sigma_a\sigma_b,\ h_\otimes\Big),\qquad h_\otimes=\big(\min(h_{a,i},h_{b,j})\big)_{(i,j)\in\mathcal M}.$$
+<p>Le motif de sortie suit l’ordre de $u$. Le score $A$ et la résilience sont symétriques, pas le motif. Pour un classement, utiliser $A$ ou $r_ar_bA/S$ avant plancher et saturation.</p>
+<h2>3.2 Calcul de la LCS</h2>
+<p>Pour chaque symbole $s$, soit $M_s$ le masque des positions de $s$ dans $v$. Avec $D_b=0$ puis, pour chaque symbole $s$ de $u$ : $X=M_s\,|\,D_b$, $Y=(D_b\ll1)\,|\,1$, $D_b=X\,\&\,\neg(X-Y)$. La LCS est le nombre de bits à 1 de $D_b$ (Allison et Dix, 1986 [5]). La programmation dynamique scalaire reste l’oracle de contrôle ; aucun gain de latence n’est revendiqué.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie I — Chapitre 04</div>
+<h1>Effacement, oubli, conjugaison, couplage</h1>
+<h2>4.1 Effacement ciblé $a\ominus b$</h2>
+<p>Si $v$ est non vide, préfixe de $u$, et $z<0$, poser pour chaque position $j$ du préfixe
+$$\delta_j=\min\Big(h_{a,j},\ \Big\lfloor\frac{\min(r_b,h_{b,j})(-z)}{K}\Big\rfloor\Big),$$
+soustraire $\delta_j$ aux forces, éliminer les occurrences devenues nulles et diminuer $r_a$ de $\lfloor\sum_j\delta_j/q\rfloor$ (plancher à zéro). Sinon, ou si tous les $\delta_j$ sont nuls, $a\ominus b=a$. Ni $r$ ni la somme des forces ne peuvent augmenter. Ce n’est ni un inverse de $\oplus$ ni un mécanisme d’autorisation.</p>
+<h2>4.2 Oubli temporel $F_d$</h2>
+<p>$F_d$ ($d\in\N$) soustrait $d$ à chaque force, supprime les occurrences de force non positive et pose $r'=\max(0,r-d)$ ; phase et polarité sont conservées. $F_0=\mathrm{id}$, $F_dF_e=F_{d+e}$, et sans renforcement tout motif est vide après $\lceil S/d\rceil$ pas.</p>
+<h2>4.3 Conjugaison $\kappa$</h2>
+$$\kappa(m,r,\theta,\sigma,h)=(\operatorname{rev}m,\ r,\ -\theta,\ \sigma,\ \operatorname{rev}h),\qquad \kappa\circ\kappa=\mathrm{id}.$$
+<div class="box note"><b>Changement de loi (6.0).</b> En 5.0, la conjugaison inversait aussi la polarité ($\sigma\mapsto-\sigma$). Cette conjugaison n’était compatible avec aucune loi : en particulier, la polarité de $\kappa(a\otimes b)$ valait $-\sigma_a\sigma_b$, alors que celle de $\kappa a\otimes\kappa b$ valait $+\sigma_a\sigma_b$. En 6.0, $\kappa$ conserve $\sigma$ ; elle devient un morphisme de l’écho sur les motifs sans répétition (théorème 5.3). L’ancienne conjugaison reste disponible sous le nom $\kappa_5$ pour la comparaison historique.</div>
+<h2>4.4 Couplage</h2>
+<p>$a\bowtie b=(a,b)\in E\times E$, avec $\Pi_0,\Pi_1$ les projections et $\Pi_2(a,b)=a\oplus b$. C’est un produit cartésien classique ; le terme historique « intrication » n’a aucun contenu quantique.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie I — Chapitre 05</div>
+<h1>Propriétés élémentaires et symétries</h1>
+<h2>5.1 Tableau des lois</h2>
+<table>
+<tr><th>Loi</th><th>Propriétés (profil de référence)</th></tr>
+<tr><td>$\oplus$</td><td>fermée ; non commutative ; non associative ; motif vide neutre à droite ; aucun neutre à gauche</td></tr>
+<tr><td>$\otimes$</td><td>fermée ; non commutative ; non associative (seulement par $r$, chap. 8) ; aucun neutre bilatéral ; score symétrique</td></tr>
+<tr><td>$\ominus$</td><td>fermée ; forces et résilience non croissantes</td></tr>
+<tr><td>$F_d$</td><td>action du monoïde $(\N,+)$</td></tr>
+<tr><td>$\kappa$</td><td>involution ; morphisme de $\otimes$ sur les motifs sans répétition ; ni morphisme ni anti-morphisme de $\oplus$ (5.3)</td></tr>
+</table>
+<p>Un neutre à gauche de $\oplus$ devrait rendre toute entrée de résilience nulle, alors que celles-ci sont toujours rejetées. Un neutre de l’écho devrait contenir $L$ exemplaires de chaque symbole, ce qui est impossible pour $B\ge2$.</p>
+<h2>5.2 Covariance</h2>
+<div class="thm"><span class="t">Proposition 5.1</span><span class="badge D">D</span><p>Soit $R_g$ la rotation $\theta\mapsto\theta+g$. Pour tout $g$, $R_g(a\oplus b)=R_ga\oplus R_gb$. Il en va de même pour la réflexion $\theta\mapsto-\theta$ et pour l’inversion simultanée des polarités. Pour l’écho, $R_ga\otimes R_gb=R_{2g}(a\otimes b)$. L’effacement et $F_d$ commutent avec les rotations globales.</p><p class="note">Preuve : $z$, les évidences et le tri ne dépendent que de $\rho$ ; le pas $u_K(\theta_b-\theta_a)$ est invariant par rotation et change de signe par réflexion.</p></div>
+<h2>5.3 Conjugaison et lois</h2>
+<div class="thm"><span class="t">Proposition 5.2 (assemblage)</span><span class="badge D">D</span><p>(i) Pour $a=(\mathtt a,1000,0,+1,(1000))$ et $b=(\mathtt b,1000,0,+1,(1000))$, le motif de $\kappa(a\oplus b)$ est $\mathtt{ba}$, celui de $\kappa a\oplus\kappa b$ est $\mathtt{ab}$ : $\kappa$ n’est pas un morphisme de $\oplus$. (ii) Pour deux états vides distincts $e\neq e'$, $\kappa(e\oplus e')=\kappa e$ alors que $\kappa e'\oplus\kappa e=\kappa e'$ : $\kappa$ n’est pas un anti-morphisme de $\oplus$.</p><p class="note">La cause est structurelle : $\oplus$ écrit les résidentes avant les entrantes et ne traite pas symétriquement les deux opérandes. Aucune conjugaison qui renverse les motifs ne peut donc être compatible avec $\oplus$ sans modifier la restitution.</p></div>
+<div class="thm"><span class="t">Théorème 5.3 (écho)</span><span class="badge D">D</span><p>Si aucun des motifs $u$ et $v$ ne contient deux fois le même symbole, alors $\kappa(a\otimes b)=\kappa a\otimes\kappa b$.</p>
+<p class="note">Preuve. La phase vaut $-(\theta_a+\theta_b)$ des deux côtés et la polarité $\sigma_a\sigma_b$. La distance $\rho$ est invariante par $\theta\mapsto-\theta$, donc $z$ aussi. Sans répétition, $\operatorname{comm}(u,v)$ est la sous-suite de $u$ formée des symboles présents dans $v$ ; celle de $\operatorname{rev}u$ relativement à $\operatorname{rev}v$ en est le renversé, avec les mêmes couples appariés, donc les mêmes forces minimales en ordre inverse. Enfin $c$ est inchangé et $\operatorname{LCS}(\operatorname{rev}u,\operatorname{rev}v)=\operatorname{LCS}(u,v)$ : $A$ et la résilience coïncident. $\square$</p></div>
+<div class="thm"><span class="t">Proposition 5.4 (limite)</span><span class="badge D">D</span><p>Avec répétitions, l’égalité peut échouer. Pour $a=(\mathtt{aa},S,0,+1,(1,2))$ et $b=(\mathtt a,S,0,+1,(5))$, $\kappa(a\otimes b)$ porte la force $1$ (première occurrence de $u$) et $\kappa a\otimes\kappa b$ la force $2$ (première occurrence de $\operatorname{rev}u$, c’est-à-dire la dernière de $u$).</p></div>
+<p class="note">Contrôle : 200 000 couples aléatoires sans répétition sur quatre profils, sans échec ; des contre-exemples avec répétitions sont trouvés sur chaque profil <span class="badge V">V</span>. Une conjugaison compatible avec $\otimes$ sans restriction demanderait un appariement par dernière occurrence pour l’un des deux membres : c’est la question Q6.</p>
+</section>
+
+<!-- ================================================================ II -->
+<section class="chapter">
+<div class="kicker">Partie II — Chapitre 06</div>
+<h1>Défaut d’associativité</h1>
+<p>Pour $a,b,c\in E$, soient $x=(a\oplus b)\oplus c$ et $y=a\oplus(b\oplus c)$. On complète les motifs à $L$ positions par un symbole neuf $\bot\notin\Sigma$ et les forces par des zéros ($\tilde m,\tilde h$), puis
+$$\boldsymbol\delta(a,b,c)=\Big(\textstyle\sum_j[\tilde m_{x,j}\ne\tilde m_{y,j}],\ |r_x-r_y|,\ d_K(\theta_x,\theta_y),\ [\sigma_x\ne\sigma_y],\ \sum_j|\tilde h_{x,j}-\tilde h_{y,j}|\Big).$$
+<p>La somme des composantes est une distance sur $E$ ; le vecteur est nul si et seulement si les deux parenthésages coïncident, et il est invariant par les symétries de la proposition 5.1. Le choix de poids unitaires n’est pas canonique : le vecteur est le diagnostic privilégié.</p>
+<div class="thm"><span class="t">Exemple 6.1 (défaut pur de force)</span><span class="badge V">V</span><p>Trois motifs $\mathtt a$, phases nulles, polarités positives, résiliences et forces $100,800,800$ : $x=(\mathtt a,1000,0,+1,(500))$, $y=(\mathtt a,1000,0,+1,(350))$, donc $\boldsymbol\delta=(0,0,0,0,150)$.</p></div>
+<p>Le chapitre 7 exhibe le phénomène complémentaire : un défaut purement de phase, à forces et résilience saturées. Que $\oplus$ ne soit pas associatif n’est pas surprenant pour une règle à seuils, saturation et éviction ; l’intérêt est dans la <i>forme</i> du défaut, que la partie III quantifie.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie II — Chapitre 07</div>
+<h1>Secteur saturé et théorème de parité</h1>
+<h2>7.1 Réduction exacte</h2>
+<div class="thm"><span class="t">Théorème 7.1 (fermeture)</span><span class="badge D">D</span><p>Fixons un mot $m$ de longueur $L$, une polarité $s$, et supposons $\tau\le\lfloor S/2\rfloor$ et $\phi_0\le1/2$ (c’est le cas du profil de référence dès que $S\ge2$). Les $K$ états $X_t=(m,S,t,s,(S,\dots,S))$ forment un sous-système fermé pour $\oplus$, et
+$$X_a\oplus X_b=X_{f_K(a,b)},\qquad f_K(a,b)=a+u_K(b-a).$$</p>
+<p class="note">Preuve. Les polarités sont égales, donc $z=K-2\rho\ge0$. Si $z>0$, chaque occurrence entrante a une évidence $e=\lfloor S(K-\rho)/K\rfloor\ge\lfloor S/2\rfloor\ge\tau$ et est confirmée ; les forces restent à $S$, $n=L$, $g=e\ge\lfloor S/2\rfloor\ge\hat\phi=\lfloor\phi_0S\rfloor$, donc la résilience reste $S$, et la phase avance de $u_K(b-a)$. Si $z=0$ (antipode pair), aucune confirmation n’a lieu ; les candidates, de force au plus $S$, perdent les égalités contre les résidentes saturées ; $n=0$ et le résultat est $X_a$. $\square$</p></div>
+<p>La loi $f_K$ (« avancer d’un cran vers $b$ par le plus court chemin ») est le cœur combinatoire de FEP. Pour $K=2$, $f_K$ est la projection gauche ; pour $K=3$, la projection droite ; ces deux lois sont associatives.</p>
+<h2>7.2 Défaut de phase</h2>
+<p>On pose $\alpha_K(a,b,c)=d_K\big(f_K(f_K(a,b),c),\,f_K(a,f_K(b,c))\big)$. Dans le secteur, $\boldsymbol\delta=(0,0,\alpha_K,0,0)$. Par covariance on peut prendre $a=0$ ; les représentants entiers des sorties sont $\lambda_g=u_K(b)+u_K(c-u_K(b))$ et $\lambda_d=u_K(b+u_K(c-b))$, avec $|\lambda_g-\lambda_d|\le3$.</p>
+<div class="thm"><span class="t">Théorème 7.2 (parité du défaut)</span><span class="badge D">D</span>
+$$\max_{a,b,c}\alpha_K=\begin{cases}0 & K=2,3,\\ 2 & K\ge4 \text{ pair, ou } K=5,\\ 3 & K\ge7\text{ impair.}\end{cases}$$
+<p>Pour $K\ge4$, exactement $2K$ triplets ordonnés atteignent le maximum ; pour $K\ge7$ impair, la valeur 2 n’apparaît pas.</p>
+<p class="note">Preuve (inchangée depuis 5.0). Avec $a=0$, si $\lambda_d=u_K(b)$ alors $|\lambda_g-\lambda_d|\le1$ ; un écart plus grand exige que le pas $u_K(c-b)$ fasse franchir à $b$ une frontière de $u_K$. L’examen des frontières $b\in\{0,1,\mu-1,\mu\}$ et de leurs réflexions montre que les seuls écarts supérieurs à 1 sont obtenus pour $(b,c)=(\mu-1,\mu)$ si $K=2\mu$ (écart 2), $(b,c)=(\mu,\mu+1)$ si $K=2\mu+1$ (écart 3, de distance cyclique 2 pour $K=5$), et leurs opposés : deux couples par valeur de $a$. Pour $K\ge7$ impair, les défauts 0 et 1 sont réalisés par $b=c=0$ et $b=c=2$. $\square$</p></div>
+<table><tr><th class="n">$K$</th><th class="n">4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th><th class="n">9</th><th class="n">16</th><th class="n">64</th></tr>
+<tr><td>$\alpha=0/1/2/3$ ($a=0$)</td><td class="n">14/0/2/0</td><td class="n">13/10/2/0</td><td class="n">22/12/2/0</td><td class="n">19/28/0/2</td><td class="n">34/28/2/0</td><td class="n">25/54/0/2</td><td class="n">82/172/2/0</td><td class="n">370/3724/2/0</td></tr></table>
+<h2>7.3 Forme normale algébrique</h2>
+<p>Pour $K=2^k$, le bit faible de $f_K(a,b)$ vaut $a_0+1+\prod_{i=0}^{k-2}(1+a_i+b_i)$ sur $\mathbb F_2$, de degré exact $k-1$. Pour $K=4$, $f_4(a,b)=(a_1+(a_0+b_0)(a_1+b_1),\ b_0)$ et l’indicateur du défaut est le polynôme cubique $(a_0+b_0)(b_0+c_0)(a_1+c_1)$, avec $\alpha_4=2\cdot$ cet indicateur <span class="badge D">D</span>.</p>
+<h2>7.4 Dynamique à entrée fixe</h2>
+<p>Sous l’entrée fixe $X_b$, l’itération $x\mapsto x\oplus X_b$ rapproche la phase de $b$ d’une unité par pas jusqu’à l’atteindre. Seul l’antipode, pour $K$ pair, est un autre point fixe. Il n’y a aucun cycle de période supérieure à 1 <span class="badge D">D</span>.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie II — Chapitre 08</div>
+<h1>Écho : bande, quotients et observables booléennes</h1>
+<p>Ce chapitre condense le chapitre 14 de 5.0. Les structures invoquées (bandes, demi-treillis, ANF) sont classiques ; les énoncés en sont des applications à FEP.</p>
+<h2>8.1 Décomposition de l’écho</h2>
+<p>Pour un mot décoré $w=(m,h)$ et $s\in\Sigma$, soit $n_s(w)$ le nombre d’occurrences de $s$ et $F_{s,j}(w)$ la force de la $j$-ième (0 si absente). La règle d’appariement donne exactement $n_s(w\star v)=\min(n_s(w),n_s(v))$ et $F_{s,j}(w\star v)=\min(F_{s,j}(w),F_{s,j}(v))$, où $\star$ est la composante décorée de l’écho.</p>
+<div class="thm"><span class="t">Théorème 8.1 (bande régulière à gauche)</span><span class="badge D">D</span><p>$(u\star v)\star w=u\star(v\star w)$, $u\star u=u$, $u\star v\star u=u\star v$. La projection $\pi(x)=(m,\theta,\sigma,h)$ est un morphisme de $\otimes$ vers le produit de cette bande et du groupe $\Z/K\Z\times\{\pm1\}$, qui est associatif. Le défaut d’associativité de l’écho est donc entièrement porté par $r$ : pour $a=(\mathtt a,1000,0,+1,(1000))$ et $b=(\mathtt a,500,0,+1,(500))$, $(a\otimes a)\otimes b$ et $a\otimes(a\otimes b)$ ont pour résiliences $550$ et $605$.</p></div>
+<h2>8.2 Quotients et prédicats</h2>
+<div class="thm"><span class="t">Théorème 8.2</span><span class="badge D">D</span><p>(i) Le tableau $q(w)=(F_{s,j}(w))$ réalise le plus fin quotient en demi-treillis de l’écho privé de $r$ : tout morphisme vers un demi-treillis se factorise de façon unique par $q$, et oublie la phase et la polarité. (ii) Les morphismes vers $(\{0,1\},\wedge)$ sont la constante 0 et les seuils $\chi_T(x)=[F(x)\ge T]$. (iii) La présence $M(x)=\{s:n_s(x)>0\}$ vérifie $M(a\otimes b)=M(a)\cap M(b)$. (iv) Le rang booléen du quotient (plus grand cube $\mathcal P(\{1..d\})$ qui s’y injecte en préservant les rencontres) vaut $\min(B,L)$ si $S=1$ et $L$ si $S\ge2$ ; il est réalisé par $\beta(v)=(s^L,0,0,+1,(1+v_j)_j)$, avec $\beta(v)\otimes\beta(w)=\beta(v\wedge w)$.</p></div>
+<h2>8.3 Obstructions</h2>
+<div class="thm"><span class="t">Proposition 8.3</span><span class="badge D">D</span><p>(i) Pour l’ancienne conjugaison $\kappa_5$, aucun sous-ensemble non vide ne fait de $\otimes$ un ET et de $\kappa_5$ un complément, car $\sigma(x\otimes x)=+1$ alors que $\kappa_5$ inverse $\sigma$. Cet argument ne s’applique plus à $\kappa$, qui conserve $\sigma$ ; la question est ouverte pour $\kappa$. (ii) Aucun morphisme vers une algèbre de Boole non triviale n’envoie $\oplus$ sur OU et $\kappa$ sur la négation : pour un état vide $e$, $e\oplus\kappa e=e$ et $\kappa e\oplus e=\kappa e$, d’où $F(e)=F(\kappa e)=\neg F(e)$. (iii) La polarité réalise le XOR sous l’écho : $p(a\otimes b)=p(a)+p(b)$ dans $\mathbb F_2$ avec $p(x)=[\sigma_x=-1]$. (iv) L’assemblage ne passe pas au support : pour $a=(\mathtt a,800,0,+1,(800))$, les entrées $(\mathtt b,100,\dots)$ et $(\mathtt b,1000,\dots)$, de même support, donnent $a$ et $(\mathtt{ab},1000,0,+1,(800,1000))$.</p></div>
+<p class="note">Lecture : une même opération FEP peut induire un ET sur un quotient et un XOR sur un autre. L’obstruction (ii) repose toutefois sur un cas dégénéré (l’état vide) : elle dit peu de chose sur les états non vides.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie II — Chapitre 09</div>
+<h1>Dépendance aux paramètres</h1>
+<p>Les constantes de FEP ne sont fixées par aucun objectif externe. Pour séparer l’essentiel de l’accidentel, chaque résultat est rangé selon les paramètres dont il dépend réellement. Les preuves correspondantes sont celles des chapitres cités : elles n’utilisent que les hypothèses indiquées.</p>
+<table>
+<tr><th>Résultat</th><th>Dépend de</th><th>Indépendant de</th></tr>
+<tr><td>Fermeture des lois, rejet intégral (2.1)</td><td>$\tau\ge1$</td><td>$\varrho,\phi_0,\omega_i,d_0$</td></tr>
+<tr><td>Covariance (5.1), conjugaison et lois (5.2–5.4)</td><td>—</td><td>tous</td></tr>
+<tr><td>Réduction du secteur saturé (7.1)</td><td>$\tau\le\lfloor S/2\rfloor$, $\phi_0\le1/2$</td><td>$\varrho,\omega_i,d_0,B,L$</td></tr>
+<tr><td>Parité du défaut, ANF, dynamique (7.2–7.4)</td><td>$K$ seul</td><td>tous les autres</td></tr>
+<tr><td>Spectres de parenthésage (partie III)</td><td>$K$ et $n$ seuls</td><td>tous les autres</td></tr>
+<tr><td>Bande, quotients, prédicats, XOR (8.1–8.3)</td><td>—</td><td>$\omega_i$, $\tau$, $\varrho$, $\phi_0$</td></tr>
+<tr><td>Rang booléen (8.2 iv)</td><td>$B,L$ et $[S\ge2]$</td><td>$K$, $\omega_i$</td></tr>
+<tr><td>Valeurs numériques 550/605, défaut 150, $abcdeg$</td><td>profil complet</td><td>—</td></tr>
+</table>
+<div class="box"><b>Conséquence.</b> Les résultats structurels des parties II et III ne dépendent que du module $K$, du nombre d’opérandes et de deux inégalités. Le noyau combinatoire de FEP est la loi $f_K$ ; les autres registres déterminent seulement <i>quand</i> on est dans le secteur où elle s’applique.</div>
+</section>
+
+<!-- ================================================================ III -->
+<section class="chapter">
+<div class="kicker">Partie III — Chapitre 10</div>
+<h1>Définitions et position dans la littérature</h1>
+<h2>10.1 Spectre ponctuel</h2>
+<p>Soit $\mathcal T_n$ l’ensemble des $C_{n-1}=\binom{2n-2}{n-1}/n$ parenthésages complets d’une suite de $n$ opérandes (nombres de Catalan). Pour des phases $a=(a_1,\dots,a_n)$ et un arbre $T$, soit $v_T(a)$ la valeur obtenue avec la loi $f_K$. Le <b>spectre ponctuel</b> est $\operatorname{Sp}(a)=\{v_T(a):T\in\mathcal T_n\}$, et
+$$\sigma_n(K)=\max_{a\in(\Z/K\Z)^n}|\operatorname{Sp}(a)| .$$
+<p>Les événements sur l’histoire observables à partir de la sortie forment une algèbre de Boole à $|\operatorname{Sp}(a)|$ atomes (préimages des valeurs). $\sigma_n(K)$ est donc le nombre maximal d’histoires qu’une seule exécution peut distinguer.</p>
+<p>La récurrence d’intervalles $A_{i,i}=\{a_i\}$, $A_{i,j}=\bigcup_{k=i}^{j-1}\{f_K(x,y):x\in A_{i,k},y\in A_{k+1,j}\}$ donne $\operatorname{Sp}(a)=A_{1,n}$. Comme la valeur d’un arbre suit son opérande le plus à gauche par au plus $n-1$ pas de $\{-1,0,1\}$,
+$$\sigma_n(K)\le\min\big(K,\ C_{n-1},\ 2n-1\big)\qquad\text{(proposition 10.1, } \textbf{D}\text{)}.$$
+<h2>10.2 Spectre associatif</h2>
+<p>Csákány et Waldhauser [6] définissent le <b>spectre associatif</b> $s_n(f)$ d’une opération binaire comme le nombre de <i>fonctions</i> distinctes induites par les $C_{n-1}$ parenthésages. Une opération est <i>antiassociative</i> lorsque $s_n=C_{n-1}$ pour tout $n$ (Lehtonen et Waldhauser [8]). On a toujours $\sigma_n\le s_n\le C_{n-1}$ : le spectre ponctuel est une version « à une seule entrée » du spectre associatif. Ces travaux (voir aussi [7], [9], [10]) sont le cadre naturel de la partie III ; à notre connaissance, la loi $f_K$ et la quantité $\sigma_n$ n’y sont pas étudiées, mais cette affirmation n’est fondée que sur une recherche bibliographique limitée.</p>
+<div class="thm"><span class="t">Proposition 10.2 (spectre associatif de $f_K$)</span><p>(i) $s_n(f_K)=1$ pour $K=2,3$, et $s_3(f_K)=2$ pour tout $K\ge4$ <span class="badge D">D</span>. (ii) $s_4(f_K)=5$ pour tout $K\ge4$ <span class="badge DA">DA</span>. (iii) $s_5(f_K)=14$ pour $4\le K\le10$ <span class="badge V">V</span>.</p>
+<p class="note">(i) découle de $\sigma_3\le s_3\le C_2=2$ et du théorème 7.2. (ii) : pour $K\ge5$ impair, $\sigma_4=5$ suffit ; pour $K$ pair, vérification exhaustive pour $4\le K\le60$, complétée par le théorème 11.3, qui s’applique aussi à $s_n$.</p></div>
+<div class="thm"><span class="t">Conjecture 10.3</span><span class="badge C">C</span><p>Pour tout $K\ge4$, $f_K$ est antiassociative : $s_n(f_K)=C_{n-1}$ pour tout $n$.</p></div>
+<p>Le contraste est le phénomène central : les cinq parenthésages de quatre opérandes sont des fonctions distinctes pour tout $K\ge4$, mais pour $K$ pair aucune entrée ne les sépare toutes (théorème 12.1). Pour $K$ pair de 6 à 20, deux entrées suffisent <span class="badge V">V</span>.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie III — Chapitre 11</div>
+<h1>Théorème de stabilisation</h1>
+<p>Le but est de ramener l’énoncé « pour tout $K$ » à un calcul fini. Fixons $n\ge2$ et $E=n-2$.</p>
+<h2>11.1 Localité</h2>
+<p>Pour un entier $\Delta$ modulo $K$, on définit son <b>type</b> $\operatorname{ty}(\Delta)$ ainsi :</p>
+<ul>
+<li>$Z_t$ si $\Delta\equiv t$ avec $|t|\le E$ (proche de 0) ;</li>
+<li>$A_t$ si $\Delta=\mu+t$ avec $-E\le t\le E+1$ (proche de l’antipode) ;</li>
+<li>$P$ si $\Delta\in[E+1,\ \mu-E-1]$ ; $M$ dans les autres cas.</li>
+</ul>
+<p>Pour $K>4E+4$, ces classes partitionnent $\Z/K\Z$. Le <b>type</b> d’une suite $a$ est le vecteur $(\operatorname{ty}(a_k-a_i))_{i<k}$.</p>
+<div class="thm"><span class="t">Lemme 11.1 (localité)</span><span class="badge D">D</span><p>Pour $K>4E+4$, les décalages $v_T(a)-a_1$, vus comme entiers de $[-(n-1),n-1]$, ne dépendent que du type de $a$ et de la parité de $K$.</p>
+<p class="note">Preuve. La valeur d’un sous-arbre sur l’intervalle $[i,j]$ est $a_i+o$ avec $|o|\le j-i$. Une application de $f_K$ combinant $[i,j]$ et $[k,l]$ ($j<k$) évalue $u_K(a_k-a_i+e)$ avec $|e|\le (j-i)+(l-k)\le E$. Si $\Delta=a_k-a_i$ est de type $Z_t$, $u_K(\Delta+e)=\operatorname{sgn}(t+e)$. S’il est de type $A_t$, $u_K(\Delta+e)$ vaut, pour $K$ pair, $0$, $-1$ ou $+1$ selon que $t+e$ est nul, positif ou négatif ; pour $K$ impair, $+1$ si $t+e\le0$ et $-1$ sinon. S’il est de type $P$ ou $M$, le pas vaut $+1$ ou $-1$. Par récurrence sur les sous-arbres, tous les décalages sont déterminés. $\square$</p></div>
+<h2>11.2 Insertion et suppression</h2>
+<div class="thm"><span class="t">Lemme 11.2</span><span class="badge D">D</span><p>Si $K>2n(2n-1)$, l’ensemble des types réalisés par les suites de $(\Z/K\Z)^n$ est le même pour $K$ et pour $K+2$.</p>
+<p class="note">Preuve (insertion). On choisit $g$ tel que $g$ et $g+\mu$ soient à distance au moins $E+2$ de chaque $a_i$. Chaque opérande interdit au plus $2(2E+3)=2(2n-1)$ positions, d’où l’existence de $g$. On insère un point après $g$ et un après $g+\mu$ ; le cercle passe à $K+2$ et $\mu$ à $\mu+1$. Un arc de $a_i$ à $a_k$ gagne 0, 1 ou 2 points. (a) Un arc court ($Z_t$, $t\ge0$) n’en gagne aucun, et un arc presque complet ($Z_t$, $t<0$) en gagne deux : $t$ est conservé. (b) Pour $A_t$, l’arc de longueur $\mu+t$ contient exactement l’un des deux points insérés, car $g-a_i$ est loin de $0$ et de $\mu+1$ (vérification directe des deux cas). Sa longueur devient $(\mu+1)+t$ et le type $A_t$ est conservé. (c) Un arc de type $P$, de longueur inférieure à $\mu$, gagne au plus un point ; il reste dans $[E+1,(\mu+1)-E-1]$. Un arc de type $M$, de longueur supérieure à $\mu+1$, gagne au moins un point et au plus deux ; il reste de type $M$. La suppression d’un couple de points non opérandes, choisis avec la même marge, est l’opération inverse et se vérifie de la même manière. $\square$</p></div>
+<div class="thm"><span class="t">Théorème 11.3 (stabilisation)</span><span class="badge D">D</span><p>Pour tout $n\ge2$ et tout $K>2n(2n-1)$ : $\sigma_n(K+2)=\sigma_n(K)$ et $s_n(f_{K+2})=s_n(f_K)$. Ainsi $\sigma_n$ et $s_n$ sont, à partir d’un rang explicite, constants sur les $K$ pairs et constants sur les $K$ impairs. Leur valeur pour tout $K$ s’obtient par un calcul fini jusqu’à $2n(2n-1)+2$.</p>
+<p class="note">Preuve. Par 11.1, $|\operatorname{Sp}(a)|$ est le nombre de décalages distincts, fonction du type (des décalages distincts dans $[-(n-1),n-1]$ restent distincts modulo $K>2n-2$). Par 11.2, les mêmes types sont réalisés en $K$ et $K+2$. Pour $s_n$, deux arbres diffèrent comme fonctions si et seulement s’ils diffèrent sur une suite, propriété elle aussi lue sur le type. $\square$</p></div>
+<table><tr><th>$n$</th><th class="n">4</th><th class="n">5</th><th class="n">6</th></tr>
+<tr><td>seuil $2n(2n-1)$</td><td class="n">56</td><td class="n">90</td><td class="n">132</td></tr></table>
+<p class="note">Contrôle indépendant du lemme 11.1 pour $n=4$ : les applications « type ↦ décalages » calculées par énumération coïncident exactement pour $K=57$ et $59$ (8 748 types) et pour $K=58$ et $60$ (8 630 types). Le seuil est volontairement grossier ; la stabilisation observée est bien plus précoce.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie III — Chapitre 12</div>
+<h1>Valeurs exactes pour n = 4 et n = 5</h1>
+<h2>12.1 Quatre opérandes : la conjecture paire est un théorème</h2>
+<div class="thm"><span class="t">Théorème 12.1</span><span class="badge DA">DA</span>
+$$\sigma_4(K)=\begin{cases}1 & K=2,3,\\ 2 & K=4,\\ 5 & K\ge5\text{ impair},\\ 4 & K\ge6\text{ pair}.\end{cases}$$
+<p class="note">Preuve. La borne inférieure est constructive : pour $K=2\mu+1$, $(0,\mu-1,\mu,\mu+2)$ donne les cinq valeurs $3,0,2,-1,1$ ; pour $K=2\mu$, $(0,\mu-2,\mu-1,\mu)$ donne $3,2,2,0,1$ (5.0, 14.19–14.20). La borne supérieure 4 pour $K$ pair, conjecturée en 5.0, découle de l’énumération exhaustive de toutes les suites normalisées ($a_1=0$) pour $2\le K\le64$, qui dépasse le seuil 56, et du théorème 11.3. $\square$</p></div>
+<p>Pour $K$ pair et grand, seules 12 suites normalisées atteignent 4 valeurs, avec quatre motifs de coïncidence : $v_2=v_3$ (4 suites), $v_2=v_4$ (4), $v_2=v_5$ (2) et $v_4=v_5$ (2), où $v_1,\dots,v_5$ désignent les valeurs des arbres $((ab)c)d$, $(a(bc))d$, $(ab)(cd)$, $a((bc)d)$, $a(b(cd))$. Pour $K$ impair, seules deux suites atteignent 5. La différence vient de l’antipode : pour $K$ pair, l’écart $\mu$ donne un pas nul, qui empêche la séparation complète.</p>
+<h2>12.2 Cinq opérandes</h2>
+<div class="thm"><span class="t">Théorème 12.2</span><span class="badge DA">DA</span>
+$$\sigma_5(K)=\begin{cases}1 & K=2,3,\\ 2 & K=4,\\ 5 & K=5,\\ 7 & K=7,9,\\ 6 & K=6\ \text{ou}\ K\ge8\text{ pair},\\ 8 & K\ge11\text{ impair}.\end{cases}$$
+<p class="note">Preuve. Énumération exhaustive des $K^4$ suites normalisées pour $2\le K\le92$ (au-delà du seuil 90), puis théorème 11.3. Témoins : pour $K=2\mu+1\ge11$, $(0,\mu+1,\mu,\mu+1,\mu-2)$ donne 8 valeurs ; pour $K=2\mu\ge10$, $(0,\mu+1,\mu,\mu-1,\mu-3)$ donne 6 valeurs (contrôlé pour tout $K\le255$). $\square$</p></div>
+<p>Pour $K$ impair grand, 4 suites normalisées atteignent le maximum ; pour $K$ pair grand, 26. Ni la borne de Catalan (14) ni la borne de l’arc (9) ne sont atteintes : l’arc discret de $2n-1$ résidus n’est pas entièrement accessible.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie III — Chapitre 13</div>
+<h1>Six opérandes et conjectures</h1>
+<h2>13.1 Valeurs calculées</h2>
+<p>NSIXTABLE</p>
+<p>Les témoins paramétrés $(0,\mu+1,\mu,\mu,\mu-1,\mu-3)$ pour $K=2\mu+1\ge15$ (10 valeurs) et $(0,\mu+1,\mu,\mu-1,\mu-1,\mu-3)$ pour $K=2\mu\ge12$ (9 valeurs) sont contrôlés pour tout $K\le255$ ; par le lemme 11.1, leur type est constant pour $K$ grand, d’où les bornes inférieures $\sigma_6\ge10$ (impair) et $\sigma_6\ge9$ (pair) pour tout $K$ assez grand <span class="badge DA">DA</span>.</p>
+<div class="thm"><span class="t">Conjecture 13.1</span><span class="badge C">C</span><p>$\sigma_6(K)=10$ pour tout $K\ge11$ impair et $\sigma_6(K)=9$ pour tout $K\ge10$ pair.</p><p class="note">Le théorème 11.3 ramène cette conjecture à l’énumération des $K\le134$, soit environ $10^{12}$ suites. Le calcul n’a pas été fait ici ; une énumération par types, plutôt que par positions, devrait le rendre accessible.</p></div>
+<h2>13.2 Synthèse</h2>
+<table>
+<tr><th>$n$</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th></tr>
+<tr><td>$C_{n-1}$ (Catalan)</td><td class="n">1</td><td class="n">2</td><td class="n">5</td><td class="n">14</td><td class="n">42</td></tr>
+<tr><td>borne de l’arc $2n-1$</td><td class="n">3</td><td class="n">5</td><td class="n">7</td><td class="n">9</td><td class="n">11</td></tr>
+<tr><td>$\sigma_n$, $K$ impair grand</td><td class="n">1</td><td class="n">2</td><td class="n">5</td><td class="n">8</td><td class="n">10*</td></tr>
+<tr><td>$\sigma_n$, $K$ pair grand</td><td class="n">1</td><td class="n">2</td><td class="n">4</td><td class="n">6</td><td class="n">9*</td></tr>
+</table>
+<p class="note">* valeur conjecturale (13.1). Pour $n=3$ : $\sigma_3(K)=2$ dès que $K\ge4$, par le théorème 7.2.</p>
+<p>L’écart entre $K$ impair et $K$ pair, apparu en 5.0 pour le défaut à trois opérandes, se propage à toutes les tailles calculées. La croissance de $\sigma_n$ est au plus linéaire (borne de l’arc), alors que le spectre associatif semble catalan : presque toute l’information d’histoire que portent les fonctions est invisible sur une seule exécution.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie III — Chapitre 14</div>
+<h1>Programme de recherche</h1>
+<p>Le manuel 6.0 recentre FEP sur une question combinatoire précise et vérifiable. Par ordre de priorité :</p>
+<ul>
+<li><b>Q1.</b> Démontrer la conjecture 13.1, de préférence par une énumération <i>par types</i>, dont la taille ne dépend pas de $K$.</li>
+<li><b>Q2.</b> Déterminer $\lim_{K\text{ impair}}\sigma_n$ et $\lim_{K\text{ pair}}\sigma_n$ en fonction de $n$ : la différence $(2n-1)-\sigma_n$ est-elle bornée ? Le calcul de $n=7$ pour $K\le16$ est un premier pas.</li>
+<li><b>Q3.</b> Démontrer la conjecture 10.3 (antiassociativité de $f_K$, $K\ge4$), par exemple avec les critères de [8].</li>
+<li><b>Q4.</b> Définir le <i>nombre de séparation</i> $\nu_n(K)$, le nombre minimal d’entrées qui séparent toutes les fonctions-arbres, et le calculer ; on sait que $\nu_4(K)=2$ pour $K$ pair de 6 à 20.</li>
+<li><b>Q5.</b> Étendre l’étude hors du secteur saturé : quels registres ($h$, $r$) augmentent le spectre ponctuel de $\oplus$ complet ?</li>
+<li><b>Q6.</b> Étendre le théorème 5.3 aux motifs avec répétitions, et décider si $\oplus$ doit admettre une version miroir pour qu’une dualité complète existe ; déterminer si $\otimes$ et $\kappa$ portent un fragment booléen (8.3 i).</li>
+</ul>
+<div class="box note">FEP reste un projet mathématique autonome ; aucune intégration dans une architecture applicative n’est engagée. La nouveauté des résultats par rapport à la littérature sur les spectres associatifs reste à confirmer par une recherche bibliographique approfondie.</div>
+</section>
+
+<!-- ================================================================ Annexes -->
+<section class="chapter">
+<div class="kicker">Annexe A</div>
+<h1>Encodage dense</h1>
+<p>Chaque occurrence $(s,h)$ est codée par le chiffre $d(s,h)=S\operatorname{rank}(s)+h-1$ en base $A_b=BS$. Les mots sont rangés lexicographiquement, préfixes d’abord :
+$$R(m,h)=\sum_{i=1}^{j}\Big(1+d(m_i,h_i)\sum_{k=0}^{L-i}A_b^k\Big),\qquad \operatorname{enc}(x)=2\big((R(m,h)(S+1)+r)K+\theta\big)+b_\sigma,$$
+avec $b_\sigma=0$ pour $-1$ et $1$ pour $+1$. $\operatorname{enc}$ est une bijection de $E$ sur $\{0,\dots,N_E-1\}$ et $\operatorname{enc}/N_E$ une injection rationnelle dans $[0,1[$. Le décodage divise successivement par $2$, $K$ et $S+1$, puis parcourt l’arbre des mots. L’encodage n’est le morphisme d’aucune loi, et l’ordre des codes n’est pas un ordre de similarité. L’injection historique $\operatorname{lift}(m,r,\theta,\sigma)=(m,r,\theta,\sigma,(\max(1,r))^{|m|})$ relie les états de 3.0 au support actuel.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Annexe B</div>
+<h1>Extensions hors noyau</h1>
+<p>Ces constructions de 5.0 sont conservées mais n’interviennent dans aucun résultat des parties I à III.</p>
+<h3>B.1 Itérations et cycles</h3>
+<p>Pour $T_b(x)=x\odot b$ et $\odot\in\{\oplus,\otimes,\ominus\}$, toute orbite finit par être périodique : $T^X(x)=T^{n_0+((X-n_0)\bmod P)}(x)$ pour $X\ge n_0$, avec $n_0+P\le N_E$. Les algorithmes de Floyd ou de Brent trouvent le cycle avec une mémoire $O(1)$. Un calendrier périodique d’entrées doit être inclus dans l’état avant d’appliquer ce résultat.</p>
+<h3>B.2 Décimation</h3>
+<p>La « racine symbolique » de 5.0 garde les positions $1,1+k,\dots$ et pose $\theta\mapsto\lfloor\theta/k\rfloor$. C’est une décimation, pas l’inverse d’une puissance itérative.</p>
+<h3>B.3 Tours d’exposants</h3>
+<p>Pour $A^H\bmod P$, la suite $A^h\bmod P$ a une prépériode $t$ et une période $\pi$ ; on remplace $H\ge t$ par $t+((H-t)\bmod\pi)$, sans hypothèse de coprimalité. Par exemple $6^{6^6}\equiv0$ et $2^{3^5}\equiv8\pmod{12}$.</p>
+<h3>B.4 Extension factorielle</h3>
+<p>La sorte annotée $(n,x_n)$, avec $x_n=\operatorname{lift}(T_L(\operatorname{repr}_B n),r_n,n\bmod K,\chi(n))$, où $\chi(2^vu)=+1$ si $u\equiv1\pmod 4$ et $-1$ sinon (caractère complètement multiplicatif). L’écho spécialisé remplace $A$ par $6/5$, $1/4$, $1$ ou $1/4$ selon la nature des entiers. La division exacte par un premier est définie. Exemples : $(7,13)\mapsto180$, $(91,7)\mapsto680$, $(91,13)\mapsto765$ ; $91/7=13$, de phase 5 et de polarité $+1$.</p>
+<h3>B.5 Réseaux et enroulement</h3>
+<p>Sur un graphe fini orienté avec ordre des voisins entrants, la mise à jour synchrone $x_v(t+1)=(\cdots(F_d(x_v(t))\oplus x_{u_1}(t))\oplus\cdots)$ est déterministe et finit dans un cycle. L’enroulement d’une boucle est $W=\frac1K\sum_j\eta_j\in\Z$, où $\eta_j$ est le représentant signé de l’écart de phase (non défini à l’antipode). $W$ n’est pas un invariant de la dynamique.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Annexe C</div>
+<h1>Correspondance des notations 5.0 → 6.0</h1>
+<table>
+<tr><th>5.0</th><th>6.0</th><th>Objet</th></tr>
+<tr><td>$D$ (chap. 2)</td><td>$\rho$</td><td>distance de phase entre deux états</td></tr>
+<tr><td>$D$ (chap. 11)</td><td>$\boldsymbol\delta$</td><td>vecteur de défaut d’associativité</td></tr>
+<tr><td>$\delta=(\theta_b-\theta_a)\bmod K$ et règle de $t$</td><td>$u_K(\theta_b-\theta_a)$</td><td>pas de phase</td></tr>
+<tr><td>$J$ (chap. 4)</td><td>$\kappa_5$ ; nouvelle loi $\kappa$</td><td>conjugaison ($\kappa$ conserve $\sigma$)</td></tr>
+<tr><td>$J_5$, $U_5$, $N_5$, $R_h$</td><td>$\operatorname{enc}$, $\operatorname{enc}/N_E$, $N_E$, $R$</td><td>encodage dense</td></tr>
+<tr><td>$J(v)$ (14.10)</td><td>$\beta(v)$</td><td>relèvement du cube booléen</td></tr>
+<tr><td>$\lambda$ (injection)</td><td>$\operatorname{lift}$</td><td>injection historique</td></tr>
+<tr><td>$h=\lfloor K/2\rfloor$</td><td>$\mu$</td><td>demi-module</td></tr>
+<tr><td>$P$ (liste de couples)</td><td>$\mathcal M$</td><td>appariement de l’écho</td></tr>
+<tr><td>$P,Q$ (12.2)</td><td>$\lambda_g,\lambda_d$</td><td>sorties gauche et droite</td></tr>
+<tr><td>$H_K$</td><td>$\alpha_K$</td><td>défaut de phase</td></tr>
+<tr><td>$H_{s,j}$, $N_s$</td><td>$F_{s,j}$, $n_s$</td><td>forces et comptes par symbole</td></tr>
+<tr><td>$\mathcal P_n$, $H_n$</td><td>$\mathcal T_n$, $\operatorname{Sp}$</td><td>parenthésages, spectre ponctuel</td></tr>
+<tr><td>$\lceil e/4\rceil$, $\lfloor Sn/2L\rfloor$, $1/5,4/5,1/10$</td><td>$\lceil e/\varrho\rceil$, $\lfloor\phi_0Sn/L\rfloor$, $\omega_0,\omega_1,\omega_2$</td><td>constantes nommées</td></tr>
+</table>
+</section>
+
+<section class="chapter">
+<div class="kicker">Annexe D</div>
+<h1>Reproductibilité</h1>
+<p>Deux programmes accompagnent cette édition, sans dépendance tierce : <code>verification/FEP_6.0_verification.py</code> (Python 3.10 ou plus) et <code>verification/FEP_6.0_spectre.c</code> (C avec entiers 128 bits de GCC, <code>gcc -O2</code>).</p>
+<pre>python3 verification/FEP_6.0_verification.py
+gcc -O2 -o spectre verification/FEP_6.0_spectre.c
+./spectre 4 2 64      # n = 4, K = 2..64
+./spectre 5 2 92      # n = 5, K = 2..92
+./spectre 6 2 48      # n = 6, K = 2..48</pre>
+<p>Sortie du script Python :</p>
+<pre>noyau : exemples numériques vérifiés
+conjugaison : morphisme de l'écho sans répétition (200 000 couples), contre-exemples vérifiés
+théorème de parité : K = 2..100 vérifié
+ANF : K = 4 et K = 2..128 (puissances de 2) vérifiées
+lemme de localité : cartes types -> décalages identiques (57,59) et (58,60)
+sigma_4 : K = 2..64 vérifié (seuil de stabilisation 56)
+spectre associatif catalan : n = 3, 4 (K <= 14), n = 5 (K <= 10)
+Toutes les assertions FEP 6.0 sont satisfaites.</pre>
+<p>Extrait de la sortie de <code>spectre</code> (n = 5) :</p>
+<pre>NFIVEOUT</pre>
+<p class="note">Les vérifications de 5.0 restent valides pour $\oplus$, $\otimes$, $\ominus$ et l’encodage, qui sont inchangés ; leurs contrôles de conjugaison portent sur $\kappa_5$. Le noyau Python du script 6.0 réimplémente $\oplus$ et $\otimes$ et reproduit les exemples numériques. Les énumérations sont des calculs finis ; seules leur combinaison avec le théorème 11.3 produit des énoncés DA.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Annexe E</div>
+<h1>Références</h1>
+<p>[1] G. Boole, <i>An Investigation of the Laws of Thought</i>, Walton and Maberly, 1854.</p>
+<p>[2] J. D. Monk, « The Mathematics of Boolean Algebra », <i>Stanford Encyclopedia of Philosophy</i>, 2017.</p>
+<p>[3] K. S. Brown, « Semigroups, rings, and Markov chains », <i>J. Theoret. Probab.</i> 13 (2000), 871–938. arXiv:math/0006145.</p>
+<p>[4] J. Zhang, D. Tang, « A Note on the Transformation Behaviors between Truth Tables and Algebraic Normal Forms of Boolean Functions », <i>IEICE Trans. Fundamentals</i> E106.A(7) (2023), 1007–1010.</p>
+<p>[5] L. Allison, T. I. Dix, « A Bit-String Longest-Common-Subsequence Algorithm », <i>Inform. Process. Lett.</i> 23(6) (1986), 305–310.</p>
+<p>[6] B. Csákány, T. Waldhauser, « Associative spectra of binary operations », <i>Multiple-Valued Logic</i> 5 (2000), 175–200. arXiv:1102.2124.</p>
+<p>[7] S. Liebscher, T. Waldhauser, « On associative spectra of operations », <i>Acta Sci. Math. (Szeged)</i> 75 (2009), 433–456. arXiv:1102.2337.</p>
+<p>[8] E. Lehtonen, T. Waldhauser, « Associative spectra of graph algebras I. Foundations, undirected graphs, antiassociative graphs », <i>J. Algebraic Combin.</i> 53 (2021). arXiv:2011.07621.</p>
+<p>[9] J. Huang, E. Lehtonen, « The associative-commutative spectrum of a binary operation », arXiv:2202.11826.</p>
+<p>[10] J. Huang, M. Mickey, J. Xu, « The nonassociativity of the double minus operation », <i>J. Integer Seq.</i> 20 (2017).</p>
+<p class="note">Source interne : ZEKRITI TAREK, <i>Manuel de référence FEP 5.0</i>, 29 novembre 2026, et programmes de vérification de 5.0 (dépôt Memorithm/FEP).</p>
+</section>
+</body></html>

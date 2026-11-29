@@ -1,0 +1,8 @@
+noyau : exemples numériques vérifiés
+conjugaison : morphisme de l'écho sans répétition (200000 couples), contre-exemples vérifiés
+théorème de parité : K = 2..100 vérifié
+ANF : K = 4 et K = 2..128 (puissances de 2) vérifiées
+lemme de localité : cartes types -> décalages identiques (57,59) et (58,60)
+sigma_4 : K = 2..64 vérifié (seuil de stabilisation 56)
+spectre associatif catalan : n = 3, 4 (K <= 14), n = 5 (K <= 10)
+Toutes les assertions FEP 6.0 sont satisfaites.

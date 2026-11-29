@@ -1,0 +1,154 @@
+n=4 K=2 max=1 count(a=0)=8 wit=0 0 0 0 
+n=4 K=3 max=1 count(a=0)=27 wit=0 0 0 0 
+n=4 K=4 max=2 count(a=0)=16 wit=0 1 2 0 
+n=4 K=5 max=5 count(a=0)=2 wit=0 4 3 1 
+n=4 K=6 max=4 count(a=0)=12 wit=0 4 3 1 
+n=4 K=7 max=5 count(a=0)=2 wit=0 5 4 2 
+n=4 K=8 max=4 count(a=0)=12 wit=0 5 4 2 
+n=4 K=9 max=5 count(a=0)=2 wit=0 6 5 3 
+n=4 K=10 max=4 count(a=0)=12 wit=0 6 5 3 
+n=4 K=11 max=5 count(a=0)=2 wit=0 7 6 4 
+n=4 K=12 max=4 count(a=0)=12 wit=0 7 6 4 
+n=4 K=13 max=5 count(a=0)=2 wit=0 8 7 5 
+n=4 K=14 max=4 count(a=0)=12 wit=0 8 7 5 
+n=4 K=15 max=5 count(a=0)=2 wit=0 9 8 6 
+n=4 K=16 max=4 count(a=0)=12 wit=0 9 8 6 
+n=4 K=17 max=5 count(a=0)=2 wit=0 10 9 7 
+n=4 K=18 max=4 count(a=0)=12 wit=0 10 9 7 
+n=4 K=19 max=5 count(a=0)=2 wit=0 11 10 8 
+n=4 K=20 max=4 count(a=0)=12 wit=0 11 10 8 
+n=4 K=21 max=5 count(a=0)=2 wit=0 12 11 9 
+n=4 K=22 max=4 count(a=0)=12 wit=0 12 11 9 
+n=4 K=23 max=5 count(a=0)=2 wit=0 13 12 10 
+n=4 K=24 max=4 count(a=0)=12 wit=0 13 12 10 
+n=4 K=25 max=5 count(a=0)=2 wit=0 14 13 11 
+n=4 K=26 max=4 count(a=0)=12 wit=0 14 13 11 
+n=4 K=27 max=5 count(a=0)=2 wit=0 15 14 12 
+n=4 K=28 max=4 count(a=0)=12 wit=0 15 14 12 
+n=4 K=29 max=5 count(a=0)=2 wit=0 16 15 13 
+n=4 K=30 max=4 count(a=0)=12 wit=0 16 15 13 
+n=4 K=31 max=5 count(a=0)=2 wit=0 17 16 14 
+n=4 K=32 max=4 count(a=0)=12 wit=0 17 16 14 
+n=4 K=33 max=5 count(a=0)=2 wit=0 18 17 15 
+n=4 K=34 max=4 count(a=0)=12 wit=0 18 17 15 
+n=4 K=35 max=5 count(a=0)=2 wit=0 19 18 16 
+n=4 K=36 max=4 count(a=0)=12 wit=0 19 18 16 
+n=4 K=37 max=5 count(a=0)=2 wit=0 20 19 17 
+n=4 K=38 max=4 count(a=0)=12 wit=0 20 19 17 
+n=4 K=39 max=5 count(a=0)=2 wit=0 21 20 18 
+n=4 K=40 max=4 count(a=0)=12 wit=0 21 20 18 
+n=4 K=41 max=5 count(a=0)=2 wit=0 22 21 19 
+n=4 K=42 max=4 count(a=0)=12 wit=0 22 21 19 
+n=4 K=43 max=5 count(a=0)=2 wit=0 23 22 20 
+n=4 K=44 max=4 count(a=0)=12 wit=0 23 22 20 
+n=4 K=45 max=5 count(a=0)=2 wit=0 24 23 21 
+n=4 K=46 max=4 count(a=0)=12 wit=0 24 23 21 
+n=4 K=47 max=5 count(a=0)=2 wit=0 25 24 22 
+n=4 K=48 max=4 count(a=0)=12 wit=0 25 24 22 
+n=4 K=49 max=5 count(a=0)=2 wit=0 26 25 23 
+n=4 K=50 max=4 count(a=0)=12 wit=0 26 25 23 
+n=4 K=51 max=5 count(a=0)=2 wit=0 27 26 24 
+n=4 K=52 max=4 count(a=0)=12 wit=0 27 26 24 
+n=4 K=53 max=5 count(a=0)=2 wit=0 28 27 25 
+n=4 K=54 max=4 count(a=0)=12 wit=0 28 27 25 
+n=4 K=55 max=5 count(a=0)=2 wit=0 29 28 26 
+n=4 K=56 max=4 count(a=0)=12 wit=0 29 28 26 
+n=4 K=57 max=5 count(a=0)=2 wit=0 30 29 27 
+n=4 K=58 max=4 count(a=0)=12 wit=0 30 29 27 
+n=4 K=59 max=5 count(a=0)=2 wit=0 31 30 28 
+n=4 K=60 max=4 count(a=0)=12 wit=0 31 30 28 
+n=4 K=61 max=5 count(a=0)=2 wit=0 32 31 29 
+n=4 K=62 max=4 count(a=0)=12 wit=0 32 31 29 
+n=4 K=63 max=5 count(a=0)=2 wit=0 33 32 30 
+n=4 K=64 max=4 count(a=0)=12 wit=0 33 32 30 
+n=5 K=2 max=1 count(a=0)=16 wit=0 0 0 0 0 
+n=5 K=3 max=1 count(a=0)=81 wit=0 0 0 0 0 
+n=5 K=4 max=2 count(a=0)=92 wit=0 1 2 0 0 
+n=5 K=5 max=5 count(a=0)=66 wit=0 3 3 2 0 
+n=5 K=6 max=6 count(a=0)=18 wit=0 4 3 3 1 
+n=5 K=7 max=7 count(a=0)=8 wit=0 4 3 4 1 
+n=5 K=8 max=6 count(a=0)=22 wit=0 5 4 3 2 
+n=5 K=9 max=7 count(a=0)=26 wit=0 5 5 4 2 
+n=5 K=10 max=6 count(a=0)=26 wit=0 6 5 4 2 
+n=5 K=11 max=8 count(a=0)=4 wit=0 6 5 6 3 
+n=5 K=12 max=6 count(a=0)=26 wit=0 7 6 5 3 
+n=5 K=13 max=8 count(a=0)=4 wit=0 7 6 7 4 
+n=5 K=14 max=6 count(a=0)=26 wit=0 8 7 6 4 
+n=5 K=15 max=8 count(a=0)=4 wit=0 8 7 8 5 
+n=5 K=16 max=6 count(a=0)=26 wit=0 9 8 7 5 
+n=5 K=17 max=8 count(a=0)=4 wit=0 9 8 9 6 
+n=5 K=18 max=6 count(a=0)=26 wit=0 10 9 8 6 
+n=5 K=19 max=8 count(a=0)=4 wit=0 10 9 10 7 
+n=5 K=20 max=6 count(a=0)=26 wit=0 11 10 9 7 
+n=5 K=21 max=8 count(a=0)=4 wit=0 11 10 11 8 
+n=5 K=22 max=6 count(a=0)=26 wit=0 12 11 10 8 
+n=5 K=23 max=8 count(a=0)=4 wit=0 12 11 12 9 
+n=5 K=24 max=6 count(a=0)=26 wit=0 13 12 11 9 
+n=5 K=25 max=8 count(a=0)=4 wit=0 13 12 13 10 
+n=5 K=26 max=6 count(a=0)=26 wit=0 14 13 12 10 
+n=5 K=27 max=8 count(a=0)=4 wit=0 14 13 14 11 
+n=5 K=28 max=6 count(a=0)=26 wit=0 15 14 13 11 
+n=5 K=29 max=8 count(a=0)=4 wit=0 15 14 15 12 
+n=5 K=30 max=6 count(a=0)=26 wit=0 16 15 14 12 
+n=5 K=31 max=8 count(a=0)=4 wit=0 16 15 16 13 
+n=5 K=32 max=6 count(a=0)=26 wit=0 17 16 15 13 
+n=5 K=33 max=8 count(a=0)=4 wit=0 17 16 17 14 
+n=5 K=34 max=6 count(a=0)=26 wit=0 18 17 16 14 
+n=5 K=35 max=8 count(a=0)=4 wit=0 18 17 18 15 
+n=5 K=36 max=6 count(a=0)=26 wit=0 19 18 17 15 
+n=5 K=37 max=8 count(a=0)=4 wit=0 19 18 19 16 
+n=5 K=38 max=6 count(a=0)=26 wit=0 20 19 18 16 
+n=5 K=39 max=8 count(a=0)=4 wit=0 20 19 20 17 
+n=5 K=40 max=6 count(a=0)=26 wit=0 21 20 19 17 
+n=5 K=41 max=8 count(a=0)=4 wit=0 21 20 21 18 
+n=5 K=42 max=6 count(a=0)=26 wit=0 22 21 20 18 
+n=5 K=43 max=8 count(a=0)=4 wit=0 22 21 22 19 
+n=5 K=44 max=6 count(a=0)=26 wit=0 23 22 21 19 
+n=5 K=45 max=8 count(a=0)=4 wit=0 23 22 23 20 
+n=5 K=46 max=6 count(a=0)=26 wit=0 24 23 22 20 
+n=5 K=47 max=8 count(a=0)=4 wit=0 24 23 24 21 
+n=5 K=48 max=6 count(a=0)=26 wit=0 25 24 23 21 
+n=5 K=49 max=8 count(a=0)=4 wit=0 25 24 25 22 
+n=5 K=50 max=6 count(a=0)=26 wit=0 26 25 24 22 
+n=5 K=51 max=8 count(a=0)=4 wit=0 26 25 26 23 
+n=5 K=52 max=6 count(a=0)=26 wit=0 27 26 25 23 
+n=5 K=53 max=8 count(a=0)=4 wit=0 27 26 27 24 
+n=5 K=54 max=6 count(a=0)=26 wit=0 28 27 26 24 
+n=5 K=55 max=8 count(a=0)=4 wit=0 28 27 28 25 
+n=5 K=56 max=6 count(a=0)=26 wit=0 29 28 27 25 
+n=5 K=57 max=8 count(a=0)=4 wit=0 29 28 29 26 
+n=5 K=58 max=6 count(a=0)=26 wit=0 30 29 28 26 
+n=5 K=59 max=8 count(a=0)=4 wit=0 30 29 30 27 
+n=5 K=60 max=6 count(a=0)=26 wit=0 31 30 29 27 
+n=5 K=61 max=8 count(a=0)=4 wit=0 31 30 31 28 
+n=5 K=62 max=6 count(a=0)=26 wit=0 32 31 30 28 
+n=5 K=63 max=8 count(a=0)=4 wit=0 32 31 32 29 
+n=5 K=64 max=6 count(a=0)=26 wit=0 33 32 31 29 
+n=5 K=65 max=8 count(a=0)=4 wit=0 33 32 33 30 
+n=5 K=66 max=6 count(a=0)=26 wit=0 34 33 32 30 
+n=5 K=67 max=8 count(a=0)=4 wit=0 34 33 34 31 
+n=5 K=68 max=6 count(a=0)=26 wit=0 35 34 33 31 
+n=5 K=69 max=8 count(a=0)=4 wit=0 35 34 35 32 
+n=5 K=70 max=6 count(a=0)=26 wit=0 36 35 34 32 
+n=5 K=71 max=8 count(a=0)=4 wit=0 36 35 36 33 
+n=5 K=72 max=6 count(a=0)=26 wit=0 37 36 35 33 
+n=5 K=73 max=8 count(a=0)=4 wit=0 37 36 37 34 
+n=5 K=74 max=6 count(a=0)=26 wit=0 38 37 36 34 
+n=5 K=75 max=8 count(a=0)=4 wit=0 38 37 38 35 
+n=5 K=76 max=6 count(a=0)=26 wit=0 39 38 37 35 
+n=5 K=77 max=8 count(a=0)=4 wit=0 39 38 39 36 
+n=5 K=78 max=6 count(a=0)=26 wit=0 40 39 38 36 
+n=5 K=79 max=8 count(a=0)=4 wit=0 40 39 40 37 
+n=5 K=80 max=6 count(a=0)=26 wit=0 41 40 39 37 
+n=5 K=81 max=8 count(a=0)=4 wit=0 41 40 41 38 
+n=5 K=82 max=6 count(a=0)=26 wit=0 42 41 40 38 
+n=5 K=83 max=8 count(a=0)=4 wit=0 42 41 42 39 
+n=5 K=84 max=6 count(a=0)=26 wit=0 43 42 41 39 
+n=5 K=85 max=8 count(a=0)=4 wit=0 43 42 43 40 
+n=5 K=86 max=6 count(a=0)=26 wit=0 44 43 42 40 
+n=5 K=87 max=8 count(a=0)=4 wit=0 44 43 44 41 
+n=5 K=88 max=6 count(a=0)=26 wit=0 45 44 43 41 
+n=5 K=89 max=8 count(a=0)=4 wit=0 45 44 45 42 
+n=5 K=90 max=6 count(a=0)=26 wit=0 46 45 44 42 
+n=5 K=91 max=8 count(a=0)=4 wit=0 46 45 46 43 
+n=5 K=92 max=6 count(a=0)=26 wit=0 47 46 45 43 
