@@ -1,0 +1,17 @@
+Echo: couples 71136 ; triplets bande 9631 ; triplets etats complets 13824
+Echo: defaut pur de resilience ('a', 550, 0, 1, (500,)) ('a', 605, 0, 1, (500,))
+Assemblage: meme support entrant, sorties ('a', 800, 0, 1, (800,)) ('ab', 1000, 0, 1, (800, 1000))
+Cubes booleens: 18 profils, couples 11004
+ANF: K=4 triplets 64 ; bit bas couples K=2..64 puissances de deux 5460
+H4 K= 2 max= 1 temoin= ((0, 0, 0, 0), [0, 0, 0, 0, 0])
+H4 K= 3 max= 1 temoin= ((0, 0, 0, 0), [0, 0, 0, 0, 0])
+H4 K= 4 max= 2 temoin= ((0, 0, 1, 2), [2, 2, 0, 0, 0])
+H4 K= 5 max= 5 temoin= ((0, 1, 2, 4), [3, 0, 2, 4, 1])
+H4 K= 6 max= 4 temoin= ((0, 1, 2, 3), [3, 2, 2, 0, 1])
+H4 K= 7 max= 5 temoin= ((0, 2, 3, 5), [3, 0, 2, 6, 1])
+H4 K= 8 max= 4 temoin= ((0, 2, 3, 4), [3, 2, 2, 0, 1])
+H4 K= 9 max= 5 temoin= ((0, 3, 4, 6), [3, 0, 2, 8, 1])
+H4: quadruplets normalises (DP et 5 formes) 2024
+H4: quadruplets normalises (5 formes, K=2..32) 278783
+H4: famille impaire constructive, K=5..255: 126 modules
+Toutes les assertions du chapitre 14 sont satisfaites.
