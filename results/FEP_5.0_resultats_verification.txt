@@ -1,0 +1,30 @@
+Phase primitive: 5980 cases; 73980 rotation checks; distance and reflection verified
+Assembly: (1, 2, 2) 60 states; 3600 pairs
+Assembly: (2, 2, 1) 56 states; 3136 pairs
+Assembly: (2, 3, 2) 378 states; 142884 pairs
+Assembly total: 494 states; 149620 pairs; 442124 rotation checks
+step | FEP4 motif/phase/forces | FEP5 candidate motif/phase/forces
+0 ('a', 0, (100,)) ('a', 0, (100,))
+1 ('a', 1, (300,)) ('a', 0, (300,))
+2 ('a', 2, (475,)) ('a', 0, (500,))
+3 ('a', 3, (625,)) ('a', 0, (700,))
+4 ('a', 4, (750,)) ('a', 0, (900,))
+5 ('aa', 5, (750, 400)) ('a', 0, (1000,))
+6 ('aa', 6, (875, 400)) ('a', 0, (1000,))
+7 ('aa', 7, (1000, 400)) ('a', 0, (1000,))
+8 ('aa', 0, (1000, 400)) ('a', 0, (1000,))
+Strong distractor still admitted: abcdeg
+K= 2 histogram a=0: {0: 4}
+K= 3 histogram a=0: {0: 9}
+K= 4 histogram a=0: {0: 14, 2: 2}
+K= 5 histogram a=0: {0: 13, 1: 10, 2: 2}
+K= 6 histogram a=0: {0: 22, 1: 12, 2: 2}
+K= 7 histogram a=0: {0: 19, 1: 28, 3: 2}
+K= 8 histogram a=0: {0: 34, 1: 28, 2: 2}
+K= 9 histogram a=0: {0: 25, 1: 54, 3: 2}
+K= 16 histogram a=0: {0: 82, 1: 172, 2: 2}
+K= 64 histogram a=0: {0: 370, 1: 3724, 2: 2}
+Research phase triples, normalized a=0, K=2..64: 89439
+Sector full kernel pairs: 7788 ; fixed-input phase trajectories: 2079
+Pure-force defect 150; pure-phase defect 3: verified
+All assertions passed.
