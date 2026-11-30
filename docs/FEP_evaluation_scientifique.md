@@ -1,5 +1,7 @@
 # FEP — Évaluation scientifique et perspectives après le chapitre 18
 
+> **Rectificatif après relecture de Claude (30 novembre 2026).** Cette note est conservée comme trace historique. Le caractère cyclique des groupes, le codage noyau-image et la croissance en base 4 appartiennent à la théorie classique de OP_K. La contribution potentielle de FEP est la caractérisation de l'accessibilité pour ses générateurs spécifiques. L'antiassociativité universelle reste ouverte hors K=4 ; l'efficacité algorithmique et la supériorité ML ne sont pas démontrées. Voir le [positionnement bibliographique révisé et le théorème de génération idempotente](source/FEP_niveau1_positionnement_OP.md).
+
 30 novembre 2026 — Release 1.0, niveau 1. Analyse du développement du projet de ZEKRITI TAREK.
 
 Oui, et pour des raisons désormais bien plus solides qu'au début du projet.
