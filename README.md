@@ -91,3 +91,7 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 ## Modules signés et limite entière (proposition d'extension)
 
 [Extension signée et stabilisation exacte](docs/source/FEP_niveau1_modules_signes_et_limite.md) : modules entiers non nuls via |K|, K=0 et limites locales ±∞ sur Z. Lemme des planchers, extension du noyau, dissociativité et monoïde entier. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_signed_modules.js`. Référentiel officiel et PDF inchangés.
+
+## Modules premiers et super-premiers
+
+[Stabilisateurs de rotation et critère de primalité](docs/source/FEP_niveau1_modules_premiers.md) : dénombrement exact des points fixes par rang et diviseur en module impair, récupération du plus petit facteur premier, congruences et distribution des orbites. Aucun effet spécifique aux super-premiers démontré. Reproduction : `node verification/FEP_6.0_monoides/verify_prime_symmetries.js`. PDF cumulatif inchangé.
