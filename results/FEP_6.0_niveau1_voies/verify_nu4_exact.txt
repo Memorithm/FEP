@@ -1,0 +1,12 @@
+n=2: trees=1; fixed probes=0; maximum adaptive queries=0
+n=3: trees=2; fixed probes=1; maximum adaptive queries=1
+n=4: trees=5; fixed probes=3; maximum adaptive queries=3
+n=5: trees=14; fixed probes=6; maximum adaptive queries=5
+n=6: trees=42; fixed probes=10; maximum adaptive queries=7
+n=7: trees=132; fixed probes=15; maximum adaptive queries=9
+n=8: trees=429; fixed probes=21; maximum adaptive queries=11
+n=9: trees=1430; fixed probes=28; maximum adaptive queries=13
+n=10: trees=4862; fixed probes=36; maximum adaptive queries=15
+6917 exhaustive tree reconstructions; 226582 ancestry probe checks
+120 critical pairs; 29692 low-bit pattern checks with modular evaluation
+All assertions passed.

@@ -103,3 +103,7 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 ## Linéarisation tensorielle et jacobiateur
 
 [Projecteurs factoriels et rang du jacobiateur](docs/source/FEP_niveau1_tensorisation_jacobi.md) : classification analytique du rang de l'associateur alterné sur Q pour tout module fini et de son image sur Z ; rigidité des différences tensorisées en module premier. Contrôles K=1..64. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_tensor_jacobi.js`. Loi de phase et PDF inchangés.
+
+## Séparation exacte au module 4 (D)
+
+[Résolution de N4](docs/source/FEP_niveau1_separation_exacte_K4.md), conjecture de Claude (PR #18) : nu_n(4)=binom(n−1,2) ; reconstruction adaptative en au plus 2n−5 interrogations (n≥3), asymptotiquement optimale au premier ordre. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_nu4_exact.js`. PDF cumulatif inchangé.
