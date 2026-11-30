@@ -1,0 +1,25 @@
+Ternary tables checked for K=4,5,6,7,8,101
+K=4 n=2: all 1 trees recovered; max queries=0
+K=4 n=3: all 2 trees recovered; max queries=1
+K=4 n=4: all 5 trees recovered; max queries=3
+K=4 n=5: all 14 trees recovered; max queries=6
+K=4 n=6: all 42 trees recovered; max queries=8
+K=4 n=7: all 132 trees recovered; max queries=13
+K=4 n=8: all 429 trees recovered; max queries=15
+K=4 n=9: all 1430 trees recovered; max queries=20
+K=4 n=10: all 4862 trees recovered; max queries=24
+K=4: 6917 exhaustive tree reconstructions
+K=5 n=2: all 1 trees recovered; max queries=0
+K=5 n=3: all 2 trees recovered; max queries=1
+K=5 n=4: all 5 trees recovered; max queries=3
+K=5 n=5: all 14 trees recovered; max queries=6
+K=5 n=6: all 42 trees recovered; max queries=8
+K=5 n=7: all 132 trees recovered; max queries=13
+K=5 n=8: all 429 trees recovered; max queries=15
+K=5 n=9: all 1430 trees recovered; max queries=20
+K=5 n=10: all 4862 trees recovered; max queries=24
+K=5: 6917 exhaustive tree reconstructions
+K=4: fixed alternating probe family separates all trees n=2..8
+K=5: fixed alternating probe family separates all trees n=2..8
+480 seeded larger reconstructions, n=16,32,64, K=4..101
+All assertions passed.

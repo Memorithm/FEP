@@ -83,3 +83,7 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 ### Rang K−4 : classification complète (DA)
 
 [Preuve complète et certificat affine](docs/source/FEP_niveau1_rang_K_moins_4_complet.md) : pour tout K pair≥16, dénombrements N, J et histogrammes H/G du rang K−4 démontrés. Les 54 types de noyaux et 47 types d'images exceptionnels sont traités symboliquement pour K≥128 ; les 56 modules plus petits sont contrôlés exactement. Les autres rangs pairs restent ouverts. Reproduction : `python3 verification/FEP_6.0_monoides/verify_rank4_count.py`. PDF cumulatif inchangé.
+
+## Antiassociativité universelle et reconstruction des histoires (D)
+
+[Preuve par sous-magma ternaire et branche droite](docs/source/FEP_niveau1_antiassociativite_universelle.md) : conjecture 10.3 résolue pour tout K≥4, n≥2 ; reconstruction adaptative O(n log n), famille fixe de 2^(n−2)−1 interrogations. 13 834 reconstructions exhaustives et 480 contrôles supplémentaires. La notion classique est la dissociativité complète. Reproduction : `python3 verification/FEP_6.0_niveau1_voies/verify_antiassoc_universal.py`. Source du manuel unique ; PDF cumulatif inchangé.
