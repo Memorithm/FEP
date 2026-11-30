@@ -1,5 +1,7 @@
 # FEP — Monoïdes pairs, rang K−4 : cycles de deux paires de trous
 
+> **Mise à jour :** les conjectures du §2 (N, J et histogrammes H/G) sont désormais démontrées (DA) pour tout K pair≥16 dans [la classification complète du rang K−4](FEP_niveau1_rang_K_moins_4_complet.md). La présente note conserve la preuve analytique de la famille générique et l'historique des calculs. La conjecture P et les rangs inférieurs restent ouverts.
+
 Référentiel de ZEKRITI TAREK, release 1.0, niveau 1. Suite des PR #12 et #13. Aucune loi modifiée. D = démonstration, DA = démonstration assistée, V = calcul fini exact, C = conjecture.
 
 ## 1. Énumération exacte par conjugaison (V)
