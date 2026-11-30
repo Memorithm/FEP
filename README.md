@@ -159,3 +159,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Carrés et symétries linéaires des petits modules (D)
 
 [Automorphismes, dérivations, idempotents et carrés nuls](docs/source/FEP_niveau1_carres_symetries_petits_modules.md) : classification des automorphismes et des dérivations de A₄ sur tout corps ; carrés nuls et idempotents comptés exactement pour K=4,5,6 sur toutes les extensions F₂ˢ, via les graphes C₅ et K₃,₃ aux modules 5 et 6. 370 032 carrés contrôlés. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_small_module_squares_symmetries.js`. Lois et PDF inchangés.
+
+## Rigidité infinitésimale et unités unilatérales (D)
+
+[Classification des dérivations et noyaux associatifs](docs/source/FEP_niveau1_noyaux_associatifs_derivations.md) : pour |K|≥5 et sur Z, Der=0 et noyaux gauche et médian nuls, sur tout corps ; noyau droit caractérisé exactement par l'arithmétique du module et de la caractéristique, unités à droite en particulier selon K modulo 4 et 8 en caractéristique 2. 900 rangs de noyaux, 80 systèmes locaux de Leibniz contrôlés. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_nuclei_derivations.js`. Lois et PDF inchangés.
