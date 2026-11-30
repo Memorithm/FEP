@@ -47,7 +47,7 @@ clause par paire d'arbres, minimisation du nombre de variables vraies. Programme
 | **f_4** (FEP, K = 4) | 1 | 3 | 6 | 10 | 15 | 21 |
 | L = f_K sur {0,1,2} (K ≥ 5) | 1 | 3 | 7 | 15 | 31 | — |
 | implication x → y | 1 | 3 | 7 | 15 | 31 | — |
-| NAND | 1 | 3 | 5 | 8 | 13 | — |
+| NAND | 1 | 3 | 5 | 8 | 13 | 19 |
 
 Les trois dernières lignes portent sur des algèbres à deux ou trois éléments, donc σ_n ≤ 2 dans tous
 les cas.
@@ -56,8 +56,8 @@ les cas.
 
 Elle est vérifiée pour n ≤ 8. Si elle est vraie, f_4 se distingue nettement des autres petites
 opérations antiassociatives calculées ci-dessus. Pour l'implication comme pour L, ν_n = 2^(n−2) − 1 sur
-n ≤ 7, ce qui donne une croissance exponentielle. Pour NAND, la croissance observée est de type
-Fibonacci. À K = 4, l'identification non adaptative d'une histoire coûterait seulement un nombre
+n ≤ 7, ce qui donne une croissance exponentielle. Pour NAND (1, 3, 5, 8, 13, 19), la croissance
+reste indéterminée sur ces valeurs. À K = 4, l'identification non adaptative d'une histoire coûterait seulement un nombre
 **quadratique** d'exécutions. L'écart avec la borne d'information (≈ 2n bits) resterait cependant
 d'ordre n : chaque exécution révèle en moyenne O(1/n) bit utile.
 
