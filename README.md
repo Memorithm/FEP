@@ -59,3 +59,11 @@ python3 verification/FEP_6.0_monoides/verify_ch17.py
 ```
 
 Les résultats bruts sont dans `results/FEP_6.0_monoides/verify_ch17.txt`. Aucune loi de FEP n'est modifiée.
+
+## Monoïdes impairs — chapitre 18 (source scientifique)
+
+[Caractérisation et cardinal exact par rang](docs/source/FEP_niveau1_chapitre18.md) pour tout K impair ≥ 5, groupes locaux de tous ordres 1 à K−2, croissance asymptotique et représentation compacte. Le cas pair général reste ouvert. PDF cumulatif non modifié.
+
+```sh
+python3 verification/FEP_6.0_monoides/verify_odd_ranks.py
+```

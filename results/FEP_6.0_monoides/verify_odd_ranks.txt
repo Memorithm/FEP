@@ -1,0 +1,13 @@
+K=3: 4 maps; ranks [(1, 3), (3, 1)]; all kernel-image pairs checked
+K=5: 281 maps; ranks [(1, 5), (2, 200), (3, 75), (5, 1)]; all kernel-image pairs checked
+K=7: 7946 maps; ranks [(1, 7), (2, 882), (3, 3675), (4, 3136), (5, 245), (7, 1)]; all kernel-image pairs checked
+K=9: 173782 maps; ranks [(1, 9), (2, 2592), (3, 21168), (4, 63504), (5, 68445), (6, 17496), (7, 567), (9, 1)]; all kernel-image pairs checked
+Eligible-set counts: 42 (K,r) cases
+Formula K=11: 3403379
+Formula K=13: 62724702
+Formula K=15: 1114603486
+Formula K=17: 19356515147
+Formula K=19: 331135329200
+Formula K=21: 5607138239494
+Formula K=23: 94260164409263
+All assertions passed.
