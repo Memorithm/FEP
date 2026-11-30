@@ -4,7 +4,12 @@ Auteur : **ZEKRITI TAREK**.
 
 Projet autonome de recherche mathématique. Objectif : découvrir les propriétés intrinsèques singulières de FEP. Aucune intégration applicative externe.
 
-## Version courante : 1.0 (FEP 6.0)
+## Version courante : 1.0 (FEP 6.0), niveau 1
+
+- Manuel cumulatif (32 pages, chapitres 1 à 16) : [`docs/FEP_Release_1.0_Niveau_1_manuel.pdf`](docs/FEP_Release_1.0_Niveau_1_manuel.pdf).
+  Chapitre 15 : théorème du spectre ponctuel pour tout n ≥ 6. Chapitre 16 : voies 2 à 7 (antiassociativité, séparation, noyau complet, identités, version probabiliste, dualité).
+
+### Niveau 0
 
 - Manuel : [`docs/FEP_6.0_manuel_de_reference.pdf`](docs/FEP_6.0_manuel_de_reference.pdf) (source dans `docs/source/`).
 - Nouveautés : voir [`CHANGELOG.md`](CHANGELOG.md).
@@ -22,6 +27,19 @@ gcc -O2 -o spectre verification/FEP_6.0_spectre.c
 ```
 
 Sorties de référence : `results/FEP_6.0_*.txt`.
+
+## Reproductibilité du niveau 1
+
+```sh
+python3 verification/FEP_6.0_niveau1_spectre.py                       # chapitre 15
+python3 verification/FEP_6.0_niveau1_voies/controle_theoreme_15_1.py  # 531 cas, K = 2..60, n = 6..14
+python3 verification/FEP_6.0_niveau1_voies/dual.py                    # 16.7
+python3 verification/FEP_6.0_niveau1_voies/ident.py                   # 16.5
+pip install z3-solver && python3 verification/FEP_6.0_niveau1_voies/smt_sigma.py 7 1 15 13   # 16.2 (n, parité, K min, |Sp| visé)
+gcc -O2 -o aspec verification/FEP_6.0_niveau1_voies/aspec.c && ./aspec 6 4 134 5000000      # 16.1, s_n
+```
+
+Sorties : `results/FEP_6.0_niveau1_spectre.txt` et `results/FEP_6.0_niveau1_voies/`.
 
 ## Reproductibilité FEP 5.0
 
