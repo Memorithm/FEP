@@ -131,3 +131,7 @@ g++ -O2 -std=c++17 -o even_rank_dp verification/FEP_6.0_monoides/even_rank_dp.cp
 ```sh
 pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_exact.py f4 8
 ```
+
+## Reconstruction linéaire universelle et symétries tensorielles (D)
+
+[Reconstruction adaptative et contrastes](docs/source/FEP_niveau1_reconstruction_lineaire_et_contrastes.md) : O(n) interrogations ternaires pour |K|≥5 et sur la droite entière ; rang des différences d'évaluations indépendant de la primalité et de la caractéristique ; symétrisation complète = moyenne au module 4, donc disparition de toutes les différences d'histoires. Trois vérificateurs exécutés indépendamment. PDF cumulatif inchangé.

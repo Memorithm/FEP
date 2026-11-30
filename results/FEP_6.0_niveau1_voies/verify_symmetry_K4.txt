@@ -1,0 +1,9 @@
+n=1: 1 trees; 4 multisets; exact symmetrization identity holds
+n=2: 1 trees; 10 multisets; exact symmetrization identity holds
+n=3: 2 trees; 20 multisets; exact symmetrization identity holds
+n=4: 5 trees; 35 multisets; exact symmetrization identity holds
+n=5: 14 trees; 56 multisets; exact symmetrization identity holds
+n=6: 42 trees; 84 multisets; exact symmetrization identity holds
+n=7: 132 trees; 120 multisets; exact symmetrization identity holds
+197 tree/arity instances; 2350484 modular evaluations; 81524 exact integer equalities
+All assertions passed.
