@@ -95,3 +95,7 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 ## Modules premiers et super-premiers
 
 [Stabilisateurs de rotation et critère de primalité](docs/source/FEP_niveau1_modules_premiers.md) : dénombrement exact des points fixes par rang et diviseur en module impair, récupération du plus petit facteur premier, congruences et distribution des orbites. Aucun effet spécifique aux super-premiers démontré. Reproduction : `node verification/FEP_6.0_monoides/verify_prime_symmetries.js`. PDF cumulatif inchangé.
+
+## Factorielles et super-premiers
+
+[Filtration factorielle des symétries](docs/source/FEP_niveau1_filtration_factorielle.md) : centralisateurs croissants, cardinal exact en module impair, récupération de gcd(K,n!) par le rang minimal, seuils premier facteur et Kempner–Smarandache. Première exploration descriptive sur 198 super-premiers, sans effet spécifique établi. Reproduction : `node verification/FEP_6.0_monoides/verify_factorial_symmetries.js`. PDF cumulatif inchangé.
