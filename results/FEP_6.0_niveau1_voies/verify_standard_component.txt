@@ -1,0 +1,23 @@
+K=5, n=3: 2 distinct standard signatures
+K=5, n=4: 5 distinct standard signatures
+K=5, n=5: 14 distinct standard signatures
+K=5, n=6: 42 distinct standard signatures
+K=5, n=7: 132 distinct standard signatures
+K=6, n=3: 2 distinct standard signatures; parity distinguishing pairs=1, other pairs=0
+K=6, n=4: 5 distinct standard signatures; parity distinguishing pairs=10, other pairs=0
+K=6, n=5: 14 distinct standard signatures; parity distinguishing pairs=91, other pairs=0
+K=6, n=6: 42 distinct standard signatures; parity distinguishing pairs=861, other pairs=0
+K=6, n=7: 132 distinct standard signatures; parity distinguishing pairs=8646, other pairs=0
+K=11, n=3: 2 distinct standard signatures
+K=11, n=4: 5 distinct standard signatures
+K=11, n=5: 14 distinct standard signatures
+K=11, n=6: 42 distinct standard signatures
+K=11, n=7: 132 distinct standard signatures
+K=17, n=3: 2 distinct standard signatures
+K=17, n=4: 5 distinct standard signatures
+K=17, n=5: 14 distinct standard signatures
+K=17, n=6: 42 distinct standard signatures
+K=17, n=7: 132 distinct standard signatures
+5928768 modular evaluations; 38436 tree pairs
+9609 even-module pairs with a rank-maximal witness in this standard probe family; 0 not certified by the parity test
+All assertions passed.

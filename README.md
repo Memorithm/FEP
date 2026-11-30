@@ -124,9 +124,9 @@ python3 verification/FEP_6.0_antiassociativite_universelle/verify_antiassoc_univ
 g++ -O2 -std=c++17 -o even_rank_dp verification/FEP_6.0_monoides/even_rank_dp.cpp && ./even_rank_dp 18
 ```
 
-## Information historique et nombre de séparation (V, C)
+## Information historique et nombre de séparation (V, D)
 
-[Note](docs/source/FEP_niveau1_information_historique.md) : la dissociation « Catalan fonctionnel / spectre ponctuel borné » vaut pour toute loi antiassociative finie. Valeurs exactes de ν_n par MaxSAT pour n ≤ 8. Conjecture ν_n(4) = binom(n−1, 2), à comparer avec 2^(n−2)−1 pour l'implication.
+[Note](docs/source/FEP_niveau1_information_historique.md) : la dissociation « Catalan fonctionnel / spectre ponctuel borné » vaut pour toute loi antiassociative finie. Valeurs exactes de ν_n par MaxSAT pour n ≤ 8. La conjecture ν_n(4) = binom(n−1, 2) est désormais démontrée (PR #23) ; les valeurs pour l'implication restent des contrôles finis.
 
 ```sh
 pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_exact.py f4 8
@@ -135,3 +135,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Reconstruction linéaire universelle et symétries tensorielles (D)
 
 [Reconstruction adaptative et contrastes](docs/source/FEP_niveau1_reconstruction_lineaire_et_contrastes.md) : O(n) interrogations ternaires pour |K|≥5 et sur la droite entière ; rang des différences d'évaluations indépendant de la primalité et de la caractéristique ; symétrisation complète = moyenne au module 4, donc disparition de toutes les différences d'histoires. Trois vérificateurs exécutés indépendamment. PDF cumulatif inchangé.
+
+## Composante tensorielle standard et profondeurs (D)
+
+[Reconstruction dans la composante (n−1,1)](docs/source/FEP_niveau1_composante_standard.md) : tous les parenthésages restent distincts dans cette seule composante pour |K|≥4 et sur Z. Signature binomiale au module 4 et valuation de l'influence pour |K|≥5. Rang exact 2 pour |K|=4, |K|−1 pour les modules impairs≥5 ; bornes pour les pairs. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_partial_symmetry_depth.js` et `node verification/FEP_6.0_niveau1_voies/verify_standard_component.js`. PDF cumulatif inchangé.
