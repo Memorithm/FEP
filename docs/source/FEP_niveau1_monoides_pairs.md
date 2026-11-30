@@ -1,5 +1,7 @@
 # FEP — Monoïdes pairs : calcul exact K=14 et structure noyau-image
 
+> **Correctif (30 novembre 2026).** La conjecture P du §3 est **fausse** dès K=16, aux rangs K−5 et K−6, et les cardinaux prédits du §4 sont donc inexacts. Valeurs exactes jusqu'à K=22 et conjecture révisée P′ : [la conjecture P est fausse](FEP_niveau1_conjecture_P_refutee.md). Le texte ci-dessous est conservé pour l'historique ; ses énoncés pour K ≤ 14 restent exacts.
+
 30 novembre 2026. Référentiel de ZEKRITI TAREK, release 1.0, niveau 1. Aucune loi modifiée.
 Complète [le positionnement OP_K](FEP_niveau1_positionnement_OP.md) (PR #11) et le chapitre 18.
 Statuts : V = calcul fini exact, C = conjecture appuyée par des calculs, D = démonstration.

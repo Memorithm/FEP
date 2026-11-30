@@ -70,7 +70,7 @@ python3 verification/FEP_6.0_monoides/verify_odd_ranks.py
 
 ## Monoïdes pairs : rang K−3
 
-[Classification universelle (DA)](docs/source/FEP_niveau1_rang_K_moins_3.md) pour tout K pair≥12 : 42K transformations, 7K images, multiplicité noyau-image 1. Borne K−4 pour les groupes locaux. La conjecture P reste ouverte.
+[Classification universelle (DA)](docs/source/FEP_niveau1_rang_K_moins_3.md) pour tout K pair≥12 : 42K transformations, 7K images, multiplicité noyau-image 1. Borne K−4 pour les groupes locaux. La conjecture P est réfutée (voir plus bas).
 
 ```sh
 python3 verification/FEP_6.0_monoides/verify_even_rank3.py
@@ -107,3 +107,27 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 ## Séparation exacte au module 4 (D)
 
 [Résolution de N4](docs/source/FEP_niveau1_separation_exacte_K4.md), conjecture de Claude (PR #18) : nu_n(4)=binom(n−1,2) ; reconstruction adaptative en au plus 2n−5 interrogations (n≥3), asymptotiquement optimale au premier ordre. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_nu4_exact.js`. PDF cumulatif inchangé.
+
+## Antiassociativité universelle : contre-vérification indépendante (V)
+
+Le théorème est démontré dans la PR #16 (voir plus haut). Une seconde rédaction indépendante, faite en parallèle avec le même argument de sous-algèbre ternaire, fournit un contrôle séparé : 101 415 paires d'arbres séparées pour 23 valeurs de K.
+
+```sh
+python3 verification/FEP_6.0_antiassociativite_universelle/verify_antiassoc_universelle.py 8
+```
+
+## Monoïdes pairs : la conjecture P est fausse (V)
+
+[Contre-exemples et cardinaux exacts](docs/source/FEP_niveau1_conjecture_P_refutee.md) : P échoue aux rangs K−5 et K−6 dès K = 16. |M_K| exact jusqu'à K = 22 par un programme dynamique noyau × image, recoupé par énumération directe. La conjecture révisée P′ est formulée. Les cardinaux prédits de la PR #12 sont corrigés.
+
+```sh
+g++ -O2 -std=c++17 -o even_rank_dp verification/FEP_6.0_monoides/even_rank_dp.cpp && ./even_rank_dp 18
+```
+
+## Information historique et nombre de séparation (V, C)
+
+[Note](docs/source/FEP_niveau1_information_historique.md) : la dissociation « Catalan fonctionnel / spectre ponctuel borné » vaut pour toute loi antiassociative finie. Valeurs exactes de ν_n par MaxSAT pour n ≤ 8. Conjecture ν_n(4) = binom(n−1, 2), à comparer avec 2^(n−2)−1 pour l'implication.
+
+```sh
+pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_exact.py f4 8
+```
