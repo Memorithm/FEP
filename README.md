@@ -163,3 +163,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Rigidité infinitésimale et unités unilatérales (D)
 
 [Classification des dérivations et noyaux associatifs](docs/source/FEP_niveau1_noyaux_associatifs_derivations.md) : pour |K|≥5 et sur Z, Der=0 et noyaux gauche et médian nuls, sur tout corps ; noyau droit caractérisé exactement par l'arithmétique du module et de la caractéristique, unités à droite en particulier selon K modulo 4 et 8 en caractéristique 2. 900 rangs de noyaux, 80 systèmes locaux de Leibniz contrôlés. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_nuclei_derivations.js`. Lois et PDF inchangés.
+
+## Filtration factorielle p-adique (D)
+
+[Facteurs invariants et seuils de précision](docs/source/FEP_niveau1_valuation_factorielle.md) : diagonalisation entière des sommes de permutations, rang en toute caractéristique première, facteurs invariants exacts de leur évaluation au module 4. 203481 multisets contrôlés. Lois et PDF inchangés.

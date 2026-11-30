@@ -1,0 +1,1 @@
+96 dimension/order pairs; 203481 multiplicity vectors; 329 direct K4 left-comb multiset evaluations; all assertions passed.
