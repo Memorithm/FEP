@@ -1,0 +1,8 @@
+odd K 5..201: word b_j=j(K-1)/2 gives x->x+1 on {2..K-1}, cycle K-2: True
+3 |M|= 4 largest group order 1 acting on 3 points, solvable= True
+4 |M|= 9 largest group order 1 acting on 2 points, solvable= True
+5 |M|= 281 largest group order 3 acting on 3 points, solvable= True
+6 |M|= 1549 largest group order 3 acting on 3 points, solvable= True
+7 |M|= 7946 largest group order 5 acting on 5 points, solvable= True
+8 |M|= 31577 largest group order 5 acting on 5 points, solvable= True
+9 |M|= 173782 largest group order 7 acting on 7 points, solvable= True
