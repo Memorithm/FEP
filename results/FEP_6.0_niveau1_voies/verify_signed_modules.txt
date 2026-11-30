@@ -1,0 +1,6 @@
+2000 signed modulus state-pair checks
+8000 exact stabilization comparisons (five operations each)
+Three integer-rounding boundary witnesses passed
+40401 linear phase triples; maximum defect 1
+Ternary restrictions checked for K=4..64
+All assertions passed.
