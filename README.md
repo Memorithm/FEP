@@ -147,3 +147,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Congruences de phase et caractéristique 2 (D)
 
 [Classification des congruences, jacobiateur sur tout corps et sommes de permutations](docs/source/FEP_niveau1_congruences_caracteristique_2.md) : simplicité pour |K|≥5 et sur Z, cinq congruences et décomposition en produit fibré ternaire pour K=4 ; obstruction aux réductions modulaires ; crochet de Lie en caractéristique 2 exactement pour les modules finis |K|≤4 ; rang du jacobiateur sur tout corps ; rang des sommes factorielles sur F₂. Vérificateur exécuté : `node verification/FEP_6.0_niveau1_voies/verify_modular_characteristic_congruences.js`. Noyau et PDF inchangés.
+
+## Idéaux bilatères des linéarisations (D)
+
+[Classification sur tout corps](docs/source/FEP_niveau1_ideaux_linearisation.md) : seuls 0,W,A pour |K|≥5 et sur Z, W²=W ; six idéaux pour K=4, idéal d'augmentation résoluble de longueur 2, plus grand idéal nilpotent de dimension 2 ; noyau commun des multiplications gauches non trivial exactement pour |K|≥5 congru à 2 modulo 4. 15 350 idéaux principaux contrôlés sur trois corps finis. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_phase_ideals.js`. Lois et PDF inchangés.
