@@ -75,3 +75,7 @@ python3 verification/FEP_6.0_monoides/verify_odd_ranks.py
 ```sh
 python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 ```
+
+## Monoïdes pairs : rang K−4
+
+[Cycles de deux paires de trous](docs/source/FEP_niveau1_rang_K_moins_4.md) : théorème analytique pour les images séparées, maximum global K−4 pour K≥18 et K=2 mod 8 (avec la borne DA de la PR #13). Dénombrements exacts K=12..64, conjectures polynomiales et histogrammes selon K mod 8. P et le cas pair général restent ouverts. Source pour le manuel unique, PDF inchangé.
