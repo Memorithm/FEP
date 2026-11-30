@@ -1,0 +1,67 @@
+K=4 total=9
+ r=2 elements=4 kernels=4(adm=4, all kernels adm:1) images=2 pairs=4 product=0 mult: 1x4
+K=5 total=281
+ r=2 elements=200 kernels=10(adm=10, all kernels adm:1) images=10 pairs=100 product=1 mult: 2x100
+ r=3 elements=75 kernels=5(adm=5, all kernels adm:1) images=5 pairs=25 product=1 mult: 3x25
+K=6 total=1549
+ r=2 elements=450 kernels=15(adm=15, all kernels adm:1) images=15 pairs=225 product=1 mult: 2x225
+ r=3 elements=1080 kernels=18(adm=18, all kernels adm:1) images=20 pairs=360 product=1 mult: 3x360
+ r=4 elements=12 kernels=6(adm=6, all kernels adm:1) images=6 pairs=12 product=0 mult: 1x12
+K=7 total=7946
+ r=2 elements=882 kernels=21(adm=21, all kernels adm:1) images=21 pairs=441 product=1 mult: 2x441
+ r=3 elements=3675 kernels=35(adm=35, all kernels adm:1) images=35 pairs=1225 product=1 mult: 3x1225
+ r=4 elements=3136 kernels=28(adm=28, all kernels adm:1) images=28 pairs=784 product=1 mult: 4x784
+ r=5 elements=245 kernels=7(adm=7, all kernels adm:1) images=7 pairs=49 product=1 mult: 5x49
+K=8 total=31577
+ r=2 elements=1568 kernels=28(adm=28, all kernels adm:1) images=28 pairs=784 product=1 mult: 2x784
+ r=3 elements=9408 kernels=56(adm=56, all kernels adm:1) images=56 pairs=3136 product=1 mult: 3x3136
+ r=4 elements=15776 kernels=68(adm=68, all kernels adm:1) images=58 pairs=3944 product=1 mult: 4x3944
+ r=5 elements=4800 kernels=40(adm=40, all kernels adm:1) images=24 pairs=960 product=1 mult: 5x960
+ r=6 elements=16 kernels=8(adm=8, all kernels adm:1) images=8 pairs=16 product=0 mult: 1x16
+K=9 total=173782
+ r=2 elements=2592 kernels=36(adm=36, all kernels adm:1) images=36 pairs=1296 product=1 mult: 2x1296
+ r=3 elements=21168 kernels=84(adm=84, all kernels adm:1) images=84 pairs=7056 product=1 mult: 3x7056
+ r=4 elements=63504 kernels=126(adm=126, all kernels adm:1) images=126 pairs=15876 product=1 mult: 4x15876
+ r=5 elements=68445 kernels=117(adm=117, all kernels adm:1) images=117 pairs=13689 product=1 mult: 5x13689
+ r=6 elements=17496 kernels=54(adm=54, all kernels adm:1) images=54 pairs=2916 product=1 mult: 6x2916
+ r=7 elements=567 kernels=9(adm=9, all kernels adm:1) images=9 pairs=81 product=1 mult: 7x81
+K=10 total=554771
+ r=2 elements=4050 kernels=45(adm=45, all kernels adm:1) images=45 pairs=2025 product=1 mult: 2x2025
+ r=3 elements=43200 kernels=120(adm=120, all kernels adm:1) images=120 pairs=14400 product=1 mult: 3x14400
+ r=4 elements=168000 kernels=210(adm=210, all kernels adm:1) images=200 pairs=42000 product=1 mult: 4x42000
+ r=5 elements=240000 kernels=250(adm=250, all kernels adm:1) images=192 pairs=48000 product=1 mult: 5x48000
+ r=6 elements=94470 kernels=185(adm=185, all kernels adm:1) images=145 pairs=15845 product=0 mult: 1x120 6x15725
+ r=7 elements=5020 kernels=70(adm=70, all kernels adm:1) images=50 pairs=820 product=0 mult: 1x120 7x700
+ r=8 elements=20 kernels=10(adm=10, all kernels adm:1) images=10 pairs=20 product=0 mult: 1x20
+K=11 total=3403379
+ r=2 elements=6050 kernels=55(adm=55, all kernels adm:1) images=55 pairs=3025 product=1 mult: 2x3025
+ r=3 elements=81675 kernels=165(adm=165, all kernels adm:1) images=165 pairs=27225 product=1 mult: 3x27225
+ r=4 elements=435600 kernels=330(adm=330, all kernels adm:1) images=330 pairs=108900 product=1 mult: 4x108900
+ r=5 elements=1067220 kernels=462(adm=462, all kernels adm:1) images=462 pairs=213444 product=1 mult: 5x213444
+ r=6 elements=1220406 kernels=451(adm=451, all kernels adm:1) images=451 pairs=203401 product=1 mult: 6x203401
+ r=7 elements=529375 kernels=275(adm=275, all kernels adm:1) images=275 pairs=75625 product=1 mult: 7x75625
+ r=8 elements=61952 kernels=88(adm=88, all kernels adm:1) images=88 pairs=7744 product=1 mult: 8x7744
+ r=9 elements=1089 kernels=11(adm=11, all kernels adm:1) images=11 pairs=121 product=1 mult: 9x121
+K=12 total=13178905
+ r=2 elements=8712 kernels=66(adm=66, all kernels adm:1) images=66 pairs=4356 product=1 mult: 2x4356
+ r=3 elements=145200 kernels=220(adm=220, all kernels adm:1) images=220 pairs=48400 product=1 mult: 3x48400
+ r=4 elements=980100 kernels=495(adm=495, all kernels adm:1) images=495 pairs=245025 product=1 mult: 4x245025
+ r=5 elements=3136320 kernels=792(adm=792, all kernels adm:1) images=792 pairs=627264 product=1 mult: 5x627264
+ r=6 elements=5023056 kernels=922(adm=922, all kernels adm:1) images=908 pairs=837176 product=1 mult: 6x837176
+ r=7 elements=3619728 kernels=756(adm=756, all kernels adm:1) images=684 pairs=517104 product=1 mult: 7x517104
+ r=8 elements=265248 kernels=378(adm=390, all kernels adm:1) images=342 pairs=35964 product=0 mult: 1x1872 4x2340 8x31752
+ r=9 elements=504 kernels=84(adm=108, all kernels adm:1) images=84 pairs=504 product=0 mult: 1x504
+ r=10 elements=24 kernels=12(adm=12, all kernels adm:1) images=12 pairs=24 product=0 mult: 1x24
+K=14 total=257430944
+ r=2 elements=16562 kernels=91(adm=91, all kernels adm:1) images=91 pairs=8281 product=1 mult: 2x8281
+ r=3 elements=397488 kernels=364(adm=364, all kernels adm:1) images=364 pairs=132496 product=1 mult: 3x132496
+ r=4 elements=4008004 kernels=1001(adm=1001, all kernels adm:1) images=1001 pairs=1002001 product=1 mult: 4x1002001
+ r=5 elements=20040020 kernels=2002(adm=2002, all kernels adm:1) images=2002 pairs=4008004 product=1 mult: 5x4008004
+ r=6 elements=54108054 kernels=3003(adm=3003, all kernels adm:1) images=3003 pairs=9018009 product=1 mult: 6x9018009
+ r=7 elements=82402320 kernels=3430(adm=3430, all kernels adm:1) images=3432 pairs=11771760 product=1 mult: 7x11771760
+ r=8 elements=69147232 kernels=2954(adm=2954, all kernels adm:1) images=2926 pairs=8643404 product=1 mult: 8x8643404
+ r=9 elements=27079164 kernels=1806(adm=1806, all kernels adm:1) images=1666 pairs=3008796 product=1 mult: 9x3008796
+ r=10 elements=231469 kernels=651(adm=707, all kernels adm:1) images=581 pairs=39389 product=0 mult: 1x7784 5x18473 10x13132
+ r=11 elements=588 kernels=98(adm=154, all kernels adm:1) images=98 pairs=588 product=0 mult: 1x588
+ r=12 elements=28 kernels=14(adm=14, all kernels adm:1) images=14 pairs=28 product=0 mult: 1x28
+K=13 total=62724702 (enumeration; equals theorem 18.2)
