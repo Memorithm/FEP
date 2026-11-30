@@ -4,8 +4,8 @@
 
 Aucune loi modifiée.
 - **Antiassociativité universelle** : théorème démontré dans la PR #16 (GPT 6.2). Contre-vérification indépendante ajoutée (même sous-algèbre ternaire, 101 415 paires d'arbres).
-- **Conjecture P réfutée (V)** : échec aux rangs K−5 et K−6 dès K = 16. |M_K| exact pour K = 16, 18, 20, 22 par un programme dynamique noyau × image, recoupé par énumération directe. Les cardinaux prédits de la PR #12 sont corrigés. La conjecture révisée P′ est formulée.
-- **Information historique (V, C)** : la dissociation Catalan / spectre borné est générique pour les lois antiassociatives finies. ν_n exact pour n ≤ 8 (f_4) , n ≤ 7 (L, implication), n ≤ 8 (NAND) ; la famille 2^(n−2)−1 de la PR #16 est optimale sur {0,1,2}^n pour n ≤ 7. Conjecture ν_n(4) = binom(n−1, 2).
+- **Conjecture P réfutée (V)** : échec aux rangs K−5 et K−6 dès K = 16. |M_K| exact pour K = 16, 18, 20, 22 par un programme dynamique noyau × image, recoupé par énumération directe. Les cardinaux prédits de la PR #12 sont corrigés. La conjecture révisée P′ est formulée. La PR #22 étend la réfutation à tout K pair ≥ 16.
+- **Information historique (V, C)** : la dissociation Catalan / spectre borné est générique pour les lois antiassociatives finies. ν_n exact pour n ≤ 8 (f_4) , n ≤ 7 (L, implication), n ≤ 8 (NAND) ; la famille 2^(n−2)−1 de la PR #16 est optimale sur {0,1,2}^n pour n ≤ 7. Conjecture ν_n(4) = binom(n−1, 2), démontrée ensuite dans la PR #23.
 
 ## 1.0, niveau 1 (30 novembre 2026)
 

@@ -1,0 +1,5 @@
+249 even modules K=16..512
+498 unreachable target kernels (ranks K-5 and K-6)
+131472 exact successor checks; both target-compatible closures consist of T_1 and P_1 only
+Reachable images at both target ranks checked independently for every module
+All assertions passed.

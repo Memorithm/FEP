@@ -28,6 +28,8 @@ Corrections qui en découlent dans la PR #12 (note `FEP_niveau1_monoides_pairs.m
 
 Claude était l'auteur de la PR #12 ; ces corrections sont donc aussi des autocorrections.
 
+> **Complément.** La PR #22 ([obstruction universelle des noyaux pairs](FEP_niveau1_obstruction_noyaux_pairs.md)) démontre analytiquement (D) que deux de ces noyaux absents, aux rangs K−5 et K−6, le restent pour **tout** K pair ≥ 16. La réfutation de P vaut donc pour tous les modules pairs ≥ 16, et pas seulement pour ceux calculés ici.
+
 ## 2. Méthode et contrôles
 
 Une transformation de rang r ≥ 2 préservant l'ordre circulaire s'écrit (D, I, t). D est l'ensemble des

@@ -59,7 +59,7 @@ optimale. À K = 4, en autorisant la quatrième phase 3, l'optimum tombe à 1, 3
 en dessous de 2^(n−2)−1. La PR #16 étudie aussi la version adaptative, bornée par
 (n−1)(1+2⌈log₂ n⌉) ; elle n'est pas reprise ici.
 
-**Conjecture N4 (C).** ν_n(4) = binom(n−1, 2) pour tout n ≥ 3.
+**Conjecture N4, devenue théorème.** ν_n(4) = binom(n−1, 2) pour tout n ≥ 3. Formulée ici à partir des calculs, elle est démontrée dans la PR #23 ([séparation exacte au module 4](FEP_niveau1_separation_exacte_K4.md)).
 
 Elle est vérifiée pour n ≤ 8. Si elle est vraie, f_4 se distingue nettement des autres petites
 opérations antiassociatives calculées ci-dessus. Pour l'implication comme pour L, ν_n = 2^(n−2) − 1 sur
@@ -78,18 +78,15 @@ exprimé en bits d'histoire par exécution. Les quantités pertinentes sont alor
 
 1. la conservation : s_n/C_(n−1), égale à 1 pour tout f_K avec K ≥ 4 (théorème) ;
 2. la révélation par exécution : log₂ σ_n, au plus log₂ K ;
-3. le rendement : ρ_n. Sous la conjecture N4, ρ_n ~ 4/n à K = 4. Pour l'implication et pour L, ρ_n → 0
+3. le rendement : ρ_n. Par le théorème N4 (PR #23), ρ_n ~ 4/n à K = 4. Pour l'implication et pour L, ρ_n → 0
    exponentiellement.
 
-Aucune de ces quantités n'est propre à FEP. Leur valeur pour f_K peut en revanche l'être. La
-conjecture N4 est le premier candidat de résultat singulier dans cette direction. Une preuve devrait
-exhiber binom(n−1,2) paires d'arbres telles qu'aucune entrée n'en sépare deux à la fois (borne
-inférieure), ainsi qu'une famille explicite de binom(n−1,2) entrées (borne supérieure). Les sélecteurs
-de feuille de la PR #6 en fournissent le cadre naturel.
+Aucune de ces quantités n'est propre à FEP. Leur valeur pour f_K peut en revanche l'être. Le
+théorème N4 (PR #23) est le premier résultat de ce type propre à FEP. Sa preuve utilise les sélecteurs
+de feuille de la PR #6.
 
 ## 5. Questions ouvertes
 
-- Démontrer la conjecture N4, ou la réfuter à n = 9.
 - Calculer ν_n(K) pour K ≥ 5 au-delà de n = 5. La version adaptative, où chaque entrée dépend des
   sorties précédentes, est minorée par ⌈log_(σ_n) C_(n−1)⌉ ; sa valeur exacte est inconnue.
 - Situer ν_n dans la littérature des systèmes séparateurs. Nous n'avons pas trouvé d'étude de ν_n pour
