@@ -1,0 +1,6 @@
+K=2: monoid size 1, aperiodic
+K=3: monoid size 4, aperiodic
+K=4: monoid size 9, aperiodic
+odd K=5..301: exact word transformation checked for 149 modules
+even K=6..80: 88540 ordered generator-image pairs checked; 2K maximal-rank maps
+All assertions passed.
