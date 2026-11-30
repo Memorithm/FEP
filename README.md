@@ -139,3 +139,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Composante tensorielle standard et profondeurs (D)
 
 [Reconstruction dans la composante (n−1,1)](docs/source/FEP_niveau1_composante_standard.md) : tous les parenthésages restent distincts dans cette seule composante pour |K|≥4 et sur Z. Signature binomiale au module 4 et valuation de l'influence pour |K|≥5. Rang exact 2 pour |K|=4, |K|−1 pour les modules impairs≥5 ; bornes pour les pairs. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_partial_symmetry_depth.js` et `node verification/FEP_6.0_niveau1_voies/verify_standard_component.js`. PDF cumulatif inchangé.
+
+## Programme de recherche — représentations finies et arithmétique exacte
+
+[Cinq axes de recherche](docs/source/FEP_niveau1_programme_representations_finies.md) : corps F₂, algèbre bipolaire, ensembles ternaires, algèbre modulaire et entiers bornés avec accumulateur élargi. Premières identités booléennes exactes et bornes arithmétiques ; poursuite des factorielles et super-premiers. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_finite_arithmetic_foundations.js`. Lois et PDF inchangés.

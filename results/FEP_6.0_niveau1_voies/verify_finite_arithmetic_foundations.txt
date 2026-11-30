@@ -1,0 +1,13 @@
+9 ternary truth-table checks; 4 bipolar product checks
+3350 reference-profile integer echo bound checks (maximal input resilience)
+evidence_numerator: upper_bound=16000; unsigned_bits=14
+evidence_denominator: upper_bound=16; unsigned_bits=5
+reinforced_force: upper_bound=2000; unsigned_bits=11
+consolidation_sum: upper_bound=6000; unsigned_bits=13
+friction_numerator: upper_bound=6000; unsigned_bits=13
+unclamped_positive_resilience: upper_bound=2000; unsigned_bits=11
+echo_numerator: upper_bound=1056000000; unsigned_bits=30
+echo_denominator: upper_bound=960000; unsigned_bits=20
+erase_numerator: upper_bound=8000; unsigned_bits=13
+erase_sum: upper_bound=6000; unsigned_bits=13
+All assertions passed.
