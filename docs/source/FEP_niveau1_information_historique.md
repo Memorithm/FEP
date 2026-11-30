@@ -28,7 +28,7 @@ NAND : dans ces cas σ_n ≤ 2 et s_n = C_(n−1).
 Le phénomène relevé à K = 4 n'est donc pas, à lui seul, une singularité de FEP. Il découle de la
 finitude et de l'antiassociativité. Par le [théorème d'antiassociativité universelle](FEP_niveau1_antiassociativite_universelle.md),
 il apparaît en outre dans tout f_K, K ≥ 5, restreint à trois phases consécutives : toute expression y
-vaut 1 ou la dernière entrée (lemme 2 de la note sur l'antiassociativité universelle).
+vaut 1 ou la dernière entrée (§2 de la note de la PR #16).
 
 La question de l'information historique doit donc porter sur ce qui distingue les algèbres entre elles.
 Un premier invariant mesurable est **ν_n**, qui compte le nombre d'exécutions nécessaires pour
@@ -51,6 +51,13 @@ clause par paire d'arbres, minimisation du nombre de variables vraies. Programme
 
 Les trois dernières lignes portent sur des algèbres à deux ou trois éléments, donc σ_n ≤ 2 dans tous
 les cas.
+
+**Recoupement avec la PR #16 (V).** La PR #16 construit une famille fixe de 2^(n−2)−1 entrées dans
+{0,1,2}^n, qui sépare tous les arbres pour tout K ≥ 4. La ligne L montre que, pour K ≥ 5 et des entrées
+restreintes à {0,1,2}, aucune famille plus petite n'existe pour n ≤ 7 : la famille de la PR #16 y est
+optimale. À K = 4, en autorisant la quatrième phase 3, l'optimum tombe à 1, 3, 6, 10, 15, 21, très
+en dessous de 2^(n−2)−1. La PR #16 étudie aussi la version adaptative, bornée par
+(n−1)(1+2⌈log₂ n⌉) ; elle n'est pas reprise ici.
 
 **Conjecture N4 (C).** ν_n(4) = binom(n−1, 2) pour tout n ≥ 3.
 

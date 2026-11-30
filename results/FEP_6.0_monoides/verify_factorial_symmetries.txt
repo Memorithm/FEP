@@ -1,0 +1,12 @@
+1996 Wilson residue and phase checks K=5..2000
+182013 independently enumerated maps; 28 factorial fixed-set checks
+K=3: factorial fixed counts n=0..K: 1,1,1,4
+K=5: factorial fixed counts n=0..K: 1,1,1,1,1,281
+K=7: factorial fixed counts n=0..K: 1,1,1,1,1,1,1,7946
+K=9: factorial fixed counts n=0..K: 1,1,1,28,28,28,173782,173782,173782,173782
+150 odd module threshold checks K=3..301
+869 factorial-neighbor divisibility checks n=2..30
+Exploratory paired comparisons: 198 superprimes p>=11, p and both neighboring primes <=10000
+distinct factorial phases / p: super=0.63250690 neighbors=0.63201273 difference=0.00049417 positive=108 negative=90 ties=0
+nonzero associators / (p-2): super=0.99446949 neighbors=0.99413593 difference=0.00033357 positive=94 negative=104 ties=0
+All assertions passed.

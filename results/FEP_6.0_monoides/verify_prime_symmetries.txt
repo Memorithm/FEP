@@ -1,0 +1,20 @@
+K=3: 4 maps; 6 fixed-rank checks; nonidentity maps fixed by order-3 subgroup=0
+K=5: 281 maps; 10 fixed-rank checks; nonidentity maps fixed by order-3 subgroup=n/a
+K=7: 7946 maps; 14 fixed-rank checks; nonidentity maps fixed by order-3 subgroup=n/a
+K=9: 173782 maps; 27 fixed-rank checks; nonidentity maps fixed by order-3 subgroup=27
+182013 enumerated maps; 57 exact fixed-rank checks; 180 periodic-subset checks
+Odd K=3..101: divisor-based symmetry criterion and prime congruences checked.
+K=5, class=superprime, |M|=281, max_nonidentity_stabilizer=1, min_symmetric_rank=-
+K=7, class=prime, |M|=7946, max_nonidentity_stabilizer=1, min_symmetric_rank=-
+K=9, class=composite, |M|=173782, max_nonidentity_stabilizer=3, min_symmetric_rank=3
+K=11, class=superprime, |M|=3403379, max_nonidentity_stabilizer=1, min_symmetric_rank=-
+K=13, class=prime, |M|=62724702, max_nonidentity_stabilizer=1, min_symmetric_rank=-
+K=15, class=composite, |M|=1114603486, max_nonidentity_stabilizer=5, min_symmetric_rank=3
+K=17, class=superprime, |M|=19356515147, max_nonidentity_stabilizer=1, min_symmetric_rank=-
+K=19, class=prime, |M|=331135329200, max_nonidentity_stabilizer=1, min_symmetric_rank=-
+K=21, class=composite, |M|=5607138239494, max_nonidentity_stabilizer=7, min_symmetric_rank=3
+K=25, class=composite, |M|=1576118987367776, max_nonidentity_stabilizer=5, min_symmetric_rank=5
+K=27, class=composite, |M|=26245909331041636, max_nonidentity_stabilizer=9, min_symmetric_rank=3
+K=31, class=superprime, |M|=7210833334092863742, max_nonidentity_stabilizer=1, min_symmetric_rank=-
+K=33, class=composite, |M|=119089781975831105572, max_nonidentity_stabilizer=11, min_symmetric_rank=3
+All assertions passed.

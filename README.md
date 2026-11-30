@@ -84,9 +84,29 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 
 [Preuve complète et certificat affine](docs/source/FEP_niveau1_rang_K_moins_4_complet.md) : pour tout K pair≥16, dénombrements N, J et histogrammes H/G du rang K−4 démontrés. Les 54 types de noyaux et 47 types d'images exceptionnels sont traités symboliquement pour K≥128 ; les 56 modules plus petits sont contrôlés exactement. Les autres rangs pairs restent ouverts. Reproduction : `python3 verification/FEP_6.0_monoides/verify_rank4_count.py`. PDF cumulatif inchangé.
 
-## Antiassociativité universelle (D)
+## Antiassociativité universelle et reconstruction des histoires (D)
 
-[Théorème](docs/source/FEP_niveau1_antiassociativite_universelle.md) : s_n(f_K) = C_(n−1) pour **tout** K ≥ 4 et tout n. La conjecture 10.3 est démontrée. Pour K ≥ 5, {0,1,2} est une sous-algèbre isomorphe à une loi antiassociative à trois éléments ; K = 4 relève de la PR #6.
+[Preuve par sous-magma ternaire et branche droite](docs/source/FEP_niveau1_antiassociativite_universelle.md) : conjecture 10.3 résolue pour tout K≥4, n≥2 ; reconstruction adaptative O(n log n), famille fixe de 2^(n−2)−1 interrogations. 13 834 reconstructions exhaustives et 480 contrôles supplémentaires. La notion classique est la dissociativité complète. Reproduction : `python3 verification/FEP_6.0_niveau1_voies/verify_antiassoc_universal.py`. Source du manuel unique ; PDF cumulatif inchangé.
+
+## Modules signés et limite entière (proposition d'extension)
+
+[Extension signée et stabilisation exacte](docs/source/FEP_niveau1_modules_signes_et_limite.md) : modules entiers non nuls via |K|, K=0 et limites locales ±∞ sur Z. Lemme des planchers, extension du noyau, dissociativité et monoïde entier. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_signed_modules.js`. Référentiel officiel et PDF inchangés.
+
+## Modules premiers et super-premiers
+
+[Stabilisateurs de rotation et critère de primalité](docs/source/FEP_niveau1_modules_premiers.md) : dénombrement exact des points fixes par rang et diviseur en module impair, récupération du plus petit facteur premier, congruences et distribution des orbites. Aucun effet spécifique aux super-premiers démontré. Reproduction : `node verification/FEP_6.0_monoides/verify_prime_symmetries.js`. PDF cumulatif inchangé.
+
+## Factorielles et super-premiers
+
+[Filtration factorielle des symétries](docs/source/FEP_niveau1_filtration_factorielle.md) : centralisateurs croissants, cardinal exact en module impair, récupération de gcd(K,n!) par le rang minimal, seuils premier facteur et Kempner–Smarandache. Première exploration descriptive sur 198 super-premiers, sans effet spécifique établi. Reproduction : `node verification/FEP_6.0_monoides/verify_factorial_symmetries.js`. PDF cumulatif inchangé.
+
+## Linéarisation tensorielle et jacobiateur
+
+[Projecteurs factoriels et rang du jacobiateur](docs/source/FEP_niveau1_tensorisation_jacobi.md) : classification analytique du rang de l'associateur alterné sur Q pour tout module fini et de son image sur Z ; rigidité des différences tensorisées en module premier. Contrôles K=1..64. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_tensor_jacobi.js`. Loi de phase et PDF inchangés.
+
+## Antiassociativité universelle : contre-vérification indépendante (V)
+
+Le théorème est démontré dans la PR #16 (voir plus haut). Une seconde rédaction indépendante, faite en parallèle avec le même argument de sous-algèbre ternaire, fournit un contrôle séparé : 101 415 paires d'arbres séparées pour 23 valeurs de K.
 
 ```sh
 python3 verification/FEP_6.0_antiassociativite_universelle/verify_antiassoc_universelle.py 8
