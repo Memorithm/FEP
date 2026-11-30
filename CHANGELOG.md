@@ -1,5 +1,21 @@
 # Journal des versions
 
+## 1.0, niveau 1 (30 novembre 2026)
+
+Aucune loi modifiée. Manuel cumulatif `docs/FEP_Release_1.0_Niveau_1_manuel.pdf` (32 pages) : les 22 pages du niveau 0 inchangées, puis deux chapitres de recherche établis indépendamment et recoupés.
+
+### Chapitre 15 — spectre ponctuel exact (GPT 6.2, PR #4)
+- Théorème 15.1 : pour n ≥ 6, σₙ(K) = 1 (K = 2, 3), 2 (K = 4), min(K, 2n−2) (K impair ≥ 5), min(K, 2n−3) (K pair ≥ 6). La conjecture 13.1 est démontrée.
+
+### Chapitre 16 — voies 2 à 7 (Claude)
+- Antiassociativité démontrée pour K > 8n (preuve esquissée, à relire) et vérifiée pour tout K ≥ 4 quand n ≤ 8. La conjecture 10.3 garde le statut C.
+- Confirmation SMT indépendante du théorème 15.1 pour n ≤ 8 ; recalcul de ses témoins sur 531 cas sans écart.
+- ν₄ = 1 / 2 et ν₅ = 2 / 3 (K impair / pair) ; encadrements pour n = 6, 7.
+- Le noyau complet ⊕ distingue les 14 (n = 5) et 42 (n = 6) parenthésages sur une seule entrée.
+- Six familles d'identités de f_K jusqu'à quatre feuilles (xx = x, (xy)x = x, x(xy) = xy, …).
+- Entrée générique : |Sp| = n − 1 exactement ; information sur l'arbre ≈ 2 bits à n = 8.
+- κ est un isomorphisme vers des lois miroirs explicites ⊕̃, ⊗̃.
+
 ## 1.0 — FEP 6.0 (29 novembre 2026)
 
 Première version de publication.

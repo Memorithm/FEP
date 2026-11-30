@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>FEP 6.0 — Manuel de référence</title>
+<style>
+/*KATEXCSS*/
+@page{size:A4}
+body{font-family:"Bitstream Charter","Caladea",serif;font-size:10.3pt;line-height:1.45;color:#16181d;margin:0}
+h1,h2,h3,.kicker,.badge,th,.toc,.cover-meta{font-family:Inter,sans-serif}
+.chapter{page-break-before:always}.chapter:first-of-type{page-break-before:auto}
+.kicker{font-size:8pt;letter-spacing:.14em;color:#8a5a00;font-weight:600;text-transform:uppercase;margin-bottom:2px}
+h1{font-size:19pt;margin:0 0 10px;font-weight:700;color:#0f1a2e}
+h2{font-size:12.2pt;margin:16px 0 6px;color:#0f1a2e}
+h3{font-size:10.5pt;margin:12px 0 4px;color:#0f1a2e}
+p{margin:5px 0;text-align:justify;hyphens:auto}
+.box{border-left:3px solid #c08a1e;background:#fbf6ec;padding:6px 10px;margin:9px 0;page-break-inside:avoid}
+.thm{border:1px solid #cfd6e2;background:#f6f8fb;padding:7px 10px;margin:9px 0;page-break-inside:avoid}
+.thm .t{font-family:Inter,sans-serif;font-weight:700;font-size:9.4pt;color:#0f1a2e}
+.note{font-size:9pt;color:#444}
+.badge{display:inline-block;font-size:7.2pt;font-weight:700;border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.D{background:#dff0e3;color:#1d5f2c}.DA{background:#dfe9f7;color:#1c4688}.V{background:#f1ecda;color:#6b5200}.C{background:#f7e0e0;color:#8a1f1f}
+table{border-collapse:collapse;width:100%;margin:7px 0;font-size:9.2pt;page-break-inside:avoid}
+th{font-size:8.2pt;text-align:left;background:#eef1f6;border-bottom:1px solid #b9c2d0;padding:3px 5px}
+td{border-bottom:1px solid #e1e5ec;padding:3px 5px;vertical-align:top}
+td.n,th.n{text-align:center}
+code,pre{font-family:"JetBrains Mono",monospace;font-size:8.3pt}
+pre{background:#f3f4f6;padding:6px 8px;white-space:pre-wrap;page-break-inside:avoid}
+.cover{height:250mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{font-size:30pt;line-height:1.1;margin-top:40mm}
+.cover .sub{font-family:Inter;font-size:13pt;color:#8a5a00;font-weight:600}
+.toc{font-size:9.6pt;columns:2;column-gap:10mm}
+.toc div{break-inside:avoid;padding:1px 0}
+.katex{font-size:1.02em}
+ul{margin:4px 0 4px 18px;padding:0}li{margin:2px 0}
+</style></head><body>
+<section class="chapter">
+<div class="kicker">Complément de recherche — chapitre 16</div>
+<h1>Voies 2 à 7 : antiassociativité, séparation, noyau complet, identités, hasard, dualité</h1>
+<p class="note">Ce chapitre a été établi indépendamment du chapitre 15, puis recoupé avec lui. Il porte, sauf mention contraire, sur la loi réduite $f_K(a,b)=a+u_K(b-a)$ du secteur saturé. Le noyau, la conjugaison et les extensions sont inchangés.</p>
+<div class="box"><p><b>Résumé.</b> (1) L’antiassociativité est démontrée pour $K>8n$ (preuve esquissée) et vérifiée pour tout $K\ge4$ quand $n\le8$. La conjecture 10.3 garde le statut C pour les petits modules. (2) Le théorème 15.1 est confirmé indépendamment par un solveur SMT pour $n\le8$. (3) Les valeurs exactes de $\nu_4$ et $\nu_5$ sont obtenues. (4) Le noyau complet ⊕ distingue toutes les histoires sur une seule exécution pour $n\le6$. (5) Six familles d’identités sont établies. (6) Pour une entrée générique, $|\mathrm{Sp}|=n-1$ exactement. (7) $\kappa$ est un isomorphisme vers des lois miroirs explicites.</p></div>
+
+<h2>16.1 Antiassociativité pour les grands modules</h2>
+<p>Lisons un arbre $T$ le long de sa branche gauche : $a_1$, puis des sous-arbres droits $T_1,\dots,T_m$ portés par des blocs consécutifs de feuilles. Notons $R(T)$ l’ensemble des premières feuilles de ces blocs ; il contient toujours la feuille 2.</p>
+<div class="thm"><span class="t">Théorème 16.1</span><span class="badge D">D</span><p>Si $K>8n$, les $C_{n-1}$ parenthésages de $n$ opérandes définissent des fonctions deux à deux distinctes : $s_n(f_K)=C_{n-1}$.</p><p class="note">Preuve esquissée ci-dessous ; les constantes ($8n$, la marge $2n$) sont à recompter lors d’une relecture indépendante.</p></div>
+<p><b>Étape 1 : $R(T)\ne R(T')$.</b> Plaçons chaque $a_k$ ($k\ge2$) en $\pm q$ avec $q=\lfloor K/4\rfloor$. Comme $q>2n$, chaque pas vaut exactement le signe $\varepsilon_k$ de $a_k$, et la valeur de $T$ est $\sum_{k\in R(T)}\varepsilon_k$. Avec $\varepsilon=+1$ sur $R(T)\setminus R(T')$ et $-1$ sur $R(T')\setminus R(T)$, les deux valeurs diffèrent de $|R(T)\,\triangle\,R(T')|>0$.</p>
+<p><b>Étape 2 : même $R$, sous-arbres différents.</b> Soit $j$ le premier bloc où $T_j\ne T'_j$. Par récurrence, une entrée du bloc donne deux valeurs $y\ne y'$ avec $|y-y'|\le2n$. Par covariance de rotation, on translate le bloc pour que $y$ tombe exactement à l’antipode de la valeur courante $x$ de la branche. Pour $K$ pair, le pas vaut $0$ pour $y$ et $\pm1$ pour $y'$ ; pour $K$ impair, $+1$ pour l’un et $-1$ pour l’autre. Les blocs suivants sont placés en $x+\lfloor K/4\rfloor$ : leurs pas sont identiques pour les deux arbres, et l’écart final (1 ou 2) subsiste.</p>
+<div class="thm"><span class="t">Proposition 16.2</span><span class="badge DA">DA</span><p>$s_n(f_K)=C_{n-1}$ pour tout $K\ge4$ et tout $n\le8$.</p></div>
+<p>Le spectre associatif est calculé par raffinement de partition sur des entrées concentrées près de 0 et de l’antipode, pour tout $K$ de 4 jusqu’au seuil du théorème 11.3 plus 2 : $n=5$ ($K\le92$), $n=6$ ($K\le134$), $n=7$ ($K\le184$), $n=8$ ($K\le242$, 429 classes à chaque $K$). Le théorème 11.3 étend le résultat à tout $K$. Un tirage uniforme ne suffit pas : pour $n=7$ et $K=146$, cinq millions d’entrées uniformes laissent deux arbres confondus. La séparation exige des configurations proches de l’antipode, ce qui est exactement le mécanisme de l’étape 2.</p>
+<div class="thm"><span class="t">Conjecture 10.3 (statut inchangé)</span><span class="badge C">C</span><p>$s_n(f_K)=C_{n-1}$ pour tout $K\ge4$ et tout $n\ge2$. Le cas restant est celui des petits modules, $4\le K\le8n$ avec $n\ge9$ ; $K=4$ pour tout $n$ est la cible naturelle suivante.</p></div>
+
+</section>
+
+<section class="chapter">
+<div class="kicker">Complément de recherche — chapitre 16</div>
+<h2 style="margin-top:0">16.2 Confirmation indépendante du théorème 15.1</h2>
+<p>Un solveur SMT (Z3, arithmétique linéaire) traite $K$ comme une inconnue de parité fixée : chaque application de $f_K$ s’écrit avec des conditions, et la sortie de chaque arbre vaut $a_1+o$ avec $o\in[-(n-1),n-1]$. Une réponse « insatisfaisable » à la question « au moins $m$ décalages sont-ils atteints ? » démontre $\sigma_n\le m-1$ pour tous les $K\ge2n$ de cette parité. L’encodage est contrôlé contre l’énumération exhaustive sur huit cas.</p>
+<table>
+<tr><th>$n$</th><th>Majoration SMT, $K$ impair</th><th>Majoration SMT, $K$ pair</th><th>Témoin SMT ($K=1001$ / $1000$)</th><th class="n">Temps</th></tr>
+<tr><td>6</td><td>$\le10$ dès $K\ge13$</td><td>$\le9$ dès $K\ge12$</td><td>$(0,500,501,502,500,498)$ / $(0,499,500,501,500,502)$</td><td class="n">4 s</td></tr>
+<tr><td>7</td><td>$\le12$ dès $K\ge15$</td><td>$\le11$ dès $K\ge14$</td><td>$(0,500,501,502,500,501,498)$ / $(0,499,500,501,500,503,502)$</td><td class="n">1–2 min</td></tr>
+<tr><td>8</td><td>$\le14$ dès $K\ge17$</td><td>$\le13$ dès $K\ge16$</td><td>$(0,500,501,502,502,500,499,496)$ / $(0,499,500,501,502,503,498,504)$</td><td class="n">23–40 min</td></tr>
+</table>
+<p>Ces valeurs coïncident avec le théorème 15.1. Inversement, les graines et raccordements du §15.4, prolongés par la récurrence du §15.5, ont été recalculés par évaluation directe pour $2\le K\le60$ et $6\le n\le14$ (531 cas) : aucun écart avec $\min(K,2n-2)$ ou $\min(K,2n-3)$ <span class="badge V">V</span>. Le SMT n’apporte rien de plus que la preuve du chapitre 15 ; il en fournit une vérification par une méthode indépendante.</p>
+
+<h2>16.3 Nombre de séparation</h2>
+<p>$\nu_n(K)$ est le nombre minimal d’entrées dont les sorties, prises ensemble, distinguent toutes les fonctions-arbres (§15.6).</p>
+<table>
+<tr><th>$n$</th><th>$K$ impair</th><th>$K$ pair</th><th>Méthode</th><th>Statut</th></tr>
+<tr><td>4</td><td>1</td><td>2</td><td>exact, $K=7,8,11,12$</td><td>V</td></tr>
+<tr><td>5</td><td>2</td><td>3</td><td>exact, $K=9$ à $14$</td><td>V</td></tr>
+<tr><td>6</td><td>entre 2 et 4 ($K=13$)</td><td>entre 2 et 5 ($K=14,22$)</td><td>minoration + glouton</td><td>V</td></tr>
+<tr><td>7</td><td>entre 2 et 8 ($K=13$)</td><td>entre 2 et 8 ($K=14$)</td><td>minoration + glouton</td><td>V</td></tr>
+</table>
+<p>Comme $s_n(f_K)=C_{n-1}$ pour $n\le8$ (proposition 16.2), la borne conditionnelle du §15.6 est inconditionnelle jusqu’à $n=8$. L’argument du théorème 11.3 s’applique entrée par entrée, donc $\nu_n(K)$ ne dépend que de la parité de $K$ pour $K$ grand. Les majorations gloutonnes sont lâches ; un calcul exact de $\nu_6$ et l’ordre de croissance réel de $\nu_n$ restent ouverts.</p>
+
+</section>
+
+<section class="chapter">
+<div class="kicker">Complément de recherche — chapitre 16</div>
+<h2 style="margin-top:0">16.4 Noyau complet : une seule exécution suffit pour $n\le6$</h2>
+<p>Hors du secteur saturé, l’assemblage ⊕ complet porte aussi la force et la résilience. Sur une seule entrée, le nombre d’états distincts produits par les $C_{n-1}$ parenthésages peut atteindre le nombre de Catalan, alors que la phase seule plafonne à $2n-2$.</p>
+<table>
+<tr><th>Profil $(L,K,S)$</th><th class="n">$n=4$</th><th class="n">$n=5$</th><th class="n">$n=6$</th></tr>
+<tr><td>$(2,4,8)$, alphabet $ab$</td><td class="n">5/5</td><td class="n">14/14</td><td class="n">37/42</td></tr>
+<tr><td>$(3,8,20)$, alphabet $abc$</td><td class="n">5/5</td><td class="n">14/14</td><td class="n">42/42</td></tr>
+<tr><td>référence $(6,8,1000)$</td><td class="n">5/5</td><td class="n">14/14</td><td class="n">42/42</td></tr>
+<tr><td>phase seule (théorème 15.1)</td><td class="n">5</td><td class="n">8</td><td class="n">10</td></tr>
+</table>
+<p>Valeurs obtenues par recherche locale, donc des minorations <span class="badge V">V</span>. Témoin au profil de référence pour $n=5$ (14 états distincts) : motifs $a$, $cb$, $ffaefa$, $dfd$, $effbe$, résiliences $176,503,452,519,769$, phases $3,4,2,3,3$, polarités $-1$. Le noyau complet est donc « ponctuellement antiassociatif » pour $n\le6$, ce qu’aucune loi de phase ne peut être. La question ouverte est la taille maximale de $n$ pour laquelle cela reste vrai à $L$ et $S$ fixés.</p>
+
+<h2>16.5 Identités de $f_K$</h2>
+<div class="thm"><span class="t">Proposition 16.3</span><span class="badge DA">DA</span><p>Pour tout $K\ge4$, $f_K$ satisfait $xx=x$, $(xy)x=x$ et $x(xy)=xy$. Jusqu’à quatre feuilles sur $\{x,y,z\}$, les identités non triviales forment exactement six familles ; les trois autres sont engendrées par $x(yx)=((xy)y)x$, $x(yz)=x(y(yz))=(xx)(yz)$ et $(xy)y=(x(yx))y$.</p></div>
+<p>Les 83 termes à au plus quatre feuilles ont été comparés comme fonctions pour $K=4$ à $58$ ; le seuil de stabilisation pour quatre feuilles est 56. L’identité de retour $(xy)x=x$ traduit qu’un pas vers $y$ suivi d’un pas vers $x$ ramène en $x$ ; l’absorption $x(xy)=xy$ vient de $u_K(u_K(d))=u_K(d)$. L’idempotence est la propriété utilisée au §15.5. Il reste à savoir si ces identités engendrent toute la théorie équationnelle de $f_K$.</p>
+
+</section>
+
+<section class="chapter">
+<div class="kicker">Complément de recherche — chapitre 16</div>
+<h2 style="margin-top:0">16.6 Version probabiliste</h2>
+<div class="thm"><span class="t">Théorème 16.4</span><span class="badge D">D</span><p>Si toutes les différences $a_k-a_1$ ($k\ge2$) sont à distance au moins $n$ de $0$ et de l’antipode, alors $|\mathrm{Sp}(a)|=n-1$ exactement.</p></div>
+<p><b>Preuve.</b> Chaque pas vaut alors le signe $\varepsilon_k$ de $a_k-a_1$, et la valeur d’un arbre est $a_1+\varepsilon_2+\sum_{k\in R(T)\setminus\{2\}}\varepsilon_k$ (§16.1). Si $p$ des signes $\varepsilon_3,\dots,\varepsilon_n$ valent $+1$ et $q$ valent $-1$, les sommes réalisables couvrent tous les entiers de $-q$ à $p$, soit $p+q+1=n-1$ valeurs. ∎</p>
+<table>
+<tr><th>$n$</th><th class="n">$\log_2C_{n-1}$ (bits)</th><th class="n">$\mathbb E|\mathrm{Sp}|$, $K=13$</th><th class="n">$\mathbb E|\mathrm{Sp}|$, $K\approx10^6$</th><th class="n">information (bits)</th></tr>
+<tr><td>4</td><td class="n">2,32</td><td class="n">2,60</td><td class="n">3,00</td><td class="n">1,45</td></tr>
+<tr><td>5</td><td class="n">3,81</td><td class="n">3,43</td><td class="n">4,00</td><td class="n">1,69</td></tr>
+<tr><td>6</td><td class="n">5,39</td><td class="n">4,27</td><td class="n">5,00</td><td class="n">1,84</td></tr>
+<tr><td>7</td><td class="n">7,04</td><td class="n">5,07</td><td class="n">6,00</td><td class="n">1,93</td></tr>
+<tr><td>8</td><td class="n">8,74</td><td class="n">5,90</td><td class="n">7,00</td><td class="n">2,00</td></tr>
+</table>
+<p class="note">Monte-Carlo, 4 000 tirages (1 500 pour $n=8$) <span class="badge V">V</span>. L’information est l’information mutuelle entre un arbre tiré uniformément et la sortie, pour $K\approx10^6$.</p>
+<p>Le contraste avec le chapitre 15 est net : le maximum $\sigma_n$ croît comme $2n$, mais une entrée typique ne distingue que $n-1$ histoires, et l’information sur l’arbre plafonne vers 2 bits. Les histoires ne se séparent qu’aux configurations rares proches de l’antipode.</p>
+
+<h2>16.7 Dualité complète</h2>
+<p>La conjugaison $\kappa$ de 6.0 est un morphisme de l’écho sur les motifs sans répétition (théorème 5.3). Avec répétitions, et pour l’assemblage, elle devient un isomorphisme vers des lois miroirs explicites, sans toucher aux lois de FEP.</p>
+<div class="thm"><span class="t">Théorème 16.5</span><span class="badge D">D</span><p>$\kappa$ est un isomorphisme de $(E,\oplus,\otimes)$ vers $(E,\tilde\oplus,\tilde\otimes)$ : $\kappa(a\oplus b)=\kappa a\,\tilde\oplus\,\kappa b$ et $\kappa(a\otimes b)=\kappa a\,\tilde\otimes\,\kappa b$, où</p>
+<ul><li><b>écho miroir $\tilde\otimes$</b> : parcourir $u$ de droite à gauche et apparier chaque occurrence à la <i>dernière</i> occurrence libre du même symbole dans $v$ ; le motif de sortie reste dans l’ordre de $u$, score et résilience inchangés ;</li>
+<li><b>assemblage miroir $\tilde\oplus$</b> : parcourir $v$ de droite à gauche, confirmer sur la dernière résidente libre, départager par indice décroissant et restituer les entrantes <i>avant</i> les résidentes ; seuils, forces, friction et pas de phase inchangés, car $u_K(-d)=-u_K(d)$.</li></ul></div>
+<p>Le statut D vient de la définition $\tilde\oplus=\kappa\circ\oplus\circ(\kappa\times\kappa)$ ; la description explicite est vérifiée sur 200 000 couples aléatoires avec répétitions, sur quatre profils, sans échec <span class="badge V">V</span>. Deux options restent ouvertes pour l’auteur : garder $\kappa$ comme dualité entre FEP et « FEP miroir », ou chercher une variante de ⊕ qui soit son propre miroir, ce qui changerait les lois.</p>
+
+</section>
+
+<section class="chapter">
+<div class="kicker">Complément de recherche — chapitre 16</div>
+<h2 style="margin-top:0">16.8 Bilan du niveau 1</h2>
+<table>
+<tr><th>Voie</th><th>État après les chapitres 15 et 16</th><th>Statut</th></tr>
+<tr><td>1. $\sigma_n$ pour tout $n$</td><td>résolue (théorème 15.1), confirmée par SMT pour $n\le8$</td><td>D</td></tr>
+<tr><td>2. Antiassociativité</td><td>$K>8n$ (16.1) ; tout $K\ge4$ pour $n\le8$ (16.2) ; petits $K$ ouverts</td><td>D, DA, C</td></tr>
+<tr><td>3. Séparation $\nu_n$</td><td>minoration (15.6) ; $\nu_4$, $\nu_5$ exacts ; croissance ouverte</td><td>D, V</td></tr>
+<tr><td>4. Noyau complet</td><td>Catalan atteint sur une entrée pour $n\le6$</td><td>V</td></tr>
+<tr><td>5. Identités</td><td>six familles jusqu’à quatre feuilles ; base finie ouverte</td><td>DA</td></tr>
+<tr><td>6. Probabiliste</td><td>$|\mathrm{Sp}|=n-1$ génériquement ; information $\approx2$ bits</td><td>D, V</td></tr>
+<tr><td>7. Dualité</td><td>isomorphisme vers les lois miroirs</td><td>D, V</td></tr>
+</table>
+<p><b>Priorités.</b> (1) L’antiassociativité pour les petits modules, en commençant par $K=4$ pour tout $n$. (2) Une relecture indépendante de la preuve 16.1. (3) La valeur exacte de $\nu_6$ et l’ordre de croissance de $\nu_n$. (4) Le plus grand $n$ pour lequel le noyau complet reste ponctuellement catalan.</p>
+<p class="note">Programmes : <code>verification/FEP_6.0_niveau1_voies/</code> ; sorties : <code>results/FEP_6.0_niveau1_voies/</code>. Les vérifications finies complètent les démonstrations et ne les remplacent pas. La nouveauté bibliographique n’est pas établie.</p>
+</section>
+</body></html>
