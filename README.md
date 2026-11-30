@@ -49,3 +49,13 @@ python3 verification/FEP_5.0_ch14_verification.py
 ```
 
 Les sorties historiques sont dans `results/`. Les tests finis ne remplacent pas les démonstrations. Le manuel scientifique unique est dans `docs/`, sans listings de programmes. Les scripts historiques sont conservés sans modification.
+
+## Monoïdes de transition — chapitre 17 (source scientifique)
+
+La classification impaire et l'obstruction de rang maximal pour K pair sont démontrées dans [`docs/source/FEP_niveau1_chapitre17.md`](docs/source/FEP_niveau1_chapitre17.md). La source reste à intégrer au PDF cumulatif (chapitres 1 à 16), avec le résultat K=4 de la PR #6.
+
+```sh
+python3 verification/FEP_6.0_monoides/verify_ch17.py
+```
+
+Les résultats bruts sont dans `results/FEP_6.0_monoides/verify_ch17.txt`. Aucune loi de FEP n'est modifiée.
