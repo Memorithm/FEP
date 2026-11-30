@@ -6,7 +6,7 @@ Statuts : V = calcul fini exact, C = conjecture appuyée par des calculs, D = d�
 
 ## 1. Correctif
 
-Après le chapitre 18, Claude avait suggéré que M_K pair resterait à environ 60 % de l'idéal de rang ≤ K−2 de OP_K (valeurs K=6, 8, 10). **C'est faux.** Les nouvelles valeurs montrent que la part pair tend elle aussi vers 1. La valeur 60 % était un effet des petits modules. La suggestion de génération idempotente uniforme était également fausse en module pair, comme le montre le théorème de la PR #11.
+Après le chapitre 18, Claude avait suggéré que M_K pair resterait à environ 60 % de l'idéal de rang ≤ K−2 de OP_K (valeurs K=6, 8, 10). **C'est faux.** Les nouvelles valeurs réfutent un plafond uniforme de 60 % et suggèrent que la part paire pourrait tendre vers 1. Cette limite reste à démontrer. La suggestion de génération idempotente uniforme était également fausse en module pair, comme le montre le théorème de la PR #11.
 
 ## 2. Cardinaux exacts (V)
 
@@ -45,7 +45,7 @@ Les rangs ≥ K−4 se calculent exactement par un parcours restreint : le rang 
 | 20 | 1 347 401 072 661 | 0,978 |
 | 22 | 22 857 914 699 412 | 0,988 |
 
-La croissance de M_K pair est donc, elle aussi, celle de OP_K, en (K/2)·binom(2K,K). L'effet de parité est réel, mais il est confiné aux rangs ≥ K−4 et aux images des rangs supérieurs à environ K/2. Il ne se voit pas dans le cardinal total.
+Ces résultats suggèrent, sans le démontrer, une croissance de M_K pair équivalente à celle de OP_K, en (K/2)·binom(2K,K). La localisation de l'effet de parité aux rangs ≥ K−4 et aux images de rang élevé est observée sur les domaines calculés ; son extension générale reste conjecturale.
 
 ## 5. Questions ouvertes
 
@@ -60,3 +60,7 @@ La croissance de M_K pair est donc, elle aussi, celle de OP_K, en (K/2)·binom(2
 - `even_images.py` : images par rang.
 - `even_predict.py` : cardinaux prédits.
 - Sorties dans `results/FEP_6.0_monoides/even_*`.
+
+## 7. Suite : rang K−3
+
+Le [certificat de classification universelle du rang K−3](FEP_niveau1_rang_K_moins_3.md) établit (DA) 42K transformations, 7K images et multiplicité 1 pour tout K pair≥12. Il en découle la borne K−4 sur l'ordre des groupes locaux. P demeure ouverte.

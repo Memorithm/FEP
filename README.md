@@ -67,3 +67,11 @@ Les résultats bruts sont dans `results/FEP_6.0_monoides/verify_ch17.txt`. Aucun
 ```sh
 python3 verification/FEP_6.0_monoides/verify_odd_ranks.py
 ```
+
+## Monoïdes pairs : rang K−3
+
+[Classification universelle (DA)](docs/source/FEP_niveau1_rang_K_moins_3.md) pour tout K pair≥12 : 42K transformations, 7K images, multiplicité noyau-image 1. Borne K−4 pour les groupes locaux. La conjecture P reste ouverte.
+
+```sh
+python3 verification/FEP_6.0_monoides/verify_even_rank3.py
+```
