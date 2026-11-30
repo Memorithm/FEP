@@ -1,5 +1,12 @@
 # Journal des versions
 
+## Niveau 1 — compléments du 30 novembre 2026 (Claude, après la PR #15)
+
+Aucune loi modifiée.
+- **Antiassociativité universelle (D)** : s_n(f_K) = C_(n−1) pour tout K ≥ 4 et tout n. Pour K ≥ 5, {0,1,2} est une sous-algèbre isomorphe à une loi antiassociative à trois éléments. La conjecture 10.3 est démontrée.
+- **Conjecture P réfutée (V)** : échec aux rangs K−5 et K−6 dès K = 16. |M_K| exact pour K = 16, 18, 20, 22 par un programme dynamique noyau × image, recoupé par énumération directe. Les cardinaux prédits de la PR #12 sont corrigés. La conjecture révisée P′ est formulée.
+- **Information historique (V, C)** : la dissociation Catalan / spectre borné est générique pour les lois antiassociatives finies. ν_n exact pour n ≤ 8 (f_4) et n ≤ 7 (L, implication, NAND). Conjecture ν_n(4) = binom(n−1, 2).
+
 ## 1.0, niveau 1 (30 novembre 2026)
 
 Aucune loi modifiée. Manuel cumulatif `docs/FEP_Release_1.0_Niveau_1_manuel.pdf` (32 pages) : les 22 pages du niveau 0 inchangées, puis deux chapitres de recherche établis indépendamment et recoupés.

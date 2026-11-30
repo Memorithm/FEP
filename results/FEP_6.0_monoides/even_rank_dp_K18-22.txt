@@ -1,0 +1,66 @@
+== K=18
+r=18 N=1 noyaux=1 (admissibles 0, pleins 0) images=1 sources=18  P:-
+r=17 N=0 noyaux=0 (admissibles 0, pleins 0) images=0 sources=0  P:-
+r=16 N=36 noyaux=18 (admissibles 18, pleins 0) images=18 sources=144  P:NON
+r=15 N=756 noyaux=126 (admissibles 270, pleins 0) images=126 sources=270  P:NON
+r=14 N=291609 noyaux=981 (admissibles 1773, pleins 0) images=855 sources=130  P:NON
+r=13 N=296550396 noyaux=6012 (admissibles 6786, pleins 5148) images=4428 sources=1  P:NON
+r=12 N=2974669056 noyaux=17016 (admissibles 17178, pleins 17016) images=14568 sources=1  P:NON
+r=11 N=10146152016 noyaux=31284 (admissibles 31284, pleins 31284) images=29484 sources=1  P:oui
+r=10 N=18738743310 noyaux=43677 (admissibles 43677, pleins 43677) images=42903 sources=1  P:oui
+r=9 N=21195503280 noyaux=48618 (admissibles 48618, pleins 48618) images=48440 sources=1  P:oui
+r=8 N=15311799360 noyaux=43758 (admissibles 43758, pleins 43758) images=43740 sources=1  P:oui
+r=7 N=7089368832 noyaux=31824 (admissibles 31824, pleins 31824) images=31824 sources=1  P:oui
+r=6 N=2067732576 noyaux=18564 (admissibles 18564, pleins 18564) images=18564 sources=1  P:oui
+r=5 N=367053120 noyaux=8568 (admissibles 8568, pleins 8568) images=8568 sources=1  P:oui
+r=4 N=37454400 noyaux=3060 (admissibles 3060, pleins 3060) images=3060 sources=1  P:oui
+r=3 N=1997568 noyaux=816 (admissibles 816, pleins 816) images=816 sources=1  P:oui
+r=2 N=46818 noyaux=153 (admissibles 153, pleins 153) images=153 sources=1  P:oui
+r=1 N=18 noyaux=1 (admissibles 0, pleins 1) images=18 sources=1  P:-
+K=18 |M_K| = 78227363152
+== K=20
+r=20 N=1 noyaux=1 (admissibles 0, pleins 0) images=1 sources=20  P:-
+r=19 N=0 noyaux=0 (admissibles 0, pleins 0) images=0 sources=0  P:-
+r=18 N=40 noyaux=20 (admissibles 20, pleins 0) images=20 sources=180  P:NON
+r=17 N=840 noyaux=140 (admissibles 340, pleins 0) images=140 sources=340  P:NON
+r=16 N=410000 noyaux=1110 (admissibles 2570, pleins 0) images=970 sources=166  P:NON
+r=15 N=688104520 noyaux=8840 (admissibles 11500, pleins 7620) images=6020 sources=1  P:NON
+r=14 N=12376679000 noyaux=32950 (admissibles 34470, pleins 32950) images=26830 sources=1  P:NON
+r=13 N=66550764800 noyaux=74560 (admissibles 74880, pleins 74560) images=68660 sources=1  P:NON
+r=12 N=183520837500 noyaux=125125 (admissibles 125145, pleins 125125) images=122225 sources=1  P:NON
+r=11 N=308617324400 noyaux=167860 (admissibles 167860, pleins 167860) images=167140 sources=1  P:oui
+r=10 N=341188906880 noyaux=184754 (admissibles 184754, pleins 184754) images=184672 sources=1  P:oui
+r=9 N=253895054400 noyaux=167960 (admissibles 167960, pleins 167960) images=167960 sources=1  P:oui
+r=8 N=126947527200 noyaux=125970 (admissibles 125970, pleins 125970) images=125970 sources=1  P:oui
+r=7 N=42065452800 noyaux=77520 (admissibles 77520, pleins 77520) images=77520 sources=1  P:oui
+r=6 N=9014025600 noyaux=38760 (admissibles 38760, pleins 38760) images=38760 sources=1  P:oui
+r=5 N=1201870080 noyaux=15504 (admissibles 15504, pleins 15504) images=15504 sources=1  P:oui
+r=4 N=93896100 noyaux=4845 (admissibles 4845, pleins 4845) images=4845 sources=1  P:oui
+r=3 N=3898800 noyaux=1140 (admissibles 1140, pleins 1140) images=1140 sources=1  P:oui
+r=2 N=72200 noyaux=190 (admissibles 190, pleins 190) images=190 sources=1  P:oui
+r=1 N=20 noyaux=1 (admissibles 0, pleins 1) images=20 sources=1  P:-
+K=20 |M_K| = 1346164825181
+== K=22
+r=22 N=1 noyaux=1 (admissibles 0, pleins 0) images=1 sources=22  P:-
+r=21 N=0 noyaux=0 (admissibles 0, pleins 0) images=0 sources=0  P:-
+r=20 N=44 noyaux=22 (admissibles 22, pleins 0) images=22 sources=220  P:NON
+r=19 N=924 noyaux=154 (admissibles 418, pleins 0) images=154 sources=418  P:NON
+r=18 N=557975 noyaux=1243 (admissibles 3575, pleins 0) images=1089 sources=206  P:NON
+r=17 N=1359154324 noyaux=11550 (admissibles 18326, pleins 10208) images=7832 sources=1  P:NON
+r=16 N=40599662400 noyaux=56958 (admissibles 63602, pleins 56958) images=44550 sources=1  P:NON
+r=15 N=335720375760 noyaux=158488 (admissibles 161106, pleins 158488) images=141218 sources=1  P:NON
+r=14 N=1336191183866 noyaux=314699 (admissibles 315051, pleins 314699) images=303281 sources=1  P:NON
+r=13 N=3177642499460 noyaux=496210 (admissibles 496210, pleins 496210) images=492602 sources=1  P:oui
+r=12 N=5012521255500 noyaux=646525 (admissibles 646525, pleins 646525) images=646085 sources=1  P:oui
+r=11 N=5473961853360 noyaux=705430 (admissibles 705430, pleins 705430) images=705432 sources=1  P:oui
+r=10 N=4181510493160 noyaux=646646 (admissibles 646646, pleins 646646) images=646646 sources=1  P:oui
+r=9 N=2226839907600 noyaux=497420 (admissibles 497420, pleins 497420) images=497420 sources=1  P:oui
+r=8 N=818022823200 noyaux=319770 (admissibles 319770, pleins 319770) images=319770 sources=1  P:oui
+r=7 N=203596791552 noyaux=170544 (admissibles 170544, pleins 170544) images=170544 sources=1  P:oui
+r=6 N=33402598614 noyaux=74613 (admissibles 74613, pleins 74613) images=74613 sources=1  P:oui
+r=5 N=3467397780 noyaux=26334 (admissibles 26334, pleins 26334) images=26334 sources=1  P:oui
+r=4 N=214036900 noyaux=7315 (admissibles 7315, pleins 7315) images=7315 sources=1  P:oui
+r=3 N=7114800 noyaux=1540 (admissibles 1540, pleins 1540) images=1540 sources=1  P:oui
+r=2 N=106722 noyaux=231 (admissibles 231, pleins 231) images=231 sources=1  P:oui
+r=1 N=22 noyaux=1 (admissibles 0, pleins 1) images=22 sources=1  P:-
+K=22 |M_K| = 22845057813964

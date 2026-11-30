@@ -1,0 +1,9 @@
+n=2: 1 arbres, 0 paires séparées pour K in 5..25,101,1000
+n=3: 2 arbres, 1 paires séparées pour K in 5..25,101,1000
+n=4: 5 arbres, 10 paires séparées pour K in 5..25,101,1000
+n=5: 14 arbres, 91 paires séparées pour K in 5..25,101,1000
+n=6: 42 arbres, 861 paires séparées pour K in 5..25,101,1000
+n=7: 132 arbres, 8646 paires séparées pour K in 5..25,101,1000
+n=8: 429 arbres, 91806 paires séparées pour K in 5..25,101,1000
+sous-algèbre {0,1,2} ~ L_2 : vraie exactement pour K >= 5 (K <= 199)
+total 101415 paires, aucun échec
