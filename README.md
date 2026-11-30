@@ -155,3 +155,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Extension contrôlée de l'accessibilité (D, dynamique proposée)
 
 [Mobilité réversible des phases libres](docs/source/FEP_niveau1_extension_accessibilite.md) : les automorphismes diédraux seuls ne créent aucun noyau ; l'ajout conditionnel de déplacements vers une phase voisine libre donne tous les noyaux admissibles et toutes les images, une caractérisation exacte de l'accessibilité par raffinement des noyaux et un cardinal fermé. Deux noyaux auparavant inaccessibles au module 16 sont atteints par des chemins minimaux de 5 et 6 transitions, avec un seul déplacement ajouté chacun. Noyau FEP et PDF inchangés.
+
+## Carrés et symétries linéaires des petits modules (D)
+
+[Automorphismes, dérivations, idempotents et carrés nuls](docs/source/FEP_niveau1_carres_symetries_petits_modules.md) : classification des automorphismes et des dérivations de A₄ sur tout corps ; carrés nuls et idempotents comptés exactement pour K=4,5,6 sur toutes les extensions F₂ˢ, via les graphes C₅ et K₃,₃ aux modules 5 et 6. 370 032 carrés contrôlés. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_small_module_squares_symmetries.js`. Lois et PDF inchangés.
