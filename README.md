@@ -143,3 +143,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Programme de recherche — représentations finies et arithmétique exacte
 
 [Cinq axes de recherche](docs/source/FEP_niveau1_programme_representations_finies.md) : corps F₂, algèbre bipolaire, ensembles ternaires, algèbre modulaire et entiers bornés avec accumulateur élargi. Premières identités booléennes exactes et bornes arithmétiques ; poursuite des factorielles et super-premiers. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_finite_arithmetic_foundations.js`. Lois et PDF inchangés.
+
+## Congruences de phase et caractéristique 2 (D)
+
+[Classification des congruences, jacobiateur sur tout corps et sommes de permutations](docs/source/FEP_niveau1_congruences_caracteristique_2.md) : simplicité pour |K|≥5 et sur Z, cinq congruences et décomposition en produit fibré ternaire pour K=4 ; obstruction aux réductions modulaires ; crochet de Lie en caractéristique 2 exactement pour les modules finis |K|≤4 ; rang du jacobiateur sur tout corps ; rang des sommes factorielles sur F₂. Vérificateur exécuté : `node verification/FEP_6.0_niveau1_voies/verify_modular_characteristic_congruences.js`. Noyau et PDF inchangés.
