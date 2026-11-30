@@ -87,3 +87,7 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 ## Antiassociativité universelle et reconstruction des histoires (D)
 
 [Preuve par sous-magma ternaire et branche droite](docs/source/FEP_niveau1_antiassociativite_universelle.md) : conjecture 10.3 résolue pour tout K≥4, n≥2 ; reconstruction adaptative O(n log n), famille fixe de 2^(n−2)−1 interrogations. 13 834 reconstructions exhaustives et 480 contrôles supplémentaires. La notion classique est la dissociativité complète. Reproduction : `python3 verification/FEP_6.0_niveau1_voies/verify_antiassoc_universal.py`. Source du manuel unique ; PDF cumulatif inchangé.
+
+## Modules signés et limite entière (proposition d'extension)
+
+[Extension signée et stabilisation exacte](docs/source/FEP_niveau1_modules_signes_et_limite.md) : modules entiers non nuls via |K|, K=0 et limites locales ±∞ sur Z. Lemme des planchers, extension du noyau, dissociativité et monoïde entier. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_signed_modules.js`. Référentiel officiel et PDF inchangés.
