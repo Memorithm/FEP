@@ -1,0 +1,5 @@
+{"test": 0.03466796875, "model": "gru", "task": "mqar32", "seed": 0, "loss": 4.127995491027832, "sec": 209}
+{"test": 0.07763671875, "model": "attn", "task": "mqar32", "seed": 0, "loss": 3.397230625152588, "sec": 252}
+{"test": 0.0819091796875, "model": "ssm_real", "task": "mqar32", "seed": 0, "loss": 3.4858438968658447, "sec": 755}
+{"test": 0.0145263671875, "model": "ssm_phase", "task": "mqar32", "seed": 0, "loss": 4.159405708312988, "sec": 595}
+{"test": 0.081787109375, "model": "fep", "task": "mqar32", "seed": 0, "loss": 3.5037381649017334, "sec": 376}
