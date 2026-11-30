@@ -1,0 +1,35 @@
+K=4 n=2: 1 trees, depth recovered from partially symmetric coefficients
+K=4 n=3: 2 trees, depth recovered from partially symmetric coefficients
+K=4 n=4: 5 trees, depth recovered from partially symmetric coefficients
+K=4 n=5: 14 trees, depth recovered from partially symmetric coefficients
+K=4 n=6: 42 trees, depth recovered from partially symmetric coefficients
+K=4 n=7: 132 trees, depth recovered from partially symmetric coefficients
+K=4 n=8: 429 trees, depth recovered from partially symmetric coefficients
+K=4 n=9: 1430 trees, depth recovered from partially symmetric coefficients
+K=5 n=2: 1 trees, depth recovered from leading polynomial coefficient
+K=5 n=3: 2 trees, depth recovered from leading polynomial coefficient
+K=5 n=4: 5 trees, depth recovered from leading polynomial coefficient
+K=5 n=5: 14 trees, depth recovered from leading polynomial coefficient
+K=5 n=6: 42 trees, depth recovered from leading polynomial coefficient
+K=5 n=7: 132 trees, depth recovered from leading polynomial coefficient
+K=6 n=2: 1 trees, depth recovered from leading polynomial coefficient
+K=6 n=3: 2 trees, depth recovered from leading polynomial coefficient
+K=6 n=4: 5 trees, depth recovered from leading polynomial coefficient
+K=6 n=5: 14 trees, depth recovered from leading polynomial coefficient
+K=6 n=6: 42 trees, depth recovered from leading polynomial coefficient
+K=6 n=7: 132 trees, depth recovered from leading polynomial coefficient
+K=11 n=2: 1 trees, depth recovered from leading polynomial coefficient
+K=11 n=3: 2 trees, depth recovered from leading polynomial coefficient
+K=11 n=4: 5 trees, depth recovered from leading polynomial coefficient
+K=11 n=5: 14 trees, depth recovered from leading polynomial coefficient
+K=11 n=6: 42 trees, depth recovered from leading polynomial coefficient
+K=11 n=7: 132 trees, depth recovered from leading polynomial coefficient
+K=17 n=2: 1 trees, depth recovered from leading polynomial coefficient
+K=17 n=3: 2 trees, depth recovered from leading polynomial coefficient
+K=17 n=4: 5 trees, depth recovered from leading polynomial coefficient
+K=17 n=5: 14 trees, depth recovered from leading polynomial coefficient
+K=17 n=6: 42 trees, depth recovered from leading polynomial coefficient
+K=17 n=7: 132 trees, depth recovered from leading polynomial coefficient
+2055 K4 trees; 3802524 K4 modular evaluations; 151718 coefficient and low-parity checks
+784 ternary trees; 5928816 ternary modular evaluations; 5096 leading coefficient checks
+All assertions passed.
