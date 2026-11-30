@@ -151,3 +151,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Idéaux bilatères des linéarisations (D)
 
 [Classification sur tout corps](docs/source/FEP_niveau1_ideaux_linearisation.md) : seuls 0,W,A pour |K|≥5 et sur Z, W²=W ; six idéaux pour K=4, idéal d'augmentation résoluble de longueur 2, plus grand idéal nilpotent de dimension 2 ; noyau commun des multiplications gauches non trivial exactement pour |K|≥5 congru à 2 modulo 4. 15 350 idéaux principaux contrôlés sur trois corps finis. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_phase_ideals.js`. Lois et PDF inchangés.
+
+## Extension contrôlée de l'accessibilité (D, dynamique proposée)
+
+[Mobilité réversible des phases libres](docs/source/FEP_niveau1_extension_accessibilite.md) : les automorphismes diédraux seuls ne créent aucun noyau ; l'ajout conditionnel de déplacements vers une phase voisine libre donne tous les noyaux admissibles et toutes les images, une caractérisation exacte de l'accessibilité par raffinement des noyaux et un cardinal fermé. Deux noyaux auparavant inaccessibles au module 16 sont atteints par des chemins minimaux de 5 et 6 transitions, avec un seul déplacement ajouté chacun. Noyau FEP et PDF inchangés.
