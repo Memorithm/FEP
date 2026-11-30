@@ -1,0 +1,14 @@
+F_2, K=4: square-zero=8, idempotents=9
+F_2, K=5: square-zero=6, idempotents=12
+F_2, K=6: square-zero=17, idempotents=24
+F_4, K=4: square-zero=64, idempotents=65
+F_4, K=5: square-zero=16, idempotents=32
+F_4, K=6: square-zero=49, idempotents=56
+F_8, K=4: square-zero=512, idempotents=513
+F_8, K=5: square-zero=36, idempotents=72
+F_8, K=6: square-zero=113, idempotents=120
+F_16, K=4: square-zero=4096, idempotents=4097
+F_2, K=4: 8 automorphisms; 16 derivations; 8192 exhaustive augmentation-compatible candidates
+F_3, K=4: 72 automorphisms; 81 derivations; 0 exhaustive augmentation-compatible candidates
+370032 square evaluations; 80 automorphisms and 97 derivations checked
+All assertions passed.
