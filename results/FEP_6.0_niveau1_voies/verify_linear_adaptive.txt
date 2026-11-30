@@ -1,0 +1,13 @@
+K=5 n=2: trees=1; max queries=0; bound=0
+K=5 n=3: trees=2; max queries=1; bound=2
+K=5 n=4: trees=5; max queries=3; bound=5
+K=5 n=5: trees=14; max queries=5; bound=7
+K=5 n=6: trees=42; max queries=8; bound=10
+K=5 n=7: trees=132; max queries=10; bound=12
+K=5 n=8: trees=429; max queries=13; bound=15
+K=5 n=9: trees=1430; max queries=15; bound=17
+K=5 n=10: trees=4862; max queries=18; bound=20
+K=5 n=11: trees=16796; max queries=20; bound=22
+23713 exhaustive tree reconstructions; 353834 exact prefix oracle checks
+1300 seeded reconstructions across 13 signed/zero/prime/composite modules; 157605 exact prefix oracle checks
+All assertions passed.

@@ -1,0 +1,31 @@
+K=4, n=3: 1 pairs; each has a rank-generating ternary witness
+K=4, n=4: 10 pairs; each has a rank-generating ternary witness
+K=4, n=5: 91 pairs; each has a rank-generating ternary witness
+K=4, n=6: 861 pairs; each has a rank-generating ternary witness
+K=5, n=3: 1 pairs; each has a rank-generating ternary witness
+K=5, n=4: 10 pairs; each has a rank-generating ternary witness
+K=5, n=5: 91 pairs; each has a rank-generating ternary witness
+K=5, n=6: 861 pairs; each has a rank-generating ternary witness
+K=6, n=3: 1 pairs; each has a rank-generating ternary witness
+K=6, n=4: 10 pairs; each has a rank-generating ternary witness
+K=6, n=5: 91 pairs; each has a rank-generating ternary witness
+K=6, n=6: 861 pairs; each has a rank-generating ternary witness
+K=9, n=3: 1 pairs; each has a rank-generating ternary witness
+K=9, n=4: 10 pairs; each has a rank-generating ternary witness
+K=9, n=5: 91 pairs; each has a rank-generating ternary witness
+K=9, n=6: 861 pairs; each has a rank-generating ternary witness
+K=11, n=3: 1 pairs; each has a rank-generating ternary witness
+K=11, n=4: 10 pairs; each has a rank-generating ternary witness
+K=11, n=5: 91 pairs; each has a rank-generating ternary witness
+K=11, n=6: 861 pairs; each has a rank-generating ternary witness
+K=17, n=3: 1 pairs; each has a rank-generating ternary witness
+K=17, n=4: 10 pairs; each has a rank-generating ternary witness
+K=17, n=5: 91 pairs; each has a rank-generating ternary witness
+K=17, n=6: 861 pairs; each has a rank-generating ternary witness
+K=31, n=3: 1 pairs; each has a rank-generating ternary witness
+K=31, n=4: 10 pairs; each has a rank-generating ternary witness
+K=31, n=5: 91 pairs; each has a rank-generating ternary witness
+K=31, n=6: 861 pairs; each has a rank-generating ternary witness
+6741 distinct tree pairs; 4554333 ternary evaluation differences checked
+124 symmetrized associator witnesses K=5..128
+All assertions passed.
