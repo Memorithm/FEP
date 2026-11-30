@@ -1,0 +1,9 @@
+K=4 binary law: 16 cases
+n=2: 1 trees; 0 pairs separated
+n=3: 2 trees; 1 pairs separated
+n=4: 5 trees; 10 pairs separated
+n=5: 14 trees; 91 pairs separated
+n=6: 42 trees; 861 pairs separated
+n=7: 132 trees; 8646 pairs separated
+n=8: 429 trees; 91806 pairs separated
+Total: 101415 pairs; zero assertion failures
