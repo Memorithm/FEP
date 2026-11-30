@@ -99,3 +99,7 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 ## Factorielles et super-premiers
 
 [Filtration factorielle des symétries](docs/source/FEP_niveau1_filtration_factorielle.md) : centralisateurs croissants, cardinal exact en module impair, récupération de gcd(K,n!) par le rang minimal, seuils premier facteur et Kempner–Smarandache. Première exploration descriptive sur 198 super-premiers, sans effet spécifique établi. Reproduction : `node verification/FEP_6.0_monoides/verify_factorial_symmetries.js`. PDF cumulatif inchangé.
+
+## Linéarisation tensorielle et jacobiateur
+
+[Projecteurs factoriels et rang du jacobiateur](docs/source/FEP_niveau1_tensorisation_jacobi.md) : classification analytique du rang de l'associateur alterné sur Q pour tout module fini et de son image sur Z ; rigidité des différences tensorisées en module premier. Contrôles K=1..64. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_tensor_jacobi.js`. Loi de phase et PDF inchangés.
