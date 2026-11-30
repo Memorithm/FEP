@@ -1,0 +1,34 @@
+K=5, F_2: nuclei 0/0/1; derivation dimension 0
+K=5, F_3: nuclei 0/0/0; derivation dimension 0
+K=5, F_5: nuclei 0/0/0; derivation dimension 0
+K=5, F_7: nuclei 0/0/0; derivation dimension 0
+K=5, F_11: nuclei 0/0/0; derivation dimension 0
+K=6, F_2: nuclei 0/0/1; derivation dimension 0
+K=6, F_3: nuclei 0/0/1; derivation dimension 0
+K=6, F_5: nuclei 0/0/1; derivation dimension 0
+K=6, F_7: nuclei 0/0/1; derivation dimension 0
+K=6, F_11: nuclei 0/0/1; derivation dimension 0
+K=7, F_2: nuclei 0/0/0; derivation dimension 0
+K=7, F_3: nuclei 0/0/1; derivation dimension 0
+K=7, F_5: nuclei 0/0/0; derivation dimension 0
+K=7, F_7: nuclei 0/0/0; derivation dimension 0
+K=7, F_11: nuclei 0/0/0; derivation dimension 0
+K=8, F_2: nuclei 0/0/0; derivation dimension 0
+K=8, F_3: nuclei 0/0/1; derivation dimension 0
+K=8, F_5: nuclei 0/0/0; derivation dimension 0
+K=8, F_7: nuclei 0/0/0; derivation dimension 0
+K=8, F_11: nuclei 0/0/0; derivation dimension 0
+K=9, F_2: nuclei 0/0/1; derivation dimension 0
+K=9, F_3: nuclei 0/0/0; derivation dimension 0
+K=9, F_5: nuclei 0/0/0; derivation dimension 0
+K=9, F_7: nuclei 0/0/0; derivation dimension 0
+K=9, F_11: nuclei 0/0/0; derivation dimension 0
+K=10, F_2: nuclei 0/0/2; derivation dimension 0
+K=10, F_3: nuclei 0/0/1; derivation dimension 0
+K=10, F_5: nuclei 0/0/1; derivation dimension 0
+K=10, F_7: nuclei 0/0/1; derivation dimension 0
+K=10, F_11: nuclei 0/0/1; derivation dimension 0
+900 nucleus ranks on F2,F3,F5,F7,F11, K=5..64
+80 full-column-rank local derivation systems, K=5..20; 42600 rows; 14625 full Leibniz rows for K=5..10
+4841 direct right-scalar action checks
+All assertions passed.
