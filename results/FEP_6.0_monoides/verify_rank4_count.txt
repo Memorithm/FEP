@@ -1,0 +1,126 @@
+Symbolic m>=64: 47 exceptional shapes; 46 full orbits + 1 half orbit; 7 SCCs.
+All affine comparisons, cycle subgroup certificates and 7 transversal words passed.
+Exceptional image group orders: 1, r/2 and r/gcd(r,L*(m-1)), L=2m/gcd(2m,m-1).
+Symbolic exceptional kernel shapes: 54
+m mod 4 = 0 weighted N coefficients: 483/2 860
+Exceptional H coefficients (K^2 for big; K for small): [(1, Fraction(106, 1)), (2, Fraction(271, 4))] [(1, Fraction(860, 1))] G coefficients (K): [(('r/4', 1), Fraction(24, 1)), (('r/4', 2), Fraction(13, 2)), (('small', 1), Fraction(52, 1))]
+m mod 4 = 1 weighted N coefficients: 483/2 860
+Exceptional H coefficients (K^2 for big; K for small): [(2, Fraction(483, 4))] [(1, Fraction(860, 1))] G coefficients (K): [(('r/4', 2), Fraction(61, 2)), (('small', 1), Fraction(52, 1))]
+m mod 4 = 2 weighted N coefficients: 483/2 860
+Exceptional H coefficients (K^2 for big; K for small): [(1, Fraction(106, 1)), (2, Fraction(271, 4))] [(1, Fraction(860, 1))] G coefficients (K): [(('r/4', 1), Fraction(24, 1)), (('r/4', 2), Fraction(13, 2)), (('small', 1), Fraction(52, 1))]
+m mod 4 = 3 weighted N coefficients: 483/2 860
+Exceptional H coefficients (K^2 for big; K for small): [(2, Fraction(483, 4))] [(1, Fraction(860, 1))] G coefficients (K): [(('r/4', 2), Fraction(61, 2)), (('small', 1), Fraction(52, 1))]
+All distinct affine residue keys remain distinct on m>=64.
+K=16: 54 exceptional kernels; N=199232; H and G coefficients checked
+K=18: 54 exceptional kernels; N=291609; H and G coefficients checked
+K=20: 54 exceptional kernels; N=410000; H and G coefficients checked
+K=22: 54 exceptional kernels; N=557975; H and G coefficients checked
+K=24: 54 exceptional kernels; N=739200; H and G coefficients checked
+K=26: 54 exceptional kernels; N=957437; H and G coefficients checked
+K=28: 54 exceptional kernels; N=1216544; H and G coefficients checked
+K=30: 54 exceptional kernels; N=1520475; H and G coefficients checked
+K=32: 54 exceptional kernels; N=1873280; H and G coefficients checked
+K=34: 54 exceptional kernels; N=2279105; H and G coefficients checked
+K=36: 54 exceptional kernels; N=2742192; H and G coefficients checked
+K=38: 54 exceptional kernels; N=3266879; H and G coefficients checked
+K=40: 54 exceptional kernels; N=3857600; H and G coefficients checked
+K=42: 54 exceptional kernels; N=4518885; H and G coefficients checked
+K=44: 54 exceptional kernels; N=5255360; H and G coefficients checked
+K=46: 54 exceptional kernels; N=6071747; H and G coefficients checked
+K=48: 54 exceptional kernels; N=6972864; H and G coefficients checked
+K=50: 54 exceptional kernels; N=7963625; H and G coefficients checked
+K=52: 54 exceptional kernels; N=9049040; H and G coefficients checked
+K=54: 54 exceptional kernels; N=10234215; H and G coefficients checked
+K=56: 54 exceptional kernels; N=11524352; H and G coefficients checked
+K=58: 54 exceptional kernels; N=12924749; H and G coefficients checked
+K=60: 54 exceptional kernels; N=14440800; H and G coefficients checked
+K=62: 54 exceptional kernels; N=16077995; H and G coefficients checked
+K=64: 54 exceptional kernels; N=17841920; H and G coefficients checked
+K=66: 54 exceptional kernels; N=19738257; H and G coefficients checked
+K=68: 54 exceptional kernels; N=21772784; H and G coefficients checked
+K=70: 54 exceptional kernels; N=23951375; H and G coefficients checked
+K=72: 54 exceptional kernels; N=26280000; H and G coefficients checked
+K=74: 54 exceptional kernels; N=28764725; H and G coefficients checked
+K=76: 54 exceptional kernels; N=31411712; H and G coefficients checked
+K=78: 54 exceptional kernels; N=34227219; H and G coefficients checked
+K=80: 54 exceptional kernels; N=37217600; H and G coefficients checked
+K=82: 54 exceptional kernels; N=40389305; H and G coefficients checked
+K=84: 54 exceptional kernels; N=43748880; H and G coefficients checked
+K=86: 54 exceptional kernels; N=47302967; H and G coefficients checked
+K=88: 54 exceptional kernels; N=51058304; H and G coefficients checked
+K=90: 54 exceptional kernels; N=55021725; H and G coefficients checked
+K=92: 54 exceptional kernels; N=59200160; H and G coefficients checked
+K=94: 54 exceptional kernels; N=63600635; H and G coefficients checked
+K=96: 54 exceptional kernels; N=68230272; H and G coefficients checked
+K=98: 54 exceptional kernels; N=73096289; H and G coefficients checked
+K=100: 54 exceptional kernels; N=78206000; H and G coefficients checked
+K=102: 54 exceptional kernels; N=83566815; H and G coefficients checked
+K=104: 54 exceptional kernels; N=89186240; H and G coefficients checked
+K=106: 54 exceptional kernels; N=95071877; H and G coefficients checked
+K=108: 54 exceptional kernels; N=101231424; H and G coefficients checked
+K=110: 54 exceptional kernels; N=107672675; H and G coefficients checked
+K=112: 54 exceptional kernels; N=114403520; H and G coefficients checked
+K=114: 54 exceptional kernels; N=121431945; H and G coefficients checked
+K=116: 54 exceptional kernels; N=128766032; H and G coefficients checked
+K=118: 54 exceptional kernels; N=136413959; H and G coefficients checked
+K=120: 54 exceptional kernels; N=144384000; H and G coefficients checked
+K=122: 54 exceptional kernels; N=152684525; H and G coefficients checked
+K=124: 54 exceptional kernels; N=161324000; H and G coefficients checked
+K=126: 54 exceptional kernels; N=170310987; H and G coefficients checked
+K=16: J=744, exceptional SCC group orders=[1, 3, 6]
+K=18: J=855, exceptional SCC group orders=[1, 7]
+K=20: J=970, exceptional SCC group orders=[1, 4, 8]
+K=22: J=1089, exceptional SCC group orders=[1, 9]
+K=24: J=1212, exceptional SCC group orders=[1, 5, 10]
+K=26: J=1339, exceptional SCC group orders=[1, 11]
+K=28: J=1470, exceptional SCC group orders=[1, 6, 12]
+K=30: J=1605, exceptional SCC group orders=[1, 13]
+K=32: J=1744, exceptional SCC group orders=[1, 7, 14]
+K=34: J=1887, exceptional SCC group orders=[1, 15]
+K=36: J=2034, exceptional SCC group orders=[1, 8, 16]
+K=38: J=2185, exceptional SCC group orders=[1, 17]
+K=40: J=2340, exceptional SCC group orders=[1, 9, 18]
+K=42: J=2499, exceptional SCC group orders=[1, 19]
+K=44: J=2662, exceptional SCC group orders=[1, 10, 20]
+K=46: J=2829, exceptional SCC group orders=[1, 21]
+K=48: J=3000, exceptional SCC group orders=[1, 11, 22]
+K=50: J=3175, exceptional SCC group orders=[1, 23]
+K=52: J=3354, exceptional SCC group orders=[1, 12, 24]
+K=54: J=3537, exceptional SCC group orders=[1, 25]
+K=56: J=3724, exceptional SCC group orders=[1, 13, 26]
+K=58: J=3915, exceptional SCC group orders=[1, 27]
+K=60: J=4110, exceptional SCC group orders=[1, 14, 28]
+K=62: J=4309, exceptional SCC group orders=[1, 29]
+K=64: J=4512, exceptional SCC group orders=[1, 15, 30]
+K=66: J=4719, exceptional SCC group orders=[1, 31]
+K=68: J=4930, exceptional SCC group orders=[1, 16, 32]
+K=70: J=5145, exceptional SCC group orders=[1, 33]
+K=72: J=5364, exceptional SCC group orders=[1, 17, 34]
+K=74: J=5587, exceptional SCC group orders=[1, 35]
+K=76: J=5814, exceptional SCC group orders=[1, 18, 36]
+K=78: J=6045, exceptional SCC group orders=[1, 37]
+K=80: J=6280, exceptional SCC group orders=[1, 19, 38]
+K=82: J=6519, exceptional SCC group orders=[1, 39]
+K=84: J=6762, exceptional SCC group orders=[1, 20, 40]
+K=86: J=7009, exceptional SCC group orders=[1, 41]
+K=88: J=7260, exceptional SCC group orders=[1, 21, 42]
+K=90: J=7515, exceptional SCC group orders=[1, 43]
+K=92: J=7774, exceptional SCC group orders=[1, 22, 44]
+K=94: J=8037, exceptional SCC group orders=[1, 45]
+K=96: J=8304, exceptional SCC group orders=[1, 23, 46]
+K=98: J=8575, exceptional SCC group orders=[1, 47]
+K=100: J=8850, exceptional SCC group orders=[1, 24, 48]
+K=102: J=9129, exceptional SCC group orders=[1, 49]
+K=104: J=9412, exceptional SCC group orders=[1, 25, 50]
+K=106: J=9699, exceptional SCC group orders=[1, 51]
+K=108: J=9990, exceptional SCC group orders=[1, 26, 52]
+K=110: J=10285, exceptional SCC group orders=[1, 53]
+K=112: J=10584, exceptional SCC group orders=[1, 27, 54]
+K=114: J=10887, exceptional SCC group orders=[1, 55]
+K=116: J=11194, exceptional SCC group orders=[1, 28, 56]
+K=118: J=11505, exceptional SCC group orders=[1, 57]
+K=120: J=11820, exceptional SCC group orders=[1, 29, 58]
+K=122: J=12139, exceptional SCC group orders=[1, 59]
+K=124: J=12462, exceptional SCC group orders=[1, 30, 60]
+K=126: J=12789, exceptional SCC group orders=[1, 61]
+All assertions passed.
