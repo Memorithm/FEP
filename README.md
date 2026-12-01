@@ -267,3 +267,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Robustesse des occurrences : rang, friction et plafond d'évidence
 
 [Preuves et certificats exacts](docs/source/FEP_niveau1_robustesse_occurrences.md) : rang d'une résidente 1+A_i+C_i, minimum exact de résilience après assemblage, rétention universelle sous plafond E>=tau si et seulement si h_i>=E (symbole absent). Protection après oubli : force et résilience minimales >=tau+d. 3176088 comparaisons de sorties, 5758728 contrôles de rang, 67152 garanties et 12700 minima. Lois et checkpoints inchangés ; relecture indépendante ouverte.
+
+## Fibres de l'écho : comptage inverse exact
+
+[Preuves et moteur](docs/source/FEP_niveau1_fibres_echo.md) : phase/polarité inversibles pour entrée droite connue, facteurs de force, préimages scalaires et DP pondérée sur appariement ordinal/LCS. 2681992 fibres confrontées aux sorties directes, 37800 contrôles scalaires, 2960 contrôles de masse ; profil officiel B36,L6,K8,S1000. Une sortie à 999 peut avoir un antécédent unique contre 91 à 1000. Lois et checkpoints inchangés ; relecture indépendante et qualification distante ouvertes.
