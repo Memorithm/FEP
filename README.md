@@ -163,3 +163,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Rigidité infinitésimale et unités unilatérales (D)
 
 [Classification des dérivations et noyaux associatifs](docs/source/FEP_niveau1_noyaux_associatifs_derivations.md) : pour |K|≥5 et sur Z, Der=0 et noyaux gauche et médian nuls, sur tout corps ; noyau droit caractérisé exactement par l'arithmétique du module et de la caractéristique, unités à droite en particulier selon K modulo 4 et 8 en caractéristique 2. 900 rangs de noyaux, 80 systèmes locaux de Leibniz contrôlés. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_nuclei_derivations.js`. Lois et PDF inchangés.
+
+## Classification de Smith ternaire
+
+[Preuve universelle et vérification](docs/source/FEP_niveau1_smith_ternaire.md) : le module 6 est l'unique module K≥5 séparant les deux arbres ternaires par facteurs de Smith. 244 rangs exacts contrôlés.
