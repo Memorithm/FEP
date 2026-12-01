@@ -1,0 +1,2 @@
+{"profiles":1258,"principal":26620,"translationChecks":130157418,"propagations":582,"exceptional":45,"subsets":121337,"partitions":22476}
+Execution: JavaScript isolate, all assertions passed. Remote qualification pending.
