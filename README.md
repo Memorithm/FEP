@@ -191,3 +191,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Arbre parfait d'ordre 8 : classification intégrale K≥15 (DA)
 
 [Résolution binaire et classification complète](docs/source/FEP_niveau1_smith_octaire_complet.md) : pour K≥15, facteurs 1 (K−2 fois), gcd(K,5040),40320 ; réseau image exactement décrit par augmentation et moment. Deux témoins antipodaux certifiés par arithmétique affine, somme de rotations paires supprimant le bit supplémentaire de la PR #37. 2 257 920 évaluations, 82 983 comparaisons certifiées, 50 Smith locaux. Petits modules K=4..14 et hauteurs supérieures ouverts. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_octary_smith_complete.js`. Lois et PDF inchangés.
+
+## Arbre parfait d'ordre 8 : petits modules et critère général (D/V)
+
+[Classification K=4..14 et critère primaire à toute hauteur](docs/source/FEP_niveau1_smith_octaire_petits_critere_general.md) : classification octaire désormais complète, seuil minimal K_0(8)=13. Pour tout n=2^h, le réseau conjecturé est caractérisé par les rangs maximaux compatibles avec le moment sur F_p, p|(n−1)!, et seulement si K=2 mod 4 et 4|(n−1)!, un témoin de masse impaire 2 mod 4. Preuve par symétries diédriques du quotient cyclique ; récurrence exacte sur multisets. 497365 colonnes exhaustives, 1989460 tests d'appartenance, 44 Smith témoins indépendants. Conjecture des seuils pour n≥16 ouverte. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_octary_small_and_rank_criterion.js`. Lois et PDF inchangés.
