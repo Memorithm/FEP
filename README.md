@@ -243,3 +243,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Laboratoire des états complets — priorité scientifique
 
 [Programme, preuve de convergence et laboratoire](docs/source/FEP_niveau1_laboratoire_etats_complets.md). Recherche individuelle sur assemblage, écho, effacement et oubli ; profils exhaustifs hors saturation, graphes de dynamique et fibres d'information. Assemblage à entrée fixe : convergence en au plus LS+floor(K/2)+S pas (D, preuve à relire). 2365848 couples contrôlés (V). Checkpoints et oracle Python. Smith/ordre32 reste secondaire ; PR29 extension expérimentale ; aucune loi modifiée.
+
+## Écho à entrée fixe : période exacte et retour scalaire
+
+[Théorème et certificat](docs/source/FEP_niveau1_echo_retour_scalaire.md) : pour b fixé, tout cycle a période minimale d=lcm(K/gcd(K,theta_b),ord(sigma_b)), atteint en au plus 1+Sd pas. Mot décoré stationnaire après un pas, retour monotone de résilience, critère exact G(r)=r. Produit des gains <1 implique extinction de résilience. 788616 couples, 222656 retours contrôlés ; deux erreurs de vérificateur corrigées. Preuve à relire, aucune loi ni checkpoint modifié.

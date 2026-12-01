@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "pairs": 788616,
+  "returnChecks": 222656,
+  "subcritical": 214598,
+  "positivePeriodicStatePairs": 5652,
+  "rows": [
+    {
+      "profile": {
+        "B": 2,
+        "L": 1,
+        "K": 3,
+        "S": 2
+      },
+      "states": 90,
+      "pairs": 8100,
+      "periods": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "maxDepth": 4,
+      "cycles": 555,
+      "predictedCycles": 555,
+      "positivePeriodicStates": 108
+    },
+    {
+      "profile": {
+        "B": 2,
+        "L": 1,
+        "K": 4,
+        "S": 4
+      },
+      "states": 360,
+      "pairs": 129600,
+      "periods": [
+        1,
+        2,
+        4
+      ],
+      "maxDepth": 16,
+      "cycles": 4940,
+      "predictedCycles": 4940,
+      "positivePeriodicStates": 1680
+    },
+    {
+      "profile": {
+        "B": 2,
+        "L": 2,
+        "K": 4,
+        "S": 2
+      },
+      "states": 504,
+      "pairs": 254016,
+      "periods": [
+        1,
+        2,
+        4
+      ],
+      "maxDepth": 8,
+      "cycles": 10752,
+      "predictedCycles": 10752,
+      "positivePeriodicStates": 1764
+    },
+    {
+      "profile": {
+        "B": 2,
+        "L": 2,
+        "K": 5,
+        "S": 2
+      },
+      "states": 630,
+      "pairs": 396900,
+      "periods": [
+        1,
+        2,
+        5,
+        10
+      ],
+      "maxDepth": 4,
+      "cycles": 10233,
+      "predictedCycles": 10233,
+      "positivePeriodicStates": 2100
+    }
+  ],
+  "referencePolarity": [
+    [
+      "0",
+      1000,
+      0,
+      1,
+      [
+        1000
+      ]
+    ],
+    [
+      "0",
+      900,
+      0,
+      -1,
+      [
+        1000
+      ]
+    ],
+    [
+      "0",
+      990,
+      0,
+      1,
+      [
+        1000
+      ]
+    ]
+  ],
+  "referenceAntipodal": [
+    [
+      "0",
+      1000,
+      0,
+      1,
+      [
+        1000
+      ]
+    ],
+    [
+      "0",
+      1000,
+      4,
+      1,
+      [
+        1000
+      ]
+    ],
+    [
+      "0",
+      1000,
+      0,
+      1,
+      [
+        1000
+      ]
+    ]
+  ]
+}
