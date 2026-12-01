@@ -223,3 +223,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Ordre 16 : seconde couche binaire et dernier facteur cyclique (D/DA)
 
 [Classification des valuations intermédiaires](docs/source/FEP_niveau1_ordre16_seconde_couche_binaire.md) : pour K=2m≥24, valuations de G : 2 (m−1 fois),3 (m−1 fois),a avec max(3,min(v_2(K),11))≤a≤min(11,v_2(K)+2). Exact a=3 si K=2 mod 4 et a=11 si 2048|K. Smith complet pour ces cas dès K≥31. Contre-exemple affine modulo 16 à la symétrie antipodale supérieure, saturation du réseau, rotation triviale sur 8G_2 et relation de demi-cycle. Deux certificats entiers exécutés, 41222 signes affines et 1477121466 produits entiers. Réseau image exact pour K=2 mod 4, K≥34. Exposant restant et petits modules ouverts. Lois et PDF inchangés.
+
+## Ordre 16 : moment renforcé et classification intégrale des grands cycles (D/DA)
+
+[Moment modulo 4K et dernière valuation binaire](docs/source/FEP_niveau1_ordre16_moment_renforce.md) : pour tout K pair≥4, M(B_4(a))≡15! sum a_i mod 4K sur représentants canoniques, par annulation symbolique du terme de raccord modulo 4. Pour K pair≥24, a=min(11,v_2(K)+2), donc valuations binaires toutes déterminées. Smith intégral pour K=2m≥32 : 4 (m−1 fois), 8 (m−1 fois), 2^a gcd(K,638512875),16!. Réseau image exact par cinq congruences. Avec PR44, classification intégrale pour tout K≥31. Certificat 13403325 paires formelles et 16 recoupements entiers indépendants, 598219560 contributions. Petits modules et hauteurs supérieures ouverts. Lois et PDF inchangés.

@@ -1,0 +1,21 @@
+cut polynomial E(P_h), counts by valuation 0/1: [[6,1],[54,105],[158,3551],[0,0]]
+18 generators; 148 cached forms; 13403325 valuation-compatible product pairs; 277352 surviving weighted products; 256 elementary multiplication checks
+K=4: moment=30076510464000; signed root cut=0
+K=6: moment=63964870871040; signed root cut=271927065600
+K=8: moment=78374982951936; signed root cut=161721412992
+K=10: moment=79536715004160; signed root cut=-186949724544
+K=12: moment=161965565694720; signed root cut=358459629120
+K=16: moment=163706863900032; signed root cut=2665023192
+K=20: moment=253187640380160; signed root cut=457886513088
+K=24: moment=275437881216000; signed root cut=-23442986880
+K=26: moment=293034393250560; signed root cut=5242999680
+K=28: moment=309942441607680; signed root cut=5242999680
+K=32: moment=343758538321920; signed root cut=5242999680
+K=48: moment=479022925178880; signed root cut=5242999680
+K=64: moment=614287312035840; signed root cut=5242999680
+K=96: moment=884816085749760; signed root cut=5242999680
+K=128: moment=1155344859463680; signed root cut=5242999680
+K=256: moment=2237459954319360; signed root cut=5242999680
+16 independent original-law evaluations; 15 nonzero signed root cuts; 236976 subset states; 598219560 integer products
+2037 index exponent checks
+All assertions passed.
