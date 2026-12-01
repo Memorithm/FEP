@@ -100,6 +100,10 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 
 [Signature des préfixes et classification](docs/source/FEP_niveau1_spectre_modules_non_entiers.md) : dissociativité complète pour **tout K irrationnel** (dont π), et pour p≥2n−1 en rationnel réduit |K|=p/q ; toute arité si 0<frac(1/|K|)≤1/4 ou p=4. En trois phases et q≡2 mod 3, spectre exact floor(2^n/3) (n≥2), première identité à cinq feuilles. 1 302 224 paires rationnelles et 101 415 paires à π séparées ; contrôles exhaustifs complémentaires. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_noninteger_spectrum.js`. Extension non normative ; relecture et qualification distante ouvertes. Note postérieure au registre PR60.
 
+## Modules réels : rigidité, copies réciproques de π et frontières rationnelles (D/V)
+
+[Classification des isomorphismes et stabilité finie](docs/source/FEP_niveau1_rigidite_modules_reels.md) : le paramètre intrinsèque de phase est α=frac(1/|K|), récupérable par le nombre de changements de direction ; tout morphisme surjectif à cible non triviale dans cette famille est un isomorphisme. Les modules π/(1+jπ), j≥1, sont sous 1 et exactement isomorphes à π, y compris pour les lois complètes prolongées par z/|K|. Pour un calcul borné, les décisions discrètes sont constantes entre des frontières rationnelles de dénominateur ≤4S²LD. 7 830 744 comparaisons de tables, 392 836 applications entre petits registres, 12 436 820 comparaisons de décisions scalaires par cellules. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_noninteger_module_rigidity.js`. Extension non normative ; relecture et qualification distante ouvertes. Note postérieure au registre PR60.
+
 ## Modules premiers et super-premiers
 
 [Stabilisateurs de rotation et critère de primalité](docs/source/FEP_niveau1_modules_premiers.md) : dénombrement exact des points fixes par rang et diviseur en module impair, récupération du plus petit facteur premier, congruences et distribution des orbites. Aucun effet spécifique aux super-premiers démontré. Reproduction : `node verification/FEP_6.0_monoides/verify_prime_symmetries.js`. PDF cumulatif inchangé.

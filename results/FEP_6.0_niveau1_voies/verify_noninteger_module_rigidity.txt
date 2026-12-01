@@ -1,0 +1,2 @@
+{"profiles":1258,"prefixes":108128,"aliasPairs":7830744,"aliasScalar":197120,"allSmallMaps":392836,"surjectiveMaps":106,"nonconstantOnto":94,"covers":6608,"piPrefixes":10000,"certificates":{"10":6,"100":63,"1000":636,"10000":6366},"cells":12020,"cellScalars":12436820}
+Execution: JavaScript isolate; all assertions passed. Remote qualification pending.
