@@ -247,3 +247,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Écho à entrée fixe : période exacte et retour scalaire
 
 [Théorème et certificat](docs/source/FEP_niveau1_echo_retour_scalaire.md) : pour b fixé, tout cycle a période minimale d=lcm(K/gcd(K,theta_b),ord(sigma_b)), atteint en au plus 1+Sd pas. Mot décoré stationnaire après un pas, retour monotone de résilience, critère exact G(r)=r. Produit des gains <1 implique extinction de résilience. 788616 couples, 222656 retours contrôlés ; deux erreurs de vérificateur corrigées. Preuve à relire, aucune loi ni checkpoint modifié.
+
+## Écho : sélection arithmétique sous polarité négative et seuil de survie
+
+[Preuve et noyau scalaire exact](docs/source/FEP_niveau1_echo_polarite_survie.md) : pour une phase entrante d'ordre q>1, cycle positif sous polarité -1 possible seulement si q=2 mod4 ; somme alternée exacte, contraintes sur recouvrement et résilience. Pour L<=6, identité des mots stationnaires nécessaire. Calcul du bassin positif par seuil inverse et dichotomie du seuil entrant. 178878 orbites et 70092 seuils vérifiés. Aucune loi ni checkpoint modifié ; relecture et antériorité ouvertes.

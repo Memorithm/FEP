@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "orbitChecks": 178878,
+  "terms": 10374156,
+  "returnChecks": 630828,
+  "inverseChecks": 560736,
+  "thresholdChecks": 70092,
+  "monotoneChecks": 70092,
+  "exclusions": 12,
+  "exactWord": 24,
+  "reference": [
+    {
+      "theta_b": 0,
+      "relativePhase": 4,
+      "initialPolarity": -1,
+      "criticalRb": 1000,
+      "survivalThreshold": 1
+    },
+    {
+      "theta_b": 0,
+      "relativePhase": 4,
+      "initialPolarity": 1,
+      "criticalRb": 1000,
+      "survivalThreshold": 1
+    },
+    {
+      "theta_b": 4,
+      "relativePhase": 0,
+      "initialPolarity": -1,
+      "criticalRb": 954,
+      "survivalThreshold": 41
+    },
+    {
+      "theta_b": 4,
+      "relativePhase": 1,
+      "initialPolarity": -1,
+      "criticalRb": 977,
+      "survivalThreshold": 20
+    },
+    {
+      "theta_b": 4,
+      "relativePhase": 3,
+      "initialPolarity": 1,
+      "criticalRb": 977,
+      "survivalThreshold": 21
+    },
+    {
+      "theta_b": 4,
+      "relativePhase": 4,
+      "initialPolarity": 1,
+      "criticalRb": 954,
+      "survivalThreshold": 43
+    },
+    {
+      "theta_b": 4,
+      "relativePhase": 5,
+      "initialPolarity": 1,
+      "criticalRb": 977,
+      "survivalThreshold": 21
+    },
+    {
+      "theta_b": 4,
+      "relativePhase": 7,
+      "initialPolarity": -1,
+      "criticalRb": 977,
+      "survivalThreshold": 20
+    }
+  ]
+}
