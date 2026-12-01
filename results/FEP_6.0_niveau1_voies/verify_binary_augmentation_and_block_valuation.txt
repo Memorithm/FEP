@@ -1,0 +1,17 @@
+K=2m+0 S=0: monomial counts 7,46,0,0; 19 generators; 72159 monomial products
+K=2m+1 S=0: monomial counts 5,23,71,0; 18 generators; 34446 monomial products
+Z S=0: monomial counts 3,2,0,0; 10 generators; 239 monomial products
+K=31, order16 witness 3,4,5,6,7,8,9,10,12,16,17,20,21,22,23,28: mod32 4,8,5,16,7,16,8,8,9,16,18,16,20,24,22,20,23,8,24,28; min valuation=2
+K=32, order16 witness 3,4,6,7,8,9,12,13,15,21,22,23,24,26,27,30: mod32 6,8,7,16,8,8,21,16,22,24,23,16,24,8,26,16,27,16; min valuation=3
+h=4, n=16, bounds odd/even/Z=1/1/2
+h=5, n=32, bounds odd/even/Z=2/2/4
+h=6, n=64, bounds odd/even/Z=4/4/9
+h=7, n=128, bounds odd/even/Z=8/9/18
+h=8, n=256, bounds odd/even/Z=17/18/36
+h=9, n=512, bounds odd/even/Z=34/36/73
+h=10, n=1024, bounds odd/even/Z=68/73/146
+h=11, n=2048, bounds odd/even/Z=136/146/292
+h=12, n=4096, bounds odd/even/Z=273/292/585
+106844 symbolic monomial products; 41 odd nonzero restricted witnesses; 156 even restricted replays; 2 order16 mod32 witnesses
+49125 subset states; 92039262 modular product contributions; 194 exact bound recurrence checks
+All assertions passed.
