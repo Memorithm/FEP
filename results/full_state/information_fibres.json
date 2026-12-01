@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "forgetFibreChecks": 13936,
+  "eraseFibreChecks": 2681992,
+  "forwardEraseEvaluations": 2681992,
+  "massImageChecks": 2983,
+  "zeroFibres": 75624,
+  "multipleFibres": 44456,
+  "profiles": [
+    {
+      "p": {
+        "B": 2,
+        "L": 1,
+        "K": 3,
+        "S": 2
+      },
+      "N": 90,
+      "maxEraseFibre": "6"
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 1,
+        "K": 4,
+        "S": 4
+      },
+      "N": 360,
+      "maxEraseFibre": "15"
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 4,
+        "S": 2
+      },
+      "N": 504,
+      "maxEraseFibre": "10"
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 5,
+        "S": 2
+      },
+      "N": 630,
+      "maxEraseFibre": "10"
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 4,
+        "S": 3
+      },
+      "N": 1376,
+      "maxEraseFibre": "26"
+    }
+  ],
+  "reference": [
+    {
+      "d": 0,
+      "image": "34864314346552293119253312592016",
+      "emptyZeroFibre": "1",
+      "capacityBits": 104.78152205088124
+    },
+    {
+      "d": 10,
+      "image": "32496156311786295352790891165296",
+      "emptyZeroFibre": "24011303762005571",
+      "capacityBits": 104.68004002586893
+    },
+    {
+      "d": 100,
+      "image": "16677395929082008833556591252816",
+      "emptyZeroFibre": "219916103742595165323701",
+      "capacityBits": 103.71766498008152
+    },
+    {
+      "d": 500,
+      "image": "272657135202622367909328296016",
+      "emptyZeroFibre": "17041070950163897994333018501",
+      "capacityBits": 97.78300266177256
+    },
+    {
+      "d": 990,
+      "image": "384180860192089136",
+      "emptyZeroFibre": "2031009769486643459549430697831",
+      "capacityBits": 58.41456325912197
+    },
+    {
+      "d": 1000,
+      "image": "16",
+      "emptyZeroFibre": "2179019646659518319953332037001",
+      "capacityBits": 4
+    }
+  ],
+  "referenceEraseEmptyFibre": "36604166668"
+}
