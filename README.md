@@ -251,3 +251,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Écho : sélection arithmétique sous polarité négative et seuil de survie
 
 [Preuve et noyau scalaire exact](docs/source/FEP_niveau1_echo_polarite_survie.md) : pour une phase entrante d'ordre q>1, cycle positif sous polarité -1 possible seulement si q=2 mod4 ; somme alternée exacte, contraintes sur recouvrement et résilience. Pour L<=6, identité des mots stationnaires nécessaire. Calcul du bassin positif par seuil inverse et dichotomie du seuil entrant. 178878 orbites et 70092 seuils vérifiés. Aucune loi ni checkpoint modifié ; relecture et antériorité ouvertes.
+
+## Fibres d'information : oubli temporel et effacement ciblé
+
+[Formules exactes et comptage inverse](docs/source/FEP_niveau1_fibres_oubli_effacement.md) : fibres de F_d par formule binomiale, image exacte et emboîtement des partitions, fibres de l'effacement par DP préfixe/perte. 13936 fibres d'oubli et 2681992 fibres d'effacement comparées aux sorties directes sur cinq profils. BigInt ; aucune loi ni checkpoint modifié. Relecture indépendante et antériorité ouvertes.
