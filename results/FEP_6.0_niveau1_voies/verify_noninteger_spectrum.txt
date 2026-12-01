@@ -1,0 +1,2 @@
+{"profiles":174,"pairs":1302224,"piPairs":101415,"prefixChecks":888,"words":150394,"parityTrees":82500,"spectrum":[1,1,2,5,10,21,42,85,170,341,682,1365],"fourTrees":6917,"fourInputs":5840804}
+Execution: JavaScript isolate; Machin enclosure and all assertions passed. Remote qualification pending.
