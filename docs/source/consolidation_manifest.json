@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "source_commit": "4a7509d60eab3658ef5fae7c01585968519bae3c",
+  "base_pdf": {
+    "path": "docs/FEP_Release_1.0_Niveau_1_manuel.pdf",
+    "blob": "cd552e5465408f1d1cef38f3ea87d4b5bf8eaa68",
+    "pages": 32
+  },
+  "candidate_section": "docs/source/FEP_niveau1_conservation.src.html",
+  "status": "candidate_editoriale_partielle_non_normative",
+  "review": "relecture_independante_non_etablie",
+  "files": [
+    {
+      "path": "docs/source/FEP_6.0_manuel.src.html",
+      "blob": "ea0f39f7e582f126d4e7230a8c987fccc951596e",
+      "status": "base_1_16"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_annulation_binaire_arbres_parfaits.md",
+      "blob": "864feef969f8ae731eae939cdad2e87ab76cbf19",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_antiassociativite_K4.md",
+      "blob": "7c2f9f0e307a8a51454f2c0bbebacbd23021d365",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_antiassociativite_universelle.md",
+      "blob": "4f47a4f03009d2d9f7ba015d0122ee87e610257a",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_augmentation_valuations_blocs.md",
+      "blob": "e4cf891940e8182fdf80a2a57155ee9d2782f696",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_carres_symetries_petits_modules.md",
+      "blob": "8630e19a6388b5e3f4ac4bc39cb67e113bb30fc7",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_chapitre15.md",
+      "blob": "e4e434192210ef12436ecb663a4b2405cd561fdd",
+      "status": "base_1_16"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_chapitre16.src.html",
+      "blob": "aca5cb980ec689843aa6301fa01ac8db3df32f75",
+      "status": "base_1_16"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_chapitre17.md",
+      "blob": "380855ce7394fc4a0e94ae59bb357b28fa870f7e",
+      "status": "chapitre_reserve_a_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_chapitre18.md",
+      "blob": "5a159e587678c27efe254d8d4981195fb5c7eea2",
+      "status": "chapitre_reserve_a_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_composante_standard.md",
+      "blob": "5d86ddb279a00a6cc3f20c7c1aadf7ac991c5cde",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_congruences_caracteristique_2.md",
+      "blob": "fdfe8ce4885baf6db47e83dbe0b6b5d6cb7ba956",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_conjecture_P_refutee.md",
+      "blob": "bfa0f6f4d73546192bc7856ec4507a24491a1f5a",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_consolidation_oubli_equilibre.md",
+      "blob": "3ce7f8b57d8d4e6f2735a2cfc52d4187d9013894",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_echo_polarite_survie.md",
+      "blob": "5f0ed5491a72999a516f646d3469f8ef560e9973",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_echo_retour_scalaire.md",
+      "blob": "f038e693ab0d4c5a4bfd04d206f7487edc66ffeb",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_extension_accessibilite.md",
+      "blob": "7e113e21e071699c3df9c8a7cbdb777101d33852",
+      "status": "extension_a_separer_du_noyau"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_fibres_assemblage.md",
+      "blob": "72b338de9898c6c085e1c5067018fb91d1f08b93",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_fibres_echo.md",
+      "blob": "5e5fbba09a3632af12268ba4ae786d9ae908476b",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_fibres_oubli_effacement.md",
+      "blob": "9b04fd3cb52329e4b1de14d685b8948c82eee0e1",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_filtration_factorielle.md",
+      "blob": "4541e3ba6c5c5deb7a58afac7507e51ea3c93a07",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_ideaux_linearisation.md",
+      "blob": "56d94ab2a38d158fe5fc7022229dfa181501fcf6",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_information_historique.md",
+      "blob": "cee658048421c677ccbb6dedb1147483543fe1a5",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_laboratoire_etats_complets.md",
+      "blob": "3b4d7f9e539b69d3bc8dd4812b716dedda1a385b",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_modules_premiers.md",
+      "blob": "25225dc4dc782fdbfb796733e1dc1156175be93a",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_modules_signes_et_limite.md",
+      "blob": "bddf6a66335dd43cb5158fbf342f31f271492fb1",
+      "status": "extension_a_separer_du_noyau"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_monoides_pairs.md",
+      "blob": "63f03fb13926e591bc3090fcb9adab12dfc9c579",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_noyaux_associatifs_derivations.md",
+      "blob": "891c83fdad001d8aa4d7ec2552153a484f9cea2e",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_obstruction_noyaux_pairs.md",
+      "blob": "462dca7e80712c9f1da90a2a1525d8f1541ea128",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_ordre16_fermeture_K15_seuil_pair.md",
+      "blob": "134de653da0545c6644a55eda976c49ef26977bb",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_ordre16_fermeture_ternaire_petits_pairs.md",
+      "blob": "37efc4cd538593b51ca0f6a7d1ba59b474c3b81c",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_ordre16_moment_renforce.md",
+      "blob": "88348c6e69379336b46a2703dae8cf16f9c18dae",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_ordre16_operateurs_divises.md",
+      "blob": "e5a1843d7d787bf60185ef17fcee0569c67d53f7",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_ordre16_seconde_couche_binaire.md",
+      "blob": "532afa61502bbe625f01df6a44d64e9c67173089",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_ordre16_symetrie_antipodale_mod8.md",
+      "blob": "03cbc0052b6527f941c32203991ec5a122cd00d2",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_oubli_utilite_assemblage.md",
+      "blob": "f70bd5fd406d359e3b75dfb2f7ef80e28ed1b241",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_positionnement_OP.md",
+      "blob": "665ac8756fb51774d1d77511ecefc0a8452572e0",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_programme_representations_finies.md",
+      "blob": "a6c7cfa44cbbf90f9ba7eb451695517016e52d80",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_puissances_divisees_mod4.md",
+      "blob": "31d6610753590c5af85edc2b0556393679177804",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_rang_K_moins_3.md",
+      "blob": "c540f0842e2da5bf106adceae939ed16fef44e16",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_rang_K_moins_4.md",
+      "blob": "a3b50a8109c7a98320477c6dbf440f466a7dbedd",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_rang_K_moins_4_complet.md",
+      "blob": "74cc6b5ef928ad3c190d61b24b911fe1e8297b3b",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_recherche_autonome_ordre32.md",
+      "blob": "9dfaaeda5c5f9b7a7ec0c24e5120a67d8f570f1d",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_reconstruction_lineaire_et_contrastes.md",
+      "blob": "71f8f135c9eaef1790e8fc460fc94a6a19415dac",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_robustesse_occurrences.md",
+      "blob": "2bf72465aa1b32b207303a71b8342d2aaf727998",
+      "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_separation_exacte_K4.md",
+      "blob": "ad5356a8321347c9c33bb938efd6f1bce77040ff",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_smith_equilibre_moment.md",
+      "blob": "1ec6ccf1a44d5c314bee9efbbb2f6b7c62045d12",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_smith_octaire_complet.md",
+      "blob": "6533ca58f9f8c2085d30d17945fb5908a7d23dd7",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_smith_octaire_petits_critere_general.md",
+      "blob": "6894a15bedcb623377ea4888a9ca46be145c163f",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_smith_octaire_primaire.md",
+      "blob": "c81c975664611d8e18350aedd76e0d5ea4b7bade",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_smith_ordre16_impair.md",
+      "blob": "03ec6a10b5635227e3e01426ba0d9090b5efe96f",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_smith_parenthesages.md",
+      "blob": "1071d436614ee4f196e3aaa9fe77c2866adc8bec",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_smith_quaternaire_complet.md",
+      "blob": "34292fabda9a269fc944f0c1ba5f6b85c82f9ae4",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_smith_ternaire.md",
+      "blob": "cb1c963b5631c4c70935405cb9e0d4955bea0fb6",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_tensorisation_jacobi.md",
+      "blob": "24a67fa5baa0703546732a884b9556ca585ba3a8",
+      "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_valuation_factorielle.md",
+      "blob": "518fc67ce33ffb0353e077053df9df06977e2b56",
+      "status": "a_examiner_et_integrer"
+    }
+  ]
+}
