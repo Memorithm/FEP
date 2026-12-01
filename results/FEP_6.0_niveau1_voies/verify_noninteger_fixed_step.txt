@@ -1,0 +1,2 @@
+{"profiles":5611,"subunit":2805,"orbits":269575,"transitions":1037327,"nearPi":2805,"piApproximations":3}
+Execution: JavaScript isolate, all assertions passed. No remote runner qualification.
