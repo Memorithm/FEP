@@ -294,4 +294,12 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 
 ## Consolidation éditoriale du manuel unique
 
-[Partie thématique candidate : conservation et dynamique](docs/source/FEP_niveau1_conservation.src.html) — synthèse des neuf notes du laboratoire (PR51–59), sans nouvelle loi ni changement de niveau. [Registre des sources par blob](docs/source/consolidation_manifest.json) : {"base_1_16":3,"a_examiner_et_integrer":40,"chapitre_reserve_a_integrer":2,"synthese_candidate":9,"extension_a_separer_du_noyau":2}. Les chapitres 17–18 restent réservés aux monoïdes ; les autres notes ne sont pas déclarées intégrées. Le constructeur `docs/source/build_consolidated_candidate.py` conserve les 32 pages de référence, vérifie les pixels de chaque page existante, et produit un candidat partiel dans un dossier de sortie distinct. Le PDF de référence reste inchangé tant que la consolidation et la relecture ne sont pas terminées.
+Deux parties thématiques candidates préservent les 32 pages des chapitres 1–16 : [A — Conservation et dynamique](docs/source/FEP_niveau1_conservation.src.html), synthèse des neuf notes PR51–59 ; [B — Modules réels](docs/source/FEP_niveau1_modules_reels.src.html), synthèse expérimentale des cinq notes PR61–65. Le [registre des sources par blob](docs/source/consolidation_manifest.json) recense 61 sources : 3 de la base, 9 synthèses A, 5 synthèses B, 40 restant à examiner, 2 chapitres réservés et 2 extensions à séparer du noyau. Les chapitres 17–18 demeurent réservés aux monoïdes.
+
+Le constructeur `docs/source/build_consolidated_candidate.py` utilise PyMuPDF 1.26.7, sans Poppler ni navigateur, et vérifie les empreintes des sources, les marqueurs textuels et la conservation pixel à pixel de la base. Il produit un PDF cumulatif candidat, les aperçus des pages ajoutées et un rapport SHA-256 dans un dossier de sortie distinct. Le manuel normatif reste inchangé jusqu'à qualification et revue éditoriale de l'ensemble.
+
+```sh
+python3 -m venv /tmp/fep-pdf-env
+/tmp/fep-pdf-env/bin/python -m pip install --only-binary=:all: --no-deps PyMuPDF==1.26.7
+/tmp/fep-pdf-env/bin/python docs/source/build_consolidated_candidate.py /tmp/fep-manual-candidate
+```

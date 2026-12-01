@@ -1,69 +1,136 @@
 #!/usr/bin/env python3
-"""Build a PARTIAL editorial candidate, never overwrite the reference PDF."""
-import hashlib, json, os, re, shutil, subprocess, sys, tempfile
+"""Build a cumulative editorial candidate without touching the normative PDF.
+Requires PyMuPDF only; no Poppler, browser or privileged installation.
+"""
+import hashlib
+import json
+import re
+import shutil
+import sys
+import tempfile
+import unicodedata
 from pathlib import Path
-base = Path(__file__).resolve().parents[2]
-manifest = json.loads((base/"docs/source/consolidation_manifest.json").read_text())
-out = Path(sys.argv[1]).resolve() if len(sys.argv)==2 else None
-if out is None or out == base or out == base/"docs" or base/"docs" in out.parents:
-    raise SystemExit("output directory must be outside docs; reference PDF is immutable")
-out.mkdir(parents=True,exist_ok=True)
-def cmd(*args):
-    return subprocess.check_output([str(a) for a in args],stderr=subprocess.STDOUT,text=True,timeout=120)
-# Git blob hashes include NUL in their header.
+
+import pymupdf as fitz
+
+BASE = Path(__file__).resolve().parents[2]
+
+
+def require(condition, message):
+    if not condition:
+        raise SystemExit(message)
+
+
 def blob(path):
-    data=path.read_bytes()
-    return hashlib.sha1(("blob "+str(len(data))).encode()+bytes([0])+data).hexdigest()
-for row in manifest["files"]:
-    if blob(base/row["path"])!=row["blob"]: raise SystemExit("STALE_SOURCE "+row["path"])
-pdf=base/manifest["base_pdf"]["path"]
-if blob(pdf)!=manifest["base_pdf"]["blob"]: raise SystemExit("BASE_PDF_MISMATCH")
-for name in ("pdfinfo","pdfunite","pdftoppm","pdftotext"):
-    if not shutil.which(name): raise SystemExit("MISSING_TOOL "+name)
-def pages(path):
-    return int(re.search(r"^Pages:\s+(\d+)",cmd("pdfinfo",path),re.M).group(1))
-n=pages(pdf)
-if n!=manifest["base_pdf"]["pages"]: raise SystemExit("BASE_PAGE_COUNT_MISMATCH")
-with tempfile.TemporaryDirectory() as td:
-    t=Path(td)
-    supplement=t/"section.pdf"
-    html=base/manifest["candidate_section"]
-    if shutil.which("weasyprint"):
-        renderer="weasyprint"
-        cmd("weasyprint",html,supplement)
-    elif shutil.which("chromium"):
-        renderer="chromium"
-        cmd("chromium","--headless","--disable-gpu","--no-pdf-header-footer","--user-data-dir="+str(t/"chromium"),"--print-to-pdf="+str(supplement),html.as_uri())
-    else:
-        raise SystemExit("MISSING_RENDERER weasyprint/chromium")
-    extra=pages(supplement)
-    if not 6<=extra<=12: raise SystemExit("SECTION_PAGE_COUNT_UNEXPECTED "+str(extra))
-    candidate=t/pdf.name
-    cmd("pdfunite",pdf,supplement,candidate)
-    if pages(candidate)!=n+extra: raise SystemExit("MERGE_PAGE_COUNT_MISMATCH")
-    # Render the whole old and new prefix and require pixel equality, not just text equality.
-    cmd("pdftoppm","-r","72","-f","1","-l",str(n),"-png",pdf,t/"base")
-    cmd("pdftoppm","-r","72","-f","1","-l",str(n),"-png",candidate,t/"candidate")
-    old=sorted(t.glob("base-*.png")); new=sorted(t.glob("candidate-*.png"))
-    if len(old)!=n or len(new)!=n: raise SystemExit("RENDER_COUNT_MISMATCH")
-    for a,b in zip(old,new):
-        if a.read_bytes()!=b.read_bytes(): raise SystemExit("BASE_VISUAL_REGRESSION "+a.name)
-    preview=out/"preview"; preview.mkdir(exist_ok=True)
-    cmd("pdftoppm","-r","120","-f",str(n+1),"-l",str(n+extra),"-png",candidate,preview/"page")
-    for i in range(1,extra+1):
-        content=cmd("pdftotext","-f",str(i),"-l",str(i),supplement,"-")
-        if len(content.strip())<150: raise SystemExit("SECTION_EMPTY_PAGE "+str(i))
-    content=cmd("pdftotext",supplement,"-")
-    for marker in ("ZEKRITI TAREK","249","903","955630956187015459418620250912","A.11"):
-        if marker not in content: raise SystemExit("SECTION_MARKER_MISSING "+marker)
-    dest=out/pdf.name
-    if dest.exists() and dest.samefile(pdf): raise SystemExit("REFERENCE_OVERWRITE_REFUSED")
-    shutil.copyfile(candidate,dest)
-    report={"status":"PASS","candidate_only":True,"renderer":renderer,"base_pages":n,
-        "added_pages":extra,"pages":n+extra,"old_page_pixels_equal":n,
-        "pdf_sha256":hashlib.sha256(dest.read_bytes()).hexdigest(),
-        "visual_review":"pending human inspection of appended page previews",
-        "editorial_review":"partial, chapters 17–18 and other source notes remain pending",
-        "manifest_sha256":hashlib.sha256((base/"docs/source/consolidation_manifest.json").read_bytes()).hexdigest()}
-    (out/"report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
-    print(json.dumps(report,ensure_ascii=False))
+    data = path.read_bytes()
+    return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def normalized(text):
+    return ''.join(unicodedata.normalize('NFKC', text).split())
+
+
+def raster(page, scale=1):
+    pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False, annots=True)
+    return (pix.width, pix.height, pix.n, hashlib.sha256(pix.samples).hexdigest())
+
+
+def render_html(source, target, max_pages):
+    html = source.read_text(encoding='utf-8')
+    body = re.search(r'<body\b[^>]*>', html, re.IGNORECASE)
+    require(body is not None, f'MISSING_BODY {source.name}')
+    chunks = re.findall(r'<section\b[^>]*>.*?</section>', html[body.end():], re.IGNORECASE | re.DOTALL)
+    require(chunks, f'MISSING_SECTIONS {source.name}')
+    header = html[:body.end()]
+    page_rect = fitz.paper_rect('a4')
+    margin = 54
+    area = page_rect + (margin, margin, -margin, -margin)
+    count = 0
+    writer = fitz.DocumentWriter(str(target))
+    try:
+        for chunk in chunks:
+            story = fitz.Story(html=header + chunk + '</body></html>')
+            more = True
+            while more:
+                require(count < max_pages, f'SECTION_PAGE_LIMIT {source.name}')
+                device = writer.begin_page(page_rect)
+                more, filled = story.place(area)
+                require(fitz.Rect(filled).height > 0, f'NO_LAYOUT_PROGRESS {source.name}')
+                story.draw(device)
+                writer.end_page()
+                count += 1
+    finally:
+        writer.close()
+    return count
+
+
+def build(base, out):
+    manifest_path = base / 'docs/source/consolidation_manifest.json'
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    require(out != base and out != base/'docs' and base/'docs' not in out.parents,
+            'output directory must be outside docs; reference PDF is immutable')
+    out.mkdir(parents=True, exist_ok=True)
+    for row in manifest['files']:
+        require(blob(base/row['path']) == row['blob'], 'STALE_SOURCE ' + row['path'])
+    pdf = base/manifest['base_pdf']['path']
+    require(blob(pdf) == manifest['base_pdf']['blob'], 'BASE_PDF_MISMATCH')
+    sections = manifest['candidate_sections']
+    require(sections, 'NO_CANDIDATE_SECTIONS')
+    dest = out / 'FEP_Release_1.0_Niveau_1_manuel_candidat.pdf'
+    require(not dest.exists() or not dest.samefile(pdf), 'REFERENCE_OVERWRITE_REFUSED')
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        preview = out/'preview'
+        preview.mkdir(exist_ok=True)
+        with fitz.open(str(pdf)) as original, fitz.open(str(pdf)) as candidate:
+            n = len(original)
+            require(n == manifest['base_pdf']['pages'], 'BASE_PAGE_COUNT_MISMATCH')
+            original_rasters = [raster(p) for p in original]
+            extra = 0
+            details = []
+            for i, spec in enumerate(sections):
+                source = base/spec['path']
+                require(blob(source) == spec['blob'], 'SECTION_SOURCE_MISMATCH ' + spec['path'])
+                rendered = tmp/f'section-{i}.pdf'
+                count = render_html(source, rendered, spec['max_pages'])
+                require(spec['min_pages'] <= count <= spec['max_pages'],
+                        'SECTION_PAGE_COUNT_UNEXPECTED ' + spec['path'] + ' ' + str(count))
+                with fitz.open(str(rendered)) as supplement:
+                    require(len(supplement) == count, 'SECTION_PAGE_COUNT_MISMATCH')
+                    for p in supplement:
+                        require(len(p.get_text().strip()) >= 100, 'SECTION_EMPTY_PAGE ' + spec['path'] + ' ' + str(p.number+1))
+                    content = normalized(''.join(p.get_text() for p in supplement))
+                    for marker in spec['markers']:
+                        require(normalized(marker) in content, 'SECTION_MARKER_MISSING ' + marker)
+                    candidate.insert_pdf(supplement)
+                details.append({'path':spec['path'], 'first_page':n+extra+1, 'pages':count})
+                extra += count
+            require(len(candidate) == n + extra, 'MERGE_PAGE_COUNT_MISMATCH')
+            candidate_path = tmp/'candidate.pdf'
+            candidate.save(str(candidate_path), garbage=0, deflate=True)
+        with fitz.open(str(candidate_path)) as result:
+            require(len(result) == n+extra, 'FINAL_PAGE_COUNT_MISMATCH')
+            for i in range(n):
+                require(raster(result[i]) == original_rasters[i], 'BASE_VISUAL_REGRESSION ' + str(i+1))
+            for i in range(n, n+extra):
+                result[i].get_pixmap(matrix=fitz.Matrix(120/72,120/72), alpha=False, annots=True).save(str(preview/f'page-{i+1:03d}.png'))
+        require(blob(pdf) == manifest['base_pdf']['blob'], 'BASE_CHANGED_DURING_BUILD')
+        shutil.copyfile(candidate_path, dest)
+        report = {'status':'PASS', 'candidate_only':True, 'renderer':'PyMuPDF Story '+fitz.__version__,
+                  'base_pages':n, 'added_pages':extra, 'pages':n+extra, 'old_page_pixels_equal':n,
+                  'sections':details, 'pdf_sha256':sha256(dest), 'pdf_file':dest.name,
+                  'visual_review':'pending human inspection of appended page previews',
+                  'editorial_review':'partial; chapters 17–18 and other source notes remain pending',
+                  'manifest_sha256':sha256(manifest_path)}
+        (out/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+        print(json.dumps(report,ensure_ascii=False))
+        return report
+
+
+if __name__ == '__main__':
+    require(len(sys.argv)==2, 'usage: build_consolidated_candidate.py OUTPUT_DIRECTORY')
+    build(BASE, Path(sys.argv[1]).resolve())
