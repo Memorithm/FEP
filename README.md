@@ -271,3 +271,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Fibres de l'écho : comptage inverse exact
 
 [Preuves et moteur](docs/source/FEP_niveau1_fibres_echo.md) : phase/polarité inversibles pour entrée droite connue, facteurs de force, préimages scalaires et DP pondérée sur appariement ordinal/LCS. 2681992 fibres confrontées aux sorties directes, 37800 contrôles scalaires, 2960 contrôles de masse ; profil officiel B36,L6,K8,S1000. Une sortie à 999 peut avoir un antécédent unique contre 91 à 1000. Lois et checkpoints inchangés ; relecture indépendante et qualification distante ouvertes.
+
+## Fibres de l'assemblage
+
+[Preuve et comptage exact](docs/source/FEP_niveau1_fibres_assemblage.md) : masques de rétention, regroupement des symboles absents, frontière de sélection et facteurs de forces, inverse de résilience et initialisation. 788616 fibres contrôlées exhaustivement, 1584 masses et 1546 inverses scalaires. Les quatre transformations disposent de compteurs inverses ; lois et checkpoints inchangés.
