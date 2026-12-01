@@ -1,0 +1,5 @@
+even-cycle coordinate forms, counts by valuation 0/1/2: [[8,1,0],[66,145,44],[260,5851,19217],[0,0,2784]]
+q4(0): 2784; q4(m): 2784; difference: 0; A0(q4): 2784; A0(q4)+q4(m): 0
+S exponents: {"3":2784}; A exponents: {"0":416,"1":2048,"2":64,"3":256}
+20 generators; 194 cached forms; 712472965 valuation-compatible product pairs; 6568807 surviving weighted products; 1024 elementary multiplication checks
+All assertions passed.

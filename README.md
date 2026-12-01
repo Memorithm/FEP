@@ -215,3 +215,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Ordre 16 : opérateurs divisés et classification impaire intégrale (D/DA)
 
 [Classification des rangs divisés et valuation paire exacte](docs/source/FEP_niveau1_ordre16_operateurs_divises.md) : pour K impair≥15, a_4=1 et rang de B_4/2 modulo 2 = K−1 ; pour K=5,7,9,11,13 ce rang est nul. Pour K=2m≥24, a_4=2 et rang de B_4/4 ≥m−gcd(m,2). Pour K impair≥31, Smith (2 répété K−2 fois,2gcd(K,638512875),16!), réseau image exactement décrit par parité, augmentation et moment. Certificats affines et spécialisation exhaustive des 128 monômes modulo 4, trois vérificateurs exécutés. Rangs pairs exacts et petits modules non classifiés intégralement. Lois et PDF inchangés.
+
+## Ordre 16 : symétrie antipodale universelle et rang pair exact (D/DA)
+
+[Identités modulo 8 et rang du divisé](docs/source/FEP_niveau1_ordre16_symetrie_antipodale_mod8.md) : pour K=2m pair≥4, im(B_4/4 mod2) vérifie c_i=c_(i+m), somme du demi-cycle nulle ; égalité avec ce sous-espace et rang m−1 pour K≥24 ainsi que 16,20. Quotient polynomial pondéré, 2784 monômes résiduels tous d'exposant 3 en S ; B_4 divisible par 8 si au moins 14 feuilles sont de contraste. Borne renforcée par blocs, taux inférieur asymptotique 11n/80. Deux vérificateurs exécutés ; 712472965 paires formelles compatibles, 18883 signes affines certifiés. Petits modules et exposants binaires restants ouverts. Lois et PDF inchangés.

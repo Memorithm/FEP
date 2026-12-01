@@ -1,0 +1,4 @@
+K=2m, m>=24: affine support [["0,0",4],["0,1",4],["1,0",4],["1,1",4]]; layer sizes 12,19,25,31,35; 2091 phase-table entries; 18883 exact affine comparisons
+15 numerical family replays (K=24..48,64,100); extra witnesses K=16,20
+266598 labelled-subset states; 643588708 modular product contributions
+All assertions passed.
