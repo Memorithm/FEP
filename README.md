@@ -104,6 +104,10 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 
 [Classification des isomorphismes et stabilité finie](docs/source/FEP_niveau1_rigidite_modules_reels.md) : le paramètre intrinsèque de phase est α=frac(1/|K|), récupérable par le nombre de changements de direction ; tout morphisme surjectif à cible non triviale dans cette famille est un isomorphisme. Les modules π/(1+jπ), j≥1, sont sous 1 et exactement isomorphes à π, y compris pour les lois complètes prolongées par z/|K|. Pour un calcul borné, les décisions discrètes sont constantes entre des frontières rationnelles de dénominateur ≤4S²LD. 7 830 744 comparaisons de tables, 392 836 applications entre petits registres, 12 436 820 comparaisons de décisions scalaires par cellules. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_noninteger_module_rigidity.js`. Extension non normative ; relecture et qualification distante ouvertes. Note postérieure au registre PR60.
 
+## Modules réels : simplicité et sous-magmas répulsifs (D/V)
+
+[Congruences et quotients](docs/source/FEP_niveau1_congruences_modules_reels.md) : tout registre irrationnel et tout rationnel de numérateur réduit p≥5 est simple ; exceptions p=1..4 entièrement classifiées. En régime répulsif les seuls sous-magmas non vides sont les singletons, les paires antipodales et le registre entier. 26 620 congruences principales, 130 157 418 contrôles de translations, 121 337 sous-ensembles et 22 476 partitions contrôlés. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_real_phase_congruences.js`. Extension non normative ; relecture et qualification distante ouvertes. Note postérieure au registre PR60.
+
 ## Modules premiers et super-premiers
 
 [Stabilisateurs de rotation et critère de primalité](docs/source/FEP_niveau1_modules_premiers.md) : dénombrement exact des points fixes par rang et diviseur en module impair, récupération du plus petit facteur premier, congruences et distribution des orbites. Aucun effet spécifique aux super-premiers démontré. Reproduction : `node verification/FEP_6.0_monoides/verify_prime_symmetries.js`. PDF cumulatif inchangé.
