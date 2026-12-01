@@ -1,0 +1,4 @@
+K=2m+1, m>=24: affine support [["0,0",2],["2,-1",2]]; layer sizes 14,21,25,29,33; 2103 phase-table entries; 18998 exact affine comparisons
+14 exact finite-domain columns K=21..47 (odd)
+119 step-two orbit checks; 222165 labelled-subset states; 46618200 modular product contributions
+All assertions passed.
