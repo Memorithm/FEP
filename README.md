@@ -219,3 +219,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Ordre 16 : symétrie antipodale universelle et rang pair exact (D/DA)
 
 [Identités modulo 8 et rang du divisé](docs/source/FEP_niveau1_ordre16_symetrie_antipodale_mod8.md) : pour K=2m pair≥4, im(B_4/4 mod2) vérifie c_i=c_(i+m), somme du demi-cycle nulle ; égalité avec ce sous-espace et rang m−1 pour K≥24 ainsi que 16,20. Quotient polynomial pondéré, 2784 monômes résiduels tous d'exposant 3 en S ; B_4 divisible par 8 si au moins 14 feuilles sont de contraste. Borne renforcée par blocs, taux inférieur asymptotique 11n/80. Deux vérificateurs exécutés ; 712472965 paires formelles compatibles, 18883 signes affines certifiés. Petits modules et exposants binaires restants ouverts. Lois et PDF inchangés.
+
+## Ordre 16 : seconde couche binaire et dernier facteur cyclique (D/DA)
+
+[Classification des valuations intermédiaires](docs/source/FEP_niveau1_ordre16_seconde_couche_binaire.md) : pour K=2m≥24, valuations de G : 2 (m−1 fois),3 (m−1 fois),a avec max(3,min(v_2(K),11))≤a≤min(11,v_2(K)+2). Exact a=3 si K=2 mod 4 et a=11 si 2048|K. Smith complet pour ces cas dès K≥31. Contre-exemple affine modulo 16 à la symétrie antipodale supérieure, saturation du réseau, rotation triviale sur 8G_2 et relation de demi-cycle. Deux certificats entiers exécutés, 41222 signes affines et 1477121466 produits entiers. Réseau image exact pour K=2 mod 4, K≥34. Exposant restant et petits modules ouverts. Lois et PDF inchangés.
