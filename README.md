@@ -211,3 +211,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Puissances divisées et relèvement modulo 4 (D/DA)
 
 [Valuations exactes et distinction pair/impair](docs/source/FEP_niveau1_puissances_divisees_mod4.md) : à l'ordre 16, a_4(K)=1 pour tout K impair≥21, a_4(K)≥2 pour tout K pair≥4 ; B_4 est divisible par 4 sur W⊗16 pour tous les cycles. Sur Z, a_3=1 exactement. Récurrence entière des fenêtres et certificat par puissances divisées ; bornes de valuation par blocs renforcées. 294226455 paires formelles et 13 recoupements indépendants. Modulo 8 pair, petits impairs et rangs divisés ouverts. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_perfect_divided_power_mod4.js`. Lois et PDF inchangés.
+
+## Ordre 16 : opérateurs divisés et classification impaire intégrale (D/DA)
+
+[Classification des rangs divisés et valuation paire exacte](docs/source/FEP_niveau1_ordre16_operateurs_divises.md) : pour K impair≥15, a_4=1 et rang de B_4/2 modulo 2 = K−1 ; pour K=5,7,9,11,13 ce rang est nul. Pour K=2m≥24, a_4=2 et rang de B_4/4 ≥m−gcd(m,2). Pour K impair≥31, Smith (2 répété K−2 fois,2gcd(K,638512875),16!), réseau image exactement décrit par parité, augmentation et moment. Certificats affines et spécialisation exhaustive des 128 monômes modulo 4, trois vérificateurs exécutés. Rangs pairs exacts et petits modules non classifiés intégralement. Lois et PDF inchangés.
