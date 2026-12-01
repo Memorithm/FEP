@@ -187,3 +187,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Arbre parfait d'ordre 8 : torsion primaire (D)
 
 [Classification impaire et borne binaire](docs/source/FEP_niveau1_smith_octaire_primaire.md) : pour K≥15, le quotient des contrastes G a composante impaire cyclique Z/gcd(K,315) ; composante binaire quotient de (Z/2)^(K−2) ⊕ Z/gcd(2K,16), et surjectant sur Z/gcd(K,16). Au plus un facteur binaire de G divisible par 4. Preuve par trois colonnes locales et relèvement polynomial ; 1 693 440 évaluations, 200 Smith locaux et 200 contrôles d'inclusion. Classification binaire totale ouverte. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_octary_primary_smith.js`. Lois et PDF inchangés.
+
+## Arbre parfait d'ordre 8 : classification intégrale K≥15 (DA)
+
+[Résolution binaire et classification complète](docs/source/FEP_niveau1_smith_octaire_complet.md) : pour K≥15, facteurs 1 (K−2 fois), gcd(K,5040),40320 ; réseau image exactement décrit par augmentation et moment. Deux témoins antipodaux certifiés par arithmétique affine, somme de rotations paires supprimant le bit supplémentaire de la PR #37. 2 257 920 évaluations, 82 983 comparaisons certifiées, 50 Smith locaux. Petits modules K=4..14 et hauteurs supérieures ouverts. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_octary_smith_complete.js`. Lois et PDF inchangés.
