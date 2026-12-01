@@ -183,3 +183,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Classification de Smith quaternaire complète (DA)
 
 [Les cinq arbres, tous modules K≥4](docs/source/FEP_niveau1_smith_quaternaire_complet.md) : pour K≥9, facteurs 1 (K−1 fois),24 pour les quatre arbres non équilibrés ; 1 (K−2 fois),gcd(K,6),24 pour l'équilibré. Petits modules classifiés, trois profils au module 6. 74 675 colonnes, 200 rangs, 18 certificats affines universels et 108 relectures numériques. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_quaternary_smith_complete.js`. Lois et PDF inchangés.
+
+## Arbre parfait d'ordre 8 : torsion primaire (D)
+
+[Classification impaire et borne binaire](docs/source/FEP_niveau1_smith_octaire_primaire.md) : pour K≥15, le quotient des contrastes G a composante impaire cyclique Z/gcd(K,315) ; composante binaire quotient de (Z/2)^(K−2) ⊕ Z/gcd(2K,16), et surjectant sur Z/gcd(K,16). Au plus un facteur binaire de G divisible par 4. Preuve par trois colonnes locales et relèvement polynomial ; 1 693 440 évaluations, 200 Smith locaux et 200 contrôles d'inclusion. Classification binaire totale ouverte. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_octary_primary_smith.js`. Lois et PDF inchangés.
