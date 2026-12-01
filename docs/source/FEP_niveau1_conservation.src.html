@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>FEP — Conservation et dynamique des états complets</title>
+<style>
+@page{size:A4;margin:18mm}
+body{font-family:"Bitstream Charter","DejaVu Serif",serif;font-size:10pt;line-height:1.38;color:#16181d;margin:0}
+section{break-before:page;page-break-before:always}section:first-of-type{break-before:auto;page-break-before:auto}
+h1,h2,h3,th,.kicker,.meta{font-family:Inter,"DejaVu Sans",sans-serif;color:#0f1a2e}
+h1{font-size:19pt;margin:0 0 10px}h2{font-size:13pt;margin:12px 0 5px}h3{font-size:10.8pt;margin:10px 0 4px}p{margin:5px 0}
+.kicker{font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:#8a5a00;margin-bottom:5px}
+.meta{font-size:8.1pt;color:#444;margin-top:12px;border-top:1px solid #cfd6e2;padding-top:5px}
+.box{border-left:3px solid #c08a1e;background:#fbf6ec;padding:7px 10px;margin:9px 0;break-inside:avoid}
+.eq{font-size:11pt;text-align:center;padding:5px;background:#f6f8fb;break-inside:avoid}
+table{width:100%;border-collapse:collapse;font-size:9pt;margin:8px 0;break-inside:avoid}
+th{text-align:left;background:#eef1f6}td,th{padding:4px 5px;border-bottom:1px solid #cfd6e2;vertical-align:top}
+a{color:#223f63} .small{font-size:8.5pt;overflow-wrap:anywhere}
+</style></head><body>
+<section>
+<div class="kicker">FEP 6.0 · release 1.0 · niveau 1 · partie thématique candidate</div>
+<h1>Conservation et dynamique des états complets</h1>
+<p><b>Auteur du référentiel : ZEKRITI TAREK.</b> Synthèse éditoriale du 1<sup>er</sup> décembre 2026. Le noyau officiel et les coefficients de référence ne changent pas. Les énoncés ci-après sont des résultats analytiques proposés (D), complétés par des vérifications finies (V). La relecture tierce et l'antériorité des résultats spécifiques restent ouvertes.</p>
+<div class="box">Ce complément préserve les chapitres 1 à 16 et ne réattribue pas les chapitres 17 et 18, réservés aux monoïdes. Il n'est pas une nouvelle version normative. Les sources et démonstrations complètes sont conservées dans le dépôt ; aucun listing de programme ne figure ici. Le registre de consolidation identifie les autres sources restant à intégrer.</div>
+<h2>A.1 — Objet de la mesure</h2>
+<p>Soit E l'espace des états du §1.2, x=(m,r,θ,σ,h). Pour une entrée droite b fixée, considérer T(x)=x⊕b, x⊗b ou x⊖b ; pour l'oubli, T=F<sub>d</sub> avec durée d connue. La fibre T<sup>−1</sup>({y}) compte les antécédents de y. Une fibre vide exclut la sortie, un singleton permet la reconstruction unique ; une fibre multiple rend les antécédents indistinguables dans toute continuation déterministe identique.</p>
+<p>La capacité maximale de distinction est log<sub>2</sub>|im T|. Sous distribution uniforme sur E, la perte conditionnelle est H(X|T(X))=∑<sub>y</sub> (f<sub>y</sub>/|E|) log<sub>2</sub> f<sub>y</sub>, où f<sub>y</sub>=|T<sup>−1</sup>({y})| et la somme porte sur les fibres non vides. Ces quantités ne décrivent ni une pertinence sémantique ni l'information sur un parenthésage étudiée précédemment.</p>
+<h2>A.2 — Dynamique à entrée droite fixe</h2>
+<table><tr><th>Loi</th><th>Attracteur et borne de transition (D)</th></tr>
+<tr><td>Assemblage ⊕</td><td>Point fixe en au plus LS+⌊K/2⌋+S pas.</td></tr>
+<tr><td>Effacement ⊖</td><td>Point fixe en au plus LS pas.</td></tr>
+<tr><td>Écho ⊗</td><td>Cycle de période minimale d<sub>b</sub>=ppcm(K/pgcd(K,θ<sub>b</sub>), ord(σ<sub>b</sub>)), en au plus 1+Sd<sub>b</sub> pas.</td></tr></table>
+<p>Pour ⊕, la masse H=∑h<sub>j</sub> ne décroît pas et la distance à θ<sub>b</sub> ne croît pas. Toute modification structurelle augmente le potentiel H+⌊K/2⌋−distance ; au plateau structurel la résilience suit une translation écrêtée constante. Pour ⊖, toute modification diminue strictement H. Pour ⊗, le mot décoré se fixe après un pas (§8.1), la phase/polarité suit une translation de groupe et le retour de résilience est croissant sur une chaîne finie. Une fois fixé le retour, le groupe impose la période minimale.</p>
+<div class="meta">Sources [1–2] · résultats analytiques, hors saturation supposée.</div>
+</section>
+<section>
+<div class="kicker">Conservation et dynamique · oubli et effacement</div>
+<h1>Fibres exactes : transformations de réduction</h1>
+<h2>A.3 — Oubli temporel (D)</h2>
+<p>Poser D=min(d,S), ℓ=|m<sub>y</sub>|. L'image de F<sub>d</sub> est exactement l'ensemble des états dont forces et résilience sont ≤S−D. Dans cette image, avec c<sub>r</sub>=D+1 si r<sub>y</sub>=0 et 1 sinon :</p>
+<div class="eq">f<sub>F</sub>(y)=c<sub>r</sub>∑<sub>j=0</sub><sup>L−ℓ</sup> C(ℓ+j,j)(BD)<sup>j</sup></div>
+<p>Les ℓ survivantes ont des forces initiales imposées par addition de D ; les j occurrences disparues ont chacune BD possibilités et C(ℓ+j,j) choix de positions. La phase/polarité reste fixée ; le facteur c<sub>r</sub> compte les résiliences. Hors image la fibre est nulle. L'image a pour cardinal :</p>
+<div class="eq">I<sub>d</sub>=2K(S−D+1)∑<sub>j=0</sub><sup>L</sup>[B(S−D)]<sup>j</sup></div>
+<p>Les partitions en fibres s'agrègent strictement jusqu'à S par F<sub>d+e</sub>=F<sub>e</sub>F<sub>d</sub>. Après S, seules la phase et la polarité distinguent les états. Pour 0&lt;d≤S, la reconstruction complète est unique exactement sur les sorties pleines de résilience positive, lorsqu'elles existent.</p>
+<table><tr><th>d (profil officiel)</th><th>Perte moyenne uniforme, bits</th><th>Récupération unique</th></tr>
+<tr><td>10</td><td>0,701080</td><td>93,1108 %</td></tr><tr><td>100</td><td>9,128695</td><td>47,7806 %</td></tr><tr><td>500</td><td>50,562815</td><td>0,7804 %</td></tr><tr><td>1000</td><td>100,781522</td><td>0 %</td></tr></table>
+<p class="small">Hypothèse uniforme, B=36, L=6, K=8, S=1000. Cardinalités exactes, logarithmes approchés. La perte moyenne n'est pas la diminution de log<sub>2</sub>I<sub>d</sub>.</p>
+<h2>A.4 — Effacement ciblé (D)</h2>
+<p>Pour b de préfixe v, q=|v|, l'interférence z est calculée à partir de la sortie (phase et polarité préservées). Si q=0, z≥0 ou toutes les pertes maximales c<sub>j</sub>=⌊min(r<sub>b</sub>,h<sub>bj</sub>)(−z)/K⌋ sont nulles, la fibre est singleton. Sinon, séparer l'antécédent inactif éventuel (y ne commence pas par v) des antécédents actifs.</p>
+<p>La table C<sub>j</sub>(k,u) compte les préfixes de j positions, k survivantes conformes au début de y, et perte totale u. Une disparition ajoute une force initiale de 1 à c<sub>j</sub> ; une survie exige le symbole suivant et la force h<sub>y</sub>+c<sub>j</sub>≤S. Le suffixe est intact, avec q+ℓ−k≤L. Multiplier chaque compte final par le nombre de résiliences initiales compatibles avec la perte ⌊u/q⌋, puis ajouter l'éventuel antécédent inactif. Les deux secteurs sont disjoints et chaque vecteur de forces fixe ses positions disparues.</p>
+<div class="meta">Source [4] · formules inverses exactes, y compris occurrences répétées.</div>
+</section>
+<section>
+<div class="kicker">Conservation et dynamique · écho et assemblage</div>
+<h1>Fibres exactes : opérations binaires</h1>
+<h2>A.5 — Écho (D)</h2>
+<p>Pour b connu, θ<sub>a</sub>=θ<sub>y</sub>−θ<sub>b</sub> modulo K et σ<sub>a</sub>=σ<sub>y</sub>σ<sub>b</sub>. Chaque occurrence de sortie s'apparie à l'occurrence de même rang symbolique dans b. Si sa force dépasse la force entrante, aucun antécédent ; sinon son facteur de multiplicité vaut 1 si elle lui est strictement inférieure, S−h<sub>bj</sub>+1 à égalité. Noter W le produit de ces facteurs.</p>
+<p>Pour chaque longueur l et LCS ℓ avec v, H(l,ℓ) compte les mots résidents produisant exactement m, pondérés par S<sup>l−|m|</sup> (forces non appariées). Une table sur les préfixes de m et les lignes de LCS calcule H ; les symboles absents de v sont regroupés par multiplicité. La résilience est min(S,⌊Nr<sub>a</sub>/D⌋), avec N=r<sub>b</sub>[2K(l+|v|)+(8K+z)(|m|+ℓ)], D=10KS(l+|v|), ou N=r<sub>b</sub>, D=5S si les deux mots sont vides.</p>
+<p>Pour N&gt;0, les antécédents scalaires forment l'intervalle entier de ⌈r<sub>y</sub>D/N⌉ à min(S,⌈(r<sub>y</sub>+1)D/N⌉−1), borne supérieure S si r<sub>y</sub>=S. Si N=0, compter S+1 antécédents pour r<sub>y</sub>=0, zéro sinon. Noter P ce compte.</p>
+<div class="eq">f<sub>⊗</sub>(y)=W∑<sub>l,ℓ</sub> H(l,ℓ)P(r<sub>y</sub>;N,D)</div>
+<p>À motif plein, il ne reste aucun symbole résident non apparié. La saturation peut néanmoins créer de grandes fibres : avec b de motif 012345, forces et résilience 1000, phases alignées, même polarité, une sortie identique saturée possède 91 antécédents ; à résilience 999 elle n'en possède qu'un.</p>
+<h2>A.6 — Assemblage (D)</h2>
+<p>Le résident vide est traité séparément : admission de toutes les évidences brutes ≥τ, puis écrasement de la phase/polarité en cas d'admission. Pour un résident non vide, la polarité est imposée par y et la phase initiale appartient à {θ<sub>y</sub>,θ<sub>y</sub>±1} modulo K.</p>
+<p>Énumérer la longueur résidente et le masque des positions retenues. Les k survivantes correspondent exactement au préfixe de k positions de y ; les autres symboles se répartissent entre le support de b et une classe absente pondérée. Les confirmations et les candidates sont alors déterminées. Les candidates retenues doivent coïncider avec le suffixe de y et la frontière commune du tri.</p>
+<p>Une résidente retenue de force H après gain c a 1 antécédent si c&lt;H&lt;S, zéro si H≤c et H&lt;S, min(S,c+1) si H=S. Une résidente évincée doit être strictement derrière la dernière retenue dans l'ordre officiel ; une borne H≤M donne max(0,M−c) forces possibles si M&lt;S, S sinon. Le produit de ces facteurs, multiplié par le compte de l'inverse de r↦clamp(r+g−φ̂), puis sommé sur les squelettes valides, donne la fibre exacte. Les égalités et confirmations évincées sont prises en compte.</p>
+<div class="meta">Sources [8–9] · comptage à entrée droite connue, sans énumération des forces initiales.</div>
+</section>
+<section>
+<div class="kicker">Conservation et dynamique · utilité et robustesse</div>
+<h1>Information utile : une notion relative à la loi</h1>
+<h2>A.7 — Signature opérationnelle et oubli (D)</h2>
+<p>Deux entrées droites b,b′ sont équivalentes pour ⊕ si a⊕b=a⊕b′ pour tout a. La signature U(b) est la suite ordonnée des (symbole, min(r<sub>b</sub>,h<sub>bj</sub>)) dont l'évidence brute atteint τ, avec phase et polarité si cette suite est non vide ; une unique classe inactive sinon. La suffisance découle de la modulation par un facteur ≤1 ; la nécessité découle de l'assemblage face à un résident vide, qui révèle exactement la signature active.</p>
+<div class="eq">ker F<sub>d</sub> ⊆ ker U ⇔ d&lt;τ</div>
+<p>Pour d&lt;τ, les occurrences disparues étaient inadmissibles avant oubli et les forces survivantes se reconstruisent par addition de d ; si la résilience résultante est nulle, la signature initiale était inactive. Dès d≥τ, un état vide et un état à une occurrence de force/résilience τ peuvent être confondus. La durée d doit être connue. Au profil officiel, la borne universelle est 249 unités (24 pas usuels de 10). Cela ne garantit pas l'invariance de la sortie effective : une évidence 250 devient 249 dès F<sub>1</sub>. Les distinctions pertinentes à l'écho ou à l'effacement peuvent être perdues dès d=1.</p>
+<h2>A.8 — Rétention et friction (D)</h2>
+<p>Pour chaque occurrence résidente i, après confirmation éventuelle, noter H<sub>i</sub> sa force ; A<sub>i</sub> le nombre de résidentes prioritaires devant elle et C<sub>i</sub> le nombre de candidates strictement plus fortes. Le rang exact est 1+A<sub>i</sub>+C<sub>i</sub>, donc la rétention équivaut à A<sub>i</sub>+C<sub>i</sub>&lt;L.</p>
+<p>Si l'évidence brute de toute entrée est plafonnée par E≥τ et qu'un symbole absent du résident existe, la rétention de i contre toute entrée équivaut à h<sub>i</sub>≥E. Pour E&lt;τ, l'assemblage est l'identité. Le pire cas de résilience vaut R<sub>min</sub>(r,E)=r si E&lt;τ, sinon max(0,r+min(0,τ−⌊S/2⌋)). Le minimum est atteint par une entrée alignée de longueur L à évidence τ, ou par une entrée vide si le bilan minimal n'est pas négatif.</p>
+<p>Après oubli d, la protection de l'admissibilité de l'occurrence face à un résident vide ou aligné exige et suffit à : (E&lt;τ ou h<sub>i</sub>≥E), h<sub>i</sub>≥τ+d, R<sub>min</sub>≥τ+d. Il s'agit d'une garantie pour un événement, non d'une persistance indéfinie.</p>
+<div class="box">La saturation n'atteste pas la conservation. Pour la même entrée 666666 (forces/résilience 1000, phase 0, polarité +1), trois sorties saturées et alignées 666666, 066666 et 012345 ont respectivement 955630956187015459418620250912, 203829346543570438582336670 et 1 antécédent(s).</div>
+<div class="meta">Sources [5,7,9] · l'utilité sémantique reste à définir séparément.</div>
+</section>
+<section>
+<div class="kicker">Conservation et dynamique · persistance sans saturation</div>
+<h1>Compensation et cycles protégés</h1>
+<h2>A.9 — Confirmation complète alignée (D)</h2>
+<p>Dans le secteur où le motif résident non vide de longueur n et les motifs entrants coïncident et où phases/polarités sont alignées, avec toutes évidences e<sub>j</sub>≥τ, aucune éviction n'a lieu. Après confirmation puis oubli d, chaque coordonnée x (force ou résilience) suit x′=max(0,min(S−d,x+a−d)), avec a=⌈e<sub>j</sub>/4⌉ pour une force, a=⌊∑e<sub>j</sub>/n⌋−⌊Sn/(2L)⌋ pour la résilience. Le secteur n'est valide que tant que le motif subsiste ; ici on exige chaque coordonnée ≥τ.</p>
+<p>Pour un calendrier périodique, poser P<sub>i</sub>=∑<sub>k≤i</sub>(a<sub>k</sub>−d<sub>k</sub>) et C<sub>i</sub>=min(S−d<sub>i</sub>,C<sub>i−1</sub>+a<sub>i</sub>−d<sub>i</sub>), C<sub>0</sub>=+∞. Le retour après i événements protégés vaut min(C<sub>i</sub>,x<sub>0</sub>+P<sub>i</sub>). Avec R=max(τ,max<sub>i</sub>(τ−P<sub>i</sub>)), la persistance sur m événements répétés exige C<sub>i</sub>≥τ pour tout i, P<sub>m</sub>≥0, R≤C<sub>m</sub> et x<sub>0</sub>≥R. Hors saturation supérieure à toutes les étapes, un cycle protégé existe exactement si P<sub>m</sub>=0 et R≤U, U=min(S−1,min<sub>i</sub>(S−1−d<sub>i</sub>−P<sub>i</sub>)), pour chaque coordonnée.</p>
+<p>Exemple officiel : trois occurrences, évidence 334, renforcement et bilan de résilience égaux à 84. Cinq confirmations espacées d'oublis 80,80,80,90,90 donnent 500→504→508→512→506→500, pic intermédiaire 596. Le cycle se répète, sans saturation, pour toute coordonnée initiale dans [250,903]. Il s'agit d'un témoin sous calendrier prescrit, non d'un optimum.</p>
+<h2>A.10 — Retour de l'écho et polarité négative (D)</h2>
+<p>Après stabilisation du mot, sur un tour d<sub>b</sub> de phase/polarité, G=f<sub>d<sub>b</sub>−1</sub>∘…∘f<sub>0</sub>, f<sub>j</sub>(r)=min(S,⌊λ<sub>j</sub>r⌋). La périodicité équivaut à G(r)=r et à la stabilité décorée. Le produit Λ=∏λ<sub>j</sub>&lt;1 entraîne extinction de la résilience, non de toute information. Le seuil exact du bassin positif s'obtient par itération du seuil inverse J à partir de 1, avec G(r)≥y ⇔ r≥J(y) et sentinelle S+1.</p>
+<p>Pour σ<sub>b</sub>=−1, q=K/pgcd(K,θ<sub>b</sub>)&gt;1, un cycle positif exige q≡2 modulo 4 : la somme alternée de l'interférence est nulle sinon. Pour q≡2 modulo 4, sa moyenne normalisée ne dépasse pas 2/q² ; l'inégalité arithmético-géométrique impose r<sub>b</sub>/S≥5q²/(5q²+1), Q≥4q²/(4q²+1). Pour L≤6, les mots stationnaire et entrant doivent être identiques et non vides. Si q=1, le cas positif exige phase relative antipodale (K pair), r<sub>b</sub>=S et Q=1. Les bornes générales sont nécessaires et non suffisantes. La preuve de la somme alternée et les seuils du profil officiel sont détaillés dans [3].</p>
+<div class="meta">Sources [2,3,6] · conditions restreintes aux secteurs explicités ; aucune nouvelle loi.</div>
+</section>
+<section>
+<div class="kicker">Conservation et dynamique · traçabilité</div>
+<h1>Preuves, vérifications et statut éditorial</h1>
+<p>Les références ci-dessous sont les sources scientifiques immuables au commit 4a7509d60eab3658ef5fae7c01585968519bae3c. Les contrôles finis ne remplacent pas les démonstrations et ne constituent pas une validation tierce. Les compteurs de vérification portent sur des expériences susceptibles de se recouper.</p>
+<table>
+<tr><th>Réf.</th><th>Source (docs/source/)</th><th>Contrôle principal</th></tr>
+<tr><td>[1]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_laboratoire_etats_complets.md">FEP_niveau1_laboratoire_etats_complets.md</a></td><td>2 365 848 évaluations</td></tr>
+<tr><td>[2]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_echo_retour_scalaire.md">FEP_niveau1_echo_retour_scalaire.md</a></td><td>788 616 couples</td></tr>
+<tr><td>[3]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_echo_polarite_survie.md">FEP_niveau1_echo_polarite_survie.md</a></td><td>178 878 orbites ; 70 092 seuils</td></tr>
+<tr><td>[4]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_fibres_oubli_effacement.md">FEP_niveau1_fibres_oubli_effacement.md</a></td><td>13 936 oublis ; 2 681 992 fibres</td></tr>
+<tr><td>[5]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_oubli_utilite_assemblage.md">FEP_niveau1_oubli_utilite_assemblage.md</a></td><td>3 524 716 comparaisons</td></tr>
+<tr><td>[6]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_consolidation_oubli_equilibre.md">FEP_niveau1_consolidation_oubli_equilibre.md</a></td><td>673 818 contrôles</td></tr>
+<tr><td>[7]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_robustesse_occurrences.md">FEP_niveau1_robustesse_occurrences.md</a></td><td>3 176 088 sorties ; 5 758 728 rangs</td></tr>
+<tr><td>[8]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_fibres_echo.md">FEP_niveau1_fibres_echo.md</a></td><td>2 681 992 fibres</td></tr>
+<tr><td>[9]</td><td class="small"><a href="https://github.com/Memorithm/FEP/blob/4a7509d60eab3658ef5fae7c01585968519bae3c/docs/source/FEP_niveau1_fibres_assemblage.md">FEP_niveau1_fibres_assemblage.md</a></td><td>788 616 fibres</td></tr>
+</table>
+<p>Rejeu distant de l'écho : RemoteOps run 46737824533, PASS sur la source antérieure épinglée. Rejeu distant de l'assemblage : run 46739430065, PASS, SHA-256 du résultat 551a76176ec24c6d1ad7e54bb3d41c82a6617c77ff1d3ab93eb8953ea5f86af6. Le dernier relevé à cette date atteste 1/8 certificats rejoués pour la source courante et 3/15 tâches du laboratoire. Il n'atteste pas la qualification complète.</p>
+<h2>A.11 — Délimitation des suites</h2>
+<p>Les quatre compteurs inverses constituent une brique réutilisable ; poursuivre les profils sans question nouvelle n'est pas prioritaire. Les chapitres 17–18 et les autres notes postérieures au PDF de 32 pages restent à consolider selon le registre. Les résultats d'antiassociativité, les monoïdes, les structures booléennes et leurs extensions, les modules premiers, les idéaux, les représentations et les certificats Smith ne sont ni supprimés ni réputés intégrés par ce complément.</p>
+<p>Les axes K non entier entre −1 et 1 et autour de π restent des investigations séparées : le noyau discret n'est pas défini sur ces modules. L'extension de déplacement PR29 demeure expérimentale ; aucune adoption normative. Le moteur ordre 32 reste secondaire. Les applications IA sont différées.</p>
+<div class="box">Statut : synthèse candidate à intégrer au manuel unique, avec numérotation et sommaire final lors de la consolidation complète. La nouveauté bibliographique, la relecture indépendante, les sources non encore intégrées et la qualification complète restent ouvertes.</div>
+<div class="meta">ZEKRITI TAREK · référentiel FEP 6.0, niveau 1 · dossier de consolidation.</div>
+</section>
+</body></html>

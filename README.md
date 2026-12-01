@@ -275,3 +275,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Fibres de l'assemblage
 
 [Preuve et comptage exact](docs/source/FEP_niveau1_fibres_assemblage.md) : masques de rétention, regroupement des symboles absents, frontière de sélection et facteurs de forces, inverse de résilience et initialisation. 788616 fibres contrôlées exhaustivement, 1584 masses et 1546 inverses scalaires. Les quatre transformations disposent de compteurs inverses ; lois et checkpoints inchangés.
+
+## Consolidation éditoriale du manuel unique
+
+[Partie thématique candidate : conservation et dynamique](docs/source/FEP_niveau1_conservation.src.html) — synthèse des neuf notes du laboratoire (PR51–59), sans nouvelle loi ni changement de niveau. [Registre des sources par blob](docs/source/consolidation_manifest.json) : {"base_1_16":3,"a_examiner_et_integrer":40,"chapitre_reserve_a_integrer":2,"synthese_candidate":9,"extension_a_separer_du_noyau":2}. Les chapitres 17–18 restent réservés aux monoïdes ; les autres notes ne sont pas déclarées intégrées. Le constructeur `docs/source/build_consolidated_candidate.py` conserve les 32 pages de référence, vérifie les pixels de chaque page existante, et produit un candidat partiel dans un dossier de sortie distinct. Le PDF de référence reste inchangé tant que la consolidation et la relecture ne sont pas terminées.
