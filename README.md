@@ -227,3 +227,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Ordre 16 : moment renforcé et classification intégrale des grands cycles (D/DA)
 
 [Moment modulo 4K et dernière valuation binaire](docs/source/FEP_niveau1_ordre16_moment_renforce.md) : pour tout K pair≥4, M(B_4(a))≡15! sum a_i mod 4K sur représentants canoniques, par annulation symbolique du terme de raccord modulo 4. Pour K pair≥24, a=min(11,v_2(K)+2), donc valuations binaires toutes déterminées. Smith intégral pour K=2m≥32 : 4 (m−1 fois), 8 (m−1 fois), 2^a gcd(K,638512875),16!. Réseau image exact par cinq congruences. Avec PR44, classification intégrale pour tout K≥31. Certificat 13403325 paires formelles et 16 recoupements entiers indépendants, 598219560 contributions. Petits modules et hauteurs supérieures ouverts. Lois et PDF inchangés.
+
+## Ordre 16 : fermeture ternaire et petits modules pairs 16,20 (D/DA)
+
+[Classification complémentaire](docs/source/FEP_niveau1_ordre16_fermeture_ternaire_petits_pairs.md) : les 16 rangs ternaires K=15..30 atteignent leur borne maximale ; G_impair=Z/gcd(K,638512875) pour tout K≥15. Certificats d'indice binaires K=16,20 : Smith respectifs (4 répété 7,8 répété 7,64,16!) et (4 répété 9,8 répété 9,80,16!). Classification entière pour tous K impairs≥15, pairs≥24, et 16,20. K=4 déjà traité par PR32 ; restent K=5..14,18,22. Deux vérificateurs exécutés, 28 recoupements indépendants, 775769078 contributions modulaires. Lois et PDF inchangés.
