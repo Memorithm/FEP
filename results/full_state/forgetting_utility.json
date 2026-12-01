@@ -1,0 +1,475 @@
+{
+  "status": "PASS",
+  "pairChecks": 3524716,
+  "probeChecks": 3878,
+  "forgetChecks": 23116,
+  "safeChecks": 4796,
+  "unsafeChecks": 26,
+  "rows": [
+    {
+      "p": {
+        "B": 2,
+        "L": 1,
+        "K": 3,
+        "S": 2
+      },
+      "N": 90,
+      "tau": 1,
+      "classes": 25,
+      "horizons": [
+        {
+          "d": 0,
+          "outputs": 90,
+          "ambiguous": 0,
+          "activeClasses": 24
+        },
+        {
+          "d": 1,
+          "outputs": 36,
+          "ambiguous": 24,
+          "activeClasses": 12
+        },
+        {
+          "d": 2,
+          "outputs": 6,
+          "ambiguous": 6,
+          "activeClasses": 0
+        },
+        {
+          "d": 3,
+          "outputs": 6,
+          "ambiguous": 6,
+          "activeClasses": 0
+        }
+      ]
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 1,
+        "K": 4,
+        "S": 4
+      },
+      "N": 360,
+      "tau": 1,
+      "classes": 65,
+      "horizons": [
+        {
+          "d": 0,
+          "outputs": 360,
+          "ambiguous": 0,
+          "activeClasses": 64
+        },
+        {
+          "d": 1,
+          "outputs": 224,
+          "ambiguous": 80,
+          "activeClasses": 48
+        },
+        {
+          "d": 2,
+          "outputs": 120,
+          "ambiguous": 56,
+          "activeClasses": 32
+        },
+        {
+          "d": 3,
+          "outputs": 48,
+          "ambiguous": 32,
+          "activeClasses": 16
+        },
+        {
+          "d": 4,
+          "outputs": 8,
+          "ambiguous": 8,
+          "activeClasses": 0
+        },
+        {
+          "d": 5,
+          "outputs": 8,
+          "ambiguous": 8,
+          "activeClasses": 0
+        }
+      ]
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 4,
+        "S": 2
+      },
+      "N": 504,
+      "tau": 1,
+      "classes": 161,
+      "horizons": [
+        {
+          "d": 0,
+          "outputs": 504,
+          "ambiguous": 0,
+          "activeClasses": 160
+        },
+        {
+          "d": 1,
+          "outputs": 112,
+          "ambiguous": 80,
+          "activeClasses": 48
+        },
+        {
+          "d": 2,
+          "outputs": 8,
+          "ambiguous": 8,
+          "activeClasses": 0
+        },
+        {
+          "d": 3,
+          "outputs": 8,
+          "ambiguous": 8,
+          "activeClasses": 0
+        }
+      ]
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 5,
+        "S": 2
+      },
+      "N": 630,
+      "tau": 1,
+      "classes": 201,
+      "horizons": [
+        {
+          "d": 0,
+          "outputs": 630,
+          "ambiguous": 0,
+          "activeClasses": 200
+        },
+        {
+          "d": 1,
+          "outputs": 140,
+          "ambiguous": 100,
+          "activeClasses": 60
+        },
+        {
+          "d": 2,
+          "outputs": 10,
+          "ambiguous": 10,
+          "activeClasses": 0
+        },
+        {
+          "d": 3,
+          "outputs": 10,
+          "ambiguous": 10,
+          "activeClasses": 0
+        }
+      ]
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 4,
+        "S": 3
+      },
+      "N": 1376,
+      "tau": 1,
+      "classes": 337,
+      "horizons": [
+        {
+          "d": 0,
+          "outputs": 1376,
+          "ambiguous": 0,
+          "activeClasses": 336
+        },
+        {
+          "d": 1,
+          "outputs": 504,
+          "ambiguous": 248,
+          "activeClasses": 160
+        },
+        {
+          "d": 2,
+          "outputs": 112,
+          "ambiguous": 80,
+          "activeClasses": 48
+        },
+        {
+          "d": 3,
+          "outputs": 8,
+          "ambiguous": 8,
+          "activeClasses": 0
+        },
+        {
+          "d": 4,
+          "outputs": 8,
+          "ambiguous": 8,
+          "activeClasses": 0
+        }
+      ]
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 1,
+        "K": 3,
+        "S": 8
+      },
+      "N": 918,
+      "tau": 2,
+      "classes": 85,
+      "horizons": [
+        {
+          "d": 0,
+          "outputs": 918,
+          "ambiguous": 0,
+          "activeClasses": 84
+        },
+        {
+          "d": 1,
+          "outputs": 720,
+          "ambiguous": 0,
+          "activeClasses": 72
+        },
+        {
+          "d": 2,
+          "outputs": 546,
+          "ambiguous": 114,
+          "activeClasses": 60
+        },
+        {
+          "d": 3,
+          "outputs": 396,
+          "ambiguous": 96,
+          "activeClasses": 48
+        },
+        {
+          "d": 4,
+          "outputs": 270,
+          "ambiguous": 78,
+          "activeClasses": 36
+        },
+        {
+          "d": 5,
+          "outputs": 168,
+          "ambiguous": 60,
+          "activeClasses": 24
+        },
+        {
+          "d": 6,
+          "outputs": 90,
+          "ambiguous": 42,
+          "activeClasses": 12
+        },
+        {
+          "d": 7,
+          "outputs": 36,
+          "ambiguous": 24,
+          "activeClasses": 0
+        },
+        {
+          "d": 8,
+          "outputs": 6,
+          "ambiguous": 6,
+          "activeClasses": 0
+        },
+        {
+          "d": 9,
+          "outputs": 6,
+          "ambiguous": 6,
+          "activeClasses": 0
+        }
+      ]
+    }
+  ],
+  "reference": [
+    {
+      "d": 0,
+      "classes": "6248714365858082816295089857",
+      "classCapacityBits": 92.33561795672672,
+      "lossBits": 0,
+      "uniqueProbability": 1
+    },
+    {
+      "d": 1,
+      "classes": "6198957415015370939664432001",
+      "classCapacityBits": 92.32408415509252,
+      "lossBits": 0.04876358455067546,
+      "uniqueProbability": 0.992001379739544
+    },
+    {
+      "d": 10,
+      "classes": "5765812505873561740725112897",
+      "classCapacityBits": 92.21958248563787,
+      "lossBits": 0.7010801748842462,
+      "uniqueProbability": 0.9311083488540275
+    },
+    {
+      "d": 100,
+      "classes": "2651181436379385453175160257",
+      "classCapacityBits": 91.09869396788925,
+      "lossBits": 9.128694868630369,
+      "uniqueProbability": 0.47780580816683316
+    },
+    {
+      "d": 249,
+      "classes": "557418427932752285886999937",
+      "classCapacityBits": 88.84889116497014,
+      "lossBits": 24.387719476708796,
+      "uniqueProbability": 0.1345963917923548
+    },
+    {
+      "d": 250,
+      "classes": "550789208268856657951265857",
+      "classCapacityBits": 88.83163075978771,
+      "lossBits": 24.491713161989505,
+      "uniqueProbability": 0.1333468320010068
+    },
+    {
+      "d": 500,
+      "classes": "8710144932184531127441857",
+      "classCapacityBits": 82.84897100199963,
+      "lossBits": 50.562815483765895,
+      "uniqueProbability": 0.007804478507603507
+    },
+    {
+      "d": 990,
+      "classes": "1",
+      "classCapacityBits": 0,
+      "lossBits": 99.8265528329087,
+      "uniqueProbability": 9.98973248973249e-15
+    },
+    {
+      "d": 1000,
+      "classes": "1",
+      "classCapacityBits": 0,
+      "lossBits": 100.78152205088124,
+      "uniqueProbability": 0
+    }
+  ],
+  "witnesses": {
+    "assembly": {
+      "b": [
+        "0",
+        1000,
+        0,
+        1,
+        [
+          250
+        ]
+      ],
+      "forgotten": [
+        "0",
+        999,
+        0,
+        1,
+        [
+          249
+        ]
+      ],
+      "before": [
+        "0",
+        167,
+        0,
+        1,
+        [
+          250
+        ]
+      ],
+      "after": [
+        "",
+        0,
+        0,
+        1,
+        []
+      ]
+    },
+    "echo": {
+      "a": [
+        "0",
+        1000,
+        0,
+        1,
+        [
+          1000
+        ]
+      ],
+      "be": [
+        "0",
+        0,
+        0,
+        1,
+        [
+          1
+        ]
+      ],
+      "ce": [
+        "",
+        0,
+        0,
+        1,
+        []
+      ],
+      "before": [
+        "0",
+        0,
+        0,
+        1,
+        [
+          1
+        ]
+      ],
+      "other": [
+        "",
+        0,
+        0,
+        1,
+        []
+      ]
+    },
+    "erase": {
+      "ar": [
+        "0",
+        1000,
+        0,
+        1,
+        [
+          1
+        ]
+      ],
+      "br": [
+        "0",
+        1,
+        0,
+        -1,
+        [
+          1
+        ]
+      ],
+      "cr": [
+        "",
+        0,
+        0,
+        -1,
+        []
+      ],
+      "before": [
+        "",
+        999,
+        0,
+        1,
+        []
+      ],
+      "other": [
+        "0",
+        1000,
+        0,
+        1,
+        [
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -255,3 +255,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Fibres d'information : oubli temporel et effacement ciblé
 
 [Formules exactes et comptage inverse](docs/source/FEP_niveau1_fibres_oubli_effacement.md) : fibres de F_d par formule binomiale, image exacte et emboîtement des partitions, fibres de l'effacement par DP préfixe/perte. 13936 fibres d'oubli et 2681992 fibres d'effacement comparées aux sorties directes sur cinq profils. BigInt ; aucune loi ni checkpoint modifié. Relecture indépendante et antériorité ouvertes.
+
+## Oubli : quotient observationnel de l'assemblage et horizon de récupération
+
+[Preuve et moteur](docs/source/FEP_niveau1_oubli_utilite_assemblage.md) : les translations droites d'assemblage sont exactement classifiées par les évidences admissibles ordonnées et phase/polarité (classe inactive unique). La signature originelle est décodable depuis F_d(b) et d pour tout b si et seulement si d<tau, soit d<=249 au profil officiel. Cela n'implique pas l'invariance de la sortie effective, ni la protection de l'écho et de l'effacement. 3524716 comparaisons et 23116 oublis vérifiés ; lois et checkpoints inchangés.
