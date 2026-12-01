@@ -1,12 +1,11 @@
 {
-  "schema": 1,
-  "source_commit": "4a7509d60eab3658ef5fae7c01585968519bae3c",
+  "schema": 2,
+  "source_commit": "646820cd7e096656ba3867eeeaeeb63279a6bed7",
   "base_pdf": {
     "path": "docs/FEP_Release_1.0_Niveau_1_manuel.pdf",
     "blob": "cd552e5465408f1d1cef38f3ea87d4b5bf8eaa68",
     "pages": 32
   },
-  "candidate_section": "docs/source/FEP_niveau1_conservation.src.html",
   "status": "candidate_editoriale_partielle_non_normative",
   "review": "relecture_independante_non_etablie",
   "files": [
@@ -71,6 +70,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_congruences_modules_reels.md",
+      "blob": "750224c5db9368b24e0ca171edac18b382fa2994",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_conjecture_P_refutee.md",
       "blob": "bfa0f6f4d73546192bc7856ec4507a24491a1f5a",
       "status": "a_examiner_et_integrer"
@@ -129,6 +133,16 @@
       "path": "docs/source/FEP_niveau1_laboratoire_etats_complets.md",
       "blob": "3b4d7f9e539b69d3bc8dd4812b716dedda1a385b",
       "status": "synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_modules_non_entiers_pas_unitaire.md",
+      "blob": "bcf1e26a832a541be53f2a82bb213815a321b187",
+      "status": "extension_synthese_candidate"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_modules_non_entiers_pas_unite.md",
+      "blob": "83267433edbea9f201b312ee8231e85cf06073cb",
+      "status": "extension_synthese_candidate"
     },
     {
       "path": "docs/source/FEP_niveau1_modules_premiers.md",
@@ -211,13 +225,13 @@
       "status": "a_examiner_et_integrer"
     },
     {
-      "path": "docs/source/FEP_niveau1_rang_K_moins_4.md",
-      "blob": "a3b50a8109c7a98320477c6dbf440f466a7dbedd",
+      "path": "docs/source/FEP_niveau1_rang_K_moins_4_complet.md",
+      "blob": "74cc6b5ef928ad3c190d61b24b911fe1e8297b3b",
       "status": "a_examiner_et_integrer"
     },
     {
-      "path": "docs/source/FEP_niveau1_rang_K_moins_4_complet.md",
-      "blob": "74cc6b5ef928ad3c190d61b24b911fe1e8297b3b",
+      "path": "docs/source/FEP_niveau1_rang_K_moins_4.md",
+      "blob": "a3b50a8109c7a98320477c6dbf440f466a7dbedd",
       "status": "a_examiner_et_integrer"
     },
     {
@@ -229,6 +243,11 @@
       "path": "docs/source/FEP_niveau1_reconstruction_lineaire_et_contrastes.md",
       "blob": "71f8f135c9eaef1790e8fc460fc94a6a19415dac",
       "status": "a_examiner_et_integrer"
+    },
+    {
+      "path": "docs/source/FEP_niveau1_rigidite_modules_reels.md",
+      "blob": "b91d6262b9f3223515ae3453f1db03293a36ebba",
+      "status": "extension_synthese_candidate"
     },
     {
       "path": "docs/source/FEP_niveau1_robustesse_occurrences.md",
@@ -281,6 +300,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_spectre_modules_non_entiers.md",
+      "blob": "01820d0fd2a24735b6918b7c1edbdfa6d9ce66a9",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_tensorisation_jacobi.md",
       "blob": "24a67fa5baa0703546732a884b9556ca585ba3a8",
       "status": "a_examiner_et_integrer"
@@ -289,6 +313,33 @@
       "path": "docs/source/FEP_niveau1_valuation_factorielle.md",
       "blob": "518fc67ce33ffb0353e077053df9df06977e2b56",
       "status": "a_examiner_et_integrer"
+    }
+  ],
+  "candidate_sections": [
+    {
+      "path": "docs/source/FEP_niveau1_conservation.src.html",
+      "blob": "e2ceb1e21a9b9019d697fa2900afc3974b5032e8",
+      "min_pages": 6,
+      "max_pages": 12,
+      "markers": [
+        "ZEKRITI TAREK",
+        "249",
+        "903",
+        "955630956187015459418620250912",
+        "A.11"
+      ]
+    },
+    {
+      "path": "docs/source/FEP_niveau1_modules_reels.src.html",
+      "blob": "3aff5836c95a6ef7f73a1071d5dcd4c66b2bedd8",
+      "min_pages": 6,
+      "max_pages": 12,
+      "markers": [
+        "ZEKRITI TAREK",
+        "B.10",
+        "130 157 418",
+        "PR65"
+      ]
     }
   ]
 }
