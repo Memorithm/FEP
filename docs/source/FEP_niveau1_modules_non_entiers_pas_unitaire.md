@@ -64,7 +64,13 @@ Pour tout réel 3<M<4, δ=1<M/2. Les deux phases x=M−3 et y=M−4 (représenta
 
 En particulier, à M=π, le cycle (π−3, π−4) est exact ; aucune approximation flottante de π n'est nécessaire. Le même témoin existe pour 22/7, 333/106, 355/113 et tout module dans (3,4). Ce n'est donc pas une singularité propre à π. Pour M=π, le bassin de la cible dans H_M contient exactement les trois phases 0,1,−1, l'antipode est absent, et les autres phases aboutissent à des cycles de longueur 2. En M=3 et M=4, les mêmes expressions ne constituent plus ce cycle ; les modules entiers retrouvent le §7.4.
 
-## 7. Qualification et suite
+## 7. Contre-vérification de la PR #61 (travail parallèle)
+
+La [note de la PR #61](FEP_niveau1_modules_non_entiers_pas_unite.md), fusionnée pendant la préparation de cette note, établit indépendamment les mêmes périodes et dénombrements rationnels sur le cercle complet. Les formules de la section 4 coïncident (h−1+[p impair]=p−d−[p pair] dans le second régime). Il ne s'agit pas de revendiquer une seconde découverte de ces résultats.
+
+Les compléments propres à cette rédaction sont la preuve de densité du registre minimal, la taille exacte des deux bassins fixes, leur isolement dans le régime opposé, les bandes explicites sous l'unité, le témoin symbolique (π−3, π−4) dans H_π avec le bassin {0,±1}, et le prolongement de la preuve de fermeture du secteur saturé. Le vérificateur JavaScript parcourt également 2805 profils réduits p<q, non couverts par la grille principale q≤p du vérificateur Python de la PR #61. Les deux vérificateurs sont complémentaires ; leur exécution sur un même runner reste ouverte.
+
+## 8. Qualification et suite
 
 Vérificateur exact de la grille rationnelle : énumération des orbites jusqu'à répétition, comparaison séparée des nombres de points fixes, tailles des bassins, périodes, nombre de cycles et borne de transitoire. Tous les couples réduits 1≤p,q≤96, plus les témoins 3<p/q<4 pour q≤96 et les trois approximants cités. Résultat :
 - 5611 profils rationnels, dont 2805 sous l'unité ;
