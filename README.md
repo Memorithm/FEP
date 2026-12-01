@@ -92,6 +92,10 @@ python3 verification/FEP_6.0_monoides/verify_even_rank3.py
 
 [Extension signée et stabilisation exacte](docs/source/FEP_niveau1_modules_signes_et_limite.md) : modules entiers non nuls via |K|, K=0 et limites locales ±∞ sur Z. Lemme des planchers, extension du noyau, dissociativité et monoïde entier. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_signed_modules.js`. Référentiel officiel et PDF inchangés.
 
+## Modules non entiers : cycles à pas unitaire (extension D/V)
+
+[Registre engendré et dynamique exacte](docs/source/FEP_niveau1_modules_non_entiers_pas_unitaire.md) : pour |K|=p/q réduit, p phases ; pour K irrationnel, registre dense dénombrable. Classification des bassins et cycles de période 2, alternance des régimes pour 0<|K|<1, témoin exact (π−3, π−4) pour K=π. 269575 orbites rationnelles et 2808 témoins dans (3,4) contrôlés. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_noninteger_fixed_step.js`. Extension non normative ; relecture et qualification distante ouvertes. Note postérieure au registre de consolidation PR60, à intégrer lors de sa prochaine actualisation.
+
 ## Modules premiers et super-premiers
 
 [Stabilisateurs de rotation et critère de primalité](docs/source/FEP_niveau1_modules_premiers.md) : dénombrement exact des points fixes par rang et diviseur en module impair, récupération du plus petit facteur premier, congruences et distribution des orbites. Aucun effet spécifique aux super-premiers démontré. Reproduction : `node verification/FEP_6.0_monoides/verify_prime_symmetries.js`. PDF cumulatif inchangé.
