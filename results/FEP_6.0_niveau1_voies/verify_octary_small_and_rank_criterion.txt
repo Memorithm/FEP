@@ -1,0 +1,14 @@
+K=4: multisets=165; unordered pairs=630; valuations=[[4,4,4],[2,2,2],[1,1,1],[1,1,1]]; witnesses=0/0/0/0; odd-mass-2-mod-4=false; Smith=5040,5040,5040,40320
+K=5: multisets=495; unordered pairs=2485; valuations=[[2,2,2,2],[0,0,0,0],[0,0,0,1],[0,0,0,0]]; witnesses=8/8/3/4; odd-mass-2-mod-4=false; Smith=4,4,4,20,40320
+K=6: multisets=1287; unordered pairs=8001; valuations=[[3,3,3,3,4],[0,0,0,0,1],[0,0,0,0,0],[0,0,0,0,0]]; witnesses=4/9/5/5; odd-mass-2-mod-4=false; Smith=8,8,8,8,48,40320
+K=7: multisets=3003; unordered pairs=22155; valuations=[[1,1,1,1,1,1],[0,0,0,0,0,0],[0,0,0,0,0,0],[0,0,0,0,0,1]]; witnesses=18/12/6/5; odd-mass-2-mod-4=true; Smith=2,2,2,2,2,14,40320
+K=8: multisets=6435; unordered pairs=54615; valuations=[[1,1,1,2,2,3,4],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]; witnesses=14/14/7/7; odd-mass-2-mod-4=false; Smith=2,2,2,4,4,8,16,40320
+K=9: multisets=12870; unordered pairs=122760; valuations=[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]]; witnesses=32/14/8/8; odd-mass-2-mod-4=true; Smith=1,1,1,1,1,1,1,9,40320
+K=10: multisets=24310; unordered pairs=255970; valuations=[[0,0,0,0,1,1,1,1,2],[0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0]]; witnesses=30/18/8/9; odd-mass-2-mod-4=false; Smith=1,1,1,1,2,2,2,2,20,40320
+K=11: multisets=43758; unordered pairs=501501; valuations=[[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0]]; witnesses=40/20/10/10; odd-mass-2-mod-4=true; Smith=1,1,1,1,1,1,1,1,1,1,40320
+K=12: multisets=75582; unordered pairs=932295; valuations=[[0,0,0,0,0,0,0,0,0,1,2],[0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0]]; witnesses=41/21/11/11; odd-mass-2-mod-4=false; Smith=1,1,1,1,1,1,1,1,1,2,12,40320
+K=13: multisets=125970; unordered pairs=1657110; valuations=[[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0]]; witnesses=48/24/12/12; odd-mass-2-mod-4=true; Smith=1,1,1,1,1,1,1,1,1,1,1,1,40320
+K=14: multisets=203490; unordered pairs=2833390; valuations=[[0,0,0,0,0,0,0,0,0,0,0,0,1],[0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1]]; witnesses=50/26/13/12; odd-mass-2-mod-4=true; Smith=1,1,1,1,1,1,1,1,1,1,1,1,14,40320
+497365 complete multiset columns, 6390912 unordered pairs of size-four multisets; 164 direct columns, 6612480 labelled permutation evaluations
+1989460 exact membership checks; 44 independent witness Smith reductions; 34 applicable general primary rank criteria
+All assertions passed.
