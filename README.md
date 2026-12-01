@@ -303,3 +303,13 @@ python3 -m venv /tmp/fep-pdf-env
 /tmp/fep-pdf-env/bin/python -m pip install --only-binary=:all: --no-deps PyMuPDF==1.26.7
 /tmp/fep-pdf-env/bin/python docs/source/build_consolidated_candidate.py /tmp/fep-manual-candidate
 ```
+
+### Édition cumulative documentaire exhaustive
+
+Le constructeur `docs/source/build_integral_candidate.py` est une seconde voie, destinée à intégrer toutes les sources sans perdre les preuves : base historique inchangée, chapitres 17 et 18, synthèses A/B, puis textes intégraux des 56 autres notes, classés par famille scientifique. Le PDF unique comporte une nouvelle couverture, un sommaire paginé, des signets et les 61 fichiers sources originaux embarqués. Les 14 sources déjà synthétisées sont également reproduites en texte intégral. Le contrôle échoue en cas de source absente du registre, d'empreinte périmée, de perte de texte rendu, de régression visuelle des 32 pages historiques ou de différence entre les pièces jointes et les sources Git. Les notations originales sont conservées ; les glyphes non restituables sont signalés explicitement. Les statuts scientifiques ne sont pas promus et l'harmonisation éditoriale reste une tâche distincte.
+
+```sh
+/tmp/fep-pdf-env/bin/python docs/source/build_integral_candidate.py /tmp/fep-manual-integral
+```
+
+Le registre initial conserve les statuts de la synthèse partielle pour traçabilité ; le rapport `coverage.json` de la génération intégrale donne la couverture et les pages physiques de chaque source. Ne pas remplacer le PDF normatif par un candidat non qualifié.
