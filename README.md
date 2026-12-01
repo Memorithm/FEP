@@ -171,3 +171,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Séparation par facteurs de Smith (D, V)
 
 [Évaluations symétrisées](docs/source/FEP_niveau1_smith_parenthesages.md) : dernier facteur invariant n! pour tout arbre, classification à n=2, séparation exacte au module 6 dès n=3 et au module 9 à n=4. 48 matrices entières calculées. PDF inchangé.
+
+## Classification de Smith ternaire
+
+[Preuve universelle et vérification](docs/source/FEP_niveau1_smith_ternaire.md) : le module 6 est l'unique module K≥5 séparant les deux arbres ternaires par facteurs de Smith. 244 rangs exacts contrôlés.
