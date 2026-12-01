@@ -259,3 +259,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Oubli : quotient observationnel de l'assemblage et horizon de récupération
 
 [Preuve et moteur](docs/source/FEP_niveau1_oubli_utilite_assemblage.md) : les translations droites d'assemblage sont exactement classifiées par les évidences admissibles ordonnées et phase/polarité (classe inactive unique). La signature originelle est décodable depuis F_d(b) et d pour tout b si et seulement si d<tau, soit d<=249 au profil officiel. Cela n'implique pas l'invariance de la sortie effective, ni la protection de l'écho et de l'effacement. 3524716 comparaisons et 23116 oublis vérifiés ; lois et checkpoints inchangés.
+
+## Confirmation et oubli : équilibre exact hors saturation
+
+[Preuve et moteur de calendriers](docs/source/FEP_niveau1_consolidation_oubli_equilibre.md) : secteur de confirmation complète alignée ; critères nécessaires et suffisants de protection et d'équilibre périodique des forces et de la résilience. Profil officiel : cinq confirmations à évidence 334 sur trois occurrences, oubli 80,80,80,90,90, cycle exact 500→504→508→512→506→500, pic 596. Domaine initial sans saturation [250,903] par coordonnée. 353788 contrôles scalaires/loi et 320030 contrôles supplémentaires de non-saturation. Lois et checkpoints inchangés ; relecture et qualification distante ouvertes.
