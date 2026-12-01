@@ -87,6 +87,30 @@ function verify(){
    assert(BigInt(changes)===a,"pi calibration");piPrefixes++;
    if([10,100,1000,10000].includes(k))certificates[k]=changes;
  }
- return {profiles,prefixes,aliasPairs,aliasScalar,allSmallMaps,surjectiveMaps,nonconstantOnto,covers,piPrefixes,certificates};
+ // Test the rational breakpoint bound in small profiles. Use two
+ // rational interior points in each consecutive Farey cell of order Q.
+ let cells=0,cellScalars=0;
+ for(const S of [1,2,3])for(const L of [1,2])for(const D of [1,2]){
+   const Q=4*S*S*L*D, cuts=[];
+   for(let b=1;b<=Q;b++)for(let a=0;a<=b;a++)if(gcd(a,b)===1)cuts.push([a,b]);
+   cuts.sort((x,y)=>x[0]*y[1]-y[0]*x[1]);
+   for(let i=1;i<cuts.length;i++){
+     const [a,b]=cuts[i-1],[c,d]=cuts[i];
+     const x=[2*a+c,2*b+d],y=[a+2*c,b+2*d];
+     cells++;
+     for(let k=1;k<=D;k++)for(const s of [-1,1])for(let v=1;v<=S;v++)
+       for(let R=1;R<=S*S;R++)for(let N=1;N<=2*L;N++)for(let C=0;C<=N;C++){
+         const value=([a,b])=>{
+           const t=mod(k*a,b),z=s*(b-2*Math.min(t,b-t));
+           return [u(b,a,k),Math.sign(z),Math.floor(v*(b+z)/(2*b)),
+             Math.floor(v*Math.max(0,-z)/b),
+             Math.min(S,Math.floor(R*(2*b*N+(8*b+z)*C)/(10*S*b*N)))];
+         };
+         assert(value(x).every((z,i)=>z===value(y)[i]),"Farey cell");
+         cellScalars++;
+       }
+   }
+ }
+ return {profiles,prefixes,aliasPairs,aliasScalar,allSmallMaps,surjectiveMaps,nonconstantOnto,covers,piPrefixes,certificates,cells,cellScalars};
 }
 console.log(JSON.stringify(verify()));
