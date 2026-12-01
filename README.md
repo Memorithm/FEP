@@ -167,3 +167,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Filtration factorielle p-adique (D)
 
 [Facteurs invariants et seuils de précision](docs/source/FEP_niveau1_valuation_factorielle.md) : diagonalisation entière des sommes de permutations, rang en toute caractéristique première, facteurs invariants exacts de leur évaluation au module 4. 203481 multisets contrôlés. Lois et PDF inchangés.
+
+## Séparation par facteurs de Smith (D, V)
+
+[Évaluations symétrisées](docs/source/FEP_niveau1_smith_parenthesages.md) : dernier facteur invariant n! pour tout arbre, classification à n=2, séparation exacte au module 6 dès n=3 et au module 9 à n=4. 48 matrices entières calculées. PDF inchangé.
