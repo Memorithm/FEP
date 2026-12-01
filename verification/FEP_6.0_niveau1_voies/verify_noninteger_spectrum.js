@@ -4,6 +4,15 @@ function verify(){
  const mod=(a,p)=>(a%p+p)%p;
  const gcd=(a,b)=>b?gcd(b,a%b):a;
  const finite=(p,q)=>(a,b)=>{const t=mod((b-a)*q,p);return mod(a+(t===0||2*t===p?0:2*t<p?1:-1),p)};
+ // Machin identity pi=16 atan(1/5)-4 atan(1/239), alternating series.
+ const frac=(a,b)=>{if(b<0n){a=-a;b=-b}let x=a<0n?-a:a,y=b;while(y){const t=x%y;x=y;y=t}return [a/x,b/x]};
+ const add=(a,b)=>frac(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+ const mul=(a,k)=>frac(a[0]*BigInt(k),a[1]);
+ const lt=(a,b)=>a[0]*b[1]<b[0]*a[1];
+ function atan(q,n){let s=[0n,1n];for(let j=0;j<n;j++)s=add(s,frac(j%2?-1n:1n,BigInt(2*j+1)*BigInt(q)**BigInt(2*j+1)));return s}
+ const lower=add(mul(atan(5,8),16),mul(atan(239,3),-4));
+ const upper=add(mul(atan(5,9),16),mul(atan(239,4),-4));
+ assert(lt([333n,106n],lower)&&lt(upper,[355n,113n]),"Machin enclosure");
  // Exact sign using rational enclosure of pi; fail if it is too coarse.
  const pi=(a,b)=>{const d=b-a;if(!d)return a;
  const f=Math.floor(2*Math.abs(d)*113/355),g=Math.floor(2*Math.abs(d)*106/333);
@@ -87,6 +96,16 @@ function verify(){
    assert(actual.size===expected.size&&[...actual].every(w=>expected.has(w)),"parity classification");
    if(n>=2)assert(actual.size===Math.floor(2**n/3),"ternary spectrum");spectrum.push(actual.size);
  }
- return {profiles,pairs,piPairs,prefixChecks,words,parityTrees,spectrum};
+ let fourTrees=0,fourInputs=0;
+ const choose=(t,mask,i=0)=>{if(typeof t==="number")return i;const l=choose(t.l,mask,i),r=choose(t.r,mask,i+size(t.l));return ((mask>>l)&1)===((mask>>r)&1)?l:r};
+ for(let n=2;n<=10;n++){
+   const signatures=new Set();
+   for(const t of trees[n]){
+     const sig=[];for(let mask=0;mask<2**n;mask++)sig.push(String.fromCharCode(65+choose(t,mask)));
+     signatures.add(sig.join(""));fourTrees++;fourInputs+=2**n;
+   }
+   assert(signatures.size===trees[n].length,"K4 selectors");
+ }
+ return {profiles,pairs,piPairs,prefixChecks,words,parityTrees,spectrum,fourTrees,fourInputs};
 }
 console.log(JSON.stringify(verify()));
