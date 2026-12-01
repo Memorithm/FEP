@@ -207,3 +207,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Augmentation nulle et propagation des valuations binaires (D/DA)
 
 [Restriction aux contrastes et composition de blocs](docs/source/FEP_niveau1_augmentation_valuations_blocs.md) : à l'ordre 8, B_3 mod 2 s'annule sur W⊗8 pour K pair≥4, mais pas pour K impair≥21. Preuve symbolique et contre-exemple paramétré. Composition de blocs a_(h+r)≥2^r a_h+a_r, gain supplémentaire pour K pair si l'augmentation normalisée est paire ; bornes fermées asymptotiques n/15 (impair), n/14 (pair), n/7 (Z). Deux encadrements à l'ordre 16, valuation exacte ouverte. 106844 produits symboliques, 41 contre-exemples impairs et 156 recoupements pairs, 194 contrôles des suites de bornes. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_binary_augmentation_and_block_valuation.js`. Lois et PDF inchangés.
+
+## Puissances divisées et relèvement modulo 4 (D/DA)
+
+[Valuations exactes et distinction pair/impair](docs/source/FEP_niveau1_puissances_divisees_mod4.md) : à l'ordre 16, a_4(K)=1 pour tout K impair≥21, a_4(K)≥2 pour tout K pair≥4 ; B_4 est divisible par 4 sur W⊗16 pour tous les cycles. Sur Z, a_3=1 exactement. Récurrence entière des fenêtres et certificat par puissances divisées ; bornes de valuation par blocs renforcées. 294226455 paires formelles et 13 recoupements indépendants. Modulo 8 pair, petits impairs et rangs divisés ouverts. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_perfect_divided_power_mod4.js`. Lois et PDF inchangés.
