@@ -239,3 +239,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Recherche autonome jusqu'à l'ordre 32
 
 [Moteur de recherche exacte, reprise et preuve de borne à l'ordre 32](docs/source/FEP_niveau1_recherche_autonome_ordre32.md) : tâches primaires ordre 16 K=5..14 et ordre 32 K=5..64, recherche de témoins et énumération exhaustive, checkpoints atomiques, preuve par égalité d'indices, relecture des témoins. B_5 divisible par 32 sur tout cycle pair et par 64 si K pair≤14 ; moment renforcé modulo 2^(2b)K. Qualification logique initiale réussie ; exécution physique et preuve universelle distinctes. Commande : `node research/order32/order32_runner.cjs selftest`.
+
+## Laboratoire des états complets — priorité scientifique
+
+[Programme, preuve de convergence et laboratoire](docs/source/FEP_niveau1_laboratoire_etats_complets.md). Recherche individuelle sur assemblage, écho, effacement et oubli ; profils exhaustifs hors saturation, graphes de dynamique et fibres d'information. Assemblage à entrée fixe : convergence en au plus LS+floor(K/2)+S pas (D, preuve à relire). 2365848 couples contrôlés (V). Checkpoints et oracle Python. Smith/ordre32 reste secondaire ; PR29 extension expérimentale ; aucune loi modifiée.
