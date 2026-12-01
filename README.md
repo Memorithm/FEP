@@ -199,3 +199,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Arbre parfait d'ordre 16 : composantes impaires (D/DA)
 
 [Classification primaire impaire](docs/source/FEP_niveau1_smith_ordre16_impair.md) : pour p=5,7,11,13 et K≥15, et p=3 et K≥31, rang K−1−[p|K] et quotient primaire cyclique d'ordre gcd(K,p^v_p(15!)). Pour K≥31, G_impair=Z/gcd(K,638512875). Trois colonnes locales et un témoin antipodal certifié affine ; 20 recoupements indépendants par sous-ensembles, 490 PGCD cycliques. Composante binaire et petits modules ouverts. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_perfect16_odd_primary.js`. Lois et PDF inchangés.
+
+## Annulation binaire universelle des arbres parfaits (DA)
+
+[Identité symbolique et réfutation de la conjecture des seuils](docs/source/FEP_niveau1_annulation_binaire_arbres_parfaits.md) : pour tout K≥4, B_h=E_T N_(2^h) est nul modulo 2 dès h=4 (sur Z dès h=3). Preuve par récurrence des fenêtres dans une algèbre commutative de carré nul, certificat formel indépendant du module. La conjecture PR #38 est réfutée à toute hauteur h≥4 ; résultats impairs et classifications des ordres inférieurs conservés. Borne v_2 des coefficients ≥2^(h−4) sur le cycle. 551138 produits symboliques et 230 recoupements indépendants. Valuations binaires exactes ouvertes. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_perfect_binary_annihilation.js`. Lois et PDF inchangés.
