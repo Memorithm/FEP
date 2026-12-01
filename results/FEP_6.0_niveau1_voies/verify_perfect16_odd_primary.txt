@@ -1,0 +1,12 @@
+local 1: [[1,840606720],[2,1361149181184],[3,9099405156096],[4,9099405156096],[5,1361149181184],[6,840606720]]
+local 2: [[0,39868194816],[1,10421526749184],[2,10421526749184],[3,39868194816]]
+local 3: [[2,542985120],[3,1189532871648],[4,8746718331168],[5,10319977715328],[6,666017883648],[7,101088]]
+p=5: gcd=1,3,1
+p=7: gcd=1,5,1
+p=11: gcd=1,9,1
+p=13: gcd=1,11,1
+p=3 affine K=2m+0, m>=32: [["1,8",1],["1,6",2],["0,7",1],["0,6",2]]
+p=3 affine K=2m+1, m>=32: [["1,6",2],["1,7",1],["0,6",1],["0,7",2]]
+121323 multiset states; 108097853 weighted products; 55320150 certified affine comparisons; 33 finite modules K=31..63
+20 independent labelled-subset replays; 296220 subset states; 300881678 modular product contributions; 490 cyclic gcd checks
+All assertions passed.

@@ -195,3 +195,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Arbre parfait d'ordre 8 : petits modules et critère général (D/V)
 
 [Classification K=4..14 et critère primaire à toute hauteur](docs/source/FEP_niveau1_smith_octaire_petits_critere_general.md) : classification octaire désormais complète, seuil minimal K_0(8)=13. Pour tout n=2^h, le réseau conjecturé est caractérisé par les rangs maximaux compatibles avec le moment sur F_p, p|(n−1)!, et seulement si K=2 mod 4 et 4|(n−1)!, un témoin de masse impaire 2 mod 4. Preuve par symétries diédriques du quotient cyclique ; récurrence exacte sur multisets. 497365 colonnes exhaustives, 1989460 tests d'appartenance, 44 Smith témoins indépendants. Conjecture des seuils pour n≥16 ouverte. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_octary_small_and_rank_criterion.js`. Lois et PDF inchangés.
+
+## Arbre parfait d'ordre 16 : composantes impaires (D/DA)
+
+[Classification primaire impaire](docs/source/FEP_niveau1_smith_ordre16_impair.md) : pour p=5,7,11,13 et K≥15, et p=3 et K≥31, rang K−1−[p|K] et quotient primaire cyclique d'ordre gcd(K,p^v_p(15!)). Pour K≥31, G_impair=Z/gcd(K,638512875). Trois colonnes locales et un témoin antipodal certifié affine ; 20 recoupements indépendants par sous-ensembles, 490 PGCD cycliques. Composante binaire et petits modules ouverts. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_perfect16_odd_primary.js`. Lois et PDF inchangés.
