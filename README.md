@@ -235,3 +235,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Ordre 16 : seuil pair exact et fermeture intégrale dès K=15 (D/DA)
 
 [Classification complémentaire des cycles pairs](docs/source/FEP_niveau1_ordre16_fermeture_K15_seuil_pair.md) : spécialisation exhaustive des 2784 monômes modulo 8 ; rang B_4/4 mod2 nul pour K pair≤14, égal à K/2−1 dès K pair≥16. Smith exact K18=(4 répété 8,8 répété 8,72,16!), K22=(4 répété 10,8 répété 10,88,16!). Avec PR44,47,48, classification intégrale et réseau image pour tout K≥15, sans exception. K4 traité PR32 ; seuls K5..14 ouverts. Deux vérificateurs exécutés, 88235648 tentatives de spécialisation, 195386840 contributions modulaires indépendantes. Lois et PDF inchangés.
+
+## Recherche autonome jusqu'à l'ordre 32
+
+[Moteur de recherche exacte, reprise et preuve de borne à l'ordre 32](docs/source/FEP_niveau1_recherche_autonome_ordre32.md) : tâches primaires ordre 16 K=5..14 et ordre 32 K=5..64, recherche de témoins et énumération exhaustive, checkpoints atomiques, preuve par égalité d'indices, relecture des témoins. B_5 divisible par 32 sur tout cycle pair et par 64 si K pair≤14 ; moment renforcé modulo 2^(2b)K. Qualification logique initiale réussie ; exécution physique et preuve universelle distinctes. Commande : `node research/order32/order32_runner.cjs selftest`.
