@@ -1,0 +1,12 @@
+Universal coordinate: 2784 divided monomials, 309444783 compatible pairs, 3826599 surviving products
+{"k":4,"groups":[0,0,0,0],"pre":0,"monomials":0,"orbits":0,"rank":0,"g":17,"w":[],"attempts":0}
+{"k":6,"groups":[0,0,0,0],"pre":0,"monomials":0,"orbits":0,"rank":0,"g":65,"w":[],"attempts":0}
+{"k":8,"groups":[0,0,0,0],"pre":0,"monomials":0,"orbits":0,"rank":0,"g":257,"w":[],"attempts":0}
+{"k":10,"groups":[0,0,0,0],"pre":0,"monomials":0,"orbits":0,"rank":0,"g":1025,"w":[],"attempts":0}
+{"k":12,"groups":[0,0,0,0],"pre":0,"monomials":0,"orbits":0,"rank":0,"g":4097,"w":[],"attempts":0}
+{"k":14,"groups":[416,1792,32,96],"pre":1864,"monomials":0,"orbits":0,"rank":0,"g":16385,"w":[],"attempts":1061056}
+{"k":16,"groups":[416,2048,64,256],"pre":6140,"monomials":52480,"orbits":6848,"rank":7,"g":771,"w":[{"a":[0,0,3,4,4,4,5,6,7,8,9,10,12,13,14,15],"support":[4,5,6,7,12,13,14,15],"g":3855},{"a":[0,0,0,1,2,2,2,3,4,5,6,7,10,12,13,15],"support":[4,5,12,13],"g":771}],"attempts":5048288}
+{"k":18,"groups":[416,2048,64,256],"pre":10584,"monomials":250040,"orbits":57784,"rank":8,"g":1539,"w":[{"a":[0,0,0,5,6,6,6,7,8,9,10,11,13,15,16,17],"support":[0,6,7,8,9,15,16,17],"g":1539}],"attempts":12115584}
+{"k":20,"groups":[416,2048,64,256],"pre":15896,"monomials":667904,"orbits":159656,"rank":9,"g":3075,"w":[{"a":[0,0,0,6,7,7,7,8,9,10,11,12,14,17,18,19],"support":[0,9,10,19],"g":3075}],"attempts":24543808}
+{"k":22,"groups":[416,2048,64,256],"pre":22424,"monomials":1463032,"orbits":354047,"rank":10,"g":6147,"w":[{"a":[0,0,0,7,8,8,8,9,10,11,12,13,15,19,20,21],"support":[0,10,11,21],"g":6147}],"attempts":45466912}
+88235648 specialization product attempts; 10 exact ranks. All assertions passed.

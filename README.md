@@ -231,3 +231,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Ordre 16 : fermeture ternaire et petits modules pairs 16,20 (D/DA)
 
 [Classification complémentaire](docs/source/FEP_niveau1_ordre16_fermeture_ternaire_petits_pairs.md) : les 16 rangs ternaires K=15..30 atteignent leur borne maximale ; G_impair=Z/gcd(K,638512875) pour tout K≥15. Certificats d'indice binaires K=16,20 : Smith respectifs (4 répété 7,8 répété 7,64,16!) et (4 répété 9,8 répété 9,80,16!). Classification entière pour tous K impairs≥15, pairs≥24, et 16,20. K=4 déjà traité par PR32 ; restent K=5..14,18,22. Deux vérificateurs exécutés, 28 recoupements indépendants, 775769078 contributions modulaires. Lois et PDF inchangés.
+
+## Ordre 16 : seuil pair exact et fermeture intégrale dès K=15 (D/DA)
+
+[Classification complémentaire des cycles pairs](docs/source/FEP_niveau1_ordre16_fermeture_K15_seuil_pair.md) : spécialisation exhaustive des 2784 monômes modulo 8 ; rang B_4/4 mod2 nul pour K pair≤14, égal à K/2−1 dès K pair≥16. Smith exact K18=(4 répété 8,8 répété 8,72,16!), K22=(4 répété 10,8 répété 10,88,16!). Avec PR44,47,48, classification intégrale et réseau image pour tout K≥15, sans exception. K4 traité PR32 ; seuls K5..14 ouverts. Deux vérificateurs exécutés, 88235648 tentatives de spécialisation, 195386840 contributions modulaires indépendantes. Lois et PDF inchangés.
