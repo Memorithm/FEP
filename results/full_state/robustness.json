@@ -1,0 +1,253 @@
+{
+  "status": "PASS",
+  "pairs": 3176088,
+  "ranks": 5758728,
+  "guarantees": 67152,
+  "resilienceChecks": 12700,
+  "rows": [
+    {
+      "p": {
+        "B": 2,
+        "L": 1,
+        "K": 3,
+        "S": 2
+      },
+      "states": 90,
+      "pairs": 6480
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 1,
+        "K": 4,
+        "S": 4
+      },
+      "states": 360,
+      "pairs": 115200
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 4,
+        "S": 2
+      },
+      "states": 504,
+      "pairs": 241920
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 5,
+        "S": 2
+      },
+      "states": 630,
+      "pairs": 378000
+    },
+    {
+      "p": {
+        "B": 2,
+        "L": 2,
+        "K": 4,
+        "S": 3
+      },
+      "states": 1376,
+      "pairs": 1849344
+    },
+    {
+      "p": {
+        "B": 3,
+        "L": 2,
+        "K": 3,
+        "S": 2
+      },
+      "states": 774,
+      "pairs": 585144
+    }
+  ],
+  "reference": {
+    "competitor": {
+      "a": [
+        "012345",
+        1000,
+        0,
+        1,
+        [
+          1000,
+          990,
+          900,
+          800,
+          700,
+          600
+        ]
+      ],
+      "b": [
+        "666666",
+        1000,
+        0,
+        1,
+        [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      ],
+      "out": [
+        "066666",
+        1000,
+        0,
+        1,
+        [
+          1000,
+          1000,
+          1000,
+          1000,
+          1000,
+          1000
+        ]
+      ],
+      "ranks": [
+        {
+          "i": 0,
+          "H": 1000,
+          "A": 0,
+          "C": 0,
+          "rank": 1,
+          "kept": true,
+          "gain": 0
+        },
+        {
+          "i": 1,
+          "H": 990,
+          "A": 1,
+          "C": 6,
+          "rank": 8,
+          "kept": false,
+          "gain": 0
+        },
+        {
+          "i": 2,
+          "H": 900,
+          "A": 2,
+          "C": 6,
+          "rank": 9,
+          "kept": false,
+          "gain": 0
+        },
+        {
+          "i": 3,
+          "H": 800,
+          "A": 3,
+          "C": 6,
+          "rank": 10,
+          "kept": false,
+          "gain": 0
+        },
+        {
+          "i": 4,
+          "H": 700,
+          "A": 4,
+          "C": 6,
+          "rank": 11,
+          "kept": false,
+          "gain": 0
+        },
+        {
+          "i": 5,
+          "H": 600,
+          "A": 5,
+          "C": 6,
+          "rank": 12,
+          "kept": false,
+          "gain": 0
+        }
+      ]
+    },
+    "friction": {
+      "a": [
+        "012345",
+        1000,
+        0,
+        1,
+        [
+          1000,
+          990,
+          900,
+          800,
+          700,
+          600
+        ]
+      ],
+      "b": [
+        "012345",
+        250,
+        0,
+        1,
+        [
+          250,
+          250,
+          250,
+          250,
+          250,
+          250
+        ]
+      ],
+      "out": [
+        "012345",
+        750,
+        0,
+        1,
+        [
+          1000,
+          1000,
+          963,
+          863,
+          763,
+          663
+        ]
+      ]
+    },
+    "capTable": [
+      {
+        "E": 0,
+        "minimumResilience": 1000,
+        "minimumSafeForce": 260,
+        "minimumInitialResilience": 260
+      },
+      {
+        "E": 249,
+        "minimumResilience": 1000,
+        "minimumSafeForce": 260,
+        "minimumInitialResilience": 260
+      },
+      {
+        "E": 250,
+        "minimumResilience": 750,
+        "minimumSafeForce": 260,
+        "minimumInitialResilience": 510
+      },
+      {
+        "E": 500,
+        "minimumResilience": 750,
+        "minimumSafeForce": 500,
+        "minimumInitialResilience": 510
+      },
+      {
+        "E": 900,
+        "minimumResilience": 750,
+        "minimumSafeForce": 900,
+        "minimumInitialResilience": 510
+      },
+      {
+        "E": 1000,
+        "minimumResilience": 750,
+        "minimumSafeForce": 1000,
+        "minimumInitialResilience": 510
+      }
+    ]
+  }
+}

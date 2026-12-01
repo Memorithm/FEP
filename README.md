@@ -263,3 +263,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Confirmation et oubli : équilibre exact hors saturation
 
 [Preuve et moteur de calendriers](docs/source/FEP_niveau1_consolidation_oubli_equilibre.md) : secteur de confirmation complète alignée ; critères nécessaires et suffisants de protection et d'équilibre périodique des forces et de la résilience. Profil officiel : cinq confirmations à évidence 334 sur trois occurrences, oubli 80,80,80,90,90, cycle exact 500→504→508→512→506→500, pic 596. Domaine initial sans saturation [250,903] par coordonnée. 353788 contrôles scalaires/loi et 320030 contrôles supplémentaires de non-saturation. Lois et checkpoints inchangés ; relecture et qualification distante ouvertes.
+
+## Robustesse des occurrences : rang, friction et plafond d'évidence
+
+[Preuves et certificats exacts](docs/source/FEP_niveau1_robustesse_occurrences.md) : rang d'une résidente 1+A_i+C_i, minimum exact de résilience après assemblage, rétention universelle sous plafond E>=tau si et seulement si h_i>=E (symbole absent). Protection après oubli : force et résilience minimales >=tau+d. 3176088 comparaisons de sorties, 5758728 contrôles de rang, 67152 garanties et 12700 minima. Lois et checkpoints inchangés ; relecture indépendante ouverte.
