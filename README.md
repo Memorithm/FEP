@@ -175,3 +175,7 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 ## Classification de Smith ternaire
 
 [Preuve universelle et vérification](docs/source/FEP_niveau1_smith_ternaire.md) : le module 6 est l'unique module K≥5 séparant les deux arbres ternaires par facteurs de Smith. 244 rangs exacts contrôlés.
+
+## Moment de phase et arbre quaternaire équilibré (D)
+
+[Classification de Smith et moment des arbres parfaits](docs/source/FEP_niveau1_smith_equilibre_moment.md) : les K−1 premiers facteurs divisent (n−1)! pour tout arbre ; rang K−1 à l'ordre premier p sur F_p. Moment circulaire exact de toute symétrisation d'un arbre parfait. Pour l'arbre quaternaire équilibré et K≥9, facteurs 1 (K−2 fois), gcd(K,6), 24 ; réseau image exactement décrit par somme et moment. 123395 colonnes, 74 rangs et 792 moments d'arbres parfaits contrôlés. Reproduction : `node verification/FEP_6.0_niveau1_voies/verify_balanced_smith_moment.js`. Lois et PDF inchangés.
