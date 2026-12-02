@@ -1,0 +1,2 @@
+{"bound":4097,"first":{"m":4097,"a":2,"b":1},"moduli":1093,"visited":2050251,"divTerms":3325,"compatible":146,"cache":1093,"primes":[17,241],"roots":[3,7],"logs":[[14,1,5],[190,182,138]],"found":[[[8,60],[8,180]],[[8,120]]],"crtChecks":1793,"complexChecks":11904,"tripleChecks":18400,"collisionsByOrder":[11,0,0,0,0,0,0,0]}
+Execution: JavaScript isolate, exact integer assertions and cyclotomic reductions; all passed. Minimum restricted to the specified two patterns on 2,3,5. Remote replay pending.
