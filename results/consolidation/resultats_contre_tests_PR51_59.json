@@ -1,0 +1,176 @@
+{
+  "scope": "FEP 6.0 ref, PR51–59; contrôles finis indépendants, non qualification exhaustive de tous les énoncés",
+  "profiles": [
+    {
+      "B_L_K_S": [
+        2,
+        1,
+        3,
+        5
+      ],
+      "states": 396,
+      "pairs": 156816
+    },
+    {
+      "B_L_K_S": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "states": 252,
+      "pairs": 63504
+    },
+    {
+      "B_L_K_S": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "states": 104,
+      "pairs": 10816
+    }
+  ],
+  "counts": {
+    "51_convergence_assemblage": 231136,
+    "51_convergence_effacement": 231136,
+    "51_effacement_descente": 231136,
+    "51_fermeture": 693408,
+    "51_potentiel": 231136,
+    "52_critere_cycle": 231136,
+    "52_periode_transitoire": 231136,
+    "52_plateau": 72928,
+    "52_sous_critique": 178424,
+    "53_bassin_inverse": 18270,
+    "53_necessite_survie": 16,
+    "53_reference_table": 1,
+    "53_somme_alternee": 22878,
+    "54_effacement_fibres": 231136,
+    "54_image": 14,
+    "54_image_stricte": 8,
+    "54_oubli_fibres": 4092,
+    "54_reference_effacement": 1,
+    "54_reference_fibre": 1,
+    "55_cardinal": 3,
+    "55_classes_apres_oubli": 14,
+    "55_horizon_local": 1400,
+    "55_limite_echo": 1,
+    "55_limite_effacement": 1,
+    "55_necessite": 573,
+    "55_reconstruction": 1022,
+    "55_reference_information": 4,
+    "55_suffisance": 573,
+    "56_non_saturation": 437322,
+    "56_points_fixes": 437322,
+    "56_reference": 1,
+    "56_reference_constante": 1,
+    "56_reference_forces": 5,
+    "56_viabilite": 437322,
+    "57_admission_apres_oubli": 19008,
+    "57_minimum_resilience": 3072,
+    "57_presence_apres_oubli": 19008,
+    "57_rang": 268896,
+    "57_reference_eviction": 1,
+    "57_reference_friction": 1,
+    "57_retention_universelle": 3216,
+    "58_echo_fibres": 231136,
+    "58_reference_maximum": 1,
+    "58_reference_plein": 2,
+    "58_reference_repetitions": 1,
+    "58_reference_un_symbole": 1,
+    "58_reference_vide": 1,
+    "59_assemblage_fibres": 231136,
+    "59_reference_fibres": 3,
+    "59_reference_vide_inaccessible": 1
+  },
+  "errors": [],
+  "reference": {
+    "trace_PR56": [
+      500,
+      504,
+      508,
+      512,
+      506,
+      500
+    ],
+    "pic_PR56": 596,
+    "seuils_echo_PR53": {
+      "(0, 4, -1)": [
+        1000,
+        1
+      ],
+      "(0, 4, 1)": [
+        1000,
+        1
+      ],
+      "(4, 0, -1)": [
+        954,
+        41
+      ],
+      "(4, 1, -1)": [
+        977,
+        20
+      ],
+      "(4, 3, 1)": [
+        977,
+        21
+      ],
+      "(4, 4, 1)": [
+        954,
+        43
+      ],
+      "(4, 5, 1)": [
+        977,
+        21
+      ],
+      "(4, 7, -1)": [
+        977,
+        20
+      ]
+    },
+    "entropies_PR55": [
+      [
+        10,
+        0.7010801748842462,
+        93.11083488540274
+      ],
+      [
+        100,
+        9.128694868630369,
+        47.78058081668332
+      ],
+      [
+        500,
+        50.562815483765895,
+        0.7804478507603507
+      ],
+      [
+        1000,
+        100.78152205088124,
+        0.0
+      ]
+    ],
+    "calendriers_PR56": {
+      "1": {},
+      "2": {},
+      "3": {
+        "84": 334
+      },
+      "4": {
+        "111": 444,
+        "112": 445
+      },
+      "5": {
+        "139": 555
+      },
+      "6": {
+        "167": 667
+      }
+    },
+    "fibre_vide_PR54": 24011303762005571,
+    "fibre_effacement_PR54": 36604166668,
+    "maximum_PR58": 2179019646659518319953332037001
+  },
+  "passed": true
+}
