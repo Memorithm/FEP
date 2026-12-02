@@ -125,6 +125,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_hierarchie_observables_bernoulli.md",
+      "blob": "c83fd8571f8fe7f4a3652c621fad4443c8e0896c",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_ideaux_linearisation.md",
       "blob": "56d94ab2a38d158fe5fc7022229dfa181501fcf6",
       "status": "a_examiner_et_integrer"
@@ -376,9 +381,9 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "219d92c1f7cfe4a63fdf0dc64bda14e1f2a1316e",
+      "blob": "7c475ae0da8194f4abeabedb3ccc69a85dd8ebee",
       "min_pages": 6,
-      "max_pages": 20,
+      "max_pages": 22,
       "markers": [
         "ZEKRITI TAREK",
         "B.10",
@@ -401,7 +406,9 @@
         "B.18",
         "967 381",
         "B.19",
-        "61 824"
+        "61 824",
+        "B.20",
+        "79 744"
       ]
     }
   ]
