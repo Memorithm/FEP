@@ -300,6 +300,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_sous_magmas_modules_reels.md",
+      "blob": "3a9a0b286aefe4400745256f4b97f35f0b39001f",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_spectre_modules_non_entiers.md",
       "blob": "01820d0fd2a24735b6918b7c1edbdfa6d9ce66a9",
       "status": "extension_synthese_candidate"
@@ -331,14 +336,16 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "3aff5836c95a6ef7f73a1071d5dcd4c66b2bedd8",
+      "blob": "39936a5f88451a1e4edac9a54084fe614177ff64",
       "min_pages": 6,
       "max_pages": 12,
       "markers": [
         "ZEKRITI TAREK",
         "B.10",
         "130 157 418",
-        "PR65"
+        "PR65",
+        "B.11",
+        "52 806"
       ]
     }
   ]
