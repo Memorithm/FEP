@@ -367,7 +367,7 @@ def build(base, out):
                 final[i].get_pixmap(matrix=fitz.Matrix(1,1),alpha=False).save(str(preview/f'page-{i+1:04d}.png'))
             total=len(final)
         require(blob(pdf)==m['base_pdf']['blob'],'BASE_CHANGED')
-        report={'status':'PASS','candidate_only':True,'coverage_scope':'61 registered sources; all FEP_niveau1_*.md under docs/source checked against manifest',
+        report={'status':'PASS','candidate_only':True,'coverage_scope':f'{len(records)} registered sources; all FEP_niveau1_*.md under docs/source checked against manifest',
                 'sources_total':len(records),'sources_covered':len(coverage),'full_text_complements':len(extras),
                 'embedded_exact_sources':len(records),'base_pages':n,'old_page_pixels_equal':n,'front_pages':offset,
                 'pages':total,'verified_note_pages':len(expected),'bookmarks':len(outline),'pdf_file':dest.name,
