@@ -70,6 +70,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_conducteur_minimal_et_puissances_premieres.md",
+      "blob": "35a2e16edf3af575bf30f257a78d884f9e941ad7",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_congruences_caracteristique_2.md",
       "blob": "fdfe8ce4885baf6db47e83dbe0b6b5d6cb7ba956",
       "status": "a_examiner_et_integrer"
@@ -391,9 +396,9 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "3a943e78c0dd88ed254251c8592759a3c6a8be10",
+      "blob": "acdc946d1d2b8bdfa3f5d6217eb48b24c470b5fa",
       "min_pages": 6,
-      "max_pages": 26,
+      "max_pages": 28,
       "markers": [
         "ZEKRITI TAREK",
         "B.10",
@@ -422,7 +427,9 @@
         "B.21",
         "618 496",
         "B.22",
-        "34 081"
+        "34 081",
+        "B.23",
+        "4 097"
       ]
     }
   ]
