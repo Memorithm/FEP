@@ -1,0 +1,2 @@
+{"N":2048,"M":65536,"L":[2,3,5,6,7,9,13,17],"profiles":20964946,"recovered":16384,"totients":16384,"cumulative":1024,"counts":4096,"discrepancies":65536,"factorChecks":65536,"zeroCases":45706,"nonzeroCases":19830,"maxCutoff":36864,"fixedL3Cutoff":8192}
+Execution: JavaScript isolate, all integer assertions passed. Direct gcd candidate visits include repetitions. Character identities checked by convolution and independent trial factorization. Remote replay pending.
