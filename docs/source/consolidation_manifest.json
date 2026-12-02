@@ -250,6 +250,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_reconstruction_arithmetique_delais.md",
+      "blob": "62fd422332704c960a59a9ed65f02ce2a5f52b2c",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_reconstruction_lineaire_et_contrastes.md",
       "blob": "71f8f135c9eaef1790e8fc460fc94a6a19415dac",
       "status": "a_examiner_et_integrer"
@@ -356,7 +361,7 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "6f9ee083ee3e7c7641d4a47268956d5aa223202d",
+      "blob": "8c6b4f1add261dfb75c5756ef61ecf3a015197a1",
       "min_pages": 6,
       "max_pages": 12,
       "markers": [
@@ -373,7 +378,9 @@
         "B.14",
         "158 459",
         "B.15",
-        "845 723"
+        "845 723",
+        "B.16",
+        "4 599"
       ]
     }
   ]
