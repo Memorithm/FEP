@@ -78,7 +78,16 @@ Phase et polarité coïncident toujours. Le facteur λ=(r_b/S)A est constant dan
     max(0,min(S,floor(λr))−d)
       = min(S,floor(λ max(0,r−d))).
 
-Cette condition est ici une réduction à un test entier, et non une classification des intervalles de λ. La classification avec disparition résidente (réappariement ordinal et changement de Q), ainsi que l'étude d'écho spécifiquement sur une sortie d'assemblage, restent à faire.
+On peut supprimer les deux écrêtages dans ce test. Poser k=floor(λ max(0,r−d)). Les cas nécessaires et suffisants pour l'égalité scalaire sont :
+
+| Valeur de k | Condition |
+|---|---|
+| k=0 | λr<d+1 |
+| 1≤k<S−d | k+d≤λr<k+d+1 |
+| k=S−d | λr≥S |
+| k>S−d | impossible |
+
+Preuve : le membre gauche est toujours ≤S−d<S ; par conséquent, une égalité impose k≤S−d et la saturation du membre droit est exclue. Dans le cas k=0, floor(λr)≤d est nécessaire et suffisant. Dans le cas intérieur, floor(λr)=k+d. À la borne k=S−d, le membre gauche atteint S−d exactement lorsque floor(λr)≥S. Les comparaisons se font par multiplication croisée de rationnels, sans flottants. La classification avec disparition résidente (réappariement ordinal et changement de Q), ainsi que l'étude d'écho spécifiquement sur une sortie d'assemblage, restent à faire.
 
 ## 6. Contre-test V exécuté
 
@@ -87,9 +96,9 @@ Le vérificateur indépendant ne charge aucun ancien moteur : oracle à tri dire
 - 2 161 528 couples pour la réversibilité complète, dont 1 058 584 à z<0.
 - 448 retours non triviaux : 40 à capacité pleine (profil L=1), 408 sans éviction à l'assemblage (profil L=2,K=S=3).
 - 1 608 336 triples (x,b,d) dans le secteur sans disparition résidente pour la commutation ⊕/F_d ; 1 383 028 commutations effectives.
-- 1 608 336 triples pour la condition décorée de ⊗/F_d ; 981 944 commutations effectives, le test scalaire utilisant les deux résiliences calculées directement.
+- 1 608 336 triples pour la condition décorée de ⊗/F_d ; 981 944 commutations effectives ; le second rejeu calcule indépendamment la LCS par énumération des sous-suites et vérifie les quatre cas scalaires par comparaison entière.
 - 2 161 528 contrôles de commutation ⊕/F_S.
-- Toutes les assertions ont réussi dans l'exécution JavaScript. Les bancs V sont finis ; ils ne prouvent pas à eux seuls les résultats D. Les bornes quantitatives de masse et le témoin paramétrique à pleine capacité sont démontrés ci-dessus ; leur rejeu systématique complémentaire reste à effectuer.
+- Toutes les assertions ont réussi dans l'exécution JavaScript. Les bancs V sont finis ; ils ne prouvent pas à eux seuls les résultats D. Le second rejeu contrôle également les 1 608 336 bornes quantitatives de masse. Les compteurs des deux exécutions concordent ; ils ne sont pas additionnés. Le témoin paramétrique à pleine capacité est démontré ci-dessus ; son rejeu systématique complémentaire reste à effectuer.
 
 Reproduction : node verification/interactions/verify_reversibility_commutation.js ; résultat results/interactions/reversibility_commutation.json. Aucun rejeu distant rapporté à ce stade.
 
