@@ -101,3 +101,68 @@ La non-résolubilité et la NC¹-complétude du problème de mot, dans le sens p
 Le nouveau vérificateur de mot général, sans import de l'ancien oracle, a exécuté 1 751 184 transferts sur 216 profils : (B,L)∈{(2,1),(2,2),(2,3),(3,1),(3,2),(4,1)}, K∈{2,3,4,5,8,9}, S∈{1,2,3,5,16,1000}, tous les transferts distincts et tous les codes de C dans chaque profil. Pour K=2, le calendrier de projection général a été testé sur tous les 1924 états de sept profils supplémentaires (voir JSON pour détail). Le certificat binaire a énuméré S_7 sur 24 états et vérifié les 42 fusions. Les quatre tableaux projection,e,p,q sont enregistrés avec 24 indices chacun. Toutes les assertions ont réussi dans le moteur JavaScript disponible. Les compteurs du précédent banc ne sont pas cumulés. La preuve universelle est donnée aux §§8.1–8.3 ; les essais finis ne la remplacent pas.
 
 Reproduction : node verification/transition_monoid/verify_word_codes.js ; résultats : results/transition_monoid/word_codes.json. Aucun portage Rust ni rejeu RemoteOps effectué dans ce lot. Les cardinalités exactes du monoïde entier et ses groupes maximaux restent ouverts, ainsi que le secteur binaire de longueur un et module impair. La recherche d'antériorité spécifique n'est pas achevée. Aucun changement de loi ou de manuscrit, aucune nouvelle PR ni nouvelle piste.
+
+
+## 9. Non-résolubilité universelle par codes au seuil d'admission (D/V)
+
+### 9.1. Codes sélectifs à toutes les phases
+
+Conserver les hypothèses du §1 et le profil de constantes de référence. Poser τ=ceil(S/4) et g=max(0,τ−floor(S/2)). Pour chaque symbole a, chaque phase t∈Z/KZ et chaque polarité s∈{−1,+1}, définir le code
+    C_(a,t,s)=(a^L,g,t,s,(τ,...,τ)).
+Le secteur C a exactement m=2BK codes. Les codes peuvent avoir r=0 : ce sont des états résidents valides, et ne doivent pas être confondus avec les entrées d'assemblage. Pour un code i=(a,t,s), définir deux entrées valides :
+    U_i=(a^L,1,t,−s,(1,...,1)),
+    J_i=(a^L,τ,t,s,(τ,...,τ)).
+Définir D_i comme τ répétitions de l'effacement par U_i, et I_i comme un assemblage par J_i.
+
+**Sélectivité de D_i.** Sur C_i, le préfixe correspond et l'interférence est −K. Chaque effacement retire exactement une unité à chacune des L forces positives, et une unité à la résilience, avant plancher. Après τ répétitions, le résultat est le motif vide de résilience zéro, conservant t,s, puisque 0≤g≤τ. Pour tout autre code, soit le mot ne correspond pas, soit z>−K. Dans ce dernier cas toute perte vaut zéro : floor((-z)/K)=0 lorsque −K<z<0. Si z≥0, l'effacement est inactif. D_i fixe donc tous les autres codes. Le seuil τ de l'assemblage n'interdit pas l'entrée d'effacement unitaire.
+
+**Sélectivité de I_i.** Sur un état non vide, e=floor(τ(K+z)/(2K)). Comme τ est un entier positif, e≥τ équivaut exactement à z=K, c'est-à-dire à phase et polarité identiques. Tous les codes de phase/polarité différente sont donc fixés. Parmi les codes alignés, un symbole différent ne donne aucune confirmation : les L candidates ont force τ, à égalité avec les résidentes prioritaires, et sont toutes rejetées. Ainsi I_i fixe tous les codes sauf éventuellement C_i lui-même. Sur tout état vide de résilience zéro, I_i produit exactement C_i : toutes les évidences valent τ, le motif plein est initialisé, le gain avant clamp vaut τ−floor(S/2), et phase/polarité sont adoptées.
+
+Ce dernier point distingue la construction des codes saturés du §8. Pour S>1, appliquer I_i à C_i peut augmenter les forces ; on ne suppose jamais cette opération identique au code cible occupé.
+
+### 9.2. Transferts vers une place vacante, permutations et fusions
+
+Pour i≠j, écrire V_(i,j)=D_i I_j (produits dans l'ordre d'exécution). Sur C sans C_j, cette transformation envoie C_i sur C_j et fixe tous les autres codes de son domaine. L'image est exactement C sans C_i. En particulier, si le code auxiliaire ω n'est pas occupé, le mot
+    P_(i,j)=V_(i,ω) V_(j,i) V_(ω,j)
+échange C_i et C_j sur D=C sans C_ω et fixe tous ses autres codes. Chaque transfert utilise τ effacements unitaires et un assemblage. Chaque transposition utilise 3(τ+1) opérations. La place cible est absente de l'image du secteur à chaque étape ; on ne présume donc pas que V_(i,j) réalise une fusion lorsque C_j est déjà occupé.
+
+Pour une fusion totale, utiliser à la place
+    R_(i,j)=D_i D_j I_j.
+Les deux codes C_i,C_j deviennent des états vides de résilience nulle avant I_j ; D_j laisse le premier état vide intact. I_j les envoie tous deux sur C_j, et fixe chacun des autres codes de C. Le mot réalise ainsi une véritable fusion élémentaire sur tout C et possède 2τ+1 opérations. Il n'y a pas de confirmation sur la cible déjà occupée, puisqu'elle a été effacée avant reconstruction.
+
+Les transpositions sur D engendrent S_n, n=2BK−1. Les transpositions et les fusions R_(i,j) avec i,j∈D engendrent toutes les transformations de D. La restriction des sous-monoïdes de mots correspondants fournit donc S_n et T_n comme quotients, respectivement. Par le relèvement de rang minimal du §4, le sous-monoïde de permutations possède un groupe effectif local dont S_n est un quotient. Il n'est pas nécessaire que le quotient soit un plongement, ni que les mots de transposition soient bijectifs sur E entier.
+
+### 9.3. Théorème universel et bornes
+
+Pour tous B≥2,L≥1,K≥2,S≥1 entiers avec les constantes du §1, on a n=2BK−1≥7. Donc S_n contient A_5, n'est pas résoluble, et le groupe local qui le surjecte ne l'est pas davantage. Le monoïde FEP contient ainsi un groupe non résoluble pour TOUS les profils entiers admissibles. En particulier le secteur précédemment ouvert B=2,L=1,K impair est résolu (K≥3, donc n≥11). Aucune hypothèse de grande échelle, de parité ou de grand alphabet n'est nécessaire.
+
+La preuve utilise uniquement ⊕ et ⊖. Ni ⊗ ni F_d ne sont nécessaires à ce résultat. Elle ne modifie aucun paramètre ni aucune loi. Pour la borne de cardinal, on peut prendre le meilleur des deux secteurs construits :
+    n=max(2BK, 2(1+[K pair])B^L)−1,
+    |M|≥n^n, et l'ordre d'un groupe local est au moins n!.
+Ces bornes ne constituent pas une classification des groupes maximaux. La borne précédente du profil officiel par mots saturés reste la plus forte de ces deux constructions.
+
+La NC¹-complétude du problème d'évaluation des mots vaut maintenant sur chaque profil fixé, dans le sens précisé au §6. La réduction directe de Barrington utilise cinq codes, un auxiliaire et un nombre constant de transformations élémentaires par permutation puisque τ est fixé. Les preuves de groupe, de rang minimal et le résultat de complexité sont classiques ; l'encodage sélectif au seuil est la construction propre au noyau FEP. Références externes vérifiées : Barrington et Thérien (1987/1988), https://doi.org/10.1145/28395.28407 et https://dblp.uni-trier.de/rec/journals/jacm/BarringtonT88.html ; Beaudry et al. (1997), https://doi.org/10.1137/S0097539793249530. On ne déduit aucune séparation NC¹/ACC⁰ ni performance matérielle de la complétude, et la priorité bibliographique de cette construction particulière reste à établir.
+
+### 9.4. Plongement à l'échelle unitaire S=1 pour tout K (D)
+
+Lorsque S=1, τ=1 et g=1. On peut remplacer les mots constants a^L par tous les mots de longueur L. Les codes ont tous leurs forces et leur résilience égales à 1. La preuve de sélectivité reste valide : à alignement exact, même les confirmations d'occurrences communes ne modifient pas les forces déjà saturées et aucune candidate ne peut évincer une résidente. Les codes de tout autre couple phase/polarité rejettent l'entrée par quantification. Par conséquent I_j fixe désormais tous les codes, même C_j lui-même, et D_i I_j réalise une fusion totale sans effacer la cible. Le nombre de codes est m_1=2KB^L.
+
+Soit π le mot consistant à assembler une fois chaque code de ce secteur. Tout motif non vide reste à sa phase/polarité : seules les entrées exactement alignées ont une évidence positive. Lors du passage d'une entrée de longueur L exactement alignée, tout motif de longueur inférieure à L atteint la longueur L, puisque le nombre de candidates est au moins L−|m|. Le gain est 1 pour tout n>0 (floor(n/(2L))=0), donc la résilience atteint 1 dès que le motif est complété. Pour un motif initialement plein de résilience zéro, le passage de son code identique donne les confirmations nécessaires pour atteindre 1, et son décor est déjà fixé par toutes les entrées. Un état initialement vide adopte le premier code et sa résilience devient 1. Ainsi π projette tout E sur les m_1 codes et fixe chacun d'eux ; c'est un idempotent explicite.
+
+En choisissant un auxiliaire ω et une destination distincte a, l'idempotent e=π R_(ω,a) projette sur D de cardinal n_1=2KB^L−1. Les mots eWe qui réalisent toutes les transformations de D forment une copie exacte de T_(n_1) dans M (preuve du §8.3). Ils ont pour groupe d'unités local S_(n_1). Par exemple B=2,L=1,K=3,S=1 donne 36 états complets et un plongement de T_11, de cardinal 11^11=285311670611, avec groupe local S_11 d'ordre 11!=39916800. Le groupe de 39 916 800 éléments n'a pas été énuméré ; le plongement et son cardinal sont démontrés constructivement.
+
+### 9.5. Certificats effectifs et contrôles finis (V)
+
+Le premier banc, verify_threshold_codes.js, emploie les appariements séquentiels, le tri normatif et les opérations complètes. Domaine 147 profils : (B,L)∈{(2,1),(2,2),(3,1)}, K∈{2,3,4,5,7,9,13}, S∈{1,2,3,4,5,8,17}. Il vérifie 168 028 effacements unitaires sélectifs, 168 028 admissions sélectives, 8 079 302 transferts vers une cible absente et 3 879 904 applications de transpositions avec auxiliaire. En plus, 1452 transferts du profil B=2,L=1,K=3,S=1000. Tous les résultats concordent. Les compteurs décrivent des vérifications de mots sur codes, pas le nombre de transformations du monoïde entier.
+
+Trois certificats sur E entier du secteur anciennement ouvert (B=2,L=1,K=3), avec cinq codes et un auxiliaire, donnent :
+S=1 : 36 états, sous-monoïde de deux mots générateurs de 123 transformations, rang minimal 17, e=q^5, groupe local S_5 d'ordre 120.
+S=2 : 90 états, sous-monoïde de 131 transformations, rang minimal 47, e=(q^2)^5, groupe local S_5 d'ordre 120.
+S=5 : 396 états, sous-monoïde de 2206 transformations, rang minimal 149, e=(q^3)^5, groupe local S_5 d'ordre 120.
+Dans chaque cas, les 120 restrictions sont distinctes et toutes les transformations sont de rang minimal, possèdent l'identité bilatérale e et restreignent des permutations de e(E). Le groupe est donc effectivement isomorphe à S_5. Les tableaux complets e,epe,eqe sont dans results/transition_monoid/threshold_codes.json, avec l'ordre d'énumération défini dans le vérificateur. Ces trois certificats ne donnent pas les groupes maximaux de M.
+
+Second banc verify_threshold_fusions.js, implémentation indépendante par rangs ordinaux et comptage des concurrents sans tri : 896 928 vérifications des fusions totales sur 48 profils (mêmes trois couples B,L, K=2,3,5,8 et S=1,2,5,16). La projection à S=1 est contrôlée sur tous les 680 états de sept profils, pour les rangs respectifs 8,12,20,24,48,54,40. Les résultats vérifient l'image et le point fixe de chaque code, donc l'idempotence. Résultats : results/transition_monoid/threshold_fusions.json. Aucun échec. Les bancs ont été exécutés dans le moteur JavaScript disponible ; ils ne sont pas déclarés comme des exécutions Rust/GAP ou RemoteOps. Les résultats précédents ne sont pas additionnés en tant qu'échantillons indépendants.
+
+### 9.6. État de la piste
+
+La classification EXISTENTIELLE de non-résolubilité est universellement résolue pour les paramètres entiers admissibles du profil de constantes étudié. Cela ne signifie ni classification complète des groupes maximaux et des classes de Green, ni cardinal exact du monoïde complet. Les questions de qualification distante, portage Rust/GAP, antériorité et relecture restent ouvertes. Le manuscrit est gelé, les lois restent inchangées, aucune PR ouverte ni fusionnée. Le critère d'arrêt positif de la piste 2 est atteint ; ne pas engager la piste 3 sans sa note préalable validée par l'auteur.
