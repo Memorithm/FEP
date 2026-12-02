@@ -53,7 +53,9 @@
     "allActiveCommutes": 3652,
     "echoLengthEqual": 1299462,
     "echoGainUp": 338048,
-    "echoGainDown": 1026912
+    "echoGainDown": 1026912,
+    "antipodalFullInterference": 0,
+    "assemblyScalarChecks": 1701970
   },
   "rows": [
     {
@@ -495,5 +497,6 @@
     }
   },
   "status": "PASS_FINITE",
-  "normalization": "resident phase=0 polarity=+1; simultaneous rotation and polarity inversion preserve comparisons"
+  "normalization": "resident phase=0 polarity=+1; simultaneous rotation and polarity inversion preserve comparisons",
+  "correction": "Initial predicate omitted phase/polarity in the all-deleted active sector; corrected full replay, previous reported PASS not accepted as certification of that condition. Counters not accumulated."
 }
