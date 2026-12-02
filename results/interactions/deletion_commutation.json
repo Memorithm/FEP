@@ -54,7 +54,7 @@
     "echoLengthEqual": 1299462,
     "echoGainUp": 338048,
     "echoGainDown": 1026912,
-    "antipodalFullInterference": 0,
+    "antipodalOppositePolarity": 332725,
     "assemblyScalarChecks": 1701970
   },
   "rows": [
@@ -498,5 +498,14 @@
   },
   "status": "PASS_FINITE",
   "normalization": "resident phase=0 polarity=+1; simultaneous rotation and polarity inversion preserve comparisons",
-  "correction": "Initial predicate omitted phase/polarity in the all-deleted active sector; corrected full replay, previous reported PASS not accepted as certification of that condition. Counters not accumulated."
+  "independent_node_replay": {
+    "engine": "Node.js v22.16.0, separately written direct oracle",
+    "status": "PASS_FINITE_NODE",
+    "triples": 1701970,
+    "antipodal_opposite_polarity": 332725,
+    "antipodal_active_all_deleted": 105696,
+    "antipodal_active_all_deleted_commutations": 0,
+    "all_main_counters_match": true
+  },
+  "correction": "The intermediate interpretation z=K at antipodal opposite polarity was wrong: circular distance K/2 implies z=0. Initial and corrected main counts agree; no accumulated counts. Explicit antipodal zero and cardinality checks passed."
 }
