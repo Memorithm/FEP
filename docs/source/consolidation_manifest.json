@@ -140,6 +140,11 @@
       "status": "synthese_candidate"
     },
     {
+      "path": "docs/source/FEP_niveau1_loi_delais_extremes.md",
+      "blob": "6d4081e458d91c69bc80e41df96c74d8bcb45482",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_modules_non_entiers_pas_unitaire.md",
       "blob": "bcf1e26a832a541be53f2a82bb213815a321b187",
       "status": "extension_synthese_candidate"
@@ -351,7 +356,7 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "cdfadb30e4e447154c7279ab47b517e965329088",
+      "blob": "6f9ee083ee3e7c7641d4a47268956d5aa223202d",
       "min_pages": 6,
       "max_pages": 12,
       "markers": [
@@ -366,7 +371,9 @@
         "B.13",
         "334 211 169",
         "B.14",
-        "158 459"
+        "158 459",
+        "B.15",
+        "845 723"
       ]
     }
   ]
