@@ -10,7 +10,7 @@ Les observables corrigées sont
     a_j(p)=Σ_(q≥1,mq<jp,pgcd(q,p)=1) 1,
     v_j(p)=Σ_(q≥1,mq<jp,pgcd(q,p)=1) q.
 
-Pour j>m/2, ces expressions sont des prolongements arithmétiques, non des observations de délais répulsifs. Le poids q peut être obtenu exactement par la calibration du paramètre rationnel sur un registre de p phases (PR64 : C_p=2q sur le domaine attractif). Il ne s'agit pas de mesurer une amplitude physique. Les mêmes profils existent sous l'unité par les copies M=p/(mp'+q), p' entier positif, et pour K négatif par |K|.
+Pour j>m/2, ces expressions sont des prolongements arithmétiques, non des observations de délais répulsifs. Le poids q peut être obtenu exactement par la calibration du paramètre rationnel sur un registre de p phases (PR64 : C_p=2q sur le domaine attractif). Il ne s'agit pas de mesurer une amplitude physique. Les mêmes profils existent sous l'unité par les copies M=p/(Np+q), N entier positif, et pour K négatif par |K|.
 
 ## 2. Extraction exacte du noyau quadratique (D)
 
