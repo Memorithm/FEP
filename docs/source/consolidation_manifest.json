@@ -180,6 +180,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_observables_quadratiques_caracteres.md",
+      "blob": "79ad64b466bed999478e517db799f348400f422d",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_obstruction_noyaux_pairs.md",
       "blob": "462dca7e80712c9f1da90a2a1525d8f1541ea128",
       "status": "a_examiner_et_integrer"
@@ -371,9 +376,9 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "261bf5fff8175fadf06123b37e5a598c37c9c613",
+      "blob": "219d92c1f7cfe4a63fdf0dc64bda14e1f2a1316e",
       "min_pages": 6,
-      "max_pages": 18,
+      "max_pages": 20,
       "markers": [
         "ZEKRITI TAREK",
         "B.10",
@@ -394,7 +399,9 @@
         "B.17",
         "16 384",
         "B.18",
-        "967 381"
+        "967 381",
+        "B.19",
+        "61 824"
       ]
     }
   ]
