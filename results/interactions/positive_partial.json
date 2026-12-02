@@ -1,0 +1,180 @@
+{
+  "profiles": [
+    [
+      2,
+      2,
+      2,
+      3
+    ],
+    [
+      2,
+      2,
+      3,
+      4
+    ],
+    [
+      2,
+      2,
+      5,
+      3
+    ],
+    [
+      2,
+      3,
+      2,
+      2
+    ],
+    [
+      3,
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2,
+      6
+    ]
+  ],
+  "totals": {
+    "scalar": 7396156,
+    "emptyScalarSets": 187450,
+    "decorTriples": 444946,
+    "fullStateTriples": 2773942,
+    "commutingDecors": 172464,
+    "commutingStates": 987986,
+    "prefixSector": 331863,
+    "prefixMassEqual": 136981,
+    "prefixCommute": 133823,
+    "noTruncation": 233743,
+    "noTruncationCommute": 132937,
+    "noTruncationHighS": 160790,
+    "massReverse": 40,
+    "zeroMassNotCommuting": 9340
+  },
+  "rows": [
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 3,
+      "decorTriples": 5504,
+      "fullStateTriples": 22016,
+      "prefixSector": 4128,
+      "commutingStates": 6474
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 4,
+      "decorTriples": 87600,
+      "fullStateTriples": 438000,
+      "prefixSector": 65700,
+      "commutingStates": 185160
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 3,
+      "decorTriples": 27520,
+      "fullStateTriples": 110080,
+      "prefixSector": 20640,
+      "commutingStates": 60206
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 2,
+      "S": 2,
+      "decorTriples": 14280,
+      "fullStateTriples": 42840,
+      "prefixSector": 8670,
+      "commutingStates": 14708
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 2,
+      "S": 2,
+      "decorTriples": 2322,
+      "fullStateTriples": 6966,
+      "prefixSector": 1935,
+      "commutingStates": 2508
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 6,
+      "decorTriples": 307720,
+      "fullStateTriples": 2154040,
+      "prefixSector": 230790,
+      "commutingStates": 718930
+    }
+  ],
+  "witnesses": {
+    "reverse": {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 6,
+      "d": 1,
+      "x": {
+        "m": [
+          0,
+          0
+        ],
+        "h": [
+          1,
+          6
+        ],
+        "r": 6,
+        "t": 0,
+        "s": 1
+      },
+      "b": {
+        "m": [
+          0,
+          0
+        ],
+        "h": [
+          1,
+          5
+        ],
+        "r": 5,
+        "t": 0,
+        "s": 1
+      },
+      "Y": {
+        "m": [
+          0,
+          0
+        ],
+        "h": [
+          2,
+          5
+        ],
+        "r": 3,
+        "t": 0,
+        "s": 1,
+        "G": 4
+      },
+      "Z": {
+        "m": [
+          0
+        ],
+        "h": [
+          6
+        ],
+        "r": 4,
+        "t": 0,
+        "s": 1,
+        "G": 4
+      }
+    }
+  },
+  "status": "PASS_FINITE"
+}
