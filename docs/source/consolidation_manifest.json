@@ -85,6 +85,11 @@
       "status": "synthese_candidate"
     },
     {
+      "path": "docs/source/FEP_niveau1_croissance_synchrone_modules_reels.md",
+      "blob": "7533c2c43f41c00f07416b46da4ab6119f177b3f",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_echo_polarite_survie.md",
       "blob": "5f0ed5491a72999a516f646d3469f8ef560e9973",
       "status": "synthese_candidate"
@@ -336,7 +341,7 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "39936a5f88451a1e4edac9a54084fe614177ff64",
+      "blob": "6defab3d25e24c817622be5f50cfede476402154",
       "min_pages": 6,
       "max_pages": 12,
       "markers": [
@@ -345,7 +350,9 @@
         "130 157 418",
         "PR65",
         "B.11",
-        "52 806"
+        "52 806",
+        "B.12",
+        "83 720"
       ]
     }
   ]
