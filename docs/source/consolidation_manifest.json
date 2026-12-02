@@ -320,6 +320,11 @@
       "status": "extension_synthese_candidate"
     },
     {
+      "path": "docs/source/FEP_niveau1_statistiques_delais_rationnels.md",
+      "blob": "934721d99fe03646b3066eef70d91b0eec6721f6",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_tensorisation_jacobi.md",
       "blob": "24a67fa5baa0703546732a884b9556ca585ba3a8",
       "status": "a_examiner_et_integrer"
@@ -346,7 +351,7 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "9ba605a2b3538a651c3990d5e84b9f86afb615ee",
+      "blob": "cdfadb30e4e447154c7279ab47b517e965329088",
       "min_pages": 6,
       "max_pages": 12,
       "markers": [
@@ -359,7 +364,9 @@
         "B.12",
         "83 720",
         "B.13",
-        "334 211 169"
+        "334 211 169",
+        "B.14",
+        "158 459"
       ]
     }
   ]
