@@ -25,7 +25,8 @@ function audit(){
   }
   if(K>=5&&K%2){for(let r=2;r<=K-2;r++){const A=choose(K,r)-K/r*choose(r,K-r);assert(hist[r]===Math.round(r*A*A),"odd rank count");bump("odd_rank_counts")}assert(mx===K-2,"odd group order");}
   if(K>=6&&K%2===0)assert(hist[K-2]===2*K&&mx<=K-3,"even high rank");
-  assert(Q.length===[0,0,1,4,9,81,1549,2913,31577,179015][K]||K===5||K===7||K===9,"small mono cardinal");
+  const historical={2:1,3:4,4:9,5:281,6:1549,7:7946,8:31577,9:173782};
+  assert(Q.length===historical[K],"historical monoid cardinal");
   if(K<=4)assert(mx===1,"small aperiodic");
   mono.push({K,cardinal:Q.length,maxElementCycle:mx,hist});
  }
