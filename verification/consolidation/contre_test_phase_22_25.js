@@ -78,15 +78,22 @@ function audit(){
     p5[i]=branch[c];branch=branch.slice(0,c+1).concat(i);
    }
    assert(keys(p5)===keys(p)&&q5<=2*(n-2)+Math.floor((n-2)/2),"adaptive K5");max5=Math.max(max5,q5);bump("PR24_adaptive");
-   const depths=[];
+   const depths=[],marked=[];
    for(let i=0;i<n;i++){
     const make=K=>Array.from({length:n},(_,j)=>{const a=Array.from({length:K},()=>Array(n).fill(0));if(K===4){if(j===i)a[2][0]=1;else{a[0][0]=1;a[1][1]=1}}else if(j===i){a[0][0]=1;a[1][0]=-1}else{a[1][0]=1;a[0][1]=1;a[2][1]=1}return a});
     const c=polynomial(T,make(4),t4,4,n)[2],degree=c.findLastIndex(x=>x!==0);
-    assert(degree===n-1-ds[i]&&c[degree]===1,"PR25 binomial degree");
+    let bcount=p.filter(x=>x===i).length,k=i;
+    while(p[k]>=0){const parent=p[k];bcount+=p.filter((x,j)=>x===parent&&j<k).length;k=parent}
+    assert(degree===n-1-ds[i]&&c[degree]===1&&c.every((v,j)=>v===choose(n-1-ds[i]-bcount,j-bcount)),"PR25 full binomial coefficients");bump("PR25_binomial_coefficients",n);
     const a=polynomial(T,make(5),t5,5,n),d=Array.from({length:n},(_,j)=>a.some(row=>row[j]!==0)).indexOf(true);
     assert(d===ds[i]&&a.map(row=>row[d]).join(",")===(d%2?"0,1,-1,0,0":"1,-1,0,0,0"),"PR25 valuation");
-    depths.push(d);bump("PR25_polynomials",2);
+    depths.push(d);marked.push(a);bump("PR25_polynomials",2);
    }
+   const root=marked[n-1],prev=marked[n-2];
+   assert(root[2].every(v=>v===0)&&prev[0].every(v=>v===0),"marked support");
+   const restored=prev[0].map((v,j)=>-(v-root[0][j]));
+   for(let i=0;i<n;i++){const a=marked[i],centered=a.map((row,k)=>row.map((v,j)=>v-root[k][j]));const v=centered.map((row,k)=>row.map((x,j)=>x+(k===0?restored[j]:k===1?-restored[j]:0)));
+    assert(v.every((row,k)=>row.every((x,j)=>x===a[k][j])),"standard component reconstruction");bump("PR25_centered")}
    assert(!sig5.has(keys(depths)),"depth separation");sig5.add(keys(depths));
   }
   // Critical-pair lower bound: evaluate the leaf selector on all low-bit inputs.
@@ -96,6 +103,16 @@ function audit(){
    for(let mask=0;mask<2**n;mask++){const l=Array.from({length:n},(_,k)=>(mask>>k)&1),first=l.indexOf(l[n-1]),end=l.lastIndexOf(1-l[n-1]);assert((select(A,l)!==select(C,l))===(i===first&&j===end),"critical pair");bump("PR23_critical")}
   }
   adaptive.push({n,trees:tt.length,max4,max5});
+ }
+ // PR24: each distinct pair on the ternary submagma has a unit neighbor contrast (no tensor construction needed).
+ for(const K of [4,5,6,9,11])for(let n=3;n<=6;n++){
+  const t=table(K),T=trees(0,n-1),V=T.map(()=>[]);
+  for(let m=0;m<3**n;m++){let z=m,x=[];for(let i=0;i<n;i++){x.push(z%3);z=Math.floor(z/3)}
+   T.forEach((a,i)=>V[i].push(ev(a,x,t)));
+  }
+  for(let i=0;i<T.length;i++)for(let j=0;j<i;j++){
+   assert(V[i].some((v,k)=>K===4?Math.abs(v-V[j][k])===2:Math.abs(v-V[j][k])===1),"PR24 witness contrast");bump("PR24_contrast_pairs")
+  }
  }
  // Symmetry at K4: sum over all multiset assignments (coefficients represented by sorted digit keys).
  for(let n=2;n<=6;n++)for(const T of trees(0,n-1)){
