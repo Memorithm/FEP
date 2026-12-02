@@ -51,7 +51,9 @@
     "noTruncationCommute": 132937,
     "noTruncationHighS": 160790,
     "massReverse": 40,
-    "zeroMassNotCommuting": 9340
+    "zeroMassNotCommuting": 9340,
+    "thresholdMassChecks": 444946,
+    "uniqueResidents": 216740
   },
   "rows": [
     {
@@ -131,7 +133,7 @@
           1,
           6
         ],
-        "r": 6,
+        "r": 0,
         "t": 0,
         "s": 1
       },
@@ -174,7 +176,65 @@
         "s": 1,
         "G": 4
       }
+    },
+    "sameMass": {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 3,
+      "d": 1,
+      "x": {
+        "m": [
+          0,
+          0
+        ],
+        "h": [
+          1,
+          2
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1
+      },
+      "b": {
+        "m": [
+          0
+        ],
+        "h": [
+          1
+        ],
+        "r": 1,
+        "t": 0,
+        "s": 1
+      },
+      "Y": {
+        "m": [
+          0,
+          0
+        ],
+        "h": [
+          1,
+          1
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1,
+        "G": 1
+      },
+      "Z": {
+        "m": [
+          0
+        ],
+        "h": [
+          2
+        ],
+        "r": 1,
+        "t": 0,
+        "s": 1,
+        "G": 1
+      }
     }
   },
-  "status": "PASS_FINITE"
+  "status": "PASS_FINITE",
+  "correction": "Initial witness captured a mutable reference to resident r; frozen before subsequent r enumeration. Initial main counts reproduced, no accumulated counts. Added independent phase and exact mass-gap assertions. Repeated upload after transport disconnection; no mathematical re-evaluation needed."
 }
