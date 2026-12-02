@@ -1,0 +1,2 @@
+{"profiles":1258,"subsets":242674,"pairs":52806,"rankChecks":1258,"intervals":159069,"closures":9234,"histogram":{"2":1196,"3":61,"4":1}}
+Execution: JavaScript isolate; all assertions passed. Remote qualification and independent review pending.
