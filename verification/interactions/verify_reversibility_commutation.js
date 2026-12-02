@@ -68,11 +68,17 @@ function verify(){
    const decoration=P.c.length===0&&R.c.length===0&&P.inc.every((v,i)=>a.h[i]+v<=S);
    const scalar=a.r+P.G<=S&&(a.r>=d||P.G<=0);
    assert(act===(decoration&&scalar),"assembly commute "+JSON.stringify({B,L,K,S,d,a,b,P,R,act,decoration,scalar,left,right}));
-   assert(sum(right.h)>=sum(left.h),"mass order");
+   const lower=sum(P.c.map(v=>Math.min(d,v.h)))+sum(P.keep.filter(v=>v.r).map(v=>Math.min(d,Math.max(0,a.h[v.i]+P.inc[v.i]-S))));
+   assert(sum(right.h)-sum(left.h)>=lower,"quantitative mass lower bound");
    row.commuteChecks++;totals.commuteChecks++;if(act){row.commutations++;totals.commutations++}
    const el=F(echo(a,b),d),er=echo(ad,b);let used=new Set(),dom=true;
    for(let i=0;i<a.m.length;i++){let j=b.m.findIndex((v,j)=>v===a.m[i]&&!used.has(j));if(j>=0){used.add(j);if(b.h[j]<a.h[i])dom=false}}
-   let actE=eq(el,er);assert(same(el,er)===dom,"echo decoration");assert(actE===(dom&&el.r===er.r),"echo commutation");
+   let actE=eq(el,er);assert(same(el,er)===dom,"echo decoration");
+   // Second LCS computation: enumerate subsequences of the resident word.
+   let lcs=0;for(let mask=0;mask<2**a.m.length;mask++){let j=0,n=0,ok=true;for(let i=0;i<a.m.length;i++)if(mask&(1<<i)){while(j<b.m.length&&b.m[j]!==a.m[i])j++;if(j===b.m.length){ok=false;break;}j++;n++;}if(ok)lcs=Math.max(lcs,n);}
+   const N=a.m.length+b.m.length,ln=b.r*(N?2*K*N+(8*K+zz)*(used.size+lcs):1),ld=S*(N?10*K*N:5),k=Math.floor(ln*Math.max(0,a.r-d)/ld);
+   const scalarEcho=k===0?ln*a.r<(d+1)*ld:k>S-d?false:k===S-d?ln*a.r>=S*ld:(k+d)*ld<=ln*a.r&&ln*a.r<(k+d+1)*ld;
+   assert(actE===(dom&&scalarEcho),"echo scalar criterion");
    row.echoChecks++;totals.echoChecks++;if(actE){row.echoCommutes++;totals.echoCommutes++}
   }
  }
