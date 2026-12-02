@@ -1,0 +1,81 @@
+{
+  "profiles": [
+    [
+      2,
+      2,
+      2,
+      3
+    ],
+    [
+      2,
+      2,
+      3,
+      6
+    ],
+    [
+      2,
+      3,
+      2,
+      2
+    ],
+    [
+      2,
+      3,
+      3,
+      3
+    ]
+  ],
+  "totals": {
+    "oracleCalls": 1487366,
+    "damagedCases": 2172,
+    "damagedRepairable": 846,
+    "fullDeletionCases": 7872,
+    "fullDeletionRepairable": 2150,
+    "smallLossObstruction": 0,
+    "familyChecks": 315
+  },
+  "rows": [
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 3,
+      "damagedCases": 60,
+      "damagedRepairable": 28,
+      "fullDeletionCases": 420,
+      "fullDeletionRepairable": 168
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 6,
+      "damagedCases": 840,
+      "damagedRepairable": 242,
+      "fullDeletionCases": 4368,
+      "fullDeletionRepairable": 698
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 2,
+      "S": 2,
+      "damagedCases": 132,
+      "damagedRepairable": 80,
+      "fullDeletionCases": 504,
+      "fullDeletionRepairable": 252
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 3,
+      "S": 3,
+      "damagedCases": 1140,
+      "damagedRepairable": 496,
+      "fullDeletionCases": 2580,
+      "fullDeletionRepairable": 1032
+    }
+  ],
+  "status": "PASS_FINITE",
+  "scope": "arbitrary repair entries, normalized target phase and polarity; hypothetical damaged states with nonincreasing resilience, not all claimed reachable by erasure"
+}
