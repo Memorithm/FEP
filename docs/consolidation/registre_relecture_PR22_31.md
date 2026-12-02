@@ -37,7 +37,7 @@ Réserves : les deux bancs passent sans échec final, mais ne couvrent pas chacu
 ## Références de positionnement (cadres hérités)
 
 - Catarino, P.M.; Higgins, P.M. (1999), The monoid of orientation-preserving mappings on a chain, Semigroup Forum 58, 190–206.
-- Levi, I.; Mitchell, J.D. (2006), On the semigroup of order-preserving and order-reversing transformations of a finite chain, Communications in Algebra 34, 1237–1250, https://doi.org/10.1080/00927870500454091 (titre exact à recouper lors de la bibliographie finale).
+- Levi, I.; Mitchell, J.D. (2006), On Rank Properties of Endomorphisms of Finite Circular Orders, Communications in Algebra 34, 1237–1250, https://doi.org/10.1080/00927870500454091 (titre vérifié sur le portail de l'Université de St Andrews, 2 décembre 2026).
 - Csákány, B.; Waldhauser, T. (2000), Associative spectra of binary operations, Multiple-Valued Logic 5, 175–200, https://arxiv.org/abs/1102.2124.
 - Burris, S.; Sankappanavar, H.P. (1981), A Course in Universal Algebra, Springer.
 - Schafer, R.D. (1966), An Introduction to Nonassociative Algebras, Academic Press.
