@@ -7,7 +7,7 @@
     "pages": 32
   },
   "status": "consolidation_en_cours_non_normative",
-  "review": "audit_PR51_59_et_complements_PASS; relecture_PR22_31_partielle_contre_tests_PASS; PR32_50_a_relire; qualification_distante_non_executee",
+  "review": "audit_PR51_59_contre_tests_PASS; PR22_31_contre_tests_complementaires_PASS; PR32_50_rejeu_fini_PASS_et_quatre_indices_PASS; DA_universels_et_qualification_distante_restants",
   "files": [
     {
       "path": "docs/source/FEP_6.0_manuel.src.html",
@@ -435,16 +435,16 @@
     "date": "2026-12-02",
     "status": "en_cours",
     "chapitres_17_18": "premiere_relecture_et_contre_tests_finis",
-    "PR22_31": "relecture_initiale_avec_reserves_explicites",
-    "PR32_50": "inventaire_seul",
+    "PR22_31": "contre_tests_complementaires_PR27_28_PASS_FINITE; autres_reserves_a_relire",
+    "PR32_50": "rejeu_local_PASS_FINITE_74_matrices_19_temoins; indices_PR48_49_4_sur_4; DA_universels_non_qualifies",
     "PR51_59": "relecture_et_contre_tests_independants_locaux",
-    "draft_chapters": "19–21, rédaction intégrée provisoire; non insérée dans le PDF",
+    "draft_chapters": "17–29 et B.1–B.9; PDF local 196 pages; reconstruction autonome fournie en archive technique locale, générateur non encore intégré au dépôt",
     "remaining": [
-      "contre-tests ciblés non couverts de PR22–31",
-      "relecture détaillée PR32–50 et gestion des résultats supplantés",
-      "rédaction et harmonisation des chapitres restants et de l'annexe unique",
-      "vérification du générateur final et qualification RemoteOps",
-      "bibliographie et validation éditoriale finale"
+      "Relire les réserves restantes PR22–31, dont rangs standard PR25",
+      "Relecture et rejeu des réductions universelles DA PR36,38,41–45,47–49 ; témoins ternaires PR48",
+      "Harmoniser les références croisées et vérifier l'antériorité",
+      "Intégrer le générateur et qualifier le PDF avec le blob historique original dans RemoteOps",
+      "Validation scientifique et éditoriale finale avant publication normative"
     ],
     "artifacts": [
       {
@@ -490,7 +490,47 @@
       {
         "path": "results/consolidation/contre_test_algebre_26_31.json",
         "blob": "5aa72186249da239de952dc4095d4052e97b8abb"
+      },
+      {
+        "path": "verification/consolidation/contre_test_complement_27_28.js",
+        "blob": "d8b13d674d5070d860ae6dd663626efd287eb978"
+      },
+      {
+        "path": "results/consolidation/contre_test_complement_27_28.json",
+        "blob": "c464214c192a24d4960fdc36ff323f0389b222ad"
+      },
+      {
+        "path": "verification/consolidation/polynomes_mots.cpp",
+        "blob": "a23512b50556b4ae97ca558d6af313bf723621b6"
+      },
+      {
+        "path": "verification/consolidation/contre_test_smith_32_50.py",
+        "blob": "ad2c21f0c691acc1316861fc9197d6736e559b55"
+      },
+      {
+        "path": "verification/consolidation/contre_test_indices_48_49.py",
+        "blob": "0869450e681b05309620172850dd2e56fd3fdf27"
+      },
+      {
+        "path": "results/consolidation/rejeu_PR32_50.json",
+        "blob": "7d32bb73d1b9b805cabd71846f6ec204c49d00ed"
       }
-    ]
+    ],
+    "local_pdf": {
+      "pages": 196,
+      "bookmarks": 115,
+      "toc_links": 15,
+      "source_hashes": 57,
+      "base_pages_pixel_identical": 32,
+      "annex_last": "B.9",
+      "sha256": "b4b3786d04e0bddabc0864694a2971acbffff7713e4f19d4155930d5c48c827a",
+      "base_type": "extrait historique identique au rendu; qualification sur blob Git original restante",
+      "status": "WORKING_DRAFT_NOT_NORMATIVE",
+      "limitations": [
+        "PDF et générateur livrés localement, non déposés dans ce commit",
+        "Un lien/annotation historique signalé défectueux à l'import ; 15 nouveaux liens contrôlés",
+        "Aucune qualification RemoteOps de cette édition"
+      ]
+    }
   }
 }
