@@ -230,6 +230,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_projections_caracteres_dirichlet.md",
+      "blob": "09eeab98af1fb54e35882aa597cc4a8eb97733ec",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_puissances_divisees_mod4.md",
       "blob": "31d6610753590c5af85edc2b0556393679177804",
       "status": "a_examiner_et_integrer"
@@ -366,9 +371,9 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "d2239277d5cdcb39aca397e93ef37f16632e5f6b",
+      "blob": "261bf5fff8175fadf06123b37e5a598c37c9c613",
       "min_pages": 6,
-      "max_pages": 16,
+      "max_pages": 18,
       "markers": [
         "ZEKRITI TAREK",
         "B.10",
@@ -387,7 +392,9 @@
         "B.16",
         "4 599",
         "B.17",
-        "16 384"
+        "16 384",
+        "B.18",
+        "967 381"
       ]
     }
   ]
