@@ -1,0 +1,97 @@
+{
+  "profiles": [
+    [
+      2,
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      3,
+      3
+    ],
+    [
+      2,
+      2,
+      5,
+      4
+    ],
+    [
+      2,
+      3,
+      2,
+      2
+    ],
+    [
+      3,
+      2,
+      2,
+      2
+    ]
+  ],
+  "counts": {
+    "oracleDecorInputs": 425006,
+    "oracleScalarInputs": 0,
+    "decorPairs": 16693,
+    "scalarCases": 155515,
+    "repairable": 11886,
+    "emptyCases": 265,
+    "partialCases": 2352,
+    "fullTargetCases": 13544,
+    "noDeletionCases": 11464,
+    "alignedGainChecks": 0,
+    "candidateGainChecks": 0,
+    "canonicalWitnesses": 4302
+  },
+  "rows": [
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 2,
+      "decorPairs": 441,
+      "scalarCases": 2646,
+      "repairable": 435
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 3,
+      "decorPairs": 1849,
+      "scalarCases": 18490,
+      "repairable": 1804
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 4,
+      "decorPairs": 5329,
+      "scalarCases": 79935,
+      "repairable": 5635
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 2,
+      "S": 2,
+      "decorPairs": 7225,
+      "scalarCases": 43350,
+      "repairable": 2779
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 2,
+      "S": 2,
+      "decorPairs": 1849,
+      "scalarCases": 11094,
+      "repairable": 1233
+    }
+  ],
+  "status": "PASS_FINITE",
+  "scope": "All decorated source/target pairs (including non-erasure pairs), equal normalized phase/polarity, all possible input gains and 0<=r_source<=r_target<=S. No original verifier imports."
+}
