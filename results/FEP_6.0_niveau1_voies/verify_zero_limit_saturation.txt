@@ -1,0 +1,2 @@
+{"profiles":2384,"rounds":98543,"products":334211169,"thresholds":12167,"saturationAtJoin":63,"delay":402,"tailGrid":2724,"tailChecks":171612,"cellChecks":3968}
+Execution: JavaScript isolate, exact integer residue arithmetic, all assertions passed. Remote replay pending.
