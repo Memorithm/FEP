@@ -1,0 +1,13 @@
+{
+  "scope": "PR27–28, complementary finite rechecks; no original verifier imports",
+  "counts": {
+    "quotientPairs": 16,
+    "symmetriserOrbits": 917,
+    "symmetriserTensors": 1645,
+    "leftKernelRanks": 112,
+    "leftKernelWitnesses": 1512,
+    "idealProducts": 16,
+    "tableEntries": 16
+  },
+  "status": "PASS_FINITE"
+}
