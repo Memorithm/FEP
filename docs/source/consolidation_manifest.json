@@ -60,6 +60,11 @@
       "status": "chapitre_reserve_a_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_collisions_premier_ordre.md",
+      "blob": "25fb0779b16be0ba4034e0fbe75d1bf2e02fe0f9",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_composante_standard.md",
       "blob": "5d86ddb279a00a6cc3f20c7c1aadf7ac991c5cde",
       "status": "a_examiner_et_integrer"
@@ -386,9 +391,9 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "91ad62aecc3eed2c218a8e20398d1c74273e4592",
+      "blob": "3a943e78c0dd88ed254251c8592759a3c6a8be10",
       "min_pages": 6,
-      "max_pages": 24,
+      "max_pages": 26,
       "markers": [
         "ZEKRITI TAREK",
         "B.10",
@@ -415,7 +420,9 @@
         "B.20",
         "79 744",
         "B.21",
-        "618 496"
+        "618 496",
+        "B.22",
+        "34 081"
       ]
     }
   ]
