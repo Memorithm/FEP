@@ -214,14 +214,22 @@ def build(base, out):
     m=json.loads(manifest_path.read_text(encoding='utf-8'))
     require(out!=base and out!=base/'docs' and base/'docs' not in out.parents,'OUTPUT_INSIDE_CANONICAL_DOCS')
     out.mkdir(parents=True,exist_ok=True)
-    records=m['files']
-    known={r['path'] for r in records}
-    require(len(known)==len(records),'DUPLICATE_SOURCE')
+    registered=m['files']
+    all_known={r['path'] for r in registered}
+    require(len(all_known)==len(registered),'DUPLICATE_SOURCE')
     actual={p.relative_to(base).as_posix() for p in (base/'docs/source').glob('FEP_niveau1_*.md')}
-    listed={p for p in known if p.startswith('docs/source/FEP_niveau1_') and p.endswith('.md')}
+    listed={p for p in all_known if p.startswith('docs/source/FEP_niveau1_') and p.endswith('.md')}
     require(actual==listed,'SOURCE_REGISTRY_MISMATCH '+str(sorted(actual^listed)))
-    for r in records:
+    for r in registered:
         require(blob(base/r['path'])==r['blob'],'STALE_SOURCE '+r['path'])
+    excluded=[r for r in registered if r['status']=='archive_hors_manuel']
+    records=[r for r in registered if r['status']!='archive_hors_manuel']
+    known={r['path'] for r in records}
+    archive=m.get('external_archive')
+    if excluded:
+        require(archive and archive.get('include_in_pdf') is False,'ARCHIVE_POLICY_MISSING')
+        require(blob(base/archive['path'])==archive['blob'],'EXTERNAL_ARCHIVE_MISMATCH')
+        require(archive['path'] not in known,'ARCHIVE_IN_PDF_REGISTRY')
     pdf=base/m['base_pdf']['path']
     require(blob(pdf)==m['base_pdf']['blob'],'BASE_PDF_MISMATCH')
     extras=[r for r in records if r['status']!='base_1_16']
@@ -272,6 +280,10 @@ def build(base, out):
         for i,spec in enumerate(m['candidate_sections']):
             src=base/spec['path']
             require(blob(src)==spec['blob'],'STALE_SYNTHESIS '+spec['path'])
+            if 'max_section_number' in spec:
+                headings=re.findall(r'<h[1-6][^>]*>\s*B\.(\d+)\b',src.read_text(encoding='utf-8'))
+                require(bool(headings) and max(map(int,headings))==spec['max_section_number'],'ANNEX_B_SECTION_LIMIT')
+
             dest=tmp/f'summary-{i}.pdf'
             count=render_html(src,dest,spec['max_pages'])
             require(spec['min_pages']<=count<=spec['max_pages'],'SYNTHESIS_PAGE_COUNT')
@@ -295,11 +307,11 @@ def build(base, out):
             cover.block('Algèbre de Friction, d’Écho et de Phase','title')
             cover.block(TITLE,'h2')
             cover.block('Auteur du référentiel : ZEKRITI TAREK','h2')
-            cover.block('Édition cumulative documentaire — 1er décembre 2026')
+            cover.block('Consolidation en cours — document de travail non normatif')
             cover.block('Noyau normatif historique préservé ; chapitres 17–18, synthèses A/B et textes intégraux des notes de recherche.')
             cover.block('D, DA, V et C conservent leur sens dans chaque source. Les résultats successifs peuvent corriger des conjectures ou des bornes antérieures. La présence d’un texte n’équivaut pas à sa validation scientifique indépendante.')
             cover.block('Les notes sont reproduites sans réécriture mathématique. Les notations Markdown et LaTeX sont conservées ; les glyphes non restituables sont signalés par des échappements explicites. Les fichiers sources exacts sont inclus en pièces jointes dans ce même PDF.')
-            cover.block('Sommaire général : numéros physiques du PDF. La pagination du manuel historique n’est pas modifiée.')
+            cover.block('Les sources classées archive_hors_manuel sont exclues des pages et des pièces jointes. Le registre conserve seulement leur provenance. Sommaire général : numéros physiques du PDF.')
             cover.close()
             toc=TextPages(front,'Sommaire général',escapes)
             toc.block('Sommaire général et registre des compléments','title')
@@ -307,7 +319,7 @@ def build(base, out):
                 indent='    ' if entry['level']==2 else ''
                 toc.block(indent+entry['title']+'  |  '+str(entry['start']+offset)+'–'+str(entry['end']+offset),
                           'body' if entry['level']==2 else 'h3')
-            toc.block('Sources recensées : '+str(len(records))+' ; textes intégraux des compléments : '+str(len(extras))+'.','h3')
+            toc.block('Sources dans le périmètre : '+str(len(records))+' ; sources archivées hors manuel : '+str(len(excluded))+' ; compléments : '+str(len(extras))+'.','h3')
             toc.close()
             if len(front)==offset:
                 break
@@ -353,6 +365,10 @@ def build(base, out):
             for r in records:
                 data=final.embfile_get(Path(r['path']).name)
                 require(data==(base/r['path']).read_bytes(),'EMBEDDED_SOURCE_MISMATCH '+r['path'])
+            forbidden={Path(r['path']).name for r in excluded}
+            if archive:
+                forbidden.add(Path(archive['path']).name)
+            require(not (forbidden & set(final.embfile_names())),'ARCHIVE_CONTENT_EMBEDDED')
             require(len(final.get_toc())==len(outline),'BOOKMARK_COUNT_MISMATCH')
             preview=out/'preview'
             preview.mkdir(exist_ok=True)
@@ -367,8 +383,9 @@ def build(base, out):
                 final[i].get_pixmap(matrix=fitz.Matrix(1,1),alpha=False).save(str(preview/f'page-{i+1:04d}.png'))
             total=len(final)
         require(blob(pdf)==m['base_pdf']['blob'],'BASE_CHANGED')
-        report={'status':'PASS','candidate_only':True,'coverage_scope':f'{len(records)} registered sources; all FEP_niveau1_*.md under docs/source checked against manifest',
+        report={'status':'PASS','candidate_only':True,'coverage_scope':f'{len(records)} in-scope sources; {len(excluded)} archival sources excluded; full source registry hash-checked',
                 'sources_total':len(records),'sources_covered':len(coverage),'full_text_complements':len(extras),
+                'sources_registered':len(registered),'sources_archived':len(excluded),'excluded_sources':excluded,
                 'embedded_exact_sources':len(records),'base_pages':n,'old_page_pixels_equal':n,'front_pages':offset,
                 'pages':total,'verified_note_pages':len(expected),'bookmarks':len(outline),'pdf_file':dest.name,
                 'pdf_sha256':digest(dest.read_bytes()),'coverage_counts':dict(Counter(r['kind'] for r in coverage)),
