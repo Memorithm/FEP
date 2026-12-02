@@ -47,4 +47,23 @@ function verify(){
  }
  return {N,curvatureChecks,primeChecks,mobiusChecks,finiteRecon,finiteBound,secondDifferences,directCounts,directProfiles,sample};
 }
-console.log(JSON.stringify(verify()));
+function verifyIndependent(){
+ const N=512, mu=Array(N+2).fill(0),phi=Array.from({length:N+2},(_,i)=>i);
+ mu[1]=1;for(let i=1;i<=N+1;i++)for(let j=2*i;j<=N+1;j+=i)mu[j]-=mu[i];
+ for(let i=2;i<=N+1;i++)if(phi[i]===i)for(let j=i;j<=N+1;j+=i)phi[j]-=phi[j]/i;
+ const divisors=Array.from({length:N+2},()=>[]);
+ for(let d=1;d<=N+1;d++)if(mu[d])for(let q=d;q<=N+1;q+=d)divisors[q].push(d);
+ const count=(P,L)=>{let c=0n;for(let q=2;L*q<P;q++)for(let d of divisors[q])c+=BigInt(mu[d])*BigInt(Math.floor(P/d)-L*q/d);return c};
+ let independentRecon=0,maxCutoff=0;
+ for(let n=2;n<=N;n++){
+  let E0=0;for(let d=2;d<=n;d++)E0+=Math.floor(n/d);
+  const L=4*Math.ceil(2*n*E0/4)+1,P=(n+1)*L;
+  if(!Number.isSafeInteger(P)||L<=2*n*E0||Math.floor(4*(3*((L-1)/4))/3)+1!==L)throw Error("schedule "+n);
+  const delta=count(P,L)-2n*count(n*L,L)+count((n-1)*L,L);
+  const v=BigInt(n)*delta,b=BigInt(L),err=v-b*BigInt(phi[n]);
+  if((err<0n?-err:err)>BigInt(n*E0)||(2n*v+b)/(2n*b)!==BigInt(phi[n]))throw Error("independent reconstruction "+n);
+  independentRecon++;maxCutoff=Math.max(maxCutoff,P);
+ }
+ return {independentRecon,maxCutoff};
+}
+console.log(JSON.stringify({...verify(),...verifyIndependent()}));
