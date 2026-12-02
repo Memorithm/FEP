@@ -6,8 +6,8 @@
     "blob": "cd552e5465408f1d1cef38f3ea87d4b5bf8eaa68",
     "pages": 32
   },
-  "status": "candidate_editoriale_partielle_non_normative",
-  "review": "relecture_independante_non_etablie",
+  "status": "consolidation_en_cours_non_normative",
+  "review": "audit_PR51_59_contre_tests_locaux_PASS_relecture_globale_et_anterioirite_en_cours",
   "files": [
     {
       "path": "docs/source/FEP_6.0_manuel.src.html",
@@ -62,7 +62,7 @@
     {
       "path": "docs/source/FEP_niveau1_collisions_premier_ordre.md",
       "blob": "25fb0779b16be0ba4034e0fbe75d1bf2e02fe0f9",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_composante_standard.md",
@@ -77,7 +77,7 @@
     {
       "path": "docs/source/FEP_niveau1_congruences_modules_reels.md",
       "blob": "750224c5db9368b24e0ca171edac18b382fa2994",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_conjecture_P_refutee.md",
@@ -92,7 +92,7 @@
     {
       "path": "docs/source/FEP_niveau1_croissance_synchrone_modules_reels.md",
       "blob": "7533c2c43f41c00f07416b46da4ab6119f177b3f",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_echo_polarite_survie.md",
@@ -132,7 +132,7 @@
     {
       "path": "docs/source/FEP_niveau1_hierarchie_observables_bernoulli.md",
       "blob": "c83fd8571f8fe7f4a3652c621fad4443c8e0896c",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_ideaux_linearisation.md",
@@ -142,7 +142,7 @@
     {
       "path": "docs/source/FEP_niveau1_identifiabilite_locale_caracteres.md",
       "blob": "390450a8abee078c2b5f98f184c4c6067575ba53",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_information_historique.md",
@@ -152,7 +152,7 @@
     {
       "path": "docs/source/FEP_niveau1_inversion_multiplicative_delais.md",
       "blob": "2d2200b61dc7ad64078a3c77bdf08f1848d23732",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_laboratoire_etats_complets.md",
@@ -162,12 +162,12 @@
     {
       "path": "docs/source/FEP_niveau1_loi_delais_extremes.md",
       "blob": "6d4081e458d91c69bc80e41df96c74d8bcb45482",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_modules_non_entiers_pas_unitaire.md",
       "blob": "bcf1e26a832a541be53f2a82bb213815a321b187",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_modules_non_entiers_pas_unite.md",
@@ -197,7 +197,7 @@
     {
       "path": "docs/source/FEP_niveau1_observables_quadratiques_caracteres.md",
       "blob": "79ad64b466bed999478e517db799f348400f422d",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_obstruction_noyaux_pairs.md",
@@ -252,7 +252,7 @@
     {
       "path": "docs/source/FEP_niveau1_projections_caracteres_dirichlet.md",
       "blob": "09eeab98af1fb54e35882aa597cc4a8eb97733ec",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_puissances_divisees_mod4.md",
@@ -282,7 +282,7 @@
     {
       "path": "docs/source/FEP_niveau1_reconstruction_arithmetique_delais.md",
       "blob": "62fd422332704c960a59a9ed65f02ce2a5f52b2c",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_reconstruction_lineaire_et_contrastes.md",
@@ -292,7 +292,7 @@
     {
       "path": "docs/source/FEP_niveau1_rigidite_modules_reels.md",
       "blob": "b91d6262b9f3223515ae3453f1db03293a36ebba",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_robustesse_occurrences.md",
@@ -302,7 +302,7 @@
     {
       "path": "docs/source/FEP_niveau1_saturation_singularites_reciproques.md",
       "blob": "197a281c34ddaaa36745d8fd1d9eae59e5e9b3e7",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_separation_exacte_K4.md",
@@ -352,17 +352,17 @@
     {
       "path": "docs/source/FEP_niveau1_sous_magmas_modules_reels.md",
       "blob": "3a9a0b286aefe4400745256f4b97f35f0b39001f",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_spectre_modules_non_entiers.md",
       "blob": "01820d0fd2a24735b6918b7c1edbdfa6d9ce66a9",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_statistiques_delais_rationnels.md",
       "blob": "934721d99fe03646b3066eef70d91b0eec6721f6",
-      "status": "extension_synthese_candidate"
+      "status": "archive_hors_manuel"
     },
     {
       "path": "docs/source/FEP_niveau1_tensorisation_jacobi.md",
@@ -391,39 +391,44 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "3a943e78c0dd88ed254251c8592759a3c6a8be10",
-      "min_pages": 6,
-      "max_pages": 26,
+      "blob": "745913a54a22c7cd42ad5604aea24964483919b5",
+      "min_pages": 3,
+      "max_pages": 5,
       "markers": [
         "ZEKRITI TAREK",
-        "B.10",
-        "130 157 418",
-        "PR65",
-        "B.11",
-        "52 806",
-        "B.12",
-        "83 720",
-        "B.13",
-        "334 211 169",
-        "B.14",
-        "158 459",
-        "B.15",
-        "845 723",
-        "B.16",
-        "4 599",
-        "B.17",
-        "16 384",
-        "B.18",
-        "967 381",
-        "B.19",
-        "61 824",
-        "B.20",
-        "79 744",
-        "B.21",
-        "618 496",
-        "B.22",
-        "34 081"
-      ]
+        "B.1",
+        "B.9",
+        "3 044",
+        "203 085",
+        "hors manuel"
+      ],
+      "max_section_number": 9
     }
-  ]
+  ],
+  "external_archive": {
+    "path": "docs/extensions/FEP_extension_experimentale_hors_manuel.md",
+    "blob": "89344e936ed4adf8fc774055f6e13483571de713",
+    "status": "extension expérimentale, hors manuel",
+    "source_prs": [
+      62,
+      63,
+      64,
+      65,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80
+    ],
+    "unmerged_pr": 80,
+    "include_in_pdf": false
+  }
 }
