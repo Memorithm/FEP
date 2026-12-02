@@ -7,7 +7,7 @@
     "pages": 32
   },
   "status": "consolidation_en_cours_non_normative",
-  "review": "audit_PR51_59_contre_tests_locaux_PASS_relecture_globale_et_anterioirite_en_cours",
+  "review": "audit_PR51_59_et_complements_PASS; relecture_PR22_31_partielle_contre_tests_PASS; PR32_50_a_relire; qualification_distante_non_executee",
   "files": [
     {
       "path": "docs/source/FEP_6.0_manuel.src.html",
@@ -430,5 +430,67 @@
     ],
     "unmerged_pr": 80,
     "include_in_pdf": false
+  },
+  "review_progress": {
+    "date": "2026-12-02",
+    "status": "en_cours",
+    "chapitres_17_18": "premiere_relecture_et_contre_tests_finis",
+    "PR22_31": "relecture_initiale_avec_reserves_explicites",
+    "PR32_50": "inventaire_seul",
+    "PR51_59": "relecture_et_contre_tests_independants_locaux",
+    "draft_chapters": "19–21, rédaction intégrée provisoire; non insérée dans le PDF",
+    "remaining": [
+      "contre-tests ciblés non couverts de PR22–31",
+      "relecture détaillée PR32–50 et gestion des résultats supplantés",
+      "rédaction et harmonisation des chapitres restants et de l'annexe unique",
+      "vérification du générateur final et qualification RemoteOps",
+      "bibliographie et validation éditoriale finale"
+    ],
+    "artifacts": [
+      {
+        "path": "docs/consolidation/registre_relecture_PR51_59.md",
+        "blob": "8547b1ad371e65dfd73d7d88ce6e293072dc7df9"
+      },
+      {
+        "path": "docs/consolidation/registre_relecture_PR22_31.md",
+        "blob": "4d7e400efc15706a47255c1788c9a0598466504c"
+      },
+      {
+        "path": "docs/source/FEP_manuel_chapitres_19_et_suivants.md",
+        "blob": "20edd78576198da140b7edf2a88d089ae1263051"
+      },
+      {
+        "path": "verification/consolidation/contre_test_independant.py",
+        "blob": "8c06efc9225a2daced0cd113560244b534b00645"
+      },
+      {
+        "path": "verification/consolidation/contre_test_complement.py",
+        "blob": "71e478bc93ba94ada92fee4f96c4f46a1dfc8e67"
+      },
+      {
+        "path": "results/consolidation/resultats_contre_tests_PR51_59.json",
+        "blob": "2998b797c8578c6aab120003726e3ce3c29ba06e"
+      },
+      {
+        "path": "results/consolidation/resultats_complement_PR51_53.json",
+        "blob": "6cc410566335c5b30fbf6478de98adee993a4fc5"
+      },
+      {
+        "path": "verification/consolidation/contre_test_phase_22_25.js",
+        "blob": "c5305e486ed60717e7289ecad39b6a081cb78007"
+      },
+      {
+        "path": "verification/consolidation/contre_test_algebre_26_31.js",
+        "blob": "d915fbc9e88f8a29441f1f7de1e5e87a83005743"
+      },
+      {
+        "path": "results/consolidation/contre_test_phase_22_25.json",
+        "blob": "e109cb18defb89f383f1151ec90ef31b5e2e036a"
+      },
+      {
+        "path": "results/consolidation/contre_test_algebre_26_31.json",
+        "blob": "5aa72186249da239de952dc4095d4052e97b8abb"
+      }
+    ]
   }
 }
