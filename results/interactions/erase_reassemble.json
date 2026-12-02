@@ -1,0 +1,350 @@
+{
+  "profiles": [
+    [
+      2,
+      1,
+      5,
+      5
+    ],
+    [
+      2,
+      2,
+      2,
+      3
+    ],
+    [
+      2,
+      2,
+      3,
+      4
+    ],
+    [
+      2,
+      2,
+      5,
+      3
+    ],
+    [
+      2,
+      3,
+      2,
+      2
+    ],
+    [
+      3,
+      2,
+      2,
+      2
+    ],
+    [
+      2,
+      2,
+      2,
+      6
+    ]
+  ],
+  "totals": {
+    "pairs": 6414954,
+    "activeErase": 329180,
+    "restored": 4633846,
+    "nontrivial": 1460,
+    "deletedRepair": 1456,
+    "noDeletionRepair": 4,
+    "fullDeletion": 55604,
+    "uniqueRepair": 644,
+    "partialCapacityRepair": 0,
+    "scalar": 616912,
+    "alignedRepairCases": 14988,
+    "alignedRepairPossible": 4324
+  },
+  "rows": [
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 5,
+      "pairs": 43560,
+      "activeErase": 3540,
+      "nontrivial": 4,
+      "deletedRepair": 0,
+      "noDeletionRepair": 4
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 3,
+      "pairs": 118336,
+      "activeErase": 5400,
+      "nontrivial": 0,
+      "deletedRepair": 0,
+      "noDeletionRepair": 0
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 4,
+      "pairs": 799350,
+      "activeErase": 44480,
+      "nontrivial": 1456,
+      "deletedRepair": 1456,
+      "noDeletionRepair": 0
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 3,
+      "pairs": 295840,
+      "activeErase": 11352,
+      "nontrivial": 0,
+      "deletedRepair": 0,
+      "noDeletionRepair": 0
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 2,
+      "S": 2,
+      "pairs": 260100,
+      "activeErase": 6000,
+      "nontrivial": 0,
+      "deletedRepair": 0,
+      "noDeletionRepair": 0
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 2,
+      "S": 2,
+      "pairs": 66564,
+      "activeErase": 1368,
+      "nontrivial": 0,
+      "deletedRepair": 0,
+      "noDeletionRepair": 0
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 6,
+      "pairs": 4831204,
+      "activeErase": 257040,
+      "nontrivial": 0,
+      "deletedRepair": 0,
+      "noDeletionRepair": 0
+    }
+  ],
+  "witnesses": {
+    "unique_noDeletion": {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 5,
+      "x": {
+        "m": [
+          0
+        ],
+        "h": [
+          2
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1
+      },
+      "b": {
+        "m": [
+          0
+        ],
+        "h": [
+          5
+        ],
+        "r": 5,
+        "t": 2,
+        "s": -1
+      },
+      "y": {
+        "m": [
+          0
+        ],
+        "h": [
+          1
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1,
+        "D": 1,
+        "loss": 1
+      },
+      "o": {
+        "m": [
+          0
+        ],
+        "h": [
+          2
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1,
+        "G": 0,
+        "kept": [
+          {
+            "m": 0,
+            "h": 2,
+            "i": 0,
+            "res": 0
+          }
+        ]
+      }
+    },
+    "deleted": {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 4,
+      "x": {
+        "m": [
+          0,
+          0
+        ],
+        "h": [
+          1,
+          1
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1
+      },
+      "b": {
+        "m": [
+          0,
+          0
+        ],
+        "h": [
+          1,
+          3
+        ],
+        "r": 3,
+        "t": 1,
+        "s": -1
+      },
+      "y": {
+        "m": [
+          0
+        ],
+        "h": [
+          1
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1,
+        "D": 0,
+        "loss": 1
+      },
+      "o": {
+        "m": [
+          0,
+          0
+        ],
+        "h": [
+          1,
+          1
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1,
+        "G": 0,
+        "kept": [
+          {
+            "m": 0,
+            "h": 1,
+            "i": 0,
+            "res": 1
+          },
+          {
+            "m": 0,
+            "h": 1,
+            "i": 1,
+            "res": 0
+          }
+        ]
+      }
+    },
+    "unique_deleted": {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 4,
+      "x": {
+        "m": [
+          0,
+          1
+        ],
+        "h": [
+          1,
+          1
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1
+      },
+      "b": {
+        "m": [
+          0,
+          1
+        ],
+        "h": [
+          1,
+          3
+        ],
+        "r": 3,
+        "t": 1,
+        "s": -1
+      },
+      "y": {
+        "m": [
+          0
+        ],
+        "h": [
+          1
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1,
+        "D": 0,
+        "loss": 1
+      },
+      "o": {
+        "m": [
+          0,
+          1
+        ],
+        "h": [
+          1,
+          1
+        ],
+        "r": 0,
+        "t": 0,
+        "s": 1,
+        "G": 0,
+        "kept": [
+          {
+            "m": 0,
+            "h": 1,
+            "i": 0,
+            "res": 1
+          },
+          {
+            "m": 1,
+            "h": 1,
+            "i": 1,
+            "res": 0
+          }
+        ]
+      }
+    }
+  },
+  "status": "PASS_FINITE",
+  "normalization": "resident phase zero, polarity +1; all relative phases and signs"
+}
