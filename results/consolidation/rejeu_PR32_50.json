@@ -1,0 +1,143 @@
+{
+  "status": "PASS_FINITE_REPLAY",
+  "scope": "Fresh local compilation, three disjoint Smith batches; four finite binary index witnesses; no universal DA replay or RemoteOps qualification",
+  "counts": {
+    "labelled_permutations": 537840,
+    "smith_matrices": 74,
+    "smith_columns": 521800,
+    "ordinary_splits": 17655220,
+    "augmentation_moment_checks": 497393,
+    "PR37_witnesses": 9,
+    "PR40_witnesses": 9,
+    "PR45_adjacent_witnesses": 6,
+    "PR46_second_layer_witnesses": 4,
+    "PR50_block_pairs": 1240
+  },
+  "exact_equal": {
+    "smith_matrices": 74,
+    "witness_columns": 19
+  },
+  "canonical_json_sha256": {
+    "counts": "8e0dba6abe38f9e1774e7bd1f27c97a9b3e2ad4ba8ec9b23d27d072030f79f3f",
+    "smith": "24ffa06b5449fcadfcf89572c51c6cadc5dc4ffb5bcc3f3c664ba6ef61561513",
+    "witnesses": "a74ade846b0a210ae447dd61c2096dc767c9cd74ed3e554353159db6b622250e"
+  },
+  "finite_indices": {
+    "witnesses": 11,
+    "rotations": 206,
+    "ordinary_splits": 1988030,
+    "modules": [
+      {
+        "K": 16,
+        "index_power_of_2": 11,
+        "factors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          16
+        ]
+      },
+      {
+        "K": 18,
+        "index_power_of_2": 9,
+        "factors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "K": 20,
+        "index_power_of_2": 11,
+        "factors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          4
+        ]
+      },
+      {
+        "K": 22,
+        "index_power_of_2": 11,
+        "factors": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  },
+  "corrections": [
+    "Previous audit reused a temporary executable and could append to existing counters. Fresh compile, new output, explicit expected counts and subset status now mandatory.",
+    "Two timeouts on generic integer reductions; K=22 independently determined by HNF determinant and rank mod 2. Only completed sublots counted."
+  ],
+  "local_pdf": {
+    "pages": 196,
+    "bookmarks": 115,
+    "toc_links": 15,
+    "source_hashes": 57,
+    "base_pages_pixel_identical": 32,
+    "annex_last": "B.9",
+    "sha256": "b4b3786d04e0bddabc0864694a2971acbffff7713e4f19d4155930d5c48c827a",
+    "status": "WORKING_DRAFT_NOT_NORMATIVE",
+    "note": "Raw local build, before any platform wrapping; offline base extracted pixel-identically, not original Git blob."
+  }
+}
