@@ -107,3 +107,62 @@ Reproduction : node verification/interactions/verify_reversibility_commutation.j
 Source normative : https://github.com/Memorithm/FEP/blob/main/docs/source/FEP_6.0_manuel.src.html (blob ea0f39f7e582f126d4e7230a8c987fccc951596e, §§1–4). Antécédents internes : https://github.com/Memorithm/FEP/pull/51, /54, /55 et /59 (dynamique, fibres et distinction entre récupération et invariance). La séparation du décor et de la résilience, le critère de réversibilité et les conditions de commutation découlent des lois particulières FEP. La maximalité d'une somme de L valeurs triées, les compositions de fonctions et la résolution d'une équation scalaire écrêtée sont des outils élémentaires hérités. Aucune priorité bibliographique exclusive n'est revendiquée ; comparaison externe et relecture scientifique restent requises.
 
 Ne pas conclure à l'existence d'un inverse global ni à la conservation d'identités historiques à partir d'un retour d'état. Le calcul du noyau, le manuscrit, les axes arrêtés et les autres pistes ne sont pas modifiés. Le plafond de trois PR quotidiennes est déjà dépassé par les anciennes PR du 2 décembre : travail conservé sur branche, aucune ouverture ni fusion de PR à cette étape.
+
+
+## 8. Oubli avec suppression : secteurs supplémentaires (D/V)
+
+Dans cette section 0<d<S, b fixé, et les paramètres sont ceux du §1. Écrire x_d=F_d(x), p'=|m(x_d)|, Y=F_d(x⊕b), Z=x_d⊕b. La masse H est la somme des forces ; la différence signée est H(Z)−H(Y). Ne pas confondre cette observable avec une distance d'états ou une mesure sémantique.
+
+### 8.1. Interférence non positive et survie partielle (D)
+
+Hypothèses : p>p'>0, z≤0. L'évidence de chaque entrée est identique dans les deux assemblages car la phase/polarité ne change pas et le résident reste non vide. Aucune confirmation n'est possible. Comparer les deux pools de sélection : dans Y, toute résidente disparue contribue zéro et toute candidate de force e retenue contribue max(0,e−d) ; dans Z, les forces des résidentes survivantes sont identiques et les candidates ont force e. Les résidentes supprimées sont omises. Pour tout ensemble retenu dans le premier pool, le second peut retenir les mêmes éléments encore présents, puis compléter jusqu'à sa capacité ; la somme maximale n'est donc pas inférieure. En particulier
+
+    H(Z)−H(Y) ≥ Σ_(j candidat gardé dans x⊕b) min(d,e_j).
+
+Ainsi la commutation intégrale dans ce secteur équivaut exactement à l'absence de candidate retenue dans chacun des deux assemblages. Nécessité : une candidate retenue dans le premier donne un écart strictement positif. S'il n'y en a aucune, Y contient exactement les résidentes survivantes ; une candidate retenue dans le second augmente strictement leur masse, car elle remplit une place libre ou évince une résidente de force strictement inférieure. Suffisance : les deux assemblages sont alors identités, donc les cinq composantes coïncident. Les évidences brutes admises ne sont pas nécessairement les évidences effectives admises.
+
+### 8.2. Disparition de tout le motif résident (D)
+
+Hypothèses : p>0, toutes h_i≤d. Poser J={j:w_j≥τ}, w_j=min(r_b,h_bj). Le second assemblage initialise depuis le vide : son décor est exactement ((v_j,w_j))_(j∈J), sans éviction. Une occurrence survivante de Y est soit une candidate retenue de force max(0,e_j−d), soit une résidente confirmée par une entrée j, de force max(0,min(S,h_i+ceil(e_j/4))−d). Chaque survivante correspond à un indice j distinct dans J ; les résidentes non confirmées disparaissent. La force d'une candidate survivante est strictement inférieure à w_j, et celle d'une confirmation survivante est ≤ceil(e_j/4)≤w_j. D'où H(Z)≥H(Y).
+
+Si J est vide, les deux assemblages sont inactifs, et la commutation est universelle. Si J n'est pas vide, l'égalité des masses impose que tout j∈J soit associé à une confirmation survivante de force w_j (aucune candidate ni entrée perdue). Puisque ceil(w/4)<w pour tout entier w≥2, elle exige w_j=1, e_j=1, z=K et h_i=d pour la résidente appariée. Réciproquement, si ces conditions valent, toutes les entrées de J sont confirmées ordinalement sur des résidentes de force d ; aucune candidate n'est présente et aucun résident n'est évincé. Après oubli les seules survivantes sont ces résidentes, de force 1. Pour l'égalité décorée, leur ordre résident doit donner exactement le mot des entrées admises dans leur ordre d'origine. z=K implique la même phase et polarité ou, si K est pair, l'antipodalité et la polarité opposée. Dans ce dernier cas la phase et la polarité résidentes ne sont pas adoptées : la commutation complète échoue. Il faut donc exiger séparément t=t_b et s=s_b. Les deux gains G sont alors égaux à 1−floor(S|J|/(2L)), et la condition scalaire du §4 s'applique.
+
+**Correction du premier prédicteur V :** z=K seul ne garantit pas la phase et la polarité identiques. Le certificat doit tester explicitement t=t_b et s=s_b dans ce cas. L'assertion empirique est réévaluée avec cette exigence (voir journal de correction). Cette distinction est imposée par la loi d'interférence, sans changement du noyau.
+
+Cette commutation active avec disparition totale ne peut exister que si τ=1, donc S≤4. Pour S≥5 elle est impossible. Si p=0 dès l'origine, pour d>0, la commutation avec une entrée active est toujours impossible : les forces brutes admises à droite sont strictement diminuées à gauche (ou disparaissent). Pour d≥S, conserver le résultat du §4.
+
+### 8.3. Contre-exemple à la domination globale de masse pour ⊕ (D)
+
+B≥2,L=2,K≥2, phases égales et polarités égales, x de motif aa et forces (d,S), r=0, b de motif a, force et résilience S. Avec 1≤d<S, e=S, c=ceil(S/4). Assembler puis oublier donne les forces (min(c,S−d), S−d), oublier puis assembler donne (S−d+min(c,d)). La différence exacte est
+
+    H(Y)−H(Z)=min(c,S−d)−min(c,d).
+
+En particulier d=1 et S≥5 donnent H(Y)−H(Z)=ceil(S/4)−1>0, un écart non borné lorsque S croît. À S=20, d=1, Y a forces (5,19), résilience 14 ; Z a force (20), résilience 15. Le secteur de survie partielle avec z>0 n'admet donc pas de domination universelle de masse. La classification structurelle simplifiée des commutations de décor dans ce secteur reste ouverte.
+
+### 8.4. Critère scalaire général pour assemblage (D)
+
+Indépendamment des suppressions, calculer G et G' pour x et x_d, selon les multiensembles d'évidences confirmées et candidates retenues des deux assemblages (zéro si aucun effet). Ces gains sont indépendants de r. Poser T=max(0,r−d)+G'. La résilience des deux chemins est égale si et seulement si l'un des cas disjoints suivants est satisfait :
+
+    T≤0 : r+G≤d ;
+    0<T<S−d : r+G=T+d ;
+    T=S−d : r+G≥S.
+
+Si T>S−d, égalité impossible. Preuve : Y.r=max(0,clamp_R(r+G)−d)≤S−d ; Z.r=clamp_R(T). Inverser les trois valeurs possibles de la première expression. Ce critère ne suppose pas la stabilité des appariements. Il reste à l'intersecter avec l'égalité du décor et de phase/polarité. Pour survie partielle et z>0, si une évidence effective atteint τ, le second assemblage est actif : au moins une confirmation ou une candidate occupe une place libre. Si le premier assemblage est inactif alors que le second est actif, la commutation complète échoue (masse strictement accrue sur le résident oublié, car toute force survivante est strictement inférieure à S). Si les deux sont actifs, leur phase et polarité coïncident ; si les deux inactifs, également.
+
+### 8.5. Critère exact d'écho/oubli avec réappariement (D)
+
+Pour chaque symbole a, écrire I=(i_1,...,i_p_a) les indices résidents, J=(j_1,...,j_q_a) les indices entrants, et U la sous-suite de I dont h_i>d. Les paires sont ordinales. Le décor de F_d(x⊗b) contient, pour k≤min(p_a,q_a), l'indice i_k avec force min(h_i_k,h_b,j_k)−d ssi cette force est positive. Le décor de F_d(x)⊗b contient, pour k≤min(|U|,q_a), l'indice U_k avec force min(h_U_k−d,h_b,j_k)>0. Dans les deux cas, restituer dans l'ordre des indices résidents d'origine.
+
+Chaque indice du premier décor apparaît dans le second, car son nouveau rang dans U ne peut qu'être inférieur ou égal à son ancien rang dans I. Ainsi le mot de gauche est une sous-suite du mot de droite ; l'écart de longueur est exactement la différence des nombres d'indices ci-dessus, sommée par symbole. Si les longueurs sont égales, les mêmes indices résidents apparaissent dans le même ordre. L'égalité décorée se réduit alors à l'égalité des forces à ces indices (pas d'ambiguïté de répétitions). Ceci donne un critère nécessaire et suffisant pour tout motif, y compris le vide.
+
+Si les forces entrantes de chaque symbole sont non croissantes dans l'ordre de leurs occurrences, le réappariement ne réduit pas la force entrante disponible pour une résidente survivante. Pour chaque indice de gauche, sa force à droite est au moins aussi grande, puisque min(h−d,H')≥min(h,H)−d si H'≥H. Les indices supplémentaires contribuent positivement, donc la masse à droite domine. Sans cette hypothèse, il n'y a pas de domination universelle.
+
+Exemple sur une sortie d'assemblage : B=2,L=2,K≥2,S=3. Depuis le vide de résilience nulle, assembler une entrée aa de forces (1,3), résilience 3, phase 0, polarité +1. On obtient x de motif aa, forces (1,3), résilience 1, même phase/polarité. Faire l'écho avec cette même entrée, puis F_1 : résultat a de force 2, résilience 0. Faire F_1(x), puis l'écho : résultat a de force 1, résilience 0, par réappariement sur la première occurrence entrante. Ainsi même pour un état effectivement consolidé, l'ordre inverse réduit la masse de l'écho de 1. L'égalité des phases et polarités est automatique pour tout x,b,d.
+
+Pour la résilience, calculer λ=(r_b/S)A(x,b) et λ'=(r_b/S)A(x_d,b). Contrairement au secteur sans disparition, ces deux multiplicateurs peuvent différer et le score A peut croître ou décroître. Poser k=floor(λ' max(0,r−d)). Les quatre cas du §5 restent valides avec λr dans les seuils à gauche et ce nouveau k à droite. En conjonction avec le critère décoré, cela classifie exactement la commutation ⊗/F_d sur tous les états, en arithmétique rationnelle.
+
+### 8.6. Contre-tests et périmètre V
+
+Le nouveau banc utilise un oracle de sélection et une LCS scalaire, puis des rangs par symbole pour la prédiction de l'écho. Six profils entiers, normalisation de la phase résidente à zéro et de sa polarité à +1 (rotations communes et inversion simultanée préservent les comparaisons, y compris la différence de phase des deux chemins d'écho). Les résultats détaillés sont enregistrés dans results/interactions/deletion_commutation.json. Les compteurs du nouveau domaine ne sont pas additionnés aux rejeux du §6. La famille paramétrique de §8.3 est contrôlée séparément sur 32640 couples (S,d), 2≤S≤256 et 1≤d<S, par un oracle scalaire de confirmation alignée à L=2 ; le témoin de l'écho consolidé est aussi calculé directement. Voir verification/interactions/verify_mass_reversal_witnesses.js et son JSON.
+
+Aucun modèle probabiliste ni extension de la loi n'est utilisé. Aucun résultat n'est revendiqué hors des secteurs démontrés ; le secteur ⊕ à z>0 avec survie partielle demande encore une description structurelle complète. Les outils de sélection maximale, sous-suites ordinales et écrêtage sont hérités ; les conditions et contre-exemples sont dérivés des lois particulières FEP. Antériorité externe et rejeu RemoteOps restent à établir. Manuscrit inchangé.
