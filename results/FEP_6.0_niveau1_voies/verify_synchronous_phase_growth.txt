@@ -1,0 +1,2 @@
+{"profiles":1423,"rounds":12502,"products":3953491,"stall":239,"fast":880,"slow":543,"projection":12502,"maxTau":37,"generalProfiles":322,"generalSeeds":6440,"generalRounds":83720,"generalProducts":27176751}
+Execution: JavaScript isolate, exact integer residue arithmetic, all assertions passed. Remote replay and independent review pending.
