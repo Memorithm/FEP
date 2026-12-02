@@ -789,3 +789,749 @@ Figure : moyenne et maximum des délais calculés sur A_P pour P=16,32,64,128,25
 Reproduction : node verification/FEP_6.0_niveau1_voies/verify_rational_delay_statistics.js
 
 Sources internes : [PR69](https://github.com/Memorithm/FEP/pull/69), [PR70](https://github.com/Memorithm/FEP/pull/70), [PR68](https://github.com/Memorithm/FEP/pull/68). Les identités arithmétiques classiques utilisées ci-dessus sont justifiées dans le texte ; aucune revendication de priorité bibliographique. Portée : phase saturée, pas unitaire, fermeture synchrone et domaine q≥2. Relecture indépendante et rejeu distant restent ouverts.
+
+---
+
+## PR72 — Texte source archivé
+
+[PR72](https://github.com/Memorithm/FEP/pull/72) · [source immuable](https://github.com/Memorithm/FEP/blob/c68f0a0e4b6aad1f67a9e6293a0cc4e41d026aaa/docs/source/FEP_niveau1_loi_delais_extremes.md) · blob `6d4081e458d91c69bc80e41df96c74d8bcb45482`.
+
+# FEP — Loi des délais extrêmes et transition d'échelles
+
+Référentiel ZEKRITI TAREK. Extension expérimentale à pas unitaire, dans la continuité des PR68–71. D : démonstration ; V : vérification finie. Le noyau normatif est inchangé.
+
+## 1. Cadre
+
+Pour P≥5, A_P={(p,q): p≤P, 2≤q<p/2, pgcd(p,q)=1}, muni de la mesure de comptage uniforme de PR71. Le registre de phase de paramètre α=q/p comporte p indices ; les modules M=p/(mp+q), m≥0 entier, et leurs opposés ont les mêmes lois. On conserve le couple minimal générateur {0,h}, avec n=⌊p/q⌋, h=⌊n/2⌋+1, τ=⌈3n/4⌉. Les résultats de PR70–71 donnent
+
+    τ = 3p/(4q)+O(1),
+    T_sat = (2q−1)p/(4q)+O(1),
+    |A_P| = c P²+O(P log P), c=3/(2π²).
+
+Les deux erreurs sur les temps sont uniformément bornées. L'objectif est de préciser la queue sur l'échelle τ≈xP, qui ne se déduit pas de l'approximation uniforme de PR71 seule.
+
+## 2. Théorème des événements extrêmes (D)
+
+Pour tout réel x>0, définir (z)_+=max(z,0), et
+
+    H(x) = (2π²/3) Σ_(q≥2) (φ(q)/q) (1−4qx/3)_+.
+
+La somme est finie pour tout x>0. Alors
+
+    lim_(P→∞) P Pr_P(τ/P≥x) = H(x).
+
+La convergence est uniforme sur x≥ε>0, avec erreur O_ε(log P/P).
+
+Preuve : poser T=⌈xP⌉ et L=⌊4(T−1)/3⌋+1. Pour P assez grand (T≥2), la condition τ≥T est p>Lq (PR71). L=4xP/3+O(1), plus précisément |L−4xP/3|≤2. Pour q fixé, le nombre B(P,q,x) des p admissibles est exactement
+
+    B(P,q,x)=Σ_(d|q) μ(d) max(0,⌊P/d⌋−Lq/d).
+
+Lq/d est entier ; si Lq≥P, chaque terme est nul. L≥2 garantit p>2q. Avec D(q) le nombre de diviseurs de q, l'inclusion-exclusion et l'erreur de plancher donnent
+
+    |B(P,q,x)−P φ(q)/q·(1−4qx/3)_+| ≤ D(q)+2φ(q).
+
+En effet, le comptage des multiples diffère de la longueur réelle divisée par d de moins de 1 ; la perturbation du seuil Lq par 4xPq/3 change cette longueur d'au plus 2q, et la densité primitive est φ(q)/q. Ces bornes restent valables lorsque la longueur positive s'annule.
+
+Pour x≥ε et P assez grand, les deux expressions sont nulles pour q>Q_ε, avec Q_ε entier indépendant de P (par exemple Q_ε=⌈3/(2ε)⌉). La somme des erreurs est donc O_ε(1). Diviser par |A_P| et multiplier par P donne la conclusion.
+
+H est une fonction de queue renormalisée, pas la queue d'une probabilité normalisée sur (0,∞). En effet H diverge à l'origine. Elle est continue, décroissante et affine par morceaux, avec ruptures de pente aux points x=3/(4q), q≥2. Elle est nulle pour x≥3/8. La densité de la mesure limite sur x>0, hors de ces points, vaut
+
+    −H'(x)=(8π²/9) Σ_(2≤q<3/(4x)) φ(q).
+
+Il n'y a pas d'atome aux ruptures de pente. Pour x=3/8, la queue renormalisée tend vers zéro même si un nombre borné de profils franchit le seuil pour certains P.
+
+## 3. Sélection arithmétique et géométrie jointe (D)
+
+Pour x∈(0,3/8), conditionnellement à τ/P≥x, le numérateur réduit q possède la loi limite
+
+    w_q(x)= [(φ(q)/q)(1−4qx/3)_+] / Σ_(j≥2) [(φ(j)/j)(1−4jx/3)_+].
+
+Pour une valeur q de poids positif, y=p/P converge conditionnellement en loi vers l'uniforme sur [4qx/3,1]. Preuve : compter les p primitifs dans (Lq,bP] pour b≤1 par la même inversion de Möbius, puis diviser par B(P,q,x) ; la densité φ(q)/q s'annule au quotient. Aux bornes de support, les contributions O(1) sont négligeables devant le total asymptotiquement proportionnel à P.
+
+Le couple des temps normalisés (τ/P,T_sat/P) converge conditionnellement vers le mélange des segments paramétrés par
+
+    (u,v)=(3y/(4q),(2q−1)y/(4q)), y∈[4qx/3,1].
+
+Ainsi chaque q possède une pente exacte dans la limite :
+
+    v/u=(2q−1)/3.
+
+Pour 1/4≤x<3/8, seul q=2 a un poids limite non nul ; la pente vaut 1. À x=1/4, q=3 peut encore donner des profils finis, mais leur nombre reste borné. Pour x strictement supérieur à 1/4, q=2 est même la seule possibilité pour P suffisamment grand, par τ≤3p/(4q)+1. Pour x∈(3/16,1/4), les poids positifs sont q=2,3, et ainsi de suite.
+
+Sur la bande extrême 1/4≤x≤3/8, H(x)=π²/3·(1−8x/3). Le rapport de saturation devient donc asymptotiquement 1 dans cette bande. Ce résultat explique la sélection des petits numérateurs q par les événements extrêmes. Il n'est pas une loi sur des modules choisis selon Lebesgue.
+
+## 4. Transition d'échelles (D)
+
+Poser Q=3/(4x). Pour x→0+, la somme peut être réécrite en fonction de Q :
+
+    H(x)=(2π²/3) [Σ_(2≤q≤Q) φ(q)/q − (1/Q)Σ_(2≤q≤Q) φ(q)].
+
+L'identité φ(q)/q=Σ_(d|q) μ(d)/d donne, par sommation et erreur de plancher,
+
+    Σ_(q≤Q) φ(q)/q = 6Q/π²+O(log(2Q)),
+    Σ_(q≤Q) φ(q) = 3Q²/π²+O(Q log(2Q)).
+
+Ces estimations découlent directement de Σ μ(d)/d²=6/π² ; la seconde emploie Σ_(j≤Q/d) j. Le retrait de q=1 ne change que des termes bornés. Ainsi
+
+    H(x)=3/(2x)+O(log(2+1/x)).
+
+Pour T entier avec T→∞ et T/P→0, poser x=T/P. La borne du §2 peut être sommée avec Q'=O(P/T), car L≥4T/3−4/3 et les deux queues sont nulles au-delà de Q'. Comme D(q)≤q et φ(q)≤q, l'erreur totale de comptage est O((P/T)²). Il en résulte
+
+    Pr_P(τ≥T)
+      = 3/(2T) · [1+O(1/T+(T/P)log(2P/T)+log(P)/P)].
+
+En particulier T Pr_P(τ≥T)→3/2 pour toute suite T→∞, T=o(P). Ce résultat couvre toute l'échelle intermédiaire, au-delà de T=o(P/log P) obtenu par l'erreur absolue de PR71. Il relie quantitativement la queue limite des délais ordinaires à celle des événements extrêmes.
+
+## 5. Raccord aux séries de Dirichlet (D)
+
+Pour s>1, la transformée de Mellin de la queue extrême est convergente et vaut
+
+    ∫_0^∞ s x^(s−1) H(x) dx
+     = (3/4)^s · 2π²/[3(s+1)] · (ζ(s)/ζ(s+1)−1).
+
+Preuve : échanger la somme positive et l'intégrale. Chaque terme a pour support [0,3/(4q)] et son intégrale pondérée est (3/(4q))^s/(s+1). Appliquer ensuite Σ φ(q)/q^(s+1)=ζ(s)/ζ(s+1) et retirer q=1. Le résultat retrouve exactement la constante des moments de PR71. Pour s≤1 et s>0 l'intégrale diverge à l'origine, par H(x)~3/(2x). Cette divergence concerne la mesure extrême renormalisée, pas les moments de la probabilité ordinaire à P fixé.
+
+![Loi extrême et rayons de saturation](../figures/FEP_loi_delais_extremes.svg)
+
+Figure : H(x) sur [1/16,3/8], ruptures aux points 3/(4q), et segments du mélange conditionnel pour x=1/8. Les lignes sont calculées à partir des expressions exactes, non ajustées à des observations.
+
+## 6. Vérification exacte (V)
+
+Pour P=128,256,512,1024,2048, le vérificateur énumère 845 723 profils cumulés, dont 635 746 à P=2048 (les coupures imbriquées répètent certains profils). Il utilise les formules certifiées de PR69–70 ; il ne recalcule pas tous les produits FEP à cette échelle. Il vérifie 300 seuils (grilles rationnelles de dénominateurs 8,16,32,64), 1 234 fibres de q et leur borne d'erreur entière, ainsi que 845 723 bornes sur les rapports des temps. Les comparaisons de la borne par fibre sont faites après multiplication par 3Bq pour x=A/B ; aucun test flottant de convergence n'est substitué à la preuve. À P=2048 et x=5/16, les 171 profils extrêmes sont tous de numérateur q=2 ; à x=1/4, 342 ont q=2 et 2 ont q=3. Toutes les assertions ont réussi dans le moteur JavaScript.
+
+Reproduction : node verification/FEP_6.0_niveau1_voies/verify_extreme_delay_law.js
+
+Sources internes : [PR69](https://github.com/Memorithm/FEP/pull/69), [PR70](https://github.com/Memorithm/FEP/pull/70), [PR71](https://github.com/Memorithm/FEP/pull/71). Les identités arithmétiques classiques sont rappelées et justifiées dans le texte ; aucune revendication de priorité bibliographique. Portée : phase saturée, fermeture cumulative synchrone et domaine q≥2. Relecture indépendante et rejeu distant requis. Le manuel normatif et les autres axes de recherche demeurent inchangés.
+
+---
+
+## PR73 — Texte source archivé
+
+[PR73](https://github.com/Memorithm/FEP/pull/73) · [source immuable](https://github.com/Memorithm/FEP/blob/c68f0a0e4b6aad1f67a9e6293a0cc4e41d026aaa/docs/source/FEP_niveau1_reconstruction_arithmetique_delais.md) · blob `62fd422332704c960a59a9ed65f02ce2a5f52b2c`.
+
+# FEP — Reconstruction arithmétique par la courbure des délais
+
+Référentiel ZEKRITI TAREK. Extension expérimentale à pas unitaire, dans la continuité des PR68–72. D : démonstration ; V : vérification finie. Le noyau normatif est inchangé.
+
+## 1. Cadre et spectre de courbure (D)
+
+Reprendre la mesure uniforme sur A_P={(p,q): p≤P, 2≤q<p/2, pgcd(p,q)=1} et le couple minimal générateur {0,h}. PR72 établit, pour x>0,
+
+    H(x)=lim_(P→∞) P Pr_P(τ/P≥x)
+        = C Σ_(q≥2) (φ(q)/q) (1−qx/a)_+,
+
+où C=2π²/3 et a=3/4. La somme est localement finie sur (0,∞). Cette fonction est convexe, affine entre ses ruptures, nulle pour x≥3/8. Sa dérivée seconde au sens des distributions sur (0,∞) est la mesure positive localement finie
+
+    H'' = (8π²/9) Σ_(q≥2) φ(q) δ_(a/q).
+
+En effet, chaque rampe a une dérivée constante −Cφ(q)/a à gauche de a/q et nulle à droite. Les autres rampes sont affines au voisinage de ce point. On retrouve donc exactement chaque poids par le saut de pente :
+
+    φ(q)=(9/(8π²)) [H'_+(a/q)−H'_−(a/q)].
+
+Le spectre de courbure désigne ici cette mesure atomique, et non le spectre d'un opérateur linéaire associé au magma. Il est distinct de la mesure de délais de PR72, dont la densité −H' n'a pas d'atomes à ces ruptures.
+
+## 2. Inversion discrète, sans dérivées (D)
+
+Changer de variable t=a/x>0 et poser
+
+    G(t)=t H(a/t)/C=Σ_(q≥2) (φ(q)/q)(t−q)_+.
+
+À chaque entier n≥2, les termes d'indice q<n sont affines sur [n−1,n+1] (y compris les extrémités), les termes q>n sont nuls sur cet intervalle et le terme q=n donne une différence seconde de φ(n)/n. Ainsi
+
+    φ(n)=n [G(n+1)−2G(n)+G(n−1)].
+
+Cette formule utilise trois valeurs de H seulement, à x=a/(n−1), a/n, a/(n+1). Elle permet de retrouver tous les totients jusqu'à N à partir des N+1 valeurs G(1),...,G(N+1) (les deux premières sont nulles).
+
+En posant φ(1)=1, les valeurs reconstruites fournissent le critère n premier si et seulement si φ(n)=n−1, n≥2. L'identité φ(n)/n=Σ_(d|n) μ(d)/d donne ensuite la reconstruction triangulaire
+
+    μ(1)=1,
+    μ(n)=φ(n)−Σ_(d|n,d<n) (n/d) μ(d).
+
+Elle ne requiert pas la factorisation préalable de n ; l'énumération des diviseurs suffit. Il ne s'agit pas d'une nouvelle méthode de primalité ou de factorisation dont la complexité serait meilleure que les méthodes classiques.
+
+## 3. Stabilité quantitative (D)
+
+Si les trois valeurs observées de H diffèrent de leurs valeurs exactes d'au plus ε en valeur absolue, alors l'erreur sur la reconstruction de φ(n) est bornée par
+
+    (n/C)[(n+1)+2n+(n−1)] ε = 4n²ε/C.
+
+Par intégralité, arrondir à l'entier le plus proche restitue φ(n) exactement dès que
+
+    ε < C/(8n²)=π²/(12n²).
+
+Une erreur uniforme ε<π²/(12N²) sur toutes les valeurs échantillonnées suffit à reconstruire φ et μ jusqu'à N. La borne est suffisante ; aucune optimalité minimax n'est affirmée. Le contrôle porte sur les valeurs absolues de H, non sur une courbe arbitrairement renormalisée. Aucune hypothèse de bruit indépendant ou de distribution statistique du bruit n'est utilisée.
+
+## 4. Inversion par observations finies (D)
+
+Le recours à une limite P→∞ n'est pas nécessaire pour une reconstruction exacte. Pour un seuil entier T≥2, poser L=⌊4(T−1)/3⌋+1. Les L admissibles sont les entiers ≥2 qui ne sont pas divisibles par 4. Pour une coupure P, définir le compte brut
+
+    B_L(P)=#{(p,q)∈A_P : τ≥T}
+          =#{(p,q): q≥2, Lq<p≤P, pgcd(p,q)=1}.
+
+Pour P<5 le compte est vide par convention. PR71 donne, par Möbius,
+
+    B_L(P)=Σ_(q≥2) Σ_(d|q) μ(d) max(0,⌊P/d⌋−Lq/d).
+
+La somme est finie. Pour n≥2 fixer le même L aux trois coupures et poser
+
+    D_L(n)=B_L((n+1)L)−2B_L(nL)+B_L((n−1)L).
+
+Alors
+
+    |D_L(n)−L φ(n)/n|≤E(n),
+    E(n)=Σ_(2≤q≤n) Σ_(d|q,d>1) |μ(d)|.
+
+Preuve : q>n ne contribue à aucun des trois comptes. Pour q<n, les trois termes sont actifs ou nuls exactement à la borne P=Lq ; la partie −Lq/d s'annule dans la différence seconde. La différence seconde de ⌊jL/d⌋ à j=n appartient à {−1,0,1}, car les deux accroissements successifs appartiennent à {⌊L/d⌋,⌈L/d⌉}. Pour d=1 elle vaut zéro. Pour q=n, seul le compte supérieur est non nul : sa contribution est Σ_(d|n) μ(d)⌊L/d⌋, puisque d|n. Elle diffère de L φ(n)/n d'au plus Σ_(d|n,d>1)|μ(d)|. Additionner les erreurs donne la borne.
+
+En conséquence, si L>2nE(n), on a
+
+    φ(n)=arrondi(n D_L(n)/L).
+
+Pour éviter une sélection circulaire de L à partir de μ encore inconnu, utiliser
+
+    E(n)≤E_0(n)=Σ_(d=2)^n ⌊n/d⌋ ≤ n log n.
+
+Il suffit donc de choisir, sans connaître φ ni μ,
+
+    L=4⌈n E_0(n)/2⌉+1,
+    T=3(L−1)/4+1.
+
+On a L≡1 mod 4, L>2nE_0(n), et le seuil T est admissible. Les trois comptes sont observables à des coupures de taille au plus (n+1)L=O(n³ log n). Cette borne concerne la taille maximale des registres considérés, non le coût en opérations d'une énumération brute des profils. Le calcul du certificat à grande coupure utilise l'inclusion-exclusion, ce qui vérifie le théorème de reconstruction mais ne constitue pas un oracle expérimental indépendant ni un algorithme de calcul de totients plus rapide.
+
+## 5. Transformée complexe et pôle dominant (D)
+
+Pour s complexe, Re(s)>1, la transformée M(s)=∫_0^(3/8) s x^(s−1) H(x) dx est absolument convergente et holomorphe. La sommation de PR72 s'étend à ce domaine par convergence absolue :
+
+    M(s)=C a^s/(s+1) · (ζ(s)/ζ(s+1)−1).
+
+La puissance a^s est définie par exp(s log a), a positif. La série de Dirichlet intervenant dans la transformée de la mesure H'' est
+
+    ∫_(0,∞) x^(s+1) dH''(x)
+       = (C/a) a^(s+1) Σ_(q≥2) φ(q)/q^(s+1)
+       = (s+1) M(s).
+
+L'intégrale converge absolument pour Re(s)>1. Elle fournit une autre représentation des mêmes coefficients, et non une information indépendante du spectre atomique.
+
+PR72 donne H(x)=3/(2x)+O(log(2+1/x)) lorsque x→0+. Poser b=3/8 et
+
+    R(s)=∫_0^b s x^(s−1) [H(x)−3/(2x)] dx.
+
+L'intégrale est holomorphe pour Re(s)>0, par domination uniforme sur les compacts par des fonctions de la forme x^(σ−1) log(2+1/x), σ>0. Ainsi
+
+    M(s)=R(s)+(3/2) s b^(s−1)/(s−1)
+
+prolonge méromorphiquement M à Re(s)>0, avec un unique pôle simple en s=1 de résidu 3/2. Le rapport zêta possède le même prolongement dans ce domaine : pour Re(s)>0, ζ(s)=s/(s−1)−s∫_1^∞ {t}t^(−s−1)dt, obtenu par sommation partielle pour Re(s)>1 puis prolongement ; ζ(s+1) ne s'annule pas car son produit eulérien converge absolument pour Re(s)>0. L'identité des deux expressions résulte de l'unicité du prolongement analytique.
+
+Le résultat caractérise le pôle de croissance de la statistique FEP. Il ne déduit aucune propriété nouvelle des zéros non triviaux de ζ, ne prolonge pas l'analyse à Re(s)≤0 et ne revendique aucun résultat sur l'hypothèse de Riemann.
+
+![Courbure et reconstruction arithmétique](../figures/FEP_reconstruction_arithmetique_delais.svg)
+
+Figure : fonction G sur les premiers entiers et poids φ(n) reconstruits ; la seconde différence isolant φ(5)/5 est mise en évidence. Les coordonnées sont calculées à partir de la formule exacte.
+
+## 6. Vérification exacte (V)
+
+Pour n=2..512 : 511 différences secondes de G (fractions représentées par des BigInt sur dénominateur commun), 511 tests de primalité indépendants par divisions, 511 reconstructions de μ, 511 reconstructions finies avec E(n), 511 avec E_0(n) indépendant des fonctions arithmétiques à reconstruire, et 4 599 contrôles de la borne pour neuf petits seuils. Le plus grand P requis par le calendrier E_0 est 1 454 064 129 ; ces grands comptes sont calculés par inclusion-exclusion, non par énumération de milliards de registres. Un banc séparé confronte le compte de Möbius à l'énumération primitive directe pour P≤96 : 1 104 comptes et 500 064 visites de profils (avec répétitions entre seuils et coupures). Toutes les assertions ont réussi dans le moteur JavaScript. Les résultats complexes et asymptotiques sont des démonstrations analytiques, pas des tests numériques de zéros.
+
+Reproduction : node verification/FEP_6.0_niveau1_voies/verify_inverse_arithmetic_curvature.js
+
+Sources internes : [PR71](https://github.com/Memorithm/FEP/pull/71), [PR72](https://github.com/Memorithm/FEP/pull/72). Identités classiques justifiées dans le texte ; priorité bibliographique non établie. Portée : phase saturée, fermeture cumulative synchrone et domaine q≥2. Relecture indépendante et rejeu distant requis. Le manuel normatif et les autres axes de recherche demeurent inchangés.
+
+---
+
+## PR74 — Texte source archivé
+
+[PR74](https://github.com/Memorithm/FEP/pull/74) · [source immuable](https://github.com/Memorithm/FEP/blob/c68f0a0e4b6aad1f67a9e6293a0cc4e41d026aaa/docs/source/FEP_niveau1_inversion_multiplicative_delais.md) · blob `2d2200b61dc7ad64078a3c77bdf08f1848d23732`.
+
+# FEP — Inversion multiplicative à seuil fixe et signature modulo 3
+
+Référentiel ZEKRITI TAREK. Extension expérimentale à pas unitaire, dans la continuité des PR68–73. D : démonstration ; V : vérification finie. Le noyau normatif est inchangé.
+
+## 1. Comptages observables et correction du bord (D)
+
+Sur le domaine rationnel attractif α=q/p réduit, 2≤q<p/2, le temps de jonction du couple minimal est τ=ceil(3 floor(p/q)/4). Pour un seuil T≥2 entier, L=floor(4(T−1)/3)+1 ; les L admissibles sont les entiers ≥2 non divisibles par 4. PR71–73 définissent B_L(P)=#{(p,q): q≥2, Lq<p≤P, pgcd(p,q)=1}. Pour P<5 ce compte est nul.
+
+Pour exploiter la dilatation des couples primitifs, réintroduire le bord q=1 par correction connue, et non par application abusive de la formule de τ à q=1 :
+
+    C_L(P)=B_L(P)+(P−L)_+,
+    a_L(p)=C_L(p)−C_L(p−1),
+    b_L(p)=floor((p−1)/L), p≥1.
+
+Le nombre a_L(p) compte tous les entiers q≥1 tels que Lq<p et pgcd(p,q)=1 ; b_L(p) compte les mêmes q sans condition de coprimalité. Le terme q=1 est artificiellement ajouté pour la démonstration et ne prétend pas mesurer un délai de ce profil exclu.
+
+## 2. Inversion exacte à seuil fixe (D)
+
+Chaque couple entier (p,q) se décompose de manière unique en d fois un couple primitif, d=pgcd(p,q). L'inégalité Lq<p est homogène, donc
+
+    b_L(p)=Σ_(d|p) a_L(p/d),
+    a_L=μ*b_L,
+
+où * est la convolution de Dirichlet. La seconde identité suit de μ*1=δ_1. En particulier, b_L(j)=0 pour 1≤j≤L, et b_L(L+1)=1.
+
+Pour n≥1, poser p=(L+1)n. Dans a_L(p)=Σ_(d|p) μ(d)b_L(p/d), les termes d>n sont nuls, celui d=n vaut μ(n), les autres ont d<n. On obtient exactement
+
+    μ(n)=a_L((L+1)n)−Σ_(d|(L+1)n,d<n) μ(d) floor((((L+1)n)/d−1)/L).
+
+Cette récurrence triangulaire part d'un tableau vide. La seule donnée arithmétique nécessaire pour choisir les observations est n (et L fixé). Le coefficient de l'inconnue vaut toujours 1. On en déduit φ(n)=Σ_(d|n) μ(d)n/d.
+
+En particulier L=3 correspond à T=3. Pour reconstruire μ et φ jusqu'à N, deux comptes bruts consécutifs B_3(4n), B_3(4n−1) par entier n suffisent : a_3(4n)=B_3(4n)−B_3(4n−1)+1. Le plus grand registre demandé possède 4N phases, contre une borne suffisante O(N³ log N) dans le calendrier de PR73. Les mesures sont entières, sans limite ni arrondi d'une différence de grandes valeurs asymptotiques. Une erreur absolue strictement inférieure à 1/2 sur chaque compte brut permet de restituer ces comptes par arrondi préalable. Aucune stabilité sous erreur entière arbitraire n'est démontrée.
+
+Une version cumulative utilise un seul compte par entier. Poser
+
+    F_L(X)=Σ_(p≤X) b_L(p)=mX−L m(m+1)/2,
+    m=floor((X−1)/L), X≥1 ; F_L(0)=0.
+
+En sommant la convolution, C_L(P)=Σ_(d≤P) μ(d) F_L(floor(P/d)). Comme F_L(j)=0 pour j≤L et F_L(L+1)=1,
+
+    μ(n)=C_L((L+1)n)−Σ_(d=1)^(n−1) μ(d) F_L(floor((L+1)n/d)).
+
+Cette version demande N comptes cumulés à coupures (L+1),2(L+1),...,N(L+1), mais comporte une somme plus longue. Les deux inversions sont prouvées pour tout L admissible fixé. L=2, T=2, est un cas plus élémentaire déjà accessible par PR71 : B_2(p)−B_2(p−1)=φ(p)/2−1 pour p≥3. Il permet de lire directement les totients jusqu'à N, puis μ par inversion. Le résultat nouveau ici est la reconstruction à un seuil fixe strictement supérieur à 2, où cette lecture immédiate n'est plus disponible. Ni l'économie de taille de coupure, ni le nombre de lectures n'établissent un gain en temps total de calcul par rapport aux méthodes classiques. Le coût d'une observation brute doit être inclus dans toute comparaison.
+
+## 3. Signature multiplicative du seuil T=3 (D)
+
+Définir le caractère réel modulo 3 par χ(n)=0 si 3|n, +1 si n≡1 mod 3, −1 si n≡2 mod 3. La fonction est complètement multiplicative. Pour p≥1, notons r(p) le représentant de p modulo 3 dans {1,2,3}. On a
+
+    r(p)=(3−χ(p))/2+(3/2)1_(3|p),
+    b_3(p)=(p−r(p))/3.
+
+Convoluer avec μ, en utilisant μ*id=φ, μ*1=δ_1, et μ*1_(3|·)=δ_3 (car 1_(3|·)=1*δ_3). Il en résulte l'identité exacte
+
+    6a_3(p)=2φ(p)+(μ*χ)(p)−3δ_1(p)−3δ_3(p).
+
+Pour p>3, définir la signature J(p)=6[B_3(p)−B_3(p−1)+1]−2φ(p). On obtient J(p)=(μ*χ)(p). Cette signature est une différence arithmétique signée ; elle ne correspond pas à un nouveau produit FEP.
+
+La convolution μ*χ est multiplicative : pour des arguments premiers entre eux, chaque diviseur du produit se décompose de manière unique en un diviseur de chaque facteur, et les deux fonctions sont multiplicatives. Sur une puissance première ℓ^k, k≥1,
+
+    (μ*χ)(ℓ^k)=χ(ℓ)^(k−1)(χ(ℓ)−1),
+
+avec le terme χ(ℓ)^0=1 même pour ℓ=3. Donc J(p)=0 pour p>3 si et seulement si p contient un facteur premier ℓ≡1 mod 3, ou si 9|p.
+
+Dans les autres cas, écrire p=3^e ∏_(ℓ≡2 mod 3) ℓ^(k_ℓ), e∈{0,1}, et ω_2 le nombre de ces facteurs premiers distincts. Alors
+
+    J(p)=(-1)^(e+Σ k_ℓ) 2^ω_2.
+
+En particulier, lorsque la signature est non nulle, son amplitude restitue ω_2, et son signe restitue la parité du nombre de facteurs premiers comptés avec multiplicité. La signature n'identifie pas tous les facteurs ; elle ne distingue pas les deux causes de nullité et elle ne constitue pas un algorithme de factorisation. Exemples : J(5)=−2, J(7)=0, J(9)=0, J(10)=4, J(15)=2, J(25)=2. Les registres peuvent être représentés par M=p/(mp+q), m≥1, sous l'unité, ou leurs opposés ; les comptages portent sur les profils distincts, pas sur leurs copies.
+
+## 4. Série de Dirichlet (D)
+
+Pour s complexe de partie réelle >2, la série A_L(s)=Σ_(p≥1) a_L(p)/p^s converge absolument puisque 0≤a_L(p)≤p. L'identité de convolution donne
+
+    A_L(s)=Σ_(p≥1) floor((p−1)/L)/p^s / ζ(s).
+
+Le caractère χ donne L(s,χ)=Σ_(n≥1) χ(n)/n^s absolument convergente pour Re(s)>1. Par produit absolument convergent des séries de Dirichlet,
+
+    Σ_(p≥1) (μ*χ)(p)/p^s = L(s,χ)/ζ(s), Re(s)>1.
+
+En particulier, pour Re(s)>2,
+    6 A_3(s)=2ζ(s−1)/ζ(s)+L(s,χ)/ζ(s)−3−3·3^(−s).
+
+La série de la signature limitée aux p>3 se déduit en retranchant les coefficients de p≤3 de μ*χ. Cette identité relie le comptage à seuil fixe aux caractères de Dirichlet, en plus de la zêta obtenue pour la statistique extrême. Elle n'établit aucune propriété nouvelle des zéros de ces fonctions.
+
+![Inversion à seuil fixe et signature modulo 3](../figures/FEP_inversion_multiplicative.svg)
+
+Figure : calendrier de reconstruction à L=3, et valeurs de J(p) calculées pour 4≤p≤30. Les nombres négatifs et positifs représentent une signature arithmétique, non une polarité physique.
+
+## 5. Vérification exacte (V)
+
+Pour huit seuils L=2,3,5,6,7,9,13,17, les observations de lignes sont calculées directement par pgcd, puis les récurrences reconstruisent μ jusqu'à N=2048 sans utiliser μ ni φ de référence comme entrée. 16 384 reconstructions de μ et 16 384 de φ sont comparées à des cribles indépendants. La version cumulative est testée jusqu'à n=128 pour les huit seuils (1 024 reconstructions), avec 4 096 autres comptages directs vérifiant la convolution. Au total 20 964 946 visites de couples candidats par pgcd, avec répétitions ; le plus grand p parmi les huit seuils est 36 864, et 8 192 pour L=3. Sur p≤65 536, les identités de signature sont contrôlées par convolution, et la règle multiplicative comparée à une factorisation indépendante par divisions : 65 536 identités et 65 536 contrôles de facteurs, 45 706 zéros et 19 830 valeurs non nulles de μ*χ (p=1,2,3 inclus). Toutes les assertions ont réussi dans le moteur JavaScript. Le banc de signatures ne rejoue pas tous les produits FEP ; il s'appuie sur le comptage précédemment établi.
+
+Reproduction : node verification/FEP_6.0_niveau1_voies/verify_fixed_delay_multiplicative.js
+
+Sources internes : [PR71](https://github.com/Memorithm/FEP/pull/71), [PR72](https://github.com/Memorithm/FEP/pull/72), [PR73](https://github.com/Memorithm/FEP/pull/73). Les identités classiques de convolution sont rappelées et démontrées dans le texte ; priorité bibliographique non établie. Portée : phase saturée, pas unitaire, fermeture cumulative synchrone et domaine q≥2, avec correction formelle q=1. Relecture indépendante et rejeu distant requis. Le noyau normatif et les autres axes de recherche demeurent inchangés.
+
+---
+
+## PR75 — Texte source archivé
+
+[PR75](https://github.com/Memorithm/FEP/pull/75) · [source immuable](https://github.com/Memorithm/FEP/blob/c68f0a0e4b6aad1f67a9e6293a0cc4e41d026aaa/docs/source/FEP_niveau1_projections_caracteres_dirichlet.md) · blob `09eeab98af1fb54e35882aa597cc4a8eb97733ec`.
+
+# FEP — Projections cyclotomiques des comptages et caractères de Dirichlet
+
+Référentiel ZEKRITI TAREK. Extension expérimentale à pas unitaire, dans la continuité des PR64 et PR68–74. D : démonstration ; V : vérification finie. Le noyau normatif est inchangé.
+
+## 1. Seuils rationnels intrinsèques (D)
+
+Sur un registre attractif α=q/p réduit, 2≤q<p/2, la PR64 définit la suite corrigée w_i=(-1)^floor(2iα), avec correction des zéros (égalité et antipode). Le nombre de changements C_m entre w_0 et w_m vaut floor(2mα). Pour un entier m≥3 et 1≤j<m/2 :
+
+    α<j/m  si et seulement si  C_m<2j.
+
+L'égalité est exclue exactement, sans erreur flottante. Ainsi m observations successives de directions suffisent pour toutes les coupures j/m à ce dénominateur. On introduit le comptage de ligne A_(m,j)(p) des profils q≥2 vérifiant m q<j p, puis la correction du bord q=1 :
+
+    a_(m,j)(p)=A_(m,j)(p)+1_(jp>m).
+
+Le terme ajouté est purement arithmétique. Le comptage corrigé vaut #{q≥1: mq<jp, pgcd(p,q)=1}. Pour j/m<1/2, seules des phases attractives sont nécessaires ; on ne suppose pas que ces seuils correspondent tous à des délais τ.
+
+En particulier, les seuils entiers L multiples de 4 qui manquaient dans la loi de τ sont observables par h=floor(p/(2q))+1 : pour L=4v, α<1/L équivaut à h≥2v+1 sur q≥2, car l'égalité p=Lq est impossible en fraction réduite avec q≥2. Cela résout notamment l'accès à L=4. La calibration C_m offre une autre méthode, incluant la frontière exacte pour q=1 si elle est considérée séparément.
+
+## 2. Convolution du résidu et symétrie (D)
+
+Fixer m≥3. Pour chaque j∈U_m=(Z/mZ)^×, représenté dans {1,...,m−1}, définir formellement a_(m,j) par le même comptage primitif, même si j>m/2. Posons r_m(v)=1+((v−1) mod m), le représentant dans {1,...,m}. Alors
+
+    b_(m,j)(p)=floor((jp−1)/m)=(jp−r_m(jp))/m,
+    a_(m,j)=μ*b_(m,j),
+    R_j(p)=j φ(p)−m a_(m,j)(p)=(μ*r_m(j·))(p).
+
+La convolution provient de la décomposition unique par le pgcd. Puisque j est inversible, r_m(jv)+r_m(−jv)=m(1+1_(m|v)). En convoluant avec μ :
+
+    R_j(p)+R_(m−j)(p)=m(δ_1(p)+δ_m(p)).
+
+Ici δ_d(p)=1 si p=d, 0 sinon. Les observations dans la moitié attractive j<m/2, plus φ (accessible à L=2), déterminent donc la totalité des R_j, sans observer les profils répulsifs. Les valeurs à p=1 et p=m sont des corrections exactes, non des termes négligeables.
+
+## 3. Projection générale sur un caractère (D)
+
+Pour un caractère χ de Dirichlet modulo m, prolongé par zéro hors des unités, poser
+
+    c_(m,χ)=(1/φ(m)) Σ_(j∈U_m) j conjugue(χ(j)),
+    W_χ(p)=(1/φ(m)) Σ_(j∈U_m) conjugue(χ(j)) R_j(p).
+
+La somme est une projection de Fourier finie sur le groupe multiplicatif, pas un spectre d'opérateur d'état FEP. Le théorème suivant vaut pour tout entier m≥3, que U_m soit cyclique ou non.
+
+Pour chaque diviseur k de m tel que χ se factorise par U_k (réduction des unités), noter χ_k le caractère induit sur U_k, prolongé par zéro hors des unités ; pour k=1, χ_1=1 partout et c_(1,χ_1)=1. Alors
+
+    W_χ = Σ_(k|m, χ descend à k) (m/k) c_(k,χ_k) · δ_(m/k) * (μ*χ_k).
+
+Preuve : par linéarité, W_χ=μ*f_χ, où f_χ(v)=(1/φ(m)) Σ conjugue(χ(j)) r_m(jv). Soit g=pgcd(v,m), k=m/g et v'=v/g, unité modulo k. On a r_m(jv)=g r_k(jv'). La réduction U_m→U_k est surjective : on peut relever une unité modulo k en évitant les facteurs premiers de m absents de k par le théorème chinois des restes. Toutes les fibres sont des classes du noyau, de même cardinal. Si χ n'est pas trivial sur ce noyau, la somme de ses valeurs sur chaque fibre est nulle (multiplier par un élément où χ≠1). Sinon χ descend à k et la moyenne sur les unités de m devient celle sur U_k. Le changement de variable jv' donne f_χ(v)=g c_(k,χ_k) χ_k(v'). Avec l'extension par zéro, ce terme est précisément g c_(k,χ_k) (δ_g*χ_k)(v), porté par pgcd(v,m)=g. Addition puis convolution avec μ donnent la formule.
+
+Pour χ primitif modulo m, seul k=m est admissible, d'où
+
+    W_χ = c_(m,χ) (μ*χ).
+
+Pour un caractère pair non principal, χ(−1)=+1 et Σ conj(χ(j))=0. La symétrie de §2 impose W_χ=0 identiquement, même pour les caractères imprimitifs. Cela ne signifie pas que les caractères pairs sont inaccessibles à toute observation FEP : l'annulation est une obstruction spécifique à ces projections linéaires des résidus de coupure.
+
+Pour χ primitif impair, c_(m,χ)≠0. Ce dernier fait est une conséquence classique, extérieure à la FEP : L(0,conj χ)=−(1/m)Σ j conj χ(j), et l'équation fonctionnelle à s=1 relie cette valeur à L(1,χ) avec facteur non nul (somme de Gauss de module sqrt(m) et χ(−1)=−1). Le théorème de non-annulation L(1,χ)≠0 conclut. Référence : NIST DLMF §25.15, équations 25.15.5, 25.15.9 et 25.15.10 (Apostol, 1976) ; module de la somme de Gauss primitive, §27.10. Ces résultats classiques ne sont pas revendiqués comme découvertes.
+
+Ainsi tout caractère primitif impair possède une signature exactement isolable :
+
+    J_χ(p)=W_χ(p)/c_(m,χ)=(μ*χ)(p).
+
+Pour les caractères impairs non primitifs, la décomposition en secteurs de pgcd ci-dessus décrit les contributions ; on peut isoler le caractère primitif de leur conducteur en changeant le dénominateur des observations. On ne suppose pas que le coefficient c_(m,χ) d'un caractère induit soit toujours non nul.
+
+Pour un nombre premier ℓ et k≥1, la signature primitive vérifie
+
+    J_χ(ℓ^k)=χ(ℓ)^(k−1)(χ(ℓ)−1).
+
+Elle est multiplicative, avec convention 0^0=1. Sa nullité détecte exactement un facteur premier ℓ où χ(ℓ)=1, ou une puissance ℓ² divisant p avec ℓ|m. Lorsque χ est complexe la signature est complexe ; il ne s'agit pas de polarités de l'état FEP. Pour Re(s)>1, la série de Dirichlet de J_χ vaut L(s,χ)/ζ(s), par convergence absolue.
+
+## 4. Cas explicites et rang (D)
+
+Modulo 3 : le caractère réel impair de PR74 donne J=6a_(3,1)−2φ pour p>3.
+
+Modulo 4 : χ_4(1)=1, χ_4(3)=−1. Le coefficient normalisé c vaut −1, et
+
+    J_4(p)=4a_(4,1)(p)−φ(p)+2δ_1(p)+2δ_4(p).
+
+Pour p>4, J_4 est nul si et seulement si p contient un premier congru à 1 mod 4 ou si 4|p. Sinon p=2^e ∏_(ℓ≡3 mod 4) ℓ^k, e∈{0,1}, et J_4=(-1)^(e+Σk) 2^ω, où ω compte les premiers distincts congrus à 3 mod 4.
+
+Modulo 5 : choisir χ(2)=i (racine primitive quatrième), donc χ(1)=1, χ(3)=−i, χ(4)=−1. Le coefficient non normalisé Σ j conj χ(j)=−3+i. Pour p>5,
+
+    J_χ(p)=2(R_1(p)−i R_2(p))/(−3+i).
+
+L'autre caractère impair est le conjugué ; le caractère quadratique est pair et son canal s'annule.
+
+Modulo 7 : le caractère quadratique est impair, avec valeurs χ(1)=χ(2)=1, χ(3)=−1 et coefficient non normalisé −7. Pour p>7,
+
+    J_χ(p)=−2(R_1(p)+R_2(p)−R_3(p))/7.
+
+Pour tout m premier impair, tous les caractères non principaux sont primitifs. Les φ(m)/2 caractères impairs ont des coefficients non nuls, et les (φ(m)/2−1) caractères pairs non principaux sont annulés. En termes de Fourier sur U_m, les translations multiplicatives de la fonction centrée j−m/2 engendrent exactement le sous-espace impair, de dimension (m−1)/2 sur C : les coefficients impairs sont non nuls, les autres sont nuls par symétrie, et l'orthogonalité des caractères permet d'isoler chaque composante. Ce rang est celui de la famille de résidus centrés, pas une affirmation de dimension du magma.
+
+![Canaux de caractères et seuils rationnels](../figures/FEP_projections_caracteres.svg)
+
+Figure : observation des seuils unitaires de la moitié attractive et projections modulo 3, 4, 5, 7 ; les canaux pairs non principaux s'annulent dans cette projection.
+
+## 5. Vérification exacte (V)
+
+Le vérificateur utilise les modules arithmétiques m=3,4,5,7,9,11,13,17,19,23,25,27,29,31 (groupes d'unités cycliques dans ce banc), p≤256. Il calcule les directions corrigées par résidus entiers et confronte les coupures aux comptages directs par pgcd, avec bord q=1 traité par correction. Puis il représente chaque caractère par un polynôme en racine primitive d'ordre φ(m), réduit exactement modulo le polynôme cyclotomique, sans trigonométrie flottante. Résultats : 2 223 979 visites de directions, 967 381 contrôles de coupures, 9 973 contrôles de la coupure 1/4 (égalité autorisée uniquement dans le contrôle de h pour q=1) ; 46 080 identités de projection, 43 776 identités primitives, 21 248 annulations paires, 46 080 identités de décomposition par pgcd, 246 825 contributions de secteurs et 23 296 contrôles par factorisation. Tous les coefficients primitifs impairs du banc sont non nuls, et toutes les assertions ont réussi. Les groupes non cycliques sont couverts par la démonstration, pas par ce banc. Les comptages réutilisent la calibration des directions ; ils ne constituent pas une énumération de tous les produits ou états complets FEP.
+
+Reproduction : node verification/FEP_6.0_niveau1_voies/verify_dirichlet_character_projections.js
+
+Sources internes : [PR64](https://github.com/Memorithm/FEP/pull/64), [PR68](https://github.com/Memorithm/FEP/pull/68), [PR74](https://github.com/Memorithm/FEP/pull/74). Sources classiques : NIST Digital Library of Mathematical Functions, [§25.15](https://dlmf.nist.gov/25.15), [§27.8](https://dlmf.nist.gov/27.8), [§27.10](https://dlmf.nist.gov/27.10), consultées le 2 décembre 2026 ; T. M. Apostol, Introduction to Analytic Number Theory, 1976. La nouveauté revendiquée dans cette branche est l'articulation des observables FEP avec ces identités, non les propriétés classiques des caractères. Priorité bibliographique et relecture indépendante non établies ; rejeu distant requis. Le noyau normatif et les autres axes de recherche demeurent inchangés.
+
+---
+
+## PR76 — Texte source archivé
+
+[PR76](https://github.com/Memorithm/FEP/pull/76) · [source immuable](https://github.com/Memorithm/FEP/blob/c68f0a0e4b6aad1f67a9e6293a0cc4e41d026aaa/docs/source/FEP_niveau1_observables_quadratiques_caracteres.md) · blob `79ad64b466bed999478e517db799f348400f422d`.
+
+# FEP — Observables quadratiques et restitution des caractères pairs
+
+Référentiel ZEKRITI TAREK. Extension expérimentale à pas unitaire, dans la continuité des PR64 et PR68–75. D : démonstration ; V : vérification finie. Le noyau normatif est inchangé.
+
+## 1. Comptage pondéré intrinsèque (D)
+
+Conserver α=q/p réduit, le domaine attractif 2≤q<p/2 et les coupures α<j/m déterminées par C_m<2j (PR64, PR75), avec m≥3 et j unité modulo m dans {1,...,m−1}. Pour j<m/2, observer le nombre de profils admis et la somme de leurs numérateurs q. Ajouter formellement au nombre et à la somme le terme 1_(jp>m), qui représente le bord q=1 exclu de la dynamique du couple minimal.
+
+Les observables corrigées sont
+    a_j(p)=Σ_(q≥1,mq<jp,pgcd(q,p)=1) 1,
+    v_j(p)=Σ_(q≥1,mq<jp,pgcd(q,p)=1) q.
+
+Pour j>m/2, ces expressions sont des prolongements arithmétiques, non des observations de délais répulsifs. Le poids q peut être obtenu exactement par la calibration du paramètre rationnel sur un registre de p phases (PR64 : C_p=2q sur le domaine attractif). Il ne s'agit pas de mesurer une amplitude physique. Les mêmes profils existent sous l'unité par les copies M=p/(Np+q), N entier positif, et pour K négatif par |K|.
+
+## 2. Extraction exacte du noyau quadratique (D)
+
+Écrire id(n)=n, ν(n)=n μ(n), * la convolution de Dirichlet, δ_1 son unité. Poser b_j(p)=floor((jp−1)/m), r=r_m(jp)∈{1,...,m} avec jp=mb_j+r. Définir K_m(v)=r_m(v)(r_m(v)−m), également égal à r_0(r_0−m) pour le résidu r_0∈{0,...,m−1}.
+
+La décomposition unique par le pgcd donne b_j=1*a_j. Pour le comptage pondéré, le poids d'un couple dilaté par d est multiplié par d, d'où
+    b_j(b_j+1)/2=id*v_j,
+    v_j=ν*[b_j(b_j+1)/2].
+Ici le produit b_j(b_j+1) est ponctuel. On a ν*id=δ_1. En outre ν*(id·b_j)=id·a_j et ν*id²=id·φ (le point et le carré sont ponctuels).
+
+La combinaison
+    Q_j(p)=2m² v_j(p)−2mj p a_j(p)+j² p φ(p)−mj δ_1(p)
+vérifie exactement
+    Q_j=ν*K_m(j·).
+
+Preuve : développer 2m²·b_j(b_j+1)/2−2mj p b_j+j²p²−mjp = r²−mr, puis convoluer avec ν. Il faut conserver la correction δ_1, notamment aux petites tailles.
+
+K_m(−v)=K_m(v), y compris v divisible par m. Par conséquent Q_(m−j)=Q_j pour tout p. Seules les coupures de la moitié attractive doivent être observées. Cette symétrie est celle du noyau quadratique, et non le carré du résidu R_j de PR75 : en général Q_j≠R_j².
+
+## 3. Décomposition générale et restitution (D)
+
+Pour χ caractère modulo m, U_m le groupe des unités, poser
+    d_(m,χ)=φ(m)^(-1) Σ_(j∈U_m) conj(χ(j)) K_m(j),
+    V_χ=φ(m)^(-1) Σ_(j∈U_m) conj(χ(j)) Q_j.
+
+Pour chaque diviseur k de m auquel χ descend, définir χ_k sur U_k, prolongé par zéro hors des unités (χ_1=1 partout), et d_(k,χ_k) par la même formule, avec K_1=0. Alors
+    V_χ=Σ_(k|m, χ descend à k) (m/k)² d_(k,χ_k) δ_(m/k)*(ν*χ_k).
+
+Preuve : pour v, g=pgcd(v,m), k=m/g et v'=v/g, K_m(jv)=g² K_k(jv'). Le morphisme de réduction U_m→U_k est surjectif (PR75). La moyenne pondérée par conj χ s'annule sur les fibres si χ n'est pas trivial sur le noyau ; sinon elle vaut g² d_(k,χ_k)χ_k(v'). Le prolongement par zéro réalise précisément le secteur pgcd(v,m)=g. Convoluer par ν donne la formule. Aucune hypothèse de cyclicité de U_m n'est nécessaire.
+
+Si χ est primitif, seul k=m subsiste :
+    V_χ=d_(m,χ) (ν*χ).
+
+Si χ est impair, V_χ=0 par symétrie Q_j=Q_(m−j), pour tout caractère impair, primitif ou non.
+
+Si χ est primitif pair modulo m≥3, il est non principal et d_(m,χ)≠0. En effet K_m(j)=m²[B_2(j/m)−1/6], avec B_2(x)=x²−x+1/6. La constante disparaît par orthogonalité. La série de Fourier absolument convergente de B_2 (NIST DLMF 24.8.1 et 24.8.3), puis la formule de Gauss primitive (27.10.9–11), donnent
+    d_(m,χ)=m² G(1,conj χ) L(2,χ)/(π² φ(m)).
+Le facteur 2 entre la somme sur les fréquences positives et négatives vient de χ(−1)=1. La somme de Gauss a module sqrt(m), et le produit eulérien absolument convergent de L(2,χ) ne s'annule pas (25.15.2). Cela démontre la non-annulation générale, indépendamment du banc fini.
+
+La signature quadratique normalisée S_χ=V_χ/d_(m,χ)=ν*χ est multiplicative, avec
+    S_χ(ℓ^e)=χ(ℓ)^(e−1)(χ(ℓ)−ℓ)
+pour ℓ premier et e≥1 (0^0=1). Pour ℓ unité, χ(ℓ) est de module 1 et ne peut égaler ℓ. Pour ℓ|m, le facteur vaut −ℓ si e=1 et 0 sinon. Ainsi S_χ(p)=0 si et seulement si ℓ²|p pour au moins un premier ℓ|m.
+
+Il est possible de retrouver le même invariant J_χ=μ*χ que dans PR75, puisque
+    J_χ=φ*S_χ
+par φ=μ*id et id*ν=δ_1. Cette dernière convolution porte sur les tailles divisant p, non sur un seul registre. Le noyau quadratique n'est donc pas une nouvelle loi de composition FEP.
+
+Pour Re(s)>2, Σ S_χ(n)n^(−s)=L(s,χ)/ζ(s−1), par convergence absolue. La restitution J_χ redonne L(s,χ)/ζ(s) dans Re(s)>1.
+
+## 4. Complétude des deux canaux (D)
+
+PR75 isole tout caractère primitif impair, avec le noyau linéaire. Le présent théorème isole tout caractère primitif pair de conducteur m≥3, avec le noyau quadratique. Les deux familles ensemble accèdent donc à tous les caractères primitifs non principaux de tout conducteur m≥3, indépendamment de la parité. Pour un caractère imprimitif, on peut passer à son conducteur primitif ; la décomposition sectorielle décrit les observables à module m. Ce résultat ne prétend pas que chaque coefficient imprimitif au module m est non nul.
+
+Pour m premier impair, tous les caractères non principaux sont primitifs. Le noyau linéaire centré engendre par translations multiplicatives le sous-espace impair de dimension (m−1)/2. Le noyau quadratique, après retrait de sa moyenne sur U_m, engendre de même le sous-espace pair de moyenne nulle de dimension (m−3)/2. En effet la transformée de Fourier finie diagonalise les translations et ses coefficients sur les caractères correspondants sont tous non nuls. Les deux espaces sont complémentaires ; leur somme est tout l'espace des fonctions sur U_m de moyenne nulle, de dimension m−2. Ajouter la constante restitue la dimension m−1. Il s'agit du rang de fonctions observables sur U_m, non de la dimension du registre de phase.
+
+Exemples :
+- m=5, caractère quadratique χ_5(1)=χ_5(4)=1, χ_5(2)=χ_5(3)=−1. Le coefficient d vaut 1. S_χ=(Q_1−Q_2)/2.
+- m=8, caractère pair primitif χ_8(1)=χ_8(7)=1, χ_8(3)=χ_8(5)=−1. Le coefficient d vaut 4. S_χ=(Q_1−Q_3)/8. Ce groupe d'unités est non cyclique.
+
+La non-annulation et les formules de Gauss sont des théorèmes classiques ; la contribution étudiée ici est leur réalisation à partir d'observables FEP pondérées. Il n'y a pas de revendication sur les zéros non triviaux, sur une méthode accélérée de factorisation, ni sur une supériorité algorithmique.
+
+![Complémentarité linéaire et quadratique](../figures/FEP_observables_quadratiques.svg)
+
+Figure : noyaux sur les unités modulo 5, puis dimensions des deux canaux non principaux pour plusieurs premiers impairs. Les poids sont des valeurs arithmétiques exactes.
+
+## 5. Vérification exacte (V)
+
+Le banc couvre tous les modules arithmétiques m de 3 à 32, p≤192, soit 30 modules dont dix groupes d'unités non cycliques. Il construit les caractères par extensions successives depuis des sous-groupes, vérifie les tables multiplicatives et les représente par des polynômes à coefficients entiers réduits modulo Φ_(φ(m)). Le calcul des a_j et v_j est direct par pgcd, puis comparé à la convolution pondérée. Les caractères sont testés par le critère de descente aux diviseurs.
+
+Résultats : 322 caractères (principaux inclus), 99 primitifs pairs et 105 primitifs impairs ; 2 950 395 visites de couples candidats avec répétitions ; 30 912 identités de comptage pondéré et autant de réflexions ; 61 824 projections et 297 063 contributions de secteurs ; 39 168 projections primitives, 30 912 annulations impaires, 19 008 restitutions de J_χ par convolution avec φ, et 100 072 contrôles de multiplicativité des caractères. Les 99 coefficients primitifs pairs sont non nuls ; les coefficients primitifs impairs du noyau quadratique sont nuls. Toutes les assertions ont réussi dans le moteur JavaScript. Le banc porte sur les comptages issus des coupures établies et leurs convolutions, non sur tous les états complets FEP.
+
+Reproduction : node verification/FEP_6.0_niveau1_voies/verify_quadratic_character_observables.js
+
+Sources internes : [PR64](https://github.com/Memorithm/FEP/pull/64), [PR74](https://github.com/Memorithm/FEP/pull/74), [PR75](https://github.com/Memorithm/FEP/pull/75). Sources classiques vérifiées le 2 décembre 2026 : NIST DLMF [24.8.1](https://dlmf.nist.gov/24.8.E1), [24.8.3](https://dlmf.nist.gov/24.8.E3), [27.10.9–11](https://dlmf.nist.gov/27.10), [25.15.2](https://dlmf.nist.gov/25.15.E2) ; T. M. Apostol, Introduction to Analytic Number Theory, 1976. Priorité bibliographique de l'articulation FEP et relecture indépendante non établies. Rejeu distant requis. Le noyau normatif et les autres axes demeurent inchangés.
+
+---
+
+## PR77 — Texte source archivé
+
+[PR77](https://github.com/Memorithm/FEP/pull/77) · [source immuable](https://github.com/Memorithm/FEP/blob/c68f0a0e4b6aad1f67a9e6293a0cc4e41d026aaa/docs/source/FEP_niveau1_hierarchie_observables_bernoulli.md) · blob `c83fd8571f8fe7f4a3652c621fad4443c8e0896c`.
+
+# FEP — Hiérarchie des observables de Bernoulli et signatures pondérées
+
+Référentiel ZEKRITI TAREK. Extension expérimentale à pas unitaire, prolongeant PR64, PR74–76. D : démonstration ; V : vérification finie. Le noyau normatif est inchangé.
+
+## 1. Moments et extraction à tout degré (D)
+
+Conserver le paramètre attractif α=q/p réduit, 2≤q<p/2. Pour m≥3 et j unité modulo m, 1≤j<m/2, la calibration C_m=floor(2mα) observe exactement la coupure mq<jp par C_m<2j. Le poids q est accessible par C_p=2q. Introduire les moments corrigés
+
+    A_l(p;m,j)=Σ_(q≥1,mq<jp,pgcd(q,p)=1) q^l, l≥0.
+
+Le bord q=1 ajoute 1_(jp>m) à chaque moment, sans lui attribuer le délai du couple minimal. Les coupures j>m/2 sont des prolongements arithmétiques. Les modules K=±p/(Np+q), N entier≥1, sont sous l'unité et conservent les mêmes profils (PR64).
+
+Pour n≥2, poser r=n−1, ν_r(d)=d^r μ(d), b=floor((jp−1)/m), r_m(v) le résidu dans {1,...,m}, et B_n le polynôme de Bernoulli usuel (B_1(x)=x−1/2). Définir les fonctions P_(n,m)(v)=m^n B_n(v/m) et K_(n,m)(v)=P_(n,m)(r_m(v)). Pour n≥2, B_n(0)=B_n(1), de sorte que le représentant zéro donne la même valeur à l'origine.
+
+L'identité B_n(x+1)−B_n(x)=n x^(n−1), sommée b fois, donne exactement
+
+    P_(n,m)(jp)−K_(n,m)(jp)
+      = n m Σ_(q=1)^b (jp−mq)^r.
+
+Convoluer par ν_r dans la variable p. Un couple non primitif de pgcd d se dilate par d à partir d'un couple primitif ; le terme (jp−mq)^r est homogène de degré r. La somme non primitive est donc id^r * la somme primitive, et ν_r*id^r=δ_1. On obtient l'observable
+
+    Q_(n,j)(p)=(ν_r*P_(n,m)(j·))(p)
+      −nm Σ_(l=0)^r binom(r,l)(jp)^(r−l)(−m)^l A_l(p;m,j)
+      =(ν_r*K_(n,m)(j·))(p).
+
+Le premier terme est un étalonnage polynomial explicite. En écrivant B_n(x)=Σ_(k=0)^n binom(n,k) B_(n−k) x^k, il est égal à
+
+    Σ_(k=0)^n binom(n,k) B_(n−k) m^(n−k) j^k p^k Σ_(d|p) μ(d)d^(r−k).
+
+Le terme k=n utilise p^(n−1)φ(p). Les autres termes ne demandent que des sommes de diviseurs pondérées ; μ est reconstructible par les comptages de PR74, ou φ à L=2 puis inversion. Aucun caractère à restituer n'est fourni à l'étalonnage. On ne prétend pas disposer d'un oracle indépendant de l'arithmétique.
+
+La symétrie B_n(1−x)=(−1)^n B_n(x) donne Q_(n,m−j)=(−1)^n Q_(n,j), y compris aux résidus nuls (pour n impair≥3, B_n(0)=0). Seules les coupures attractives sont nécessaires. Le degré 1 exige une convention d'extrémité et les corrections δ de PR75 : il n'est pas assimilé à cette symétrie sans correction.
+
+Au degré 2, Q_(2,j) est exactement l'observable Q_j de PR76 augmentée de (m²/6)ν_1*1, terme indépendant de j. La projection sur un caractère non principal élimine ce terme. Il ne faut donc pas identifier les deux noyaux sans cette correction.
+
+## 2. Décomposition par caractère (D)
+
+Pour χ modulo m, U_m le groupe des unités, poser
+
+    c_(n,m,χ)=φ(m)^(-1) Σ_(j∈U_m) conj(χ(j)) K_(n,m)(j),
+    V_(n,χ)=φ(m)^(-1) Σ_(j∈U_m) conj(χ(j)) Q_(n,j).
+
+Pour chaque diviseur k de m auquel χ descend, noter χ_k son caractère induit sur U_k, prolongé par zéro ailleurs (χ_1=1 partout). Alors
+
+    V_(n,χ)=Σ_(k|m, χ descend à k) (m/k)^n c_(n,k,χ_k) δ_(m/k)*(ν_r*χ_k).
+
+Preuve : sur le secteur g=pgcd(v,m), k=m/g, v'=v/g, le noyau K_(n,m)(jv)=g^n K_(n,k)(jv'). Les fibres du morphisme surjectif U_m→U_k ont toutes même cardinal. L'orthogonalité sur son noyau annule la projection si χ n'y est pas trivial. Sinon, le changement de variable jv' dans U_k fournit le coefficient c_(n,k,χ_k) multiplié par χ_k(v'). Convoluer par ν_r. Ce raisonnement inclut k=1 avec K_(n,1)=B_n(0) et n'impose aucune cyclicité.
+
+Pour χ primitif modulo m≥3, seul k=m subsiste. La symétrie impose l'annulation si χ(−1)≠(−1)^n, même pour les caractères imprimitifs.
+
+Dans le cas compatible, c_(n,m,χ) est non nul. La série de Fourier absolument convergente
+    B_n(x)=−n!/(2πi)^n Σ_(t≠0) exp(2πitx)/t^n
+et la somme de Gauss d'un caractère primitif donnent
+
+    c_(n,m,χ)=−2 n! m^n G(1,conj χ)L(n,χ)/[(2πi)^n φ(m)].
+
+La convention G(t,ψ)=Σ ψ(j)exp(2πitj/m) donne G(t,conj χ)=χ(t)G(1,conj χ) pour tout t, y compris les non-unités. La compatibilité de parité explique le facteur 2. Le module de G(1,conj χ) vaut sqrt(m), et L(n,χ) ne s'annule pas par le produit eulérien absolument convergent pour n≥2. Ces faits sont classiques, vérifiés dans NIST DLMF §24.4, §24.8, §27.10 et §25.15.
+
+## 3. Hiérarchie, Euler et redondance (D)
+
+Pour tout r≥1, le degré n=r+1 donne, sur les caractères primitifs compatibles, la signature normalisée
+
+    S_(r,χ)=V_(r+1,χ)/c_(r+1,m,χ)=ν_r*χ.
+
+Elle est multiplicative, avec S_(r,χ)(1)=1 et
+
+    S_(r,χ)(ℓ^e)=χ(ℓ)^(e−1)(χ(ℓ)−ℓ^r), ℓ premier, e≥1.
+
+Convention 0^0=1. Comme ℓ^r>1, les facteurs unitaires ne peuvent s'annuler. Ainsi S_(r,χ)(p)=0 exactement lorsqu'un premier ℓ|m vérifie ℓ²|p. Contrairement à r=0, aucun zéro ne provient d'une valeur χ(ℓ)=1 pour ℓ unité.
+
+Par convergence absolue, pour Re(s)>r+1,
+
+    Σ_(p≥1) S_(r,χ)(p)p^(−s)=L(s,χ)/ζ(s−r).
+
+Ce résultat concerne la région de convergence et ne démontre aucun énoncé nouveau sur les zéros de ζ ou des fonctions L.
+
+Poser J_r=μ*id^r, fonction totient de Jordan pour r≥1, et J_0=δ_1. Alors
+
+    J_r*S_(r,χ)=μ*χ.
+    S_(t,χ)=ν_t*id^r*S_(r,χ) pour t≥0.
+
+Ces identités proviennent de id^r*ν_r=δ_1. Elles mettent en évidence une limite de la hiérarchie : si la signature d'un caractère est connue exactement à toutes les tailles divisant p, les autres ordres se déduisent par convolution. Les nouvelles observables ne prouvent donc pas l'existence d'une infinité d'invariants indépendants. Pour chaque r, la projection directe de degré r+1 sélectionne uniquement la parité correspondante ; l'autre parité peut être calculée à partir de son canal de degré 1 ou 2, pas isolée par cette projection seule.
+
+La contribution FEP est la réalisation des convolutions pondérées par des moments de profils calibrés, avec une identité exacte à toute taille. Les identités analytiques et arithmétiques classiques ne sont pas revendiquées comme nouvelles.
+
+![Hiérarchie des observables](../figures/FEP_hierarchie_bernoulli.svg)
+
+Figure : correspondance degré, parité, poids de Möbius et décalage de la série de Dirichlet. Les lignes représentent des identités démontrées, et non des mesures physiques.
+
+## 4. Vérification exacte (V)
+
+Banc indépendant en BigInt : 22 modules arithmétiques m=3..24 dont sept groupes d'unités non cycliques ; p≤64 ; degrés n=2..8. Les polynômes de Bernoulli sont multipliés par des dénominateurs entiers. Les caractères sont représentés par des polynômes réduits exactement modulo le polynôme cyclotomique d'ordre φ(m). Les moments sont calculés directement par pgcd, puis l'extraction comparée à la convolution des résidus. Les projections sont comparées à la décomposition sectorielle et aux signatures calculées par diviseurs.
+
+Résultats : 178 caractères, 749 coefficients primitifs (107 par degré), dont 372 compatibles non nuls et 377 incompatibles nuls ; 179 044 visites de couples candidats ; 79 744 extractions de moments, autant de réflexions et de projections ; 47 936 projections primitives, 23 808 restitutions de μ*χ par J_r, autant de contrôles des puissances premières par factorisation, 310 072 contributions de secteurs. Toutes les assertions ont réussi lors de l'exécution du moteur JavaScript. Le banc couvre les degrés 2 à 8 ; la preuve couvre tous les degrés n≥2. Il teste les comptages, pas tous les états complets FEP.
+
+Reproduction : node verification/FEP_6.0_niveau1_voies/verify_bernoulli_observable_hierarchy.js
+
+Sources internes : [PR64](https://github.com/Memorithm/FEP/pull/64), [PR74](https://github.com/Memorithm/FEP/pull/74), [PR75](https://github.com/Memorithm/FEP/pull/75), [PR76](https://github.com/Memorithm/FEP/pull/76). Sources classiques consultées le 2 décembre 2026 : NIST DLMF [24.4.1 et 24.4.3](https://dlmf.nist.gov/24.4), [24.8.3](https://dlmf.nist.gov/24.8.E3), [27.10](https://dlmf.nist.gov/27.10), [25.15.2](https://dlmf.nist.gov/25.15.E2). Priorité bibliographique de l'articulation FEP et relecture indépendante non établies. Rejeu distant requis. Le noyau normatif et les axes sur K non entier et π restent inchangés.
+
+---
+
+## PR78 — Texte source archivé
+
+[PR78](https://github.com/Memorithm/FEP/pull/78) · [source immuable](https://github.com/Memorithm/FEP/blob/c68f0a0e4b6aad1f67a9e6293a0cc4e41d026aaa/docs/source/FEP_niveau1_identifiabilite_locale_caracteres.md) · blob `390450a8abee078c2b5f98f184c4c6067575ba53`.
+
+# FEP — Identifiabilité locale des caractères et nombre d'ordres
+
+Référentiel ZEKRITI TAREK. Extension expérimentale à pas unitaire, prolongeant PR75–77. D : démonstration ; V : vérification finie ; C : question ouverte. Noyau normatif inchangé.
+
+**Mise à jour (B.22).** La conjecture C du §4 est réfutée par deux caractères primitifs pairs modulo 34081 sur p=30. Voir [le contre-exemple et sa preuve](FEP_niveau1_collisions_premier_ordre.md). Les résultats D et V ci-dessous restent valides ; la question de séparation au premier ordre pour les caractères impairs demeure ouverte.
+
+## 1. Cadre : signatures normalisées à taille fixe
+
+Fixer un conducteur m≥3, un nombre de phases p≥1, et des caractères primitifs modulo m de même parité. Par PR77, pour tout ordre r≥1 compatible, soit χ(−1)=(−1)^(r+1), on dispose de
+
+    S_(r,χ)(p)=Σ_(d|p) μ(d)d^r χ(p/d).
+
+L'ordre initial r0 est 1 pour les caractères pairs et 2 pour les impairs. Les signatures sont complexes, exactes et normalisées par les coefficients non nuls de PR77 ; elles ne sont pas des mesures physiques. L'étalonnage polynomial de PR77 peut lui-même demander des informations arithmétiques sur les diviseurs. La présente restriction à une taille concerne les signatures normalisées disponibles, et non un protocole indépendant de toute information auxiliaire.
+
+Décomposer p=g0 u, où g0 contient toutes les puissances des premiers de p divisant m, et pgcd(u,m)=1. Si g0 n'est pas sans carré, toutes les signatures sont nulles pour tous les caractères : dans la somme, μ(d)≠0 exige d sans carré, tandis que χ(p/d)≠0 exige que g0 divise d. Ce cas est bloqué et aucun ordre ne le distingue.
+
+Sinon poser g=g0, R=g rad(u), k=ω(u), D=2^k. Le radical rad(u) est le produit des premiers distincts de u (rad(1)=1). Les seuls diviseurs pouvant contribuer sont
+
+    E={g e : e|rad(u)} ; |E|=D.
+
+Pour d∈E, c_χ(d)=μ(d)χ(p/d) est une racine de l'unité signée, de module 1.
+
+## 2. Théorème d'équivalence locale (D)
+
+En dehors du cas bloqué, deux caractères primitifs χ,ψ de même parité donnent exactement les mêmes signatures S_(r,χ)(p)=S_(r,ψ)(p) pour tous les ordres compatibles r≥1 si et seulement si
+
+    χ(ℓ)=ψ(ℓ) pour chaque premier ℓ|u.
+
+Il suffit de comparer D ordres consécutifs de la parité compatible, r0,r0+2,...,r0+2(D−1). Cette borne est suffisante, non nécessairement minimale pour la classe des caractères.
+
+Preuve : ces D valeurs constituent le système
+
+    S_(r0+2j,χ)(p)=Σ_(d∈E) [d^r0 c_χ(d)] (d²)^j, j=0,...,D−1.
+
+La matrice de Vandermonde est inversible, car les d² sont deux à deux distincts. Explicitement, pour d∈E, former le polynôme
+
+    P_d(X)=∏_(e∈E,e≠d)(X−e²)=Σ_(j=0)^(D−1) a_(d,j) X^j.
+
+Alors
+
+    c_χ(d)= [Σ_j a_(d,j) S_(r0+2j,χ)(p)] / [d^r0 P_d(d²)].
+
+Pour chaque premier ℓ|u, les coefficients de g et gℓ sont non nuls et
+
+    χ(ℓ)=−c_χ(g)/c_χ(gℓ).
+
+En effet μ(gℓ)=−μ(g) et χ(p/g)=χ(ℓ)χ(p/(gℓ)). On retrouve donc toutes les valeurs locales. Réciproquement ces valeurs déterminent tous les coefficients par multiplicativité, puis toutes les signatures. Si u=1, D=1 et aucun premier unitaire ne doit être reconstruit.
+
+Soit H_p le sous-groupe de U_m engendré par les classes des premiers divisant u. Les classes d'équivalence locale sont les restrictions des caractères à H_p. Si H_p=U_m, tout caractère dans la classe de parité étudiée est identifiable. Plus généralement, la parité étant fixée, H_p peut être remplacé par le sous-groupe engendré par H_p et −1 ; deux caractères de même parité sont égaux sur l'un si et seulement s'ils sont égaux sur l'autre. Si ce sous-groupe vaut U_m, l'identification globale est garantie. S'il est propre, les caractères de même parité ne sont pas tous distinguables dans la famille complète ; la restriction aux seuls primitifs peut néanmoins rendre la discrimination injective. On ne déduit pas la factorisation de p, puisque l'ensemble E est construit à partir de ses facteurs.
+
+## 3. Un seul ordre suffisamment élevé suffit (D)
+
+Soit h=φ(m). Choisir un ordre r≥r0 de la parité compatible tel que
+
+    r≥R ceil(log2(hD)).
+
+Alors la signature unique S_(r,χ)(p) sépare exactement les classes locales. La borne est conservatrice et concerne le degré de l'observable, non le coût en bits ni le temps de calcul.
+
+Preuve : pour deux caractères localement distincts, prendre le plus grand d∈E dont les coefficients diffèrent. Si d=1 ou aucun coefficient plus petit ne diffère, la séparation est immédiate. Sinon d≥2. Deux racines h-ièmes distinctes ont distance au moins 2 sin(π/h)≥4/h ; le signe μ(d) est identique pour les deux caractères. Le terme dominant de la différence a donc module au moins (4/h)d^r. Les autres termes ont module total au plus 2(D−1)(d−1)^r. Comme d≤R et (1−1/R)^R<1/2 pour R≥2,
+
+    2(D−1)(1−1/d)^r < 2(D−1)/(hD) < 4/h.
+
+La différence ne peut être nulle. Réciproquement des caractères localement équivalents ont toutes leurs signatures égales. D=1 ne demande aucune séparation supplémentaire. Ce résultat suppose une signature exacte ; aucune robustesse à la mesure bruitée n'est revendiquée.
+
+## 4. Conséquence pour une famille minimale d'observables (D et C)
+
+Il faut distinguer le nombre d'ordres, le degré maximal, les données d'étalonnage et la précision. Un ordre élevé suffit théoriquement pour les classes locales non bloquées, mais peut être beaucoup plus coûteux que D ordres modestes. La reconstruction Vandermonde donne une méthode linéaire explicite et ne nécessite pas d'énumérer les caractères candidats. Le théorème d'ordre élevé établit l'injectivité, pas un algorithme efficace de décodage.
+
+Question C : le premier ordre supérieur compatible (r=1 pair, r=2 impair) sépare-t-il déjà toutes les classes locales, pour tout m et p non bloqué ? Le banc ci-dessous ne trouve aucun contre-exemple ; cela reste une conjecture expérimentale, sans extrapolation hors du domaine vérifié. La comparaison de caractères de parités différentes n'est pas couverte.
+
+Les classes locales ne sont pas des classes de congruence du magma, et ne concernent pas les registres irrationnels dont la taille est infinie. Toutes les conclusions sur des profils rationnels s'appliquent aux copies K=±p/(Np+q), N≥1, q admissible, par la rigidité de PR64.
+
+![Reconstruction locale](../figures/FEP_identifiabilite_locale.svg)
+
+Figure : support exponentiel à taille p fixée, observations de même parité, inversion et restriction du caractère. Cas bloqué séparé. Le diagramme illustre une preuve et non un résultat de mesure.
+
+## 5. Vérification exacte (V)
+
+Banc BigInt : tous les conducteurs m de 3 à 48, p=1..256, 710 caractères dont 434 primitifs, 19 groupes d'unités non cycliques. Construction des caractères par extensions de sous-groupes ; calcul exact dans Z[X]/Φ_(φ(m)). Le test compare les signatures obtenues par somme de diviseurs et par produits sur puissances premières, vérifie explicitement les coefficients de Lagrange et compare les partitions d'équivalence.
+
+Résultats : 17 152 configurations (m,p,parité ayant au moins un primitif), dont 2 157 bloquées ; 111 104 contrôles de produits premiers ; 414 240 identités de reconstruction des coefficients ; 618 496 comparaisons de paires, dont 585 955 paires localement distinctes, chacune contrôlée par le système complet et par l'ordre élevé. Le maximum de D est 16 ; le maximum de l'ordre suffisant calculé est 2 296. Aucune des 585 955 paires distinctes ne collisionne au premier ordre supérieur compatible sur ce domaine. Les tests comparent des signatures calculées par formules de PR77 ; ils ne rejouent pas tous les états FEP.
+
+Toutes les assertions ont réussi lors de l'exécution dans le moteur JavaScript. Reproduction : node verification/FEP_6.0_niveau1_voies/verify_local_character_identifiability.js.
+
+Sources internes : [PR64](https://github.com/Memorithm/FEP/pull/64), [PR75](https://github.com/Memorithm/FEP/pull/75), [PR76](https://github.com/Memorithm/FEP/pull/76), [PR77](https://github.com/Memorithm/FEP/pull/77). La preuve utilise l'interpolation classique de Vandermonde et la séparation élémentaire des racines de l'unité ; priorité bibliographique de l'articulation FEP et relecture indépendante non établies. Rejeu distant requis. Le noyau normatif et les axes sur K non entier et π demeurent inchangés.
