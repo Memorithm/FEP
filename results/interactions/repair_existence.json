@@ -32,7 +32,8 @@
     "fullDeletionCases": 7872,
     "fullDeletionRepairable": 2150,
     "smallLossObstruction": 0,
-    "familyChecks": 315
+    "familyChecks": 315,
+    "targetedEvidenceChecks": 751
   },
   "rows": [
     {
@@ -76,6 +77,39 @@
       "fullDeletionRepairable": 1032
     }
   ],
+  "examples": {
+    "referenceScale": {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 1000,
+      "tau": 250,
+      "minIncrement": 63,
+      "unsaturated": {
+        "target": {
+          "h": 500,
+          "r": 500
+        },
+        "damaged": {
+          "h": 499,
+          "r": 499
+        },
+        "repairable": false
+      },
+      "saturated": {
+        "target": {
+          "h": 1000,
+          "r": 500
+        },
+        "damaged": {
+          "h": 999,
+          "r": 499
+        },
+        "repairable": true,
+        "evidence": 251
+      }
+    }
+  },
   "status": "PASS_FINITE",
   "scope": "arbitrary repair entries, normalized target phase and polarity; hypothetical damaged states with nonincreasing resilience, not all claimed reachable by erasure"
 }
