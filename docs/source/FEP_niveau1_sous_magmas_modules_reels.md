@@ -68,9 +68,17 @@ Exemple de propagation à π : u(2)=−1. En partant de {0,2}, les produits F(0,
 
 Figure — Itérations synchrones depuis {0,2} : t=1 {−1,0,2,3} ; t=2 {−2,−1,0,2,3,4} ; t=3 [−3,5] ; t=4 [−4,6] ; t=5 [−5,7]. Les signes de direction de cette figure sont stables sur l'encadrement rationnel 333/106 < π < 355/113 ; il ne s'agit pas d'une preuve par simulation de la fermeture infinie.
 
+### Loi exacte de croissance synchrone (D)
+
+Pour tout α∈(1/4,1/3), dans le registre d'indices Z, poser S_0={0,2} et S_(t+1)=S_t ∪ {F(x,y):x,y∈S_t}. Les signes u(1)=+1, u(2)=u(3)=−1 et u(4)=+1 suffisent. À t=1, on obtient {−1,0,2,3} ; à t=2, {−2,−1,0,2,3,4}. Le trou 1 est rempli à t=3 par F(0,4)=1, et les extrémités −3 et 5 sont produites par F(−2,0) et F(4,2). Ainsi S_3=[−3,5]. Une fois cet intervalle complet, chaque itération peut gagner au plus un indice à chaque extrémité et gagne effectivement les deux, par les paires d'écart 2. Par induction :
+
+    S_t=[−t,t+2], |S_t|=2t+3, pour t≥3.
+
+Le résultat est exact à π et dans tout le voisinage irrationnel 3<M<4. Dans un registre rationnel dont α appartient à cette fenêtre, la même formule s'applique à l'image modulo p du relèvement sur Z ; elle implique saturation du registre au plus à t=max(3,ceil((p−3)/2)). En effet la réduction modulo p est un homomorphisme pour cette valeur rationnelle de α et commute avec la fermeture synchrone. La preuve ne suppose pas de discrétisation numérique de π.
+
 ## 6. Qualification et limites
 
-Vérificateur JavaScript exact (arithmétique entière, masques BigInt) : 1 258 profils copremiers 3≤p≤64 ; 242 674 sous-ensembles non vides p≤14 ; 52 806 fermetures de couples (0,d) ; 159 069 intervalles candidats ; 9 234 fermetures de sous-ensembles p≤10 ; 1 258 rangs (1 196 de rang 2, 61 de rang 3, 1 de rang 4). Toutes les assertions ont réussi. L'irrationnel est couvert par la preuve, non par une énumération finie.
+Vérificateur JavaScript exact (arithmétique entière, masques BigInt) : 1 258 profils copremiers 3≤p≤64 ; 242 674 sous-ensembles non vides p≤14 ; 52 806 fermetures de couples (0,d) ; 159 069 intervalles candidats ; 9 234 fermetures de sous-ensembles p≤10 ; 1 258 rangs (1 196 de rang 2, 61 de rang 3, 1 de rang 4). Toutes les assertions ont réussi. En complément, 32 itérations synchrones à π et 47 877 produits ont été contrôlés par les bornes rationnelles 113/355 < 1/π < 106/333 ; les signes sont séparés par des comparaisons de petits entiers exacts. L'irrationnel est couvert par la preuve, non par une énumération finie.
 
 Reproduction : node verification/FEP_6.0_niveau1_voies/verify_real_phase_submagmas.js.
 
