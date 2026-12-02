@@ -135,6 +135,11 @@
       "status": "a_examiner_et_integrer"
     },
     {
+      "path": "docs/source/FEP_niveau1_inversion_multiplicative_delais.md",
+      "blob": "2d2200b61dc7ad64078a3c77bdf08f1848d23732",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_laboratoire_etats_complets.md",
       "blob": "3b4d7f9e539b69d3bc8dd4812b716dedda1a385b",
       "status": "synthese_candidate"
@@ -361,9 +366,9 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "8c6b4f1add261dfb75c5756ef61ecf3a015197a1",
+      "blob": "d2239277d5cdcb39aca397e93ef37f16632e5f6b",
       "min_pages": 6,
-      "max_pages": 12,
+      "max_pages": 16,
       "markers": [
         "ZEKRITI TAREK",
         "B.10",
@@ -380,7 +385,9 @@
         "B.15",
         "845 723",
         "B.16",
-        "4 599"
+        "4 599",
+        "B.17",
+        "16 384"
       ]
     }
   ]
