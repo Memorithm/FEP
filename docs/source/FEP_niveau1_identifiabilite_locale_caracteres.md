@@ -2,6 +2,8 @@
 
 Référentiel ZEKRITI TAREK. Extension expérimentale à pas unitaire, prolongeant PR75–77. D : démonstration ; V : vérification finie ; C : question ouverte. Noyau normatif inchangé.
 
+**Mise à jour (B.22).** La conjecture C du §4 est réfutée par deux caractères primitifs pairs modulo 34081 sur p=30. Voir [le contre-exemple et sa preuve](FEP_niveau1_collisions_premier_ordre.md). Les résultats D et V ci-dessous restent valides ; la question de séparation au premier ordre pour les caractères impairs demeure ouverte.
+
 ## 1. Cadre : signatures normalisées à taille fixe
 
 Fixer un conducteur m≥3, un nombre de phases p≥1, et des caractères primitifs modulo m de même parité. Par PR77, pour tout ordre r≥1 compatible, soit χ(−1)=(−1)^(r+1), on dispose de
