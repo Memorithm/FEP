@@ -166,3 +166,16 @@ Ces références constituent un premier positionnement, pas une recherche d'ant�
 ## Exécution et intégration
 
 Exécuter `python3 contre_test_independant.py` (bibliothèque standard, sans dépendance au dépôt). Le résultat JSON et le journal inclus sont ceux de l'exécution locale réellement effectuée. Le code n'a pas été rejoué sur le runner RemoteOps. Aucune PR ouverte par ce lot. La qualification de la branche de consolidation et le passage au statut relu restent des étapes à accomplir.
+
+## Complément du 2 décembre 2026 — transfert et clôture des deux lacunes de banc
+
+Les contrôles supplémentaires ont été exécutés localement avec un graphe scalaire direct, sans la récurrence inverse d'origine : 24 372 compositions F_d F_e, 201 440 départs de survie, 22 736 contrôles de monotonie en r_b, 3 248 comparaisons de dichotomie et balayage. Total : 251 796 contrôles complémentaires, tous réussis. Les deux lacunes de banc identifiées pour PR51 et PR53 sont ainsi couvertes sur ces domaines finis ; aucune extension de preuve n'est revendiquée.
+
+Reproductibilité depuis la racine du dépôt :
+
+    python3 verification/consolidation/contre_test_independant.py
+    python3 verification/consolidation/contre_test_complement.py
+
+Comparer les JSON produits aux résultats archivés dans results/consolidation/resultats_contre_tests_PR51_59.json et results/consolidation/resultats_complement_PR51_53.json. Les empreintes Git des deux scripts et des résultats sont identiques aux fichiers locaux exécutés. Le nombre de contrôles historiques du premier banc reste 4 699 041 ; les contrôles complémentaires sont comptés séparément. La qualification RemoteOps et la relecture externe restent à réaliser.
+
+La rédaction intégrée provisoire est dans docs/source/FEP_manuel_chapitres_19_et_suivants.md ; elle ne remplace pas encore le PDF normatif.
