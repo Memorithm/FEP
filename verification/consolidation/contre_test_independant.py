@@ -181,3 +181,142 @@ def assembly_inverse_hist(b,P):
                 if nr:out[(yy,ry,t1,s1)]+=weight*nr
     return out
 
+def run_profiles():
+    profiles=[(2,1,3,5),(2,2,2,2),(3,2,2,1)]
+    rows=[]
+    for P in profiles:
+        B,L,K,S=P;tau=(S+3)//4;A=states(P);aset=set(A);rows.append({'B_L_K_S':P,'states':len(A),'pairs':len(A)**2})
+        # PR54 and PR55: exact fibre partitions, signatures, cardinalities.
+        for d in range(S+2):
+            groups=defaultdict(list)
+            for a in A:groups[forget(a,d)].append(a)
+            for y in A:check(len(groups.get(y,[]))==fcount(y,d,P),'54_oubli_fibres',(P,d,y))
+            D=min(d,S);check(len(groups)==2*K*(S-D+1)*sum((B*(S-D))**j for j in range(L+1)),'54_image',(P,d))
+            check(len({sig(y,S) for y in groups})==1+2*K*sum((B*max(0,S-tau+1-d))**j for j in range(1,L+1)),'55_classes_apres_oubli',(P,d))
+            for y,xs in groups.items():
+                unique=len({sig(x,S) for x in xs})==1
+                check(unique==(d<tau or (len(y[0])==L and y[1]>0)),'55_horizon_local',(P,d,y))
+                if d<tau:
+                    restored=() if y[1]==0 else sig((tuple((c,h+d) for c,h in y[0]),y[1]+d,y[2],y[3]),S)
+                    check(all(sig(x,S)==restored for x in xs),'55_reconstruction',(P,d,y))
+            if d<S:check(len(groups)>len({forget(a,d+1) for a in A}),'54_image_stricte',(P,d))
+        vectors={};rev={};by_res=defaultdict(list)
+        for b in A:
+            maps=[{}, {}, {}];hist=[Counter(),Counter(),Counter()]
+            for a in A:
+                y,kept,boosted,cand,gain=assemble(a,b,P,True); e=echo(a,b,P);f=erase(a,b,P)
+                for i,o in enumerate((y,e,f)):maps[i][a]=o;hist[i][o]+=1;check(o in aset,'51_fermeture',(P,a,b,i))
+                dist=lambda x:min((x[2]-b[2])%K,(b[2]-x[2])%K)
+                check(H(y)>=H(a) and dist(y)<=dist(a),'51_potentiel',(P,a,b))
+                check(f==a or H(f)<H(a),'51_effacement_descente',(P,a,b))
+                if a[0]:
+                    retained={i for _,k,i,_ in kept if k==0}
+                    for i,(c,h) in enumerate(boosted):
+                        rank=sum(hh>h or (hh==h and j<i) for j,(_,hh) in enumerate(boosted))+sum(ee>h for _,_,ee in cand)
+                        check((i in retained)==(rank<L),'57_rang',(P,a,b,i))
+                    E=max((min(b[1],h) for c,h in b[0]),default=0)
+                    by_res[a].append((E,y[1],{i:boosted[i][1] for i in retained}))
+            period=lcm(K//gcd(K,b[2]),1 if b[3]==1 else 2)
+            for a in A:
+                da,pa=trajectory(a,maps[0]);de,pe=trajectory(a,maps[1]);df,pf=trajectory(a,maps[2])
+                check(pa==1 and da<=L*S+K//2+S,'51_convergence_assemblage',(P,a,b))
+                check(pf==1 and df<=L*S,'51_convergence_effacement',(P,a,b))
+                check(pe==period and de<=1+S*period,'52_periode_transitoire',(P,a,b))
+                if maps[1][a][0]==a[0]:check(de<=S*period,'52_plateau',(P,a,b))
+                end=a
+                for _ in range(period):end=maps[1][end]
+                check((de==0)==(maps[1][a][0]==a[0] and end[1]==a[1]),'52_critere_cycle',(P,a,b))
+                if b[1]*11<10*S:
+                    x=a
+                    for _ in range(S):x=maps[1][x]
+                    check(x[1]==0,'52_sous_critique',(P,a,b))
+            vector=tuple(maps[0][a] for a in A); sg=sig(b,S)
+            if sg in vectors:check(vectors[sg]==vector,'55_suffisance',(P,b))
+            else:vectors[sg]=vector
+            if vector in rev:check(rev[vector]==sg,'55_necessite',(P,b))
+            else:rev[vector]=sg
+            for y in A:
+                check(hist[2][y]==erase_count(y,b,P),'54_effacement_fibres',(P,b,y))
+                check(hist[1][y]==echo_count(y,b,P),'58_echo_fibres',(P,b,y))
+            # PR59 independent structural mask count, all target states.
+            ih=assembly_inverse_hist(b,P)
+            for y in A:check(ih[y]==hist[0][y],'59_assemblage_fibres',(P,b,y))
+        check(len(vectors)==1+2*K*sum((B*(S-tau+1))**j for j in range(1,L+1)),'55_cardinal',(P,))
+        for a,items in by_res.items():
+          for E in range(S+1):
+            feasible=[(r,k) for e,r,k in items if e<=E];minimum=min(r for r,k in feasible)
+            check(minimum==(a[1] if E<tau else max(0,a[1]+min(0,tau-S//2))),'57_minimum_resilience',(P,a,E))
+            if len(set(word(a)))<B:
+                for i,(c,h) in enumerate(a[0]):
+                    ret=E<tau or h>=E
+                    check(all(i in k for r,k in feasible)==ret,'57_retention_universelle',(P,a,E,i))
+                    for d in range(S+2):
+                        check(all(k.get(i,0)>d for r,k in feasible)==(ret and h>d),'57_presence_apres_oubli',(P,a,E,i,d))
+                        check(all(k.get(i,0)>=tau+d and r>=tau+d for r,k in feasible)==(ret and h>=tau+d and minimum>=tau+d),'57_admission_apres_oubli',(P,a,E,i,d))
+        print('profil terminé',P,len(A),flush=True)
+    return rows
+
+def run_scalar():
+    # PR53: alternating sums, independently compute phase orbit using state updates.
+    for K in range(2,33):
+      for t,x,s in product(range(K),range(K),(-1,1)):
+        g=gcd(K,t);q=K//g;d=lcm(q,2);z=[];phi=(x+t)%K;pol=s
+        for _ in range(d):
+            z.append(phase(((),0,phi,pol),((),0,t,-1),K));phi=(phi+t)%K;pol=-pol
+        a=x%g;l=x//g;expected=-s*(-1)**l*(2*g-4*a) if q%4==2 else 0
+        check(sum(z)==expected,'53_somme_alternee',(K,t,x,s))
+    for K in range(2,9):
+      S=8
+      for t,x,s,rb,Q in product(range(K),range(K),(-1,1),range(S+1),(Fraction(0),Fraction(1,2),Fraction(3,4),Fraction(11,12),Fraction(1))):
+        d=lcm(K//gcd(K,t),2);phi=(x+t)%K;pol=s;f=[]
+        for _ in range(d):
+            z=phase(((),0,phi,pol),((),0,t,-1),K);f.append(Fraction(rb,S)*(Fraction(1,5)+(Fraction(4,5)+Fraction(z,10*K))*Q));phi=(phi+t)%K;pol=-pol
+        def G(r):
+            for a in f:r=clamp(int(a*r),S)
+            return r
+        T={r:G(r) for r in range(S+1)}
+        actual=[]
+        for r in range(1,S+1):
+            seen=set();a=r
+            while a and a not in seen:seen.add(a);a=T[a]
+            if a:actual.append(r)
+        y=1
+        for _ in range(S+2):
+            u=y
+            for a in reversed(f):
+                if u>S or a==0:u=S+1
+                else:u=min(S+1,(u*a.denominator+a.numerator-1)//a.numerator)
+            if u==y:break
+            y=u
+        check(actual==list(range(y,S+1)),'53_bassin_inverse',(K,t,x,s,rb,Q))
+        if actual:
+            q=K//gcd(K,t)
+            check((q==1 and K%2==0 and x==K//2 and Q==1 and rb==S) or (q%4==2 and Q>=Fraction(4*q*q,4*q*q+1) and Fraction(rb,S)>=Fraction(5*q*q,5*q*q+1)),'53_necessite_survie',(K,t,x,s,rb,Q))
+    # PR56: schedules of length 3, different from original two-event grid.
+    for S in range(1,5):
+      tau=(S+3)//4
+      events=list(product(range(-S,S+1),range(S+1)))
+      for sch in product(events,repeat=3):
+        Psum=0;cap=None;R=tau;U=S-1;caps=[]
+        for a,d in sch:
+            Psum+=a-d;cap=S-d if cap is None else min(S-d,cap+a-d);caps.append(cap);R=max(R,tau-Psum);U=min(U,S-1-d-Psum)
+        good=all(c>=tau for c in caps) and Psum>=0 and R<=S and cap>=R
+        for x in range(tau,S+1):
+            y=x;seen=set();safe=True;fixed=False;unsat=True
+            while y not in seen and safe:
+                seen.add(y);start=y
+                for a,d in sch:
+                    unsat&=y+a<S;y=max(0,clamp(y+a,S)-d)
+                    if y<tau:safe=False;break
+                if len(seen)==1:fixed=safe and y==x;nosat=unsat
+            check(safe==(good and x>=R),'56_viabilite',(S,sch,x))
+            predicted=good and ((Psum==0 and R<=x<=cap) or (Psum>0 and x==cap))
+            check(fixed==predicted,'56_points_fixes',(S,sch,x))
+            check((fixed and nosat)==(Psum==0 and R<=x<=U),'56_non_saturation',(S,sch,x))
+    # Reference witness of PR56, full law; explicitly compare intermediate peaks.
+    P=(36,6,8,1000);a=(((0,500),(1,500),(2,500)),500,0,1);b=(((0,334),(1,334),(2,334)),334,0,1);trace=[a[1]];peak=500
+    for d in (80,80,80,90,90):
+        a=assemble(a,b,P);peak=max(peak,a[1],*(h for _,h in a[0]));a=forget(a,d);trace.append(a[1]);check(all(h==a[1] for _,h in a[0]),'56_reference_forces',a)
+    check(trace==[500,504,508,512,506,500] and peak==596,'56_reference',(trace,peak))
+    return {'trace_PR56':trace,'pic_PR56':peak}
+
