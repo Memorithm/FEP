@@ -320,3 +320,147 @@ def run_scalar():
     check(trace==[500,504,508,512,506,500] and peak==596,'56_reference',(trace,peak))
     return {'trace_PR56':trace,'pic_PR56':peak}
 
+def check_reference():
+    B,L,K,S=36,6,8,1000;P=(B,L,K,S);tau=250
+    from math import log2
+    # PR53: exhaust direct scalar return for all phase and polarity positions at Q=1.
+    expected={(0,4,-1):(1000,1),(0,4,1):(1000,1),(4,0,-1):(954,41),(4,1,-1):(977,20),(4,7,-1):(977,20),(4,3,1):(977,21),(4,5,1):(977,21),(4,4,1):(954,43)}
+    actual={}
+    for t,x,s in product(range(K),range(K),(-1,1)):
+        d=lcm(K//gcd(K,t),2);phi=(x+t)%K;pol=s;z=[]
+        for _ in range(d):
+            z.append(phase(((),0,phi,pol),((),0,t,-1),K));phi=(phi+t)%K;pol=-pol
+        def survivors(rb):
+            # Enumerate positive fixed points of the exact full-period scalar map.
+            # From a monotone map on a finite chain, the least positive fixed point
+            # is not necessarily the least survivor; follow each starting value below it.
+            num=[rb*(10*K+v) for v in z];den=10*K*S
+            def G(a):
+                for v in num:a=min(S,a*v//den)
+                return a
+            fixed=[r for r in range(1,S+1) if G(r)==r]
+            if not fixed:return None
+            for r in range(1,fixed[0]+1):
+                a=r
+                while a and G(a)!=a:a=G(a)
+                if a:return r
+        # First exclude impossible even at rb=S; binary search is only over rb.
+        if survivors(S) is None:continue
+        lo,hi=0,S
+        while lo<hi:
+            mid=(lo+hi)//2
+            if survivors(mid) is not None:hi=mid
+            else:lo=mid+1
+        actual[(t,x,s)]=(lo,survivors(lo))
+    check(actual==expected,'53_reference_table',(actual,expected))
+    # PR54/55 reference numbers, derived from closed forms and independent scalar products.
+    N=2*K*(S+1)*sum((B*S)**i for i in range(L+1));D=10
+    y=((),0,0,1);fibre_oubli=fcount(y,D,P)
+    check(fibre_oubli==24011303762005571,'54_reference_fibre',fibre_oubli)
+    def entropy(d):
+        D=min(d,S);R=S-D;cond=0.;unique=0
+        for l in range(L+1):
+            f=sum(comb(l+j,j)*(B*D)**j for j in range(L-l+1));weight=2*K*(B*R)**l
+            for c,mult in ((D+1,1),(1,R)):
+                if not mult:continue
+                f2=f*c;cond+=weight*mult*f2/N*log2(f2)
+                if f2==1:unique+=weight*mult
+        return cond,100*unique/N
+    ent=[]
+    for d,ec,ur in [(10,.7010801749,93.1108348854),(100,9.1286948686,47.7805808167),(500,50.5628154838,.7804478508),(1000,100.7815220509,0.)]:
+        h,u=entropy(d);ent.append((d,h,u));check(abs(h-ec)<1e-8 and abs(u-ur)<1e-8,'55_reference_information',(d,h,u))
+    # PR55's counterexamples to extending operational recovery to echo/erase.
+    a=(((0,1000),),1000,0,1);b=(((0,1),),0,0,1);bp=((),0,0,1)
+    check(forget(b,1)==forget(bp,1) and echo(a,b,P)!=echo(a,bp,P),'55_limite_echo')
+    a=(((0,1),),1000,0,1);b=(((0,1),),1,0,-1);bp=((),0,0,-1)
+    check(forget(b,1)==forget(bp,1) and erase(a,b,P)!=erase(a,bp,P),'55_limite_effacement')
+    # PR56 constant schedules: independently enumerate candidate d and all uniform evidences.
+    schedules={}
+    for n in range(1,L+1):
+        ds={}
+        for e in range(tau,S+1):
+            d=(e+3)//4
+            if e-S*n//(2*L)==d and S-d>tau:ds[d]=e
+        schedules[n]=ds
+    check(schedules=={1:{},2:{},3:{84:334},4:{111:444,112:445},5:{139:555},6:{167:667}},'56_reference_constante',schedules)
+    # PR57 official examples.
+    a=(tuple(zip(range(6),(1000,990,900,800,700,600))),1000,0,1)
+    b=(tuple((6,1000) for _ in range(6)),1000,0,1);y=assemble(a,b,P)
+    check(y==(tuple([(0,1000)]+[(6,1000)]*5),1000,0,1),'57_reference_eviction',y)
+    b=(tuple((c,250) for c in range(6)),250,0,1);y=assemble(a,b,P)
+    check(y==(tuple(zip(range(6),(1000,1000,963,863,763,663))),750,0,1),'57_reference_friction',y)
+    # PR58 maximum and full motif cases, directly from force minima and scalar ranges.
+    M=(S+1)*sum((B*S)**i for i in range(L+1));check(M==2179019646659518319953332037001,'58_reference_maximum',M)
+    for r,expected in [(1000,91),(999,1)]:
+        k=sum(min(S,11*i//10)==r for i in range(S+1));check(k==expected,'58_reference_plein',(r,k))
+    k=91
+    for h in (10,20,30,40,50,60):k*=S-h+1
+    check(k==73874884030045124481,'58_reference_repetitions',k)
+    # PR58 reference fibres empty and one symbol; unique incoming symbols.
+    v_empty=scalar_pre(0,1000,5000,S)*sum((30*S)**l for l in range(L+1))
+    v_one=0
+    for l in range(1,L+1):
+        n=l+6; N=1000*(2*K*n+(8*K+K)*2);D=10*K*n*S
+        v_one+=(31**l-30**l)*S**(l-1)*scalar_pre(0,N,D,S)
+    check(v_empty==3645121504050135004500150005,'58_reference_vide',v_empty)
+    check(v_one==475524030793571373183003,'58_reference_un_symbole',v_one)
+    # PR59 targeted inverse for b=666666, forces all S. Avoid exhaustive E.
+    # Unretained symbols equivalent wrt b (6 or absent); count both classes.
+    # Enumerate masks and actual scalar force choices (cached, not formula).
+    @lru_cache(None)
+    def permitted(c,typ,i,w):
+        if typ=='exact':return sum(min(S,h+c)==S for h in range(1,S+1))
+        return sum((-min(S,h+c),0,i)>w for h in range(1,S+1))
+    def large_assembly(target):
+        count=0
+        for n in range(L+1):
+          for t in range(K):
+           for s in (-1,1):
+            z=s*(K-2*min(t,K-t)); e=S if n==0 else S*(K+z)//(2*K)
+            if e<tau: e=0
+            for k in range(min(n,L)+1):
+              if target[k:]!=(6,)*(L-k):continue
+              for res in combinations(range(n),k):
+                hidden=[i for i in range(n) if i not in res]
+                for vals in product((6,-1),repeat=len(hidden)):
+                  w=[None]*n
+                  for i,c in zip(res,target[:k]):w[i]=c
+                  for i,c in zip(hidden,vals):w[i]=c
+                  confirmed=[i for i,c in enumerate(w) if c==6] if e and z>0 else []
+                  nc=(L-len(confirmed)) if e else 0
+                  if min(L,n+nc)!=L or L-k>nc:continue
+                  # retained candidates must have the force S of the target
+                  if L-k and e!=S:continue
+                  V=len(confirmed)+L-k; gain=e-S*V//(2*L) if V else 0
+                  t1,s1=t,s
+                  if V:
+                    if not n:t1,s1=0,1
+                    elif z>0:t1=(t+(1 if 0<2*(-t%K)<K else -1 if K<2*(-t%K)<2*K else 0))%K
+                  if (t1,s1)!=(0,1):continue
+                  chosen=[(-S,0,i) for i in res]+[(-e,1,j) for j in range(L-k)]
+                  if len(chosen)!=L:continue
+                  last=max(chosen)
+                  if any((-e,1,j)<=last for j in range(L-k,nc)):continue
+                  ways=35**vals.count(-1)
+                  for i in range(n):ways*=permitted((e+3)//4 if i in confirmed else 0,'exact' if i in res else 'below',i,last)
+                  # only r_y=S
+                  ways*=sum(clamp(x+gain,S)==S for x in range(S+1)) if ways else 0
+                  count+=ways
+        return count
+    for target,expected in [((6,)*6,955630956187015459418620250912),((0,)+(6,)*5,203829346543570438582336670),(tuple(range(6)),1)]:
+        got=large_assembly(target);check(got==expected,'59_reference_fibres',(target,got,expected))
+    check(assemble(((),0,0,1),(((6,1000),)*6,1000,0,1),P)[0]!=(),'59_reference_vide_inaccessible')
+    # PR54 erase example: direct triple enumeration is expensive at S=1000.
+    # Count distributions of total loss by convolution, without invoking original DP.
+    hist=Counter({0:1})
+    for cap in (1000,500,250):
+        nxt=Counter()
+        for a,w in hist.items():
+            for h in range(1,cap+1):nxt[a+h]+=w
+        hist=nxt
+    e=1+sum(w*(min(S,l//3)+1) for l,w in hist.items());check(e==36604166668,'54_reference_effacement',e)
+    return {'seuils_echo_PR53':{str(k):v for k,v in actual.items()},'entropies_PR55':ent,'calendriers_PR56':schedules,'fibre_vide_PR54':fibre_oubli,'fibre_effacement_PR54':e,'maximum_PR58':M}
+
+if __name__=='__main__':
+    rows=run_profiles();ref=run_scalar();ref.update(check_reference());report={'scope':'FEP 6.0 ref, PR51–59; contrôles finis indépendants, non qualification exhaustive de tous les énoncés','profiles':rows,'counts':dict(sorted(C.items())),'errors':errors,'reference':ref,'passed':not errors}
+    target=Path(__file__).with_name('resultats_contre_tests.json');target.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n');print(json.dumps(report,indent=2,ensure_ascii=False));raise SystemExit(bool(errors))
