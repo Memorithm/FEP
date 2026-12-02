@@ -8,10 +8,13 @@
     "obstruction_instances": 114,
     "PR23_adaptive": 625,
     "PR24_adaptive": 625,
+    "PR25_binomial_coefficients": 35888,
     "PR25_polynomials": 9412,
+    "PR25_centered": 4706,
     "PR23_ancestry": 11510,
     "PR24_prefix": 5436,
     "PR23_critical": 8184,
+    "PR24_contrast_pairs": 4815,
     "PR24_sym_evals": 187792,
     "PR24_sym_multisets": 4537
   },
