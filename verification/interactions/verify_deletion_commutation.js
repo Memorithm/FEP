@@ -2,7 +2,7 @@
 function verifyDeletion(){
  const assert=(x,s)=>{if(!x)throw Error(s)},eq=(a,b)=>a.r===b.r&&a.t===b.t&&a.s===b.s&&String(a.m)===String(b.m)&&String(a.h)===String(b.h),mass=a=>a.h.reduce((s,h)=>s+h,0),same=(a,b)=>String(a.m)===String(b.m)&&String(a.h)===String(b.h);
  const profiles=[[2,2,2,2],[2,2,3,3],[2,2,5,2],[2,3,2,2],[2,1,5,5],[2,2,2,4]];
- const counts={triples:0,partial:0,all:0,empty:0,nonpositive:0,negativeMassAssembly:0,negativeMassEcho:0,echoMonotone:0,echoLength:0,assemblyCommutes:0,echoCommutes:0,allActive:0,allActiveCommutes:0,echoLengthEqual:0,echoGainUp:0,echoGainDown:0,antipodalFullInterference:0,assemblyScalarChecks:0},rows=[],witnesses={};
+ const counts={triples:0,partial:0,all:0,empty:0,nonpositive:0,negativeMassAssembly:0,negativeMassEcho:0,echoMonotone:0,echoLength:0,assemblyCommutes:0,echoCommutes:0,allActive:0,allActiveCommutes:0,echoLengthEqual:0,echoGainUp:0,echoGainDown:0,antipodalOppositePolarity:0,assemblyScalarChecks:0},rows=[],witnesses={};
  for(const [B,L,K,S] of profiles){
  const tau=Math.ceil(S/4),cl=r=>Math.max(0,Math.min(S,r)),states=[],decs=[];
  function gen(m,h){decs.push({m,h});if(m.length<L)for(let a=0;a<B;a++)for(let v=1;v<=S;v++)gen([...m,a],[...h,v]);}gen([],[]);
@@ -35,7 +35,7 @@ function verifyDeletion(){
  const T=Math.max(0,x.r-d)+right.G;
  const scalarA=T<=0?x.r+y.G<=d:T>S-d?false:T===S-d?x.r+y.G>=S:x.r+y.G===T+d;
  assert((left.r===right.r)===scalarA,"assembly scalar exact");
- counts.assemblyScalarChecks++;if(zz===K&&x.t!==b.t&&x.s!==b.s){counts.antipodalFullInterference++;} const category=!x.m.length?"empty":!f.m.length?"all":"partial";counts[category]++;row[category]++;counts.triples++;row.triples++;if(ac){counts.assemblyCommutes++;row.assemblyCommutes++}if(ec){counts.echoCommutes++;row.echoCommutes++}
+ counts.assemblyScalarChecks++;if(K%2===0&&b.t===K/2&&x.s!==b.s){assert(zz===0,"antipodal interference");counts.antipodalOppositePolarity++;} const category=!x.m.length?"empty":!f.m.length?"all":"partial";counts[category]++;row[category]++;counts.triples++;row.triples++;if(ac){counts.assemblyCommutes++;row.assemblyCommutes++}if(ec){counts.echoCommutes++;row.echoCommutes++}
  const capture=(key)=>{if(!witnesses[key])witnesses[key]={B,L,K,S,d,x,b,left,right,le,re}};
  if(mass(right)<mass(left)){counts.negativeMassAssembly++;capture("assemblyMassReversal")}
  if(mass(re)<mass(le)){counts.negativeMassEcho++;capture("echoMassReversal")}
@@ -81,6 +81,7 @@ function verifyDeletion(){
  }}
  rows.push(row);
  }
+ assert(counts.antipodalOppositePolarity===rows.reduce((s,r)=>s+(r.K%2===0?r.triples/(2*r.K):0),0),"antipodal count");
  return {profiles,counts,rows,witnesses,status:"PASS_FINITE",normalization:"resident phase=0 polarity=+1; simultaneous rotation and polarity inversion preserve comparisons"};
 }
 console.log(JSON.stringify(verifyDeletion(),null,2));
