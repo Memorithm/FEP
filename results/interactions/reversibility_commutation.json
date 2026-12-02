@@ -279,5 +279,10 @@
       }
     }
   },
-  "status": "PASS_FINITE"
+  "status": "PASS_FINITE",
+  "additional_checks": {
+    "mass_lower_bound": 1608336,
+    "echo_scalar_threshold": 1608336,
+    "second_lcs": "enumeration of subsequences"
+  }
 }
