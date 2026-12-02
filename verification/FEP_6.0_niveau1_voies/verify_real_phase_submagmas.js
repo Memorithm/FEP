@@ -53,4 +53,26 @@ function verify(){
  }
  return {profiles,subsets,pairs,rankChecks,intervals,closures,histogram};
 }
-console.log(JSON.stringify(verify()));
+function piGrowth(){
+ const assert=(c,m)=>{if(!c)throw Error(m)};
+ const u=d=>{
+  if(d===0)return 0;
+  if(d<0)return -u(-d);
+  const a=Math.floor((2*d*113)/355),b=Math.floor((2*d*106)/333);
+  assert(a===b,"pi sign not separated for d="+d);
+  return a%2===0?1:-1;
+ };
+ const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+ let S=new Set([0,2]),rounds=0,comparisons=0;
+ for(let t=1;t<=32;t++){
+  const T=new Set(S);
+  for(const a of S)for(const b of S){T.add(a+u(b-a));comparisons++}
+  S=T;
+  const got=[...S].sort((a,b)=>a-b);
+  const expected=t===1?[-1,0,2,3]:t===2?[-2,-1,0,2,3,4]:Array.from({length:2*t+3},(_,i)=>i-t);
+  assert(same(got,expected),"pi synchronous growth t="+t);
+  rounds++;
+ }
+ return {rounds,comparisons};
+}
+console.log(JSON.stringify({...verify(),piGrowth:piGrowth()}));
