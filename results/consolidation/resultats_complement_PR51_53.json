@@ -1,0 +1,10 @@
+{
+  "scope": "Complément de relecture PR51–53, profils entiers et fractions Q prescrites",
+  "counts": {
+    "PR51_composition": 24372,
+    "PR53_survival_departures": 201440,
+    "PR53_monotonicite": 22736,
+    "PR53_dichotomie": 3248
+  },
+  "passed": true
+}
