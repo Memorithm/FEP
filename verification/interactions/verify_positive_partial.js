@@ -18,7 +18,7 @@ function verify(){
   for(let r=0;r<=S;r++){assert(R.some(([a,b])=>a<=r&&r<=b)===(Math.max(0,clamp(r+G,S)-d)===clamp(Math.max(0,r-d)+J,S)),"scalar intervals");scalar++}
  }
  const profiles=[[2,2,2,3],[2,2,3,4],[2,2,5,3],[2,3,2,2],[3,2,2,2],[2,2,2,6]];
- const totals={scalar,emptyScalarSets:empty,decorTriples:0,fullStateTriples:0,commutingDecors:0,commutingStates:0,prefixSector:0,prefixMassEqual:0,prefixCommute:0,noTruncation:0,noTruncationCommute:0,noTruncationHighS:0,massReverse:0,zeroMassNotCommuting:0},rows=[],witnesses={};
+ const totals={scalar,emptyScalarSets:empty,decorTriples:0,fullStateTriples:0,commutingDecors:0,commutingStates:0,prefixSector:0,prefixMassEqual:0,prefixCommute:0,thresholdMassChecks:0,uniqueResidents:0,noTruncation:0,noTruncationCommute:0,noTruncationHighS:0,massReverse:0,zeroMassNotCommuting:0},rows=[],witnesses={};
  for(const [B,L,K,S] of profiles){
   const tau=Math.ceil(S/4),decs=[];function gen(m,h){decs.push({m,h});if(m.length<L)for(let a=0;a<B;a++)for(let v=1;v<=S;v++)gen([...m,a],[...h,v])}gen([],[]);
   const F=(x,d)=>({...x,m:x.m.filter((_,i)=>x.h[i]>d),h:x.h.filter(h=>h>d).map(h=>h-d),r:Math.max(0,x.r-d)});
@@ -54,10 +54,13 @@ function verify(){
      const Y=F(A(x,b),d),Z=A(f,b),P=build(x,b,z,d,true),Q=build(x,b,z,d,false);
      const dec=P.out.length===Q.out.length&&P.out.every((v,i)=>v.m===Q.out[i].m&&v.h===Q.out[i].h);
      assert(String(Y.m)===String(P.out.map(v=>v.m))&&String(Y.h)===String(P.out.map(v=>v.h))&&String(Z.m)===String(Q.out.map(v=>v.m))&&String(Z.h)===String(Q.out.map(v=>v.h)),"threshold predictor");
-     const G=P.G,J=Q.G,R=intervals(S,d,G,J),phase=Y.t===Z.t;
+     const G=P.G,J=Q.G,R=intervals(S,d,G,J),phase=P.active===Q.active||t===0;
+     assert(phase===(Y.t===Z.t),"phase predictor");assert(!dec||phase,"decor implies phase");
      totals.decorTriples++;row.decorTriples++;if(dec)totals.commutingDecors++;
-     if(mass(Y)>mass(Z)){totals.massReverse++;if(!witnesses.reverse)witnesses.reverse={B,L,K,S,d,x,b,Y,Z}}
-     if(mass(Y)===mass(Z)&&!dec)totals.zeroMassNotCommuting++;
+     if(mass(Y)>mass(Z)){totals.massReverse++;if(!witnesses.reverse)witnesses.reverse={B,L,K,S,d,x:{...x},b,Y,Z}}
+     if(mass(Y)===mass(Z)&&!dec){totals.zeroMassNotCommuting++;if(!witnesses.sameMass)witnesses.sameMass={B,L,K,S,d,x:{...x},b,Y,Z};}
+     if(new Set(a.m).size===a.m.length){assert(prefix,"distinct resident symbols");totals.uniqueResidents++;}
+     let layerGap=0;for(let h=1;h<=S;h++)layerGap+=Math.min(L,Q.P.filter(v=>v.h>=h).length)-Math.min(L,P.P.filter(v=>v.h>=h+d).length);assert(layerGap===mass(Z)-mass(Y),"general signed layer gap");totals.thresholdMassChecks++;
      if(prefix){
       totals.prefixSector++;row.prefixSector++;
       // Map a left deleted confirmed resident to the corresponding right candidate.
@@ -68,6 +71,7 @@ function verify(){
       let T=P.out.map(v=>({id:id(v),h:v.h})),ids=new Set(T.map(v=>v.id)),theta=T.length===L?Math.min(...T.map(v=>v.h)):0;
       const predicted=T.every(v=>Q.P.find(w=>w.id===v.id).h===v.h)&&Q.P.every(v=>ids.has(v.id)||v.h<=theta);
       assert(mass(Z)>=mass(Y)&&predicted===(mass(Z)===mass(Y)),"prefix exact mass");
+      let gap=0;for(let h=1;h<=S;h++)gap+=Math.min(L,Q.P.filter(v=>v.h>=h).length)-Math.min(L,leftPool.filter(v=>v.h>=h).length);assert(gap===mass(Z)-mass(Y),"capped threshold gap");
       if(predicted)totals.prefixMassEqual++;
       if(dec){totals.prefixCommute++;}
       if(P.P.length<=L){
