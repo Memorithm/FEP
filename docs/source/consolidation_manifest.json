@@ -260,6 +260,11 @@
       "status": "synthese_candidate"
     },
     {
+      "path": "docs/source/FEP_niveau1_saturation_singularites_reciproques.md",
+      "blob": "197a281c34ddaaa36745d8fd1d9eae59e5e9b3e7",
+      "status": "extension_synthese_candidate"
+    },
+    {
       "path": "docs/source/FEP_niveau1_separation_exacte_K4.md",
       "blob": "ad5356a8321347c9c33bb938efd6f1bce77040ff",
       "status": "a_examiner_et_integrer"
@@ -341,7 +346,7 @@
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
-      "blob": "6defab3d25e24c817622be5f50cfede476402154",
+      "blob": "9ba605a2b3538a651c3990d5e84b9f86afb615ee",
       "min_pages": 6,
       "max_pages": 12,
       "markers": [
@@ -352,7 +357,9 @@
         "B.11",
         "52 806",
         "B.12",
-        "83 720"
+        "83 720",
+        "B.13",
+        "334 211 169"
       ]
     }
   ]
