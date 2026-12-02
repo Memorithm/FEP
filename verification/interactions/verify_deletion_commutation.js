@@ -2,7 +2,7 @@
 function verifyDeletion(){
  const assert=(x,s)=>{if(!x)throw Error(s)},eq=(a,b)=>a.r===b.r&&a.t===b.t&&a.s===b.s&&String(a.m)===String(b.m)&&String(a.h)===String(b.h),mass=a=>a.h.reduce((s,h)=>s+h,0),same=(a,b)=>String(a.m)===String(b.m)&&String(a.h)===String(b.h);
  const profiles=[[2,2,2,2],[2,2,3,3],[2,2,5,2],[2,3,2,2],[2,1,5,5],[2,2,2,4]];
- const counts={triples:0,partial:0,all:0,empty:0,nonpositive:0,negativeMassAssembly:0,negativeMassEcho:0,echoMonotone:0,echoLength:0,assemblyCommutes:0,echoCommutes:0,allActive:0,allActiveCommutes:0,echoLengthEqual:0,echoGainUp:0,echoGainDown:0},rows=[],witnesses={};
+ const counts={triples:0,partial:0,all:0,empty:0,nonpositive:0,negativeMassAssembly:0,negativeMassEcho:0,echoMonotone:0,echoLength:0,assemblyCommutes:0,echoCommutes:0,allActive:0,allActiveCommutes:0,echoLengthEqual:0,echoGainUp:0,echoGainDown:0,antipodalFullInterference:0,assemblyScalarChecks:0},rows=[],witnesses={};
  for(const [B,L,K,S] of profiles){
  const tau=Math.ceil(S/4),cl=r=>Math.max(0,Math.min(S,r)),states=[],decs=[];
  function gen(m,h){decs.push({m,h});if(m.length<L)for(let a=0;a<B;a++)for(let v=1;v<=S;v++)gen([...m,a],[...h,v]);}gen([],[]);
@@ -32,7 +32,10 @@ function verifyDeletion(){
  for(let d=1;d<S;d++){
  const f=F(x,d);if(x.m.length&&f.m.length===x.m.length)continue;
  const left=F(y,d),right=A(f,b),le=F(e,d),re=echo(f,b),ac=eq(left,right),ec=eq(le,re);
- const category=!x.m.length?"empty":!f.m.length?"all":"partial";counts[category]++;row[category]++;counts.triples++;row.triples++;if(ac){counts.assemblyCommutes++;row.assemblyCommutes++}if(ec){counts.echoCommutes++;row.echoCommutes++}
+ const T=Math.max(0,x.r-d)+right.G;
+ const scalarA=T<=0?x.r+y.G<=d:T>S-d?false:T===S-d?x.r+y.G>=S:x.r+y.G===T+d;
+ assert((left.r===right.r)===scalarA,"assembly scalar exact");
+ counts.assemblyScalarChecks++;if(zz===K&&x.t!==b.t&&x.s!==b.s){counts.antipodalFullInterference++;} const category=!x.m.length?"empty":!f.m.length?"all":"partial";counts[category]++;row[category]++;counts.triples++;row.triples++;if(ac){counts.assemblyCommutes++;row.assemblyCommutes++}if(ec){counts.echoCommutes++;row.echoCommutes++}
  const capture=(key)=>{if(!witnesses[key])witnesses[key]={B,L,K,S,d,x,b,left,right,le,re}};
  if(mass(right)<mass(left)){counts.negativeMassAssembly++;capture("assemblyMassReversal")}
  if(mass(re)<mass(le)){counts.negativeMassEcho++;capture("echoMassReversal")}
@@ -45,7 +48,7 @@ function verifyDeletion(){
  let pred=!active.length;
  if(active.length&&category==="all"){
  counts.allActive++;
- const matched=[];let used=new Set(),ok=zz===K&&active.every(v=>v.w===1);
+ const matched=[];let used=new Set(),ok=zz===K&&x.t===b.t&&x.s===b.s&&active.every(v=>v.w===1);
  for(const v of active){let i=x.m.findIndex((a,k)=>a===v.m&&!used.has(k));if(i<0){ok=false;break;}used.add(i);matched.push(i);if(x.h[i]!==d)ok=false;}
  // Need resident order of surviving confirmed indices to match the admitted word.
  const word=matched.slice().sort((a,b)=>a-b).map(i=>x.m[i]);
