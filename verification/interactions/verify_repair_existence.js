@@ -54,6 +54,19 @@ function verifyRepairExistence(){
  }
  // Same-b repair with spare capacity: S=4,K=3,z=-1, loss only second occurrence.
  for(let L=2;L<=64;L++)for(let r=0;r<=4;r++){let G=1-Math.floor(4/(2*L)),out=cl(r+G,4);assert((out===r)===(L===2||r===4),"spare family");totals.familyChecks++}
- return {profiles,totals,rows,status:"PASS_FINITE",scope:"arbitrary repair entries, normalized target phase and polarity; hypothetical damaged states with nonincreasing resilience, not all claimed reachable by erasure"};
+ // Targeted reference-scale obstruction, not covered by the small exhaustive profiles.
+ const S=1000,L=2,K=8,tau=Math.ceil(S/4),minIncrement=Math.ceil(tau/4);
+ // The actual erasure a=(a,500,0,+1,500), b=(a,1,0,-1,1) removes one force and one resilience.
+ const target={h:500,r:500},damaged={h:499,r:499};
+ let repairUnsaturated=0,repairSaturated=0;
+ for(let e=tau;e<=S;e++){
+  const g=e-Math.floor(S/(2*L));
+  if(Math.min(S,damaged.h+Math.ceil(e/4))===target.h&&cl(damaged.r+g,S)===target.r)repairUnsaturated++;
+  if(Math.min(S,999+Math.ceil(e/4))===1000&&cl(499+g,S)===500){repairSaturated++;assert(e===251,"saturated witness");}
+ }
+ assert(minIncrement===63&&repairUnsaturated===0&&repairSaturated===1,"reference-scale loss");
+ totals.targetedEvidenceChecks=S-tau+1;
+ examples.referenceScale={B:2,L,K,S,tau,minIncrement,unsaturated:{target,damaged,repairable:false},saturated:{target:{h:1000,r:500},damaged:{h:999,r:499},repairable:true,evidence:251}};
+ return {profiles,totals,rows,examples,status:"PASS_FINITE",scope:"arbitrary repair entries, normalized target phase and polarity; hypothetical damaged states with nonincreasing resilience, not all claimed reachable by erasure"};
 }
 console.log(JSON.stringify(verifyRepairExistence(),null,2));
