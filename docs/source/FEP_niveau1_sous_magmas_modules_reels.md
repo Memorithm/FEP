@@ -64,6 +64,10 @@ Pour M<1, α=frac(1/M) peut parcourir toutes les valeurs de [0,1). Les fenêtres
 
 Exemple de propagation à π : u(2)=−1. En partant de {0,2}, les produits F(0,2)=−1 et F(2,0)=3 donnent deux voisins extérieurs. Puis F(−1,0)=0 et F(0,2)=−1 restent connus, tandis que F(−1,2)=−2 (u(3)=−1) et F(3,0)=4. La fermeture est néanmoins certifiée par le théorème ci-dessus, pas par quelques itérations.
 
+![Fermeture synchrone à π](../figures/FEP_generation_pi.svg)
+
+Figure — Itérations synchrones depuis {0,2} : t=1 {−1,0,2,3} ; t=2 {−2,−1,0,2,3,4} ; t=3 [−3,5] ; t=4 [−4,6] ; t=5 [−5,7]. Les signes de direction de cette figure sont stables sur l'encadrement rationnel 333/106 < π < 355/113 ; il ne s'agit pas d'une preuve par simulation de la fermeture infinie.
+
 ## 6. Qualification et limites
 
 Vérificateur JavaScript exact (arithmétique entière, masques BigInt) : 1 258 profils copremiers 3≤p≤64 ; 242 674 sous-ensembles non vides p≤14 ; 52 806 fermetures de couples (0,d) ; 159 069 intervalles candidats ; 9 234 fermetures de sous-ensembles p≤10 ; 1 258 rangs (1 196 de rang 2, 61 de rang 3, 1 de rang 4). Toutes les assertions ont réussi. L'irrationnel est couvert par la preuve, non par une énumération finie.
