@@ -1,0 +1,4217 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "maps": 158,
+    "states": 6712913,
+    "attractors": 2108,
+    "periodicStates": 4087,
+    "basinComparisons": 1514,
+    "itineraryChecks": 6712913
+  },
+  "rows": [
+    {
+      "L": 3,
+      "S": 5,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "216",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "6",
+      "fixedBasinBySubsetSize": [
+        "23",
+        "47"
+      ],
+      "itineraryLength": 5,
+      "leafCount": 6,
+      "leafSizes": {
+        "1": 6
+      }
+    },
+    {
+      "L": 3,
+      "S": 5,
+      "d": 1,
+      "theta": 4,
+      "w": 3,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "216",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "12",
+      "fixedBasinBySubsetSize": [
+        "42",
+        "26"
+      ],
+      "itineraryLength": 4,
+      "leafCount": 5,
+      "leafSizes": {
+        "1": 4,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 8,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 7,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "729",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "9",
+      "fixedBasinBySubsetSize": [
+        "50",
+        "190"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 9
+      }
+    },
+    {
+      "L": 3,
+      "S": 8,
+      "d": 1,
+      "theta": 7,
+      "w": 3,
+      "g": 7,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "729",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "15",
+      "fixedBasinBySubsetSize": [
+        "181",
+        "57"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "1": 7,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 12,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 10,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "100",
+        "628"
+      ],
+      "itineraryLength": 12,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 3,
+      "S": 12,
+      "d": 1,
+      "theta": 3,
+      "w": 3,
+      "g": 10,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "138",
+        "590"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 3,
+      "S": 12,
+      "d": 1,
+      "theta": 10,
+      "w": 3,
+      "g": 10,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "19",
+      "fixedBasinBySubsetSize": [
+        "531",
+        "195"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 12,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 10,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "178",
+        "550"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 3,
+      "S": 12,
+      "d": 2,
+      "theta": 10,
+      "w": 3,
+      "g": 10,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "19",
+      "fixedBasinBySubsetSize": [
+        "577",
+        "149"
+      ],
+      "itineraryLength": 10,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 16,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "166",
+        "1466"
+      ],
+      "itineraryLength": 16,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 3,
+      "S": 16,
+      "d": 1,
+      "theta": 4,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "292",
+        "1340"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 3,
+      "S": 16,
+      "d": 1,
+      "theta": 13,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "23",
+      "fixedBasinBySubsetSize": [
+        "1159",
+        "471"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 16,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "65",
+      "fixedBasinBySubsetSize": [
+        "298",
+        "1318"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 8
+      }
+    },
+    {
+      "L": 3,
+      "S": 16,
+      "d": 2,
+      "theta": 4,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "59",
+      "fixedBasinBySubsetSize": [
+        "359",
+        "1259"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 3,
+        "2": 7
+      }
+    },
+    {
+      "L": 3,
+      "S": 16,
+      "d": 2,
+      "theta": 13,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "83",
+      "fixedBasinBySubsetSize": [
+        "1230",
+        "380"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 16,
+      "d": 3,
+      "theta": 4,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "436",
+        "1196"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 3,
+      "S": 16,
+      "d": 3,
+      "theta": 13,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "23",
+      "fixedBasinBySubsetSize": [
+        "1321",
+        "309"
+      ],
+      "itineraryLength": 13,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "185",
+        "1753"
+      ],
+      "itineraryLength": 17,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "413",
+        "1525"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 1,
+      "theta": 14,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "24",
+      "fixedBasinBySubsetSize": [
+        "1406",
+        "530"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "66",
+      "fixedBasinBySubsetSize": [
+        "335",
+        "1587"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 2,
+      "theta": 5,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "66",
+      "fixedBasinBySubsetSize": [
+        "485",
+        "1437"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 2,
+      "theta": 14,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "84",
+      "fixedBasinBySubsetSize": [
+        "1491",
+        "425"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 3,
+      "theta": 4,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "489",
+        "1449"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 3,
+      "theta": 5,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "567",
+        "1371"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 3,
+      "S": 17,
+      "d": 3,
+      "theta": 14,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "24",
+      "fixedBasinBySubsetSize": [
+        "1596",
+        "340"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "556",
+        "10356"
+      ],
+      "itineraryLength": 31,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 1,
+      "theta": 8,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "1840",
+        "9072"
+      ],
+      "itineraryLength": 25,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 1,
+      "theta": 25,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "38",
+      "fixedBasinBySubsetSize": [
+        "7819",
+        "3091"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 31,
+      "leafSizes": {
+        "1": 30,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 3,
+      "theta": 4,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "1556",
+        "9356"
+      ],
+      "itineraryLength": 15,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 3,
+      "theta": 8,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "2406",
+        "8506"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 3,
+      "theta": 25,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "38",
+      "fixedBasinBySubsetSize": [
+        "8465",
+        "2445"
+      ],
+      "itineraryLength": 13,
+      "leafCount": 31,
+      "leafSizes": {
+        "1": 30,
+        "2": 1
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 6,
+      "theta": 7,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "2966",
+        "7946"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 6,
+      "theta": 8,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "3180",
+        "7732"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 3,
+      "S": 31,
+      "d": 6,
+      "theta": 25,
+      "w": 3,
+      "g": 26,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "38",
+      "fixedBasinBySubsetSize": [
+        "9329",
+        "1581"
+      ],
+      "itineraryLength": 25,
+      "leafCount": 31,
+      "leafSizes": {
+        "1": 30,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 5,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "216",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "6",
+      "fixedBasinBySubsetSize": [
+        "23",
+        "47"
+      ],
+      "itineraryLength": 5,
+      "leafCount": 6,
+      "leafSizes": {
+        "1": 6
+      }
+    },
+    {
+      "L": 4,
+      "S": 5,
+      "d": 1,
+      "theta": 4,
+      "w": 3,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "216",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "12",
+      "fixedBasinBySubsetSize": [
+        "42",
+        "26"
+      ],
+      "itineraryLength": 4,
+      "leafCount": 5,
+      "leafSizes": {
+        "1": 4,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 5,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "1296",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "6",
+      "fixedBasinBySubsetSize": [
+        "39",
+        "79",
+        "165"
+      ],
+      "itineraryLength": 5,
+      "leafCount": 6,
+      "leafSizes": {
+        "1": 6
+      }
+    },
+    {
+      "L": 4,
+      "S": 5,
+      "d": 1,
+      "theta": 4,
+      "w": 4,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "1296",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "20",
+      "fixedBasinBySubsetSize": [
+        "146",
+        "82",
+        "50"
+      ],
+      "itineraryLength": 4,
+      "leafCount": 5,
+      "leafSizes": {
+        "1": 4,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 8,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 7,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "729",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "9",
+      "fixedBasinBySubsetSize": [
+        "50",
+        "190"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 9
+      }
+    },
+    {
+      "L": 4,
+      "S": 8,
+      "d": 1,
+      "theta": 7,
+      "w": 3,
+      "g": 7,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "729",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "15",
+      "fixedBasinBySubsetSize": [
+        "181",
+        "57"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "1": 7,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 8,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 7,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "6561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "9",
+      "fixedBasinBySubsetSize": [
+        "78",
+        "288",
+        "1128"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 9
+      }
+    },
+    {
+      "L": 4,
+      "S": 8,
+      "d": 1,
+      "theta": 7,
+      "w": 4,
+      "g": 7,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "6561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "23",
+      "fixedBasinBySubsetSize": [
+        "1067",
+        "311",
+        "101"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "1": 7,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "100",
+        "628"
+      ],
+      "itineraryLength": 12,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 1,
+      "theta": 3,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "138",
+        "590"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 1,
+      "theta": 10,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "19",
+      "fixedBasinBySubsetSize": [
+        "527",
+        "199"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "178",
+        "550"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 2,
+      "theta": 10,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "19",
+      "fixedBasinBySubsetSize": [
+        "575",
+        "151"
+      ],
+      "itineraryLength": 10,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "144",
+        "870",
+        "5688"
+      ],
+      "itineraryLength": 12,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 1,
+      "theta": 3,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "318",
+        "1190",
+        "5034"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 1,
+      "theta": 10,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "27",
+      "fixedBasinBySubsetSize": [
+        "4349",
+        "1493",
+        "545"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 2,
+      "theta": 3,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "438",
+        "1390",
+        "4614"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 2,
+      "theta": 10,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "27",
+      "fixedBasinBySubsetSize": [
+        "4865",
+        "1273",
+        "359"
+      ],
+      "itineraryLength": 10,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "166",
+        "1466"
+      ],
+      "itineraryLength": 16,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 1,
+      "theta": 4,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "292",
+        "1340"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 1,
+      "theta": 13,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "23",
+      "fixedBasinBySubsetSize": [
+        "1159",
+        "471"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "65",
+      "fixedBasinBySubsetSize": [
+        "298",
+        "1318"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 8
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 2,
+      "theta": 4,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "59",
+      "fixedBasinBySubsetSize": [
+        "359",
+        "1259"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 3,
+        "2": 7
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 2,
+      "theta": 13,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "83",
+      "fixedBasinBySubsetSize": [
+        "1230",
+        "380"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 3,
+      "theta": 4,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "436",
+        "1196"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 3,
+      "theta": 13,
+      "w": 3,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "23",
+      "fixedBasinBySubsetSize": [
+        "1321",
+        "309"
+      ],
+      "itineraryLength": 13,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "226",
+        "1916",
+        "17776"
+      ],
+      "itineraryLength": 16,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 1,
+      "theta": 4,
+      "w": 4,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "916",
+        "3368",
+        "14908"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 1,
+      "theta": 13,
+      "w": 4,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "31",
+      "fixedBasinBySubsetSize": [
+        "12465",
+        "4451",
+        "1731"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 2,
+      "theta": 3,
+      "w": 4,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "129",
+      "fixedBasinBySubsetSize": [
+        "722",
+        "3224",
+        "15290"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 8
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 2,
+      "theta": 4,
+      "w": 4,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "115",
+      "fixedBasinBySubsetSize": [
+        "1131",
+        "3861",
+        "13929"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 3,
+        "2": 7
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 2,
+      "theta": 13,
+      "w": 4,
+      "g": 14,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "193",
+      "fixedBasinBySubsetSize": [
+        "13578",
+        "4004",
+        "1248"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 3,
+      "theta": 4,
+      "w": 4,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "1480",
+        "4236",
+        "13042"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 4,
+      "S": 16,
+      "d": 3,
+      "theta": 13,
+      "w": 4,
+      "g": 14,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "31",
+      "fixedBasinBySubsetSize": [
+        "14637",
+        "3511",
+        "969"
+      ],
+      "itineraryLength": 13,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "185",
+        "1753"
+      ],
+      "itineraryLength": 17,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "413",
+        "1525"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 1,
+      "theta": 14,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "24",
+      "fixedBasinBySubsetSize": [
+        "1406",
+        "530"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "66",
+      "fixedBasinBySubsetSize": [
+        "335",
+        "1587"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 2,
+      "theta": 5,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "66",
+      "fixedBasinBySubsetSize": [
+        "485",
+        "1437"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 2,
+      "theta": 14,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "84",
+      "fixedBasinBySubsetSize": [
+        "1491",
+        "425"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 3,
+      "theta": 4,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "489",
+        "1449"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 3,
+      "theta": 5,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "567",
+        "1371"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 3,
+      "theta": 14,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "24",
+      "fixedBasinBySubsetSize": [
+        "1596",
+        "340"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "249",
+        "2265",
+        "22593"
+      ],
+      "itineraryLength": 17,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "1713",
+        "4905",
+        "17169"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 1,
+      "theta": 14,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "16232",
+        "5376",
+        "1940"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 2,
+      "theta": 3,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "130",
+      "fixedBasinBySubsetSize": [
+        "805",
+        "3849",
+        "19633"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 2,
+      "theta": 5,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "130",
+      "fixedBasinBySubsetSize": [
+        "1945",
+        "5409",
+        "16153"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 2,
+      "theta": 14,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "194",
+      "fixedBasinBySubsetSize": [
+        "17627",
+        "4793",
+        "1379"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 3,
+      "theta": 4,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "1653",
+        "5101",
+        "16935"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 3,
+      "theta": 5,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "2319",
+        "5781",
+        "15249"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 3,
+      "theta": 14,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "18962",
+        "4148",
+        "1052"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "556",
+        "10356"
+      ],
+      "itineraryLength": 31,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 1,
+      "theta": 8,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "1840",
+        "9072"
+      ],
+      "itineraryLength": 25,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 1,
+      "theta": 25,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "38",
+      "fixedBasinBySubsetSize": [
+        "7815",
+        "3095"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 31,
+      "leafSizes": {
+        "1": 30,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 3,
+      "theta": 4,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "1556",
+        "9356"
+      ],
+      "itineraryLength": 15,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 3,
+      "theta": 8,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "2406",
+        "8506"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 3,
+      "theta": 25,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "38",
+      "fixedBasinBySubsetSize": [
+        "8449",
+        "2461"
+      ],
+      "itineraryLength": 13,
+      "leafCount": 31,
+      "leafSizes": {
+        "1": 30,
+        "2": 1
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 6,
+      "theta": 7,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "2966",
+        "7946"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 6,
+      "theta": 8,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "3180",
+        "7732"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 4,
+      "S": 31,
+      "d": 6,
+      "theta": 25,
+      "w": 3,
+      "g": 28,
+      "c": 7,
+      "r": 1,
+      "q": 7,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "7",
+      "rotatingBasin": "38",
+      "fixedBasinBySubsetSize": [
+        "9325",
+        "1585"
+      ],
+      "itineraryLength": 25,
+      "leafCount": 31,
+      "leafSizes": {
+        "1": 30,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 5,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "216",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "6",
+      "fixedBasinBySubsetSize": [
+        "23",
+        "47"
+      ],
+      "itineraryLength": 5,
+      "leafCount": 6,
+      "leafSizes": {
+        "1": 6
+      }
+    },
+    {
+      "L": 6,
+      "S": 5,
+      "d": 1,
+      "theta": 4,
+      "w": 3,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "216",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "12",
+      "fixedBasinBySubsetSize": [
+        "42",
+        "26"
+      ],
+      "itineraryLength": 4,
+      "leafCount": 5,
+      "leafSizes": {
+        "1": 4,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 5,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "1296",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "6",
+      "fixedBasinBySubsetSize": [
+        "39",
+        "79",
+        "165"
+      ],
+      "itineraryLength": 5,
+      "leafCount": 6,
+      "leafSizes": {
+        "1": 6
+      }
+    },
+    {
+      "L": 6,
+      "S": 5,
+      "d": 1,
+      "theta": 4,
+      "w": 4,
+      "g": 5,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "1296",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "20",
+      "fixedBasinBySubsetSize": [
+        "146",
+        "82",
+        "50"
+      ],
+      "itineraryLength": 4,
+      "leafCount": 5,
+      "leafSizes": {
+        "1": 4,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 8,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 8,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "729",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "9",
+      "fixedBasinBySubsetSize": [
+        "50",
+        "190"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 9
+      }
+    },
+    {
+      "L": 6,
+      "S": 8,
+      "d": 1,
+      "theta": 7,
+      "w": 3,
+      "g": 8,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "729",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "15",
+      "fixedBasinBySubsetSize": [
+        "179",
+        "59"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "1": 7,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 8,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 8,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "6561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "9",
+      "fixedBasinBySubsetSize": [
+        "78",
+        "288",
+        "1128"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 9
+      }
+    },
+    {
+      "L": 6,
+      "S": 8,
+      "d": 1,
+      "theta": 7,
+      "w": 4,
+      "g": 8,
+      "c": 2,
+      "r": 1,
+      "q": 2,
+      "stateCount": "6561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "2",
+      "rotatingBasin": "23",
+      "fixedBasinBySubsetSize": [
+        "1037",
+        "327",
+        "107"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "1": 7,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "100",
+        "628"
+      ],
+      "itineraryLength": 12,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 1,
+      "theta": 3,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "138",
+        "590"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 1,
+      "theta": 10,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "19",
+      "fixedBasinBySubsetSize": [
+        "527",
+        "199"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "178",
+        "550"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 2,
+      "theta": 10,
+      "w": 3,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "2197",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "19",
+      "fixedBasinBySubsetSize": [
+        "575",
+        "151"
+      ],
+      "itineraryLength": 10,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "144",
+        "870",
+        "5688"
+      ],
+      "itineraryLength": 12,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 1,
+      "theta": 3,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "318",
+        "1190",
+        "5034"
+      ],
+      "itineraryLength": 11,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 1,
+      "theta": 10,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "27",
+      "fixedBasinBySubsetSize": [
+        "4349",
+        "1493",
+        "545"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 2,
+      "theta": 3,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "13",
+      "fixedBasinBySubsetSize": [
+        "438",
+        "1390",
+        "4614"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 13,
+      "leafSizes": {
+        "1": 13
+      }
+    },
+    {
+      "L": 6,
+      "S": 12,
+      "d": 2,
+      "theta": 10,
+      "w": 4,
+      "g": 11,
+      "c": 3,
+      "r": 1,
+      "q": 3,
+      "stateCount": "28561",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "3",
+      "rotatingBasin": "27",
+      "fixedBasinBySubsetSize": [
+        "4865",
+        "1273",
+        "359"
+      ],
+      "itineraryLength": 10,
+      "leafCount": 12,
+      "leafSizes": {
+        "1": 11,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "166",
+        "1466"
+      ],
+      "itineraryLength": 16,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 1,
+      "theta": 4,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "292",
+        "1340"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 1,
+      "theta": 13,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "23",
+      "fixedBasinBySubsetSize": [
+        "1157",
+        "473"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "65",
+      "fixedBasinBySubsetSize": [
+        "298",
+        "1318"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 8
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 2,
+      "theta": 4,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "59",
+      "fixedBasinBySubsetSize": [
+        "359",
+        "1259"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 3,
+        "2": 7
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 2,
+      "theta": 13,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "83",
+      "fixedBasinBySubsetSize": [
+        "1224",
+        "386"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 3,
+      "theta": 4,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "436",
+        "1196"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 3,
+      "theta": 13,
+      "w": 3,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "4913",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "23",
+      "fixedBasinBySubsetSize": [
+        "1319",
+        "311"
+      ],
+      "itineraryLength": 13,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "226",
+        "1916",
+        "17776"
+      ],
+      "itineraryLength": 16,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 1,
+      "theta": 4,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "916",
+        "3368",
+        "14908"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 1,
+      "theta": 13,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "31",
+      "fixedBasinBySubsetSize": [
+        "12459",
+        "4447",
+        "1743"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 2,
+      "theta": 3,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "129",
+      "fixedBasinBySubsetSize": [
+        "722",
+        "3224",
+        "15290"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 8
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 2,
+      "theta": 4,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "115",
+      "fixedBasinBySubsetSize": [
+        "1131",
+        "3861",
+        "13929"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 3,
+        "2": 7
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 2,
+      "theta": 13,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "193",
+      "fixedBasinBySubsetSize": [
+        "13404",
+        "4100",
+        "1278"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 3,
+      "theta": 4,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "17",
+      "fixedBasinBySubsetSize": [
+        "1480",
+        "4236",
+        "13042"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 17
+      }
+    },
+    {
+      "L": 6,
+      "S": 16,
+      "d": 3,
+      "theta": 13,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "83521",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "31",
+      "fixedBasinBySubsetSize": [
+        "14577",
+        "3547",
+        "975"
+      ],
+      "itineraryLength": 13,
+      "leafCount": 16,
+      "leafSizes": {
+        "1": 15,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "185",
+        "1753"
+      ],
+      "itineraryLength": 17,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "413",
+        "1525"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 1,
+      "theta": 14,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "24",
+      "fixedBasinBySubsetSize": [
+        "1404",
+        "532"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 2,
+      "theta": 3,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "66",
+      "fixedBasinBySubsetSize": [
+        "335",
+        "1587"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 2,
+      "theta": 5,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "66",
+      "fixedBasinBySubsetSize": [
+        "485",
+        "1437"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 2,
+      "theta": 14,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "8",
+      "rotatingStates": "16",
+      "rotatingBasin": "84",
+      "fixedBasinBySubsetSize": [
+        "1485",
+        "431"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 3,
+      "theta": 4,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "489",
+        "1449"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 3,
+      "theta": 5,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "567",
+        "1371"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 3,
+      "theta": 14,
+      "w": 3,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "5832",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "24",
+      "fixedBasinBySubsetSize": [
+        "1594",
+        "342"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 1,
+      "theta": 2,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "249",
+        "2265",
+        "22593"
+      ],
+      "itineraryLength": 17,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "1713",
+        "4905",
+        "17169"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 1,
+      "theta": 14,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "16226",
+        "5372",
+        "1952"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 2,
+      "theta": 3,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "130",
+      "fixedBasinBySubsetSize": [
+        "805",
+        "3849",
+        "19633"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 2,
+      "theta": 5,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "130",
+      "fixedBasinBySubsetSize": [
+        "1945",
+        "5409",
+        "16153"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 10,
+      "leafSizes": {
+        "1": 2,
+        "2": 8
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 2,
+      "theta": 14,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 2,
+      "q": 2,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "16",
+      "rotatingStates": "32",
+      "rotatingBasin": "194",
+      "fixedBasinBySubsetSize": [
+        "17435",
+        "4901",
+        "1409"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "2": 7,
+        "3": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 3,
+      "theta": 4,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "1653",
+        "5101",
+        "16935"
+      ],
+      "itineraryLength": 9,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 3,
+      "theta": 5,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "18",
+      "fixedBasinBySubsetSize": [
+        "2319",
+        "5781",
+        "15249"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 18,
+      "leafSizes": {
+        "1": 18
+      }
+    },
+    {
+      "L": 6,
+      "S": 17,
+      "d": 3,
+      "theta": 14,
+      "w": 4,
+      "g": 16,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "stateCount": "104976",
+      "fixed": 14,
+      "cycles": "1",
+      "rotatingStates": "4",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "18896",
+        "4188",
+        "1058"
+      ],
+      "itineraryLength": 14,
+      "leafCount": 17,
+      "leafSizes": {
+        "1": 16,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 31,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 29,
+      "c": 8,
+      "r": 1,
+      "q": 8,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "8",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "556",
+        "10356"
+      ],
+      "itineraryLength": 31,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 6,
+      "S": 31,
+      "d": 1,
+      "theta": 8,
+      "w": 3,
+      "g": 29,
+      "c": 8,
+      "r": 1,
+      "q": 8,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "8",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "1840",
+        "9072"
+      ],
+      "itineraryLength": 25,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 6,
+      "S": 31,
+      "d": 1,
+      "theta": 24,
+      "w": 3,
+      "g": 29,
+      "c": 8,
+      "r": 1,
+      "q": 8,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "8",
+      "rotatingBasin": "38",
+      "fixedBasinBySubsetSize": [
+        "7353",
+        "3557"
+      ],
+      "itineraryLength": 12,
+      "leafCount": 31,
+      "leafSizes": {
+        "1": 30,
+        "2": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 31,
+      "d": 4,
+      "theta": 5,
+      "w": 3,
+      "g": 29,
+      "c": 8,
+      "r": 4,
+      "q": 2,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "64",
+      "rotatingStates": "128",
+      "rotatingBasin": "476",
+      "fixedBasinBySubsetSize": [
+        "1939",
+        "8825"
+      ],
+      "itineraryLength": 8,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "3": 1,
+        "4": 7
+      }
+    },
+    {
+      "L": 6,
+      "S": 31,
+      "d": 4,
+      "theta": 8,
+      "w": 3,
+      "g": 29,
+      "c": 8,
+      "r": 4,
+      "q": 2,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "64",
+      "rotatingStates": "128",
+      "rotatingBasin": "476",
+      "fixedBasinBySubsetSize": [
+        "2557",
+        "8207"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 9,
+      "leafSizes": {
+        "1": 1,
+        "3": 1,
+        "4": 7
+      }
+    },
+    {
+      "L": 6,
+      "S": 31,
+      "d": 4,
+      "theta": 24,
+      "w": 3,
+      "g": 29,
+      "c": 8,
+      "r": 4,
+      "q": 2,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "64",
+      "rotatingStates": "128",
+      "rotatingBasin": "536",
+      "fixedBasinBySubsetSize": [
+        "8093",
+        "2651"
+      ],
+      "itineraryLength": 7,
+      "leafCount": 8,
+      "leafSizes": {
+        "3": 1,
+        "4": 6,
+        "5": 1
+      }
+    },
+    {
+      "L": 6,
+      "S": 31,
+      "d": 7,
+      "theta": 8,
+      "w": 3,
+      "g": 29,
+      "c": 8,
+      "r": 1,
+      "q": 8,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "8",
+      "rotatingBasin": "32",
+      "fixedBasinBySubsetSize": [
+        "3412",
+        "7500"
+      ],
+      "itineraryLength": 12,
+      "leafCount": 32,
+      "leafSizes": {
+        "1": 32
+      }
+    },
+    {
+      "L": 6,
+      "S": 31,
+      "d": 7,
+      "theta": 24,
+      "w": 3,
+      "g": 29,
+      "c": 8,
+      "r": 1,
+      "q": 8,
+      "stateCount": "32768",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "8",
+      "rotatingBasin": "38",
+      "fixedBasinBySubsetSize": [
+        "9031",
+        "1879"
+      ],
+      "itineraryLength": 24,
+      "leafCount": 31,
+      "leafSizes": {
+        "1": 30,
+        "2": 1
+      }
+    }
+  ],
+  "official": [
+    {
+      "L": 6,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 2,
+      "g": 917,
+      "c": 230,
+      "r": 1,
+      "q": 230,
+      "stateCount": "1002001",
+      "fixed": 2,
+      "cycles": "1",
+      "rotatingStates": "230",
+      "rotatingBasin": "1001",
+      "fixedBasinBySubsetSize": [
+        "500500"
+      ],
+      "itineraryLength": 270,
+      "leafCount": 1001,
+      "leafSizes": {
+        "1": 1001
+      }
+    },
+    {
+      "L": 6,
+      "S": 1000,
+      "d": 10,
+      "theta": 500,
+      "w": 2,
+      "g": 917,
+      "c": 230,
+      "r": 10,
+      "q": 23,
+      "stateCount": "1002001",
+      "fixed": 2,
+      "cycles": "100",
+      "rotatingStates": "2300",
+      "rotatingBasin": "9983",
+      "fixedBasinBySubsetSize": [
+        "496009"
+      ],
+      "itineraryLength": 52,
+      "leafCount": 102,
+      "leafSizes": {
+        "1": 2,
+        "9": 1,
+        "10": 99
+      }
+    },
+    {
+      "L": 6,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 3,
+      "g": 917,
+      "c": 230,
+      "r": 1,
+      "q": 230,
+      "stateCount": "1003003001",
+      "fixed": 6,
+      "cycles": "1",
+      "rotatingStates": "230",
+      "rotatingBasin": "1001",
+      "fixedBasinBySubsetSize": [
+        "144155964",
+        "190178036"
+      ],
+      "itineraryLength": 270,
+      "leafCount": 1001,
+      "leafSizes": {
+        "1": 1001
+      }
+    },
+    {
+      "L": 6,
+      "S": 1000,
+      "d": 10,
+      "theta": 500,
+      "w": 3,
+      "g": 917,
+      "c": 230,
+      "r": 10,
+      "q": 23,
+      "stateCount": "1003003001",
+      "fixed": 6,
+      "cycles": "1000",
+      "rotatingStates": "23000",
+      "rotatingBasin": "99731",
+      "fixedBasinBySubsetSize": [
+        "144926931",
+        "189374159"
+      ],
+      "itineraryLength": 52,
+      "leafCount": 102,
+      "leafSizes": {
+        "1": 2,
+        "9": 1,
+        "10": 99
+      }
+    },
+    {
+      "L": 6,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 6,
+      "g": 917,
+      "c": 230,
+      "r": 1,
+      "q": 230,
+      "stateCount": "1006015020015006001",
+      "fixed": 62,
+      "cycles": "1",
+      "rotatingStates": "230",
+      "rotatingBasin": "1001",
+      "fixedBasinBySubsetSize": [
+        "16015094928151450",
+        "15979131847733656",
+        "15957700510009276",
+        "15993207480473008",
+        "18530891720468470"
+      ],
+      "itineraryLength": 270,
+      "leafCount": 1001,
+      "leafSizes": {
+        "1": 1001
+      }
+    },
+    {
+      "L": 6,
+      "S": 1000,
+      "d": 10,
+      "theta": 500,
+      "w": 6,
+      "g": 917,
+      "c": 230,
+      "r": 10,
+      "q": 23,
+      "stateCount": "1006015020015006001",
+      "fixed": 62,
+      "cycles": "1000000",
+      "rotatingStates": "23000000",
+      "rotatingBasin": "99531443",
+      "fixedBasinBySubsetSize": [
+        "16030014515463409",
+        "15984134792180221",
+        "15957162379883179",
+        "16006091285687521",
+        "18473049009502399"
+      ],
+      "itineraryLength": 52,
+      "leafCount": 102,
+      "leafSizes": {
+        "1": 2,
+        "9": 1,
+        "10": 99
+      }
+    }
+  ],
+  "scope": "collective inhibition, exact itinerary trie and exhaustive small functional graphs; official widths 3 and 6 counted analytically by trie without enumerating Cartesian products"
+}
