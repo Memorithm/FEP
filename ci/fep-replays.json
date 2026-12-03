@@ -101,6 +101,14 @@
     {
       "script": "verification/boolean/countercheck_feedback_memory.js",
       "expected": "results/boolean/feedback_memory_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_mutual_basins.js",
+      "expected": "results/boolean/mutual_basins.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_mutual_basins.js",
+      "expected": "results/boolean/mutual_basins_countercheck.json"
     }
   ],
   "python": [
