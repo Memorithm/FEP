@@ -35,10 +35,10 @@
   ],
   "totals": {
     "profiles": 6,
-    "exhaustiveAdditions": 12240,
-    "wideAdditions": 3510,
-    "outputStates": 234918,
-    "carryCases": 15750
+    "exhaustiveAdditions": 20400,
+    "wideAdditions": 5850,
+    "outputStates": 391530,
+    "carryCases": 26250
   },
   "designs": [
     {
@@ -74,6 +74,30 @@
         "T": 7,
         "A": 2,
         "E": 2
+      },
+      "cells": 0
+    },
+    {
+      "n": 1,
+      "kind": "prefix-folded",
+      "cost": 8,
+      "depth": 6,
+      "counts": {
+        "T": 6,
+        "A": 1,
+        "E": 1
+      },
+      "cells": 0
+    },
+    {
+      "n": 1,
+      "kind": "brent-kung-folded",
+      "cost": 8,
+      "depth": 6,
+      "counts": {
+        "T": 6,
+        "A": 1,
+        "E": 1
       },
       "cells": 0
     },
@@ -114,6 +138,30 @@
       "cells": 1
     },
     {
+      "n": 2,
+      "kind": "prefix-folded",
+      "cost": 19,
+      "depth": 10,
+      "counts": {
+        "T": 13,
+        "A": 3,
+        "E": 3
+      },
+      "cells": 1
+    },
+    {
+      "n": 2,
+      "kind": "brent-kung-folded",
+      "cost": 19,
+      "depth": 10,
+      "counts": {
+        "T": 13,
+        "A": 3,
+        "E": 3
+      },
+      "cells": 1
+    },
+    {
       "n": 3,
       "kind": "compact",
       "cost": 24,
@@ -148,6 +196,30 @@
         "E": 9
       },
       "cells": 3
+    },
+    {
+      "n": 3,
+      "kind": "prefix-folded",
+      "cost": 38,
+      "depth": 11,
+      "counts": {
+        "T": 25,
+        "A": 7,
+        "E": 6
+      },
+      "cells": 3
+    },
+    {
+      "n": 3,
+      "kind": "brent-kung-folded",
+      "cost": 30,
+      "depth": 14,
+      "counts": {
+        "T": 20,
+        "A": 5,
+        "E": 5
+      },
+      "cells": 2
     },
     {
       "n": 4,
@@ -186,6 +258,30 @@
       "cells": 5
     },
     {
+      "n": 4,
+      "kind": "prefix-folded",
+      "cost": 57,
+      "depth": 14,
+      "counts": {
+        "T": 37,
+        "A": 11,
+        "E": 9
+      },
+      "cells": 5
+    },
+    {
+      "n": 4,
+      "kind": "brent-kung-folded",
+      "cost": 49,
+      "depth": 15,
+      "counts": {
+        "T": 32,
+        "A": 9,
+        "E": 8
+      },
+      "cells": 4
+    },
+    {
       "n": 8,
       "kind": "compact",
       "cost": 64,
@@ -220,6 +316,30 @@
         "E": 33
       },
       "cells": 17
+    },
+    {
+      "n": 8,
+      "kind": "prefix-folded",
+      "cost": 165,
+      "depth": 18,
+      "counts": {
+        "T": 105,
+        "A": 35,
+        "E": 25
+      },
+      "cells": 17
+    },
+    {
+      "n": 8,
+      "kind": "brent-kung-folded",
+      "cost": 117,
+      "depth": 23,
+      "counts": {
+        "T": 75,
+        "A": 23,
+        "E": 19
+      },
+      "cells": 11
     },
     {
       "n": 16,
@@ -258,6 +378,30 @@
       "cells": 49
     },
     {
+      "n": 16,
+      "kind": "prefix-folded",
+      "cost": 445,
+      "depth": 22,
+      "counts": {
+        "T": 281,
+        "A": 99,
+        "E": 65
+      },
+      "cells": 49
+    },
+    {
+      "n": 16,
+      "kind": "brent-kung-folded",
+      "cost": 261,
+      "depth": 31,
+      "counts": {
+        "T": 166,
+        "A": 53,
+        "E": 42
+      },
+      "cells": 26
+    },
+    {
       "n": 32,
       "kind": "compact",
       "cost": 256,
@@ -292,6 +436,30 @@
         "E": 193
       },
       "cells": 129
+    },
+    {
+      "n": 32,
+      "kind": "prefix-folded",
+      "cost": 1133,
+      "depth": 26,
+      "counts": {
+        "T": 713,
+        "A": 259,
+        "E": 161
+      },
+      "cells": 129
+    },
+    {
+      "n": 32,
+      "kind": "brent-kung-folded",
+      "cost": 557,
+      "depth": 39,
+      "counts": {
+        "T": 353,
+        "A": 115,
+        "E": 89
+      },
+      "cells": 57
     },
     {
       "n": 64,
@@ -330,6 +498,30 @@
       "cells": 321
     },
     {
+      "n": 64,
+      "kind": "prefix-folded",
+      "cost": 2765,
+      "depth": 30,
+      "counts": {
+        "T": 1737,
+        "A": 643,
+        "E": 385
+      },
+      "cells": 321
+    },
+    {
+      "n": 64,
+      "kind": "brent-kung-folded",
+      "cost": 1157,
+      "depth": 47,
+      "counts": {
+        "T": 732,
+        "A": 241,
+        "E": 184
+      },
+      "cells": 120
+    },
+    {
       "n": 128,
       "kind": "compact",
       "cost": 1024,
@@ -364,6 +556,30 @@
         "E": 1025
       },
       "cells": 769
+    },
+    {
+      "n": 128,
+      "kind": "prefix-folded",
+      "cost": 6541,
+      "depth": 34,
+      "counts": {
+        "T": 4105,
+        "A": 1539,
+        "E": 897
+      },
+      "cells": 769
+    },
+    {
+      "n": 128,
+      "kind": "brent-kung-folded",
+      "cost": 2365,
+      "depth": 55,
+      "counts": {
+        "T": 1495,
+        "A": 495,
+        "E": 375
+      },
+      "cells": 247
     }
   ]
 }
