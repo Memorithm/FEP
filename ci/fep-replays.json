@@ -65,6 +65,14 @@
     {
       "script": "verification/boolean/countercheck_packed_lattice.js",
       "expected": "results/boolean/packed_lattice_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_channel_routing.js",
+      "expected": "results/boolean/channel_routing.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_transverse_maps.js",
+      "expected": "results/boolean/transverse_maps.json"
     }
   ],
   "python": [
