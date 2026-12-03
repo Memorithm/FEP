@@ -23,7 +23,7 @@
       "s": -1
     }
   ],
-  "grammar": "binary formula trees over ⊕,⊖,⊗; x,y and every valid state as leaves, repeated variables allowed; excludes F_d and shared DAG subexpressions",
+  "grammar": "formula trees over ⊕,⊖,⊗,F1 (all nonidentity forgetting maps at S=1); x,y and every valid state as leaves, repeated variables allowed; excludes shared DAG subexpressions",
   "completedCost": 4,
   "layerCounts": [
     26,
@@ -32,7 +32,7 @@
     759,
     2643
   ],
-  "operationPairs": 159417,
+  "operationPairs": 160340,
   "targets": [
     {
       "mask": 0,
