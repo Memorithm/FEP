@@ -14,12 +14,11 @@ function verifyBoolean(){
  let dp=Array(b.m.length+1).fill(0);for(let a of x.m){let prev=0;for(let j=1;j<=b.m.length;j++){let old=dp[j];dp[j]=a===b.m[j-1]?prev+1:Math.max(dp[j],dp[j-1]);prev=old;}}
  let N=x.m.length+b.m.length,z=x.s*b.s*(K-2*Math.min(Math.abs(x.t-b.t),K-Math.abs(x.t-b.t))),P=N?2*K*N+(8*K+z)*(m.length+dp.at(-1)):1,Q=N?10*K*N:5;
  return {m,h,r:cl(Math.floor(x.r*b.r*P/(S*Q)),S),t:(x.t+b.t)%K,s:x.s*b.s};}
- let totals={profiles:0,unary:0,binary:0,ternary:0,parity:0,formulas:0,gateExecutions:0},rows=[],example=null;
+ let totals={profiles:0,unary:0,binary:0,ternary:0,parity:0,formulas:0,canalizing:0,gateExecutions:0},rows=[],example=null;
  for(let L of [1,2,3,6,8])for(let K of [2,3,4,5,8,13])for(let S of [1,2,3,4,5,16,63,1000]){
- const tau=Math.ceil(S/4),C=b=>({m:Array(L).fill(0),h:Array(L).fill(tau),r:0,t:0,s:b?-1:1}),J=b=>({...C(b),r:tau}),norm=x=>S===1?T(x,C(0),K,S):x,nt=x=>T(x,C(1),K,S),xor=(x,y)=>T(x,y,K,S);
- const or=(x,y)=>norm(A(T(E(x,J(0),K),E(y,J(0),K),K,S),J(1),L,K,S));
- const nand=(x,y)=>norm(A(T(E(x,J(1),K),E(y,J(1),K),K,S),J(1),L,K,S));
- const and=(x,y)=>nt(nand(x,y)),nor=(x,y)=>nt(or(x,y)),maj=(x,y,z)=>xor(and(x,y),and(xor(x,y),z));
+ const tau=Math.ceil(S/4),C=b=>({m:Array(L).fill(0),h:Array(L).fill(tau),r:0,t:0,s:b?-1:1}),J=b=>({...C(b),r:tau}),nt=x=>T(x,C(1),K,S),xor=(x,y)=>T(x,y,K,S);
+ const canal=(x,y,erased,constant,flip)=>T(A(T(x,E(y,J(1-erased),K),K,S),J(constant^flip),L,K,S),C(flip),K,S);
+ const or=(x,y)=>canal(x,y,1,1,0),nand=(x,y)=>canal(x,y,0,1,0),and=(x,y)=>canal(x,y,0,0,1),nor=(x,y)=>canal(x,y,1,0,1),maj=(x,y,z)=>xor(and(x,y),and(xor(x,y),z));
  const check=(v,b,label)=>assert(key(v)===key(C(b)),label+JSON.stringify({L,K,S,v,b}));
  const gates=[["AND",and,(a,b)=>a&b],["OR",or,(a,b)=>a|b],["XOR",xor,(a,b)=>a^b],["NAND",nand,(a,b)=>1-(a&b)],["NOR",nor,(a,b)=>1-(a|b)],["XNOR",(x,y)=>nt(xor(x,y)),(a,b)=>1-(a^b)]];
  let truth={};for(let a of [0,1]){check(nt(C(a)),1-a,"NOT");totals.unary++;for(let b of [0,1]){
@@ -28,12 +27,12 @@ function verifyBoolean(){
  // All 16 binary functions by XOR of monomials (algebraic normal form), constants included.
  for(let mask=0;mask<16;mask++){
  const f=(a,b)=>(mask>>(2*a+b))&1,coeff=[f(0,0),f(1,0)^f(0,0),f(0,1)^f(0,0),f(1,1)^f(1,0)^f(0,1)^f(0,0)];
- for(let a of [0,1])for(let b of [0,1]){let v=C(coeff[0]);if(coeff[1])v=xor(v,C(a));if(coeff[2])v=xor(v,C(b));if(coeff[3])v=xor(v,and(C(a),C(b)));check(v,f(a,b),"ANF");totals.formulas++;}
+ for(let a of [0,1])for(let b of [0,1]){if(coeff[3]){const erased=coeff[1],constant=f(0,erased),flip=f(0,1-erased)^(1-erased);check(canal(C(a),C(b),erased,constant,flip),f(a,b),"canalizing");totals.canalizing++;}let v=C(coeff[0]);if(coeff[1])v=xor(v,C(a));if(coeff[2])v=xor(v,C(b));if(coeff[3])v=xor(v,and(C(a),C(b)));check(v,f(a,b),"ANF");totals.formulas++;}
  }
  // All bit words of length 1..8: sequential parity, plus balanced reduction.
  function bal(a){if(a.length===1)return a[0];let k=a.length>>1;return xor(bal(a.slice(0,k)),bal(a.slice(k)))}
  for(let n=1;n<=8;n++)for(let m=0;m<2**n;m++){let bits=Array.from({length:n},(_,i)=>(m>>i)&1),v=bits.map(C),expected=bits.reduce((a,b)=>a^b,0);check(v.reduce(xor),expected,"parity");check(bal(v),expected,"balanced parity");totals.parity+=2;}
- totals.profiles++;rows.push({B:2,L,K,S,not:1,xor:1,or:4+Number(S===1),nand:4+Number(S===1),and:5+Number(S===1),majority:12+2*Number(S===1)});
+ totals.profiles++;rows.push({B:2,L,K,S,not:1,xor:1,or:4,nand:4,and:4,nor:4,majority:10});
  if(L===6&&K===8&&S===1000)example={encoding:[C(0),C(1)],constants:[J(0),J(1)],truth};
  }
  delete totals.gateExecutions;
