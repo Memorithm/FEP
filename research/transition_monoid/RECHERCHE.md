@@ -166,3 +166,36 @@ Second banc verify_threshold_fusions.js, implémentation indépendante par rangs
 ### 9.6. État de la piste
 
 La classification EXISTENTIELLE de non-résolubilité est universellement résolue pour les paramètres entiers admissibles du profil de constantes étudié. Cela ne signifie ni classification complète des groupes maximaux et des classes de Green, ni cardinal exact du monoïde complet. Les questions de qualification distante, portage Rust/GAP, antériorité et relecture restent ouvertes. Le manuscrit est gelé, les lois restent inchangées, aucune PR ouverte ni fusionnée. Le critère d'arrêt positif de la piste 2 est atteint ; ne pas engager la piste 3 sans sa note préalable validée par l'auteur.
+
+
+## 10. Projection explicite à capacité unitaire pour toute échelle (D/V)
+
+### 10.1. Normalisation sélective
+
+Hypothèses : L=1, B≥2, K≥2, S≥1, constantes de référence du §1. Les codes C_i, entrées U_i et J_i sont ceux du §9, avec i=(a,t,s), τ=ceil(S/4), g=max(0,τ−floor(S/2)). Noter E_i l'effacement par U_i, I_i l'assemblage par J_i, avec ordre d'exécution de gauche à droite. Poser q=ceil((S−1)/τ).
+
+Le bloc
+    H_i = I_i E_i^S I_i (E_i^τ I_i)^q
+fixe chaque code de C et envoie tout état soit sur lui-même, soit sur C_i.
+
+Preuve. Un résident non vide de couple phase/polarité différent de celui de i est fixé par I_i : l'évidence est strictement sous τ. Il est également fixé par E_i car une perte unitaire exige exactement l'interférence −K, donc l'alignement avec i et le symbole a. Pour un résident aligné de symbole différent dont la force est ≥τ, les candidates de force τ ne peuvent l'évincer et E_i ne s'applique pas. Ces états restent donc inchangés durant le bloc. Dans les autres cas, l'état est vide, ou possède le symbole a et le couple aligné, ou possède un autre symbole aligné de force strictement inférieure à τ. Le premier I_i capture ces états : les vides adoptent le couple de i, les résidents du même symbole sont confirmés et ceux de force <τ avec symbole différent sont remplacés. Tous ont désormais motif a, phase t, polarité s, et force positive ≤S.
+
+Les S effacements unitaires suivants suppriment la totalité de cette force h≥1 et réduisent la résilience à max(0,r−h)≤S−1. Le nouvel I_i initialise exactement le motif a de force τ et ajoute le gain brut G=τ−floor(S/2), avec clamp. Si S≥2, G≤0, donc la résilience demeure ≤S−1. Chaque cycle E_i^τ I_i suivant retire τ à la résilience avec plancher à zéro, puis ajoute un gain non positif. Les q cycles suffisent à atteindre zéro. Si S=1, q=0 et l'initialisation donne directement la résilience 1. Dans les deux cas, la résilience finale est g et la sortie est C_i. En particulier C_i est fixé par le bloc entier, et les autres codes, de force τ, sont fixés par les cas précédents. Cette démonstration concerne les états vides de toute résilience et de toute phase/polarité, pas seulement le secteur vide de résilience nulle.
+
+### 10.2. Plongement exact et cardinalité
+
+Composer les H_i pour tous les m=2BK codes, dans n'importe quel ordre fixé, et appeler π la transformation obtenue. Chaque bloc fixe C point par point ; tout état initialement vide est capturé par le premier bloc ; tout état non vide non capturé avant son propre bloc est capturé par celui de son symbole, phase et polarité. Ainsi π(E)=C et π|C=id. π est un idempotent explicite de rang m.
+
+La longueur de ce mot de projection est au plus
+    2BK [S+2+ceil((S−1)/τ)(τ+1)].
+La borne compte les opérations du noyau, sans supprimer les éventuelles identités. Elle ne prétend pas être minimale.
+
+Choisir un code auxiliaire ω et une destination distincte a. La fusion R_(ω,a)=D_ω D_a I_a du §9 fixe les autres codes et fusionne ω sur a. Alors e=π R_(ω,a) est un idempotent de rang n=2BK−1, d'image D=C sans C_ω. Les permutations et fusions du §9 réalisent toute application D→D. Pour chaque telle application f, choisir un mot W_f la réalisant sur D. La transformation e W_f e est déterminée par f et est indépendante du choix du mot, puisque e est appliqué en premier. La composition de deux de ces transformations correspond exactement à la composition de leurs restrictions. On obtient donc un sous-monoïde isomorphe à T_n, avec identité locale e et groupe d'unités S_n.
+
+**Théorème : pour tout B≥2,K≥2,S≥1, T_(2BK−1) se plonge dans M_(B,1,K,S).** Le cardinal de ce sous-monoïde est exactement n^n, l'ordre de son groupe d'unités est exactement n!. Ce sont des cardinalités de sous-structures et non du monoïde entier. Ce résultat renforce le simple quotient du §9 ; il est valable notamment pour le secteur binaire de module impair à toute échelle.
+
+### 10.3. Qualification finie
+
+Banc verify_singleton_projection.js : oracle direct spécialisé à L=1 (confirmation, éviction et effacement sans liste de candidats). 84 profils B∈{2,3}, K∈{2,3,4,5,7,9}, S∈{1,2,3,4,5,8,17}. Les 140 040 états complets ont été parcourus. 4 459 424 contrôles des blocs individuels, y compris point fixe des codes ; 140 040 contrôles de projection et d'idempotence ; 2 282 588 applications de fusions locales ; 140 040 contrôles de l'identité locale sur états et images de fusion. Toutes les assertions ont réussi dans le moteur JavaScript disponible. Résultats : results/transition_monoid/singleton_projection.json. Ces domaines sont finis et ne remplacent pas la preuve. Par exemple B=2,L=1,K=3,S=17 : 3780 états, projection de rang 12, identité locale de rang 11, longueur d'un bloc 43. Le sous-monoïde T_11 possède donc 285311670611 éléments et son groupe S_11 en possède 39916800, sans énumération de ces deux structures.
+
+Les preuves utilisent uniquement assemblage et effacement du noyau, et les notions classiques de rétraction et de monoïde de transformations. L'antériorité exclusive n'est pas revendiquée. Le cas général L>1,S>1,K>2 ne reçoit pas ici de projection sur tous les codes du §9 : le théorème de quotient et de groupe non résoluble demeure acquis, mais le plongement général correspondant reste à étudier. Manuscrit et lois inchangés.
