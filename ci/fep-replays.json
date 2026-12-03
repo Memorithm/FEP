@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "normative_blob": "ea0f39f7e582f126d4e7230a8c987fccc951596e",
+  "json_replays": [
+    {
+      "script": "verification/transition_monoid/verify_symmetric_group.js",
+      "expected": "results/transition_monoid/symmetric_group.json"
+    },
+    {
+      "script": "verification/transition_monoid/verify_word_codes.js",
+      "expected": "results/transition_monoid/word_codes.json"
+    },
+    {
+      "script": "verification/transition_monoid/verify_threshold_codes.js",
+      "expected": "results/transition_monoid/threshold_codes.json"
+    },
+    {
+      "script": "verification/transition_monoid/verify_threshold_fusions.js",
+      "expected": "results/transition_monoid/threshold_fusions.json"
+    },
+    {
+      "script": "verification/transition_monoid/verify_singleton_projection.js",
+      "expected": "results/transition_monoid/singleton_projection.json"
+    },
+    {
+      "script": "verification/transition_monoid/verify_general_projection.js",
+      "expected": "results/transition_monoid/general_projection.json"
+    },
+    {
+      "script": "verification/boolean/verify_native_gates.js",
+      "expected": "results/boolean/native_gates.json"
+    },
+    {
+      "script": "verification/boolean/synthesize_minimal_profile.js",
+      "expected": "results/boolean/minimal_formula_search.json"
+    },
+    {
+      "script": "verification/boolean/verify_native_arithmetic.js",
+      "expected": "results/boolean/native_arithmetic.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_arithmetic.js",
+      "expected": "results/boolean/arithmetic_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_arithmetic_extension.js",
+      "expected": "results/boolean/arithmetic_extension.json"
+    },
+    {
+      "script": "verification/boolean/verify_optimized_arithmetic.js",
+      "expected": "results/boolean/optimized_arithmetic.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_arithmetic_extension.js",
+      "expected": "results/boolean/arithmetic_extension_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_packed_echo.js",
+      "expected": "results/boolean/packed_echo.json"
+    }
+  ],
+  "python": [
+    "verification/boolean/countercheck_minimal_profile.py"
+  ],
+  "rust": [
+    {
+      "script": "verification/transition_monoid/verify_singleton_projection.rs",
+      "reference": "results/transition_monoid/singleton_projection.json",
+      "fields": [
+        "profiles",
+        "states",
+        "blockChecks",
+        "projectionChecks",
+        "localFusionChecks",
+        "localProductChecks"
+      ]
+    }
+  ]
+}
