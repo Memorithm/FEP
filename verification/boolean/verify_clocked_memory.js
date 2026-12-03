@@ -35,7 +35,7 @@ function verifyClock(){
 
  function F(x,d){return {...x,m:x.m.filter((_,i)=>x.h[i]>d),h:x.h.filter(h=>h>d).map(h=>h-d),r:Math.max(0,x.r-d)}}
  const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
- const totals={profiles:0,clockTransitions:0,clockOrders:0,clockPhaseCases:0,retentionCases:0,retentionSteps:0,persistentCases:0,extinctionCases:0,emptyCases:0,offOrbitCases:0};
+ const totals={profiles:0,clockTransitions:0,clockOrders:0,clockPhaseCases:0,retentionCases:0,retentionSteps:0,persistentCases:0,extinctionCases:0,emptyCases:0,offOrbitCases:0,multiplexedCases:0,multiplexedSteps:0,multiplexedLaneChecks:0,unrefreshedExtinctions:0};
  let official=null,rows=[];
  for(let L of [1,2,6])for(let K of [2,3,4,5,8,13])for(let S of [1,2,3,4,5,8,17,63,1000]){
   let {A,T,tau}=kernel(L,K,S),c=Math.ceil(tau/4),H=Math.floor(S/2);
@@ -102,6 +102,32 @@ function verifyClock(){
   }
   totals.profiles++;rows.push({L,K,S,tau,c});
  }
- return {status:"PASS_EXACT",totals,rows,official,scope:"uniform-word zero-resilience clock; fixed constant expressions; no input-dependent branching in tick; exact state checks to first extinction; sampled forces and delays"};
+ let multiplexedOfficial=null;
+ for(let [B,L,K,S] of [[2,2,2,17],[3,3,3,63],[4,4,4,128],[6,6,5,1000],[36,6,8,1000],[3,3,13,1000]]){
+  let {A,T,tau}=kernel(L,K,S),c=Math.ceil(tau/4),width=Math.min(B,L),d=Math.floor(c/K);
+  if(d<1||S<=K*d)continue;
+  const full=Array.from({length:width},(_,i)=>i),clock={m:full,h:full.map(()=>S),r:0,t:1,s:1};
+  // Each selected lane has its own refresh phase. The schedule is fixed.
+  for(let m of [1,width-1,width]){
+   let selected=full.slice(0,m),unselected=full.slice(m),targets=selected.map(i=>i%K);
+   // Group lanes sharing an address into one pulse.
+   let pulses=Array.from({length:K},(_,t)=>{let a=selected.filter(i=>targets[i]===t);return {m:a,h:a.map(()=>tau),r:tau,t,s:1}}).filter(x=>x.m.length);
+   const tick=x=>T(F(pulses.reduce((y,b)=>A(y,b),x),d),clock);
+   function state(t,extra){let m=[],h=[];for(let i of full){let v=i<selected.length?S-d*(1+(t-targets[i]-1+K)%K):extra[i-selected.length];if(v>0){m.push(i);h.push(v)}}return {m,h,r:0,t,s:1}}
+   let extra=unselected.map(()=>tau),x=state(0,extra),trace=[{t:0,m:x.m,h:x.h}];
+   let horizon=Math.max(2*K,Math.ceil(tau/d)+K);
+   for(let n=1;n<=horizon;n++){
+    let y=tick(x);extra=extra.map(h=>Math.max(0,h-d));let expected=state(n%K,extra);
+    assert(key(y)===key(expected),"multiplexed clock "+[B,L,K,S,m,n]);
+    totals.multiplexedSteps++;totals.multiplexedLaneChecks+=width;
+    if(n===Math.ceil(tau/d)&&unselected.length){assert(y.m.length===selected.length,"unrefreshed extinction");totals.unrefreshedExtinctions+=unselected.length;}
+    if(n<=K)trace.push({t:y.t,m:y.m,h:y.h});
+    x=y;
+   }
+   totals.multiplexedCases++;
+   if(B===36&&m===width)multiplexedOfficial={B,L,K,S,d,c,refreshPhases:targets,trace};
+  }
+ }
+ return {status:"PASS_EXACT",totals,rows,official,multiplexedOfficial,scope:"uniform-word zero-resilience clock; fixed constant expressions; no input-dependent branching in tick; exact state checks to first extinction; sampled forces and delays"};
 }
 console.log(JSON.stringify(verifyClock(),null,2));
