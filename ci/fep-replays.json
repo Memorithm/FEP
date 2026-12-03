@@ -93,6 +93,14 @@
     {
       "script": "verification/boolean/countercheck_clocked_memory.js",
       "expected": "results/boolean/clocked_memory_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_feedback_memory.js",
+      "expected": "results/boolean/feedback_memory.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_feedback_memory.js",
+      "expected": "results/boolean/feedback_memory_countercheck.json"
     }
   ],
   "python": [
