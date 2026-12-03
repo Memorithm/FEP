@@ -1,0 +1,242 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 5,
+    "nativeSteps": 753,
+    "endpointChecks": 9,
+    "lockSteps": 184,
+    "commonForceChecks": 12
+  },
+  "rows": [
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 4,
+      "kind": "ring",
+      "plan": "all-source-cap",
+      "cost": 988,
+      "steps": 105,
+      "final": [
+        0,
+        993,
+        0,
+        993
+      ],
+      "expected": [
+        0,
+        993,
+        0,
+        993
+      ]
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 4,
+      "kind": "ring",
+      "plan": "single-high-seed",
+      "cost": 990,
+      "steps": 175,
+      "final": [
+        0,
+        993,
+        0,
+        993
+      ],
+      "expected": [
+        0,
+        993,
+        0,
+        993
+      ]
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 4,
+      "kind": "ring",
+      "plan": "single-source-cap",
+      "cost": 494,
+      "steps": 3,
+      "final": [
+        993,
+        0,
+        993,
+        0
+      ],
+      "expected": [
+        993,
+        0,
+        993,
+        0
+      ]
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 6,
+      "kind": "ring",
+      "plan": "all-source-cap",
+      "cost": 1482,
+      "steps": 105,
+      "final": [
+        0,
+        993,
+        0,
+        993,
+        0,
+        993
+      ],
+      "expected": [
+        0,
+        993,
+        0,
+        993,
+        0,
+        993
+      ]
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 6,
+      "kind": "ring",
+      "plan": "single-high-seed",
+      "cost": 990,
+      "steps": 176,
+      "final": [
+        993,
+        0,
+        993,
+        0,
+        993,
+        0
+      ],
+      "expected": null
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 6,
+      "kind": "ring",
+      "plan": "single-source-cap",
+      "cost": 494,
+      "steps": 3,
+      "final": [
+        993,
+        0,
+        993,
+        0,
+        993,
+        0
+      ],
+      "expected": [
+        993,
+        0,
+        993,
+        0,
+        993,
+        0
+      ]
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 10,
+      "theta": 500,
+      "w": 6,
+      "kind": "ring",
+      "plan": "all-source-cap",
+      "cost": 1473,
+      "steps": 73,
+      "final": [
+        0,
+        990,
+        0,
+        990,
+        0,
+        990
+      ],
+      "expected": [
+        0,
+        990,
+        0,
+        990,
+        0,
+        990
+      ]
+    },
+    {
+      "L": 4,
+      "K": 5,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "w": 4,
+      "kind": "star",
+      "plan": "all-source-cap",
+      "cost": 12,
+      "steps": 8,
+      "final": [
+        0,
+        16,
+        16,
+        16
+      ],
+      "expected": [
+        0,
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 6,
+      "kind": "star",
+      "plan": "all-source-cap",
+      "cost": 494,
+      "steps": 105,
+      "final": [
+        0,
+        993,
+        993,
+        993,
+        993,
+        993
+      ],
+      "expected": [
+        0,
+        993,
+        993,
+        993,
+        993,
+        993
+      ]
+    }
+  ],
+  "scope": "native full-state trajectories for ring and star cascades; locked lanes and exact fixed-point witnesses; no exhaustive six-force enumeration"
+}
