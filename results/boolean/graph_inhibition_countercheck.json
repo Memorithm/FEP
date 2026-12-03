@@ -1,0 +1,49 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 4,
+    "fixedChecks": 384,
+    "fullSteps": 31104,
+    "witnessSteps": 3118,
+    "extinctionSteps": 1578
+  },
+  "rows": [
+    {
+      "L": 4,
+      "K": 3,
+      "S": 17,
+      "theta": 5,
+      "g": 15,
+      "c": 4,
+      "period": 22
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 17,
+      "theta": 5,
+      "g": 16,
+      "c": 4,
+      "period": 24
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "theta": 250,
+      "g": 917,
+      "c": 230,
+      "period": 1336
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "theta": 50,
+      "g": 917,
+      "c": 230,
+      "period": 1736
+    }
+  ],
+  "scope": "full-state native Boolean threshold and refresh circuits for selected graphs; exact full period of adjacent-pair C4 oscillators"
+}
