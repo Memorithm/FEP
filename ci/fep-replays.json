@@ -73,6 +73,14 @@
     {
       "script": "verification/boolean/countercheck_transverse_maps.js",
       "expected": "results/boolean/transverse_maps.json"
+    },
+    {
+      "script": "verification/boolean/verify_phase_retention.js",
+      "expected": "results/boolean/phase_retention.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_phase_retention.js",
+      "expected": "results/boolean/phase_retention_countercheck.json"
     }
   ],
   "python": [
