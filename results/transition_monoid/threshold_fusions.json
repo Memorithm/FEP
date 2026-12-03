@@ -1,0 +1,409 @@
+{
+  "status": "PASS_EXACT",
+  "fusionProfiles": 48,
+  "fusionChecks": 896928,
+  "projectionChecks": 680,
+  "rows": [
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 1,
+      "fusionChecks": 448
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 2,
+      "fusionChecks": 448
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 5,
+      "fusionChecks": 448
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 16,
+      "fusionChecks": 448
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 1,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 2,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 5,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 16,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 1,
+      "fusionChecks": 7600
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 2,
+      "fusionChecks": 7600
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 5,
+      "fusionChecks": 7600
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 16,
+      "fusionChecks": 7600
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 8,
+      "S": 1,
+      "fusionChecks": 31744
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 8,
+      "S": 2,
+      "fusionChecks": 31744
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 8,
+      "S": 5,
+      "fusionChecks": 31744
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 8,
+      "S": 16,
+      "fusionChecks": 31744
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 1,
+      "fusionChecks": 448
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 2,
+      "fusionChecks": 448
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 5,
+      "fusionChecks": 448
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 16,
+      "fusionChecks": 448
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 1,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 2,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 5,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 16,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 1,
+      "fusionChecks": 7600
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 2,
+      "fusionChecks": 7600
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 5,
+      "fusionChecks": 7600
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 16,
+      "fusionChecks": 7600
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 1,
+      "fusionChecks": 31744
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 2,
+      "fusionChecks": 31744
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 5,
+      "fusionChecks": 31744
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 16,
+      "fusionChecks": 31744
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 2,
+      "S": 1,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 2,
+      "S": 2,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 2,
+      "S": 5,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 2,
+      "S": 16,
+      "fusionChecks": 1584
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 3,
+      "S": 1,
+      "fusionChecks": 5508
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 3,
+      "S": 2,
+      "fusionChecks": 5508
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 3,
+      "S": 5,
+      "fusionChecks": 5508
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 3,
+      "S": 16,
+      "fusionChecks": 5508
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 5,
+      "S": 1,
+      "fusionChecks": 26100
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 5,
+      "S": 2,
+      "fusionChecks": 26100
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 5,
+      "S": 5,
+      "fusionChecks": 26100
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 5,
+      "S": 16,
+      "fusionChecks": 26100
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 8,
+      "S": 1,
+      "fusionChecks": 108288
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 8,
+      "S": 2,
+      "fusionChecks": 108288
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 8,
+      "S": 5,
+      "fusionChecks": 108288
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 8,
+      "S": 16,
+      "fusionChecks": 108288
+    }
+  ],
+  "projectionRows": [
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 1,
+      "states": 24,
+      "rank": 8,
+      "localFullTransformationDegree": 7
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 1,
+      "states": 36,
+      "rank": 12,
+      "localFullTransformationDegree": 11
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 1,
+      "states": 60,
+      "rank": 20,
+      "localFullTransformationDegree": 19
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 1,
+      "states": 84,
+      "rank": 24,
+      "localFullTransformationDegree": 23
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 3,
+      "S": 1,
+      "states": 180,
+      "rank": 48,
+      "localFullTransformationDegree": 47
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 3,
+      "S": 1,
+      "states": 156,
+      "rank": 54,
+      "localFullTransformationDegree": 53
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 1,
+      "states": 140,
+      "rank": 40,
+      "localFullTransformationDegree": 39
+    }
+  ]
+}
