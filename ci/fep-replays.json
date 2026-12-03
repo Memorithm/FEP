@@ -57,6 +57,10 @@
     {
       "script": "verification/boolean/verify_packed_echo.js",
       "expected": "results/boolean/packed_echo.json"
+    },
+    {
+      "script": "verification/boolean/verify_packed_lattice.js",
+      "expected": "results/boolean/packed_lattice.json"
     }
   ],
   "python": [
