@@ -39,6 +39,22 @@ function verifyArithmetic(){
     P=newP;G=newG;
    }
    for(let i=0;i<n;i++){carry.push(xor(G[i],and(c0,P[i])));sum.push(xor(p[i],carry[i]));}
+  }else if(kind==="prefix-folded"||kind==="brent-kung-folded"){
+   let P=p.slice(),G=x.map((a,i)=>i===0?xor(a,and(xor(a,c0),p[0])):and(a,y[i]));
+   const join=(lo,hi,P,G,NP,NG)=>{NP[hi]=and(P[lo],P[hi]);NG[hi]=xor(G[hi],and(G[lo],P[hi]));cells++};
+   if(kind==="prefix-folded"){
+    for(let d=1;d<n;d*=2){let NP=P.slice(),NG=G.slice();
+     for(let i=d;i<n;i++)join(i-d,i,P,G,NP,NG);
+     P=NP;G=NG;}
+   }else{
+    let d=1;for(;d<n;d*=2){let NP=P.slice(),NG=G.slice();
+     for(let i=2*d-1;i<n;i+=2*d)join(i-d,i,P,G,NP,NG);
+     P=NP;G=NG;}
+    for(d/=4;d>=1;d/=2){let NP=P.slice(),NG=G.slice();
+     for(let i=3*d-1;i<n;i+=2*d)join(i-d,i,P,G,NP,NG);
+     P=NP;G=NG;}
+   }
+   for(let i=0;i<n;i++){carry.push(G[i]);sum.push(xor(p[i],carry[i]));}
   }else throw Error(kind);
   const out=[...sum,carry[n]],used=new Set();
   function mark(i){if(used.has(i))return;used.add(i);nodes[i].args.forEach(mark)}out.forEach(mark);
@@ -54,12 +70,17 @@ function verifyArithmetic(){
   }
   return {n,kind,cost:gates.length,depth,counts,cells,run};
  }
- const kinds=["compact","fast-ripple","prefix"],widths=[1,2,3,4,8,16,32,64,128];
+ const kinds=["compact","fast-ripple","prefix","prefix-folded","brent-kung-folded"],widths=[1,2,3,4,8,16,32,64,128];
  let designs=widths.flatMap(n=>kinds.map(k=>circuit(n,k)));
  for(let c of designs){let n=c.n,m=0;for(let d=1;d<n;d*=2)m+=n-d;
   if(c.kind==="compact")assert(c.cost===8*n&&c.depth===5*n+1,"compact cost");
   else if(c.kind==="fast-ripple")assert(c.cost<=11*n&&c.depth<=4*n+2,"fast ripple");
-  else assert(c.cost<=11*n+8*m&&c.depth<=10+5*Math.ceil(Math.log2(n)),"prefix bound");
+  else if(c.kind==="prefix")assert(c.cost<=11*n+8*m&&c.depth<=10+5*Math.ceil(Math.log2(n)),"prefix bound");
+  else {assert(c.cost<=6*n+2+8*c.cells,"folded cost bound");
+   if(c.kind==="prefix-folded")assert(c.cells===m&&c.depth<=7+5*Math.ceil(Math.log2(n)),"folded prefix depth");
+   else {assert(c.cells<=2*n&&c.depth<=7+10*Math.ceil(Math.log2(n)),"Brent-Kung bound");
+    if(n>=2&&(n&(n-1))===0)assert(c.cells===2*n-Math.log2(n)-2,"Brent-Kung cells");}
+  }
  }
  let profiles=[[1,2,1],[1,3,5],[2,5,16],[3,4,63],[6,8,1000],[8,13,3]],totals={profiles:profiles.length,exhaustiveAdditions:0,wideAdditions:0,outputStates:0,carryCases:0};
  let seed=0x9e3779b9;const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return BigInt(seed>>>0)};
