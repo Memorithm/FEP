@@ -1,0 +1,114 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 8,
+    "pairs": 5480,
+    "activation": 132,
+    "meet": 5480,
+    "join": 5480,
+    "absorption": 10960,
+    "distributivity": 10960,
+    "associativity": 5480,
+    "temporaryPairs": 2156,
+    "temporaryJoin": 2156
+  },
+  "rows": [
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 1,
+      "payloadLanes": 1,
+      "codeCount": 2,
+      "pairs": 4,
+      "temporaryPayloadLanes": 1,
+      "temporaryPairs": 4,
+      "activationResilience": 1
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 3,
+      "S": 2,
+      "payloadLanes": 2,
+      "codeCount": 4,
+      "pairs": 16,
+      "temporaryPayloadLanes": 1,
+      "temporaryPairs": 4,
+      "activationResilience": 2
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 5,
+      "S": 3,
+      "payloadLanes": 2,
+      "codeCount": 4,
+      "pairs": 16,
+      "temporaryPayloadLanes": 2,
+      "temporaryPairs": 16,
+      "activationResilience": 3
+    },
+    {
+      "B": 3,
+      "L": 4,
+      "K": 4,
+      "S": 5,
+      "payloadLanes": 3,
+      "codeCount": 8,
+      "pairs": 64,
+      "temporaryPayloadLanes": 2,
+      "temporaryPairs": 16,
+      "activationResilience": 5
+    },
+    {
+      "B": 4,
+      "L": 2,
+      "K": 3,
+      "S": 16,
+      "payloadLanes": 1,
+      "codeCount": 2,
+      "pairs": 4,
+      "temporaryPayloadLanes": 1,
+      "temporaryPairs": 4,
+      "activationResilience": 12
+    },
+    {
+      "B": 4,
+      "L": 5,
+      "K": 7,
+      "S": 17,
+      "payloadLanes": 4,
+      "codeCount": 16,
+      "pairs": 256,
+      "temporaryPayloadLanes": 3,
+      "temporaryPairs": 64,
+      "activationResilience": 16
+    },
+    {
+      "B": 6,
+      "L": 7,
+      "K": 8,
+      "S": 63,
+      "payloadLanes": 6,
+      "codeCount": 64,
+      "pairs": 4096,
+      "temporaryPayloadLanes": 5,
+      "temporaryPairs": 1024,
+      "activationResilience": 59
+    },
+    {
+      "B": 36,
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "payloadLanes": 5,
+      "codeCount": 32,
+      "pairs": 1024,
+      "temporaryPayloadLanes": 5,
+      "temporaryPairs": 1024,
+      "activationResilience": 917
+    }
+  ],
+  "scope": "permanent sentinel shares symbol 0 with first payload lane; temporary sentinel uses a distinct spare symbol; exhaustive pairs and sampled third operands; phase/polarity fixed"
+}
