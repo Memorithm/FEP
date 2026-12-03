@@ -59,9 +59,13 @@ function verifyCascade(){
  for(let [d,theta] of [[7,500],[10,500],[1,250]]){
   let L=6,S=1000,H=S-d,D=H-theta+1,Q=Math.ceil(D/d),g=S-Math.floor(S/(2*L)),c=Math.ceil(g/4),seed=k=>k?theta+d*(k-1):0,loss=k=>Math.max(0,D-d*k);
   let min=Infinity,attaining=0;
-  for(let a=0;a<=Q;a++)for(let b=0;b<=Q;b++)for(let z=0;z<=Q;z++){
-   let cost=seed(a)+seed(b)+seed(z)+loss(Math.max(a,z))+loss(Math.max(a,b))+loss(Math.max(b,z));
-   if(cost<min){min=cost;attaining=1}else if(cost===min)attaining++;
+  // On C6 the pairwise maxima depend only on the two largest ranks.
+  // A positive smallest rank adds cost without improving any constraint.
+  // Enumerate sorted rank pairs, counting their labelled permutations.
+  for(let a=0;a<=Q;a++)for(let b=0;b<=a;b++){
+   let cost=seed(a)+seed(b)+2*loss(a)+loss(b);
+   let multiplicity=a===0?1:b===0||a===b?3:6;
+   if(cost<min){min=cost;attaining=multiplicity}else if(cost===min)attaining+=multiplicity;
    totals.rankConfigurations++;
   }
   let deficit=Math.max(...Array.from({length:Q},(_,i)=>2*Math.min(D,d*(i+1))-seed(i+1)));
