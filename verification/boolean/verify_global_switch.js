@@ -16,16 +16,16 @@ function verifyGlobalSwitch(){
    totals.basinStates+=end;
    for(let I of masks){if(I===J)continue;
     let src=fixed(I),best=[],cost=Infinity,first=null,rect=src.reduce((z,h,i)=>z+((I>>i&1)&&!(J>>i&1)?H-theta+1:!(I>>i&1)&&(J>>i&1)?theta:0),0);
-    for(let k=0;k<end;k++){let x=queue[k],h=decode(x),v=h.reduce((z,h,i)=>z+Math.abs(h-src[i]),0),t=dist[x];if(v<cost){cost=v;first={t,h,cost};best.push(first)}}
+    for(let k=0;k<end;k++){let x=queue[k],h=decode(x),v=h.reduce((z,h,i)=>z+Math.abs(h-src[i]),0),t=dist[x];if(v<cost){cost=v;first={t,h,cost};if(best.length&&best.at(-1).t===t)best[best.length-1]=first;else best.push(first)}}
     assert(cost<=rect,"global optimum vs rectangle");
     if(w===2&&theta>d&&g>=theta-1+c+d&&g-d>=theta){
       let a=I===1?0:1,b=1-a,h=src.slice();h[a]=theta-1;let x=encode(h);
-      assert(cost===H-theta+1&&dist[x]>=0,"theorem optimum");
+      let v=c-d,k=Math.ceil(v/d),a2=Math.max(0,theta-1+v-k*d),b2=g-d-k*d,arrival=1+k+Math.max(Math.ceil(a2/d),Math.ceil((H-b2)/v));assert(cost===H-theta+1&&dist[x]===arrival,"theorem optimum and exact arrival");
       let D=H-theta+1;
       for(let k=0;k<n;k++){let h=decode(k);if(h.reduce((z,v,i)=>z+Math.abs(v-src[i]),0)<D){assert(dist[k]<0,"strict lower bound");totals.theoremStates++}}
       totals.theoremCases++;
     }
-    for(let t=0;t<best.length;t++){assert(t===0||best[t].t>=best[t-1].t&&best[t].cost<best[t-1].cost,"Pareto frontier");totals.deadlineChecks++}
+    for(let t=0;t<best.length;t++){assert(t===0||best[t].t>best[t-1].t&&best[t].cost<best[t-1].cost,"Pareto frontier");totals.deadlineChecks++}
     report.push({I,J,basin:end,rect,global:cost,first,frontier:best});
    }
   }
