@@ -1,0 +1,90 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 7,
+    "nativeSteps": 1197,
+    "endpointChecks": 17,
+    "echoOnlySwitches": 13,
+    "frontierWitnesses": 17
+  },
+  "rows": [
+    {
+      "L": 3,
+      "K": 3,
+      "S": 8,
+      "d": 1,
+      "theta": 3,
+      "w": 2,
+      "arrival": 4,
+      "echoOnlyCost": 5,
+      "minimumScope": "entire two-force sector"
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "w": 2,
+      "arrival": 8,
+      "echoOnlyCost": 12,
+      "minimumScope": "entire two-force sector"
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 2,
+      "arrival": 105,
+      "echoOnlyCost": 494,
+      "minimumScope": "entire two-force sector"
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 1,
+      "theta": 250,
+      "w": 2,
+      "arrival": 479,
+      "echoOnlyCost": 750,
+      "minimumScope": "entire two-force sector"
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 10,
+      "theta": 500,
+      "w": 2,
+      "arrival": 73,
+      "echoOnlyCost": 491,
+      "minimumScope": "entire two-force sector"
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 6,
+      "arrival": 105,
+      "echoOnlyCost": 1482,
+      "minimumScope": "equal-force bipartition sector only"
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 10,
+      "theta": 500,
+      "w": 6,
+      "arrival": 73,
+      "echoOnlyCost": 1473,
+      "minimumScope": "equal-force bipartition sector only"
+    }
+  ],
+  "scope": "full-state native graph circuits; one-echo switch and selected frontier witnesses, two-node and symmetric C6 sectors"
+}
