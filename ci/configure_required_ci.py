@@ -32,9 +32,10 @@ def main():
     repo = api(ROOT)
     require(repo["full_name"] == REPO and repo["default_branch"] == "main",
             "Unexpected repository or default branch")
-    # Resolve the official Actions application, not an arbitrary status publisher.
-    app = api("apps/github-actions")["id"]
-    require(isinstance(app, int) and app > 0, "Invalid Actions app ID")
+    # Verified 2026-12-03 via Memorithm/SML-GENIUS commits/main/check-runs:
+    # app.id=15368, app.slug=github-actions, app.name=GitHub Actions.
+    # Bind the required context to that application, not an arbitrary status publisher.
+    app = 15368
     rules = [
         {"type": "deletion"}, {"type": "non_fast_forward"},
         {"type": "pull_request", "parameters": {
