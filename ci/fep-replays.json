@@ -85,6 +85,14 @@
     {
       "script": "verification/boolean/verify_phase_attractors.js",
       "expected": "results/boolean/phase_attractors.json"
+    },
+    {
+      "script": "verification/boolean/verify_clocked_memory.js",
+      "expected": "results/boolean/clocked_memory.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_clocked_memory.js",
+      "expected": "results/boolean/clocked_memory_countercheck.json"
     }
   ],
   "python": [
