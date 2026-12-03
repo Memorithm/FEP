@@ -10,7 +10,11 @@
     "persistentCases": 8898,
     "extinctionCases": 23052,
     "emptyCases": 9042,
-    "offOrbitCases": 1404
+    "offOrbitCases": 1404,
+    "multiplexedCases": 18,
+    "multiplexedSteps": 576,
+    "multiplexedLaneChecks": 2397,
+    "unrefreshedExtinctions": 24
   },
   "rows": [
     {
@@ -1274,6 +1278,195 @@
       }
     ],
     "firstExtinctionAtD8From250": 2000
+  },
+  "multiplexedOfficial": {
+    "B": 36,
+    "L": 6,
+    "K": 8,
+    "S": 1000,
+    "d": 7,
+    "c": 63,
+    "refreshPhases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "trace": [
+      {
+        "t": 0,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          944,
+          951,
+          958,
+          965,
+          972,
+          979
+        ]
+      },
+      {
+        "t": 1,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          993,
+          944,
+          951,
+          958,
+          965,
+          972
+        ]
+      },
+      {
+        "t": 2,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          986,
+          993,
+          944,
+          951,
+          958,
+          965
+        ]
+      },
+      {
+        "t": 3,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          979,
+          986,
+          993,
+          944,
+          951,
+          958
+        ]
+      },
+      {
+        "t": 4,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          972,
+          979,
+          986,
+          993,
+          944,
+          951
+        ]
+      },
+      {
+        "t": 5,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          965,
+          972,
+          979,
+          986,
+          993,
+          944
+        ]
+      },
+      {
+        "t": 6,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          958,
+          965,
+          972,
+          979,
+          986,
+          993
+        ]
+      },
+      {
+        "t": 7,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          951,
+          958,
+          965,
+          972,
+          979,
+          986
+        ]
+      },
+      {
+        "t": 0,
+        "m": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "h": [
+          944,
+          951,
+          958,
+          965,
+          972,
+          979
+        ]
+      }
+    ]
   },
   "scope": "uniform-word zero-resilience clock; fixed constant expressions; no input-dependent branching in tick; exact state checks to first extinction; sampled forces and delays"
 }
