@@ -1,0 +1,111 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 5,
+    "graphs": 34,
+    "sourceMasks": 78,
+    "lockStates": 217425,
+    "residualCases": 12599,
+    "residualSteps": 73967,
+    "rankConfigurations": 424080566,
+    "rankBoundChecks": 38675,
+    "globalLowerChecks": 122,
+    "officialSingleSeeds": 2002
+  },
+  "rows": [
+    {
+      "L": 3,
+      "S": 5,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "graphs": 8
+    },
+    {
+      "L": 3,
+      "S": 8,
+      "d": 1,
+      "theta": 3,
+      "w": 3,
+      "graphs": 8
+    },
+    {
+      "L": 4,
+      "S": 9,
+      "d": 1,
+      "theta": 4,
+      "w": 4,
+      "graphs": 5
+    },
+    {
+      "L": 4,
+      "S": 12,
+      "d": 1,
+      "theta": 6,
+      "w": 4,
+      "graphs": 5
+    },
+    {
+      "L": 4,
+      "S": 17,
+      "d": 2,
+      "theta": 7,
+      "w": 3,
+      "graphs": 8
+    }
+  ],
+  "official": [
+    {
+      "d": 7,
+      "theta": 500,
+      "D": 494,
+      "Q": 71,
+      "rankLower": 1482,
+      "attaining": 1,
+      "symmetricUpper": 1482,
+      "degreeMargin": 2,
+      "single": [
+        {
+          "w": 4,
+          "targetCount": 11,
+          "sourceCount": 990,
+          "other": 0,
+          "minSeed": {
+            "h": 990,
+            "n": 175
+          }
+        },
+        {
+          "w": 6,
+          "targetCount": 0,
+          "sourceCount": 993,
+          "other": 8,
+          "minSeed": null
+        }
+      ]
+    },
+    {
+      "d": 10,
+      "theta": 500,
+      "D": 491,
+      "Q": 50,
+      "rankLower": 1473,
+      "attaining": 4,
+      "symmetricUpper": 1473,
+      "degreeMargin": 0,
+      "single": []
+    },
+    {
+      "d": 1,
+      "theta": 250,
+      "D": 750,
+      "Q": 750,
+      "rankLower": 1749,
+      "attaining": 3,
+      "symmetricUpper": 2250,
+      "degreeMargin": -501,
+      "single": []
+    }
+  ],
+  "scope": "rank-lock and deletion residual graph checks; exact finite lower-bound minimization (not full six-dimensional basin enumeration); single-seed exhaustive force scan on C4/C6"
+}
