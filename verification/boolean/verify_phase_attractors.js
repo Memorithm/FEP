@@ -36,7 +36,7 @@ function verifyPhaseAttractors(){
  function step(t,u,R,K){let d=(u-t+K)%K,r=Math.min(d,K-d);return r>0&&r<=R&&2*r<K?(t+(2*d<K?1:-1)+K)%K:t}
  function radius(K,w,tau){return w<tau?0:Math.min(Math.floor((K-1)/2),Math.floor(K*(w-tau)/w))}
  function F(x,d){return {...x,m:x.m.filter((_,i)=>x.h[i]>d),h:x.h.filter(h=>h>d).map(h=>h-d),r:Math.max(0,x.r-d)}}
- const totals={profiles:0,phaseSteps:0,liftChecks:0,captureCases:0,captureSteps:0,survivingCaptures:0,failedCaptures:0,twoPulseMaps:0,twoPulseOrbits:0,threePulseMaps:0,threePulseOrbits:0,oscillationSteps:0},rows=[];
+ const totals={profiles:0,phaseSteps:0,liftChecks:0,captureCases:0,captureSteps:0,survivingCaptures:0,failedCaptures:0,twoPulseMaps:0,twoPulseOrbits:0,threePulseMaps:0,threePulseOrbits:0,oscillationSteps:0,officialOscillationSteps:0},rows=[];
  for(let L of [1,3,6])for(let K of [2,3,4,5,7,8,12,13])for(let S of [1,2,3,4,5,8,17,63,1000]){
   let {A,tau}=kernel(L,K,S),H=Math.floor(S/2);
   const x=(t,s,h,r=0)=>({m:h?Array(L).fill(0):[],h:h?Array(L).fill(h):[],r,t,s});
@@ -97,6 +97,22 @@ function verifyPhaseAttractors(){
   assert(key(y)===key(x(1)),"two-cycle return");
   witness.traces.push({L,phasePaths:trace});
  }
- return {status:"PASS_EXACT",totals,rows,maxTransient,witness,scope:"full uniform motif and same-polarity fixed pulse; capture before first extinction; abstract two-pulse map exhaustive through K=24, equal-radius three-pulse through K=16; full-state persistent four-pulse counterexample"};
+ const official={B:36,L:6,K:8,S:1000,w:500,d:1,targets:[0,2,4,6],radius:3,stroboscopicMap:[2,2,4,4,5,6,7,2],cycle:[2,4,5,6,7],initialForce:998,trace:[]};
+ {
+  let {A}=kernel(6,8,1000),state=(t,h=999)=>({m:Array(6).fill(0),h:Array(6).fill(h),r:0,t,s:1});
+  let x=state(2,998);
+  for(let n=0;n<40;n++){
+   let u=official.targets[n%4],p={...state(u,500),r:500},y=F(A(x,p),1);
+   let rho=Math.min((u-x.t+8)%8,(x.t-u+8)%8),e=Math.floor(500*(8-rho)/8);
+   let h=rho===4?x.h[0]-1:Math.min(1000,x.h[0]+Math.ceil(e/4))-1;
+   assert(key(y)===key(state(step(x.t,u,3,8),h))&&h>0,"official oscillation");
+   x=y;totals.officialOscillationSteps++;
+   if(n%4===3)official.trace.push({period:(n+1)/4,t:x.t,h:x.h[0]});
+   if(n===19||n===39)assert(key(x)===key(state(2,998)),"official 5-period exact return");
+  }
+  assert(official.trace.slice(0,5).map(x=>x.t).join(",")==="4,5,6,7,2","official cycle");
+  for(let t=0;t<8;t++){let y=state(t);for(let u of official.targets){y=F(A(y,{...state(u,500),r:500}),1);totals.officialOscillationSteps++}assert(y.t===official.stroboscopicMap[t]&&y.m.length===6,"official basin")}
+ }
+ return {status:"PASS_EXACT",totals,rows,maxTransient,witness,official,scope:"full uniform motif and same-polarity fixed pulse; capture before first extinction; abstract two-pulse map exhaustive through K=24, equal-radius three-pulse through K=16; full-state persistent four-pulse counterexample"};
 }
 console.log(JSON.stringify(verifyPhaseAttractors(),null,2));
