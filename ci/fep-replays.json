@@ -109,6 +109,14 @@
     {
       "script": "verification/boolean/countercheck_mutual_basins.js",
       "expected": "results/boolean/mutual_basins_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_collective_basins.js",
+      "expected": "results/boolean/collective_basins.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_collective_basins.js",
+      "expected": "results/boolean/collective_basins_countercheck.json"
     }
   ],
   "python": [
