@@ -81,6 +81,10 @@
     {
       "script": "verification/boolean/countercheck_phase_retention.js",
       "expected": "results/boolean/phase_retention_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_phase_attractors.js",
+      "expected": "results/boolean/phase_attractors.json"
     }
   ],
   "python": [
