@@ -1,0 +1,80 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 6,
+    "cycles": 108,
+    "cycleSteps": 2790,
+    "transientCases": 72,
+    "transientSteps": 4754,
+    "perturbations": 948
+  },
+  "rows": [
+    {
+      "L": 2,
+      "K": 3,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "c": 4,
+      "r": 1,
+      "q": 4,
+      "cycleSteps": 4
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 32,
+      "d": 2,
+      "theta": 8,
+      "c": 6,
+      "r": 2,
+      "q": 3,
+      "cycleSteps": 12
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 63,
+      "d": 3,
+      "theta": 16,
+      "c": 14,
+      "r": 1,
+      "q": 14,
+      "cycleSteps": 14
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 1,
+      "theta": 250,
+      "c": 230,
+      "r": 1,
+      "q": 230,
+      "cycleSteps": 230
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "c": 230,
+      "r": 1,
+      "q": 230,
+      "cycleSteps": 230
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 10,
+      "theta": 500,
+      "c": 230,
+      "r": 10,
+      "q": 23,
+      "cycleSteps": 2300
+    }
+  ],
+  "scope": "full-state native FEP compositions; complete rotation cycles for selected profiles and exact perturbations of one force unit; phase zero, positive distinct-symbol sector"
+}
