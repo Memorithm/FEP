@@ -133,6 +133,14 @@
     {
       "script": "verification/boolean/countercheck_attractor_reconfiguration.js",
       "expected": "results/boolean/attractor_reconfiguration_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_global_switch.js",
+      "expected": "results/boolean/global_switch.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_global_switch.js",
+      "expected": "results/boolean/global_switch_countercheck.json"
     }
   ],
   "python": [
