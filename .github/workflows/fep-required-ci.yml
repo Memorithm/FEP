@@ -1,0 +1,48 @@
+name: FEP mandatory research CI
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  merge_group:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: fep-required-ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout tested revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require immutable manuscript on pull requests
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git diff --exit-code "$BASE_SHA" HEAD -- docs/
+      - name: Replay all registered research certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          python3 --version
+          rustc --version
+          python3 -B ci/replay.py
+      - name: Enforce minimum PR age of one hour
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          PR_CREATED_AT: ${{ github.event.pull_request.created_at }}
+        run: |
+          set -euo pipefail
+          eligible=$(( $(date -u -d "$PR_CREATED_AT" +%s) + 3600 ))
+          remaining=$(( eligible - $(date -u +%s) ))
+          if (( remaining > 0 )); then sleep "$remaining"; fi
+          test "$(date -u +%s)" -ge "$eligible"
+          echo FEP_MINIMUM_AGE_PASS
