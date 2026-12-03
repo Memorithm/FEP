@@ -61,6 +61,10 @@
     {
       "script": "verification/boolean/verify_packed_lattice.js",
       "expected": "results/boolean/packed_lattice.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_packed_lattice.js",
+      "expected": "results/boolean/packed_lattice_countercheck.json"
     }
   ],
   "python": [
