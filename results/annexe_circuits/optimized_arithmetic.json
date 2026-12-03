@@ -1,0 +1,868 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": [
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      3,
+      5
+    ],
+    [
+      2,
+      5,
+      16
+    ],
+    [
+      3,
+      4,
+      63
+    ],
+    [
+      6,
+      8,
+      1000
+    ],
+    [
+      8,
+      13,
+      3
+    ]
+  ],
+  "totals": {
+    "profiles": 6,
+    "productTruthChecks": 12282,
+    "presenceAnd": 24,
+    "presenceRoundTrips": 12,
+    "subtractions": 9240,
+    "comparisons": 5160,
+    "multiplications": 7416,
+    "wideCases": 3456,
+    "outputStates": 156048
+  },
+  "designs": [
+    {
+      "n": 1,
+      "kind": "sub",
+      "cost": 8,
+      "depth": 6,
+      "counts": {
+        "A": 1,
+        "E": 1,
+        "T": 6
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 1,
+      "kind": "lt",
+      "cost": 6,
+      "depth": 6,
+      "counts": {
+        "A": 1,
+        "E": 1,
+        "T": 4
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 1,
+      "kind": "sub-prefix",
+      "cost": 8,
+      "depth": 6,
+      "counts": {
+        "A": 1,
+        "E": 1,
+        "T": 6
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 1,
+      "kind": "lt-prefix",
+      "cost": 6,
+      "depth": 6,
+      "counts": {
+        "A": 1,
+        "E": 1,
+        "T": 4
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 1,
+      "kind": "mul-row",
+      "cost": 4,
+      "depth": 4,
+      "counts": {
+        "A": 1,
+        "E": 1,
+        "T": 2
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 1,
+      "kind": "mul-csa",
+      "cost": 4,
+      "depth": 4,
+      "counts": {
+        "A": 1,
+        "E": 1,
+        "T": 2
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 1,
+      "kind": "mul-tree",
+      "cost": 4,
+      "depth": 4,
+      "counts": {
+        "A": 1,
+        "E": 1,
+        "T": 2
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 2,
+      "kind": "sub",
+      "cost": 16,
+      "depth": 11,
+      "counts": {
+        "A": 2,
+        "E": 2,
+        "T": 12
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 2,
+      "kind": "lt",
+      "cost": 13,
+      "depth": 11,
+      "counts": {
+        "A": 2,
+        "E": 2,
+        "T": 9
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 2,
+      "kind": "sub-prefix",
+      "cost": 20,
+      "depth": 10,
+      "counts": {
+        "A": 3,
+        "E": 3,
+        "T": 14
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 2,
+      "kind": "lt-prefix",
+      "cost": 17,
+      "depth": 10,
+      "counts": {
+        "A": 3,
+        "E": 3,
+        "T": 11
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 2,
+      "kind": "mul-row",
+      "cost": 25,
+      "depth": 13,
+      "counts": {
+        "A": 6,
+        "E": 4,
+        "T": 15
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 2,
+      "kind": "mul-csa",
+      "cost": 24,
+      "depth": 11,
+      "counts": {
+        "A": 6,
+        "E": 4,
+        "T": 14
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 2,
+      "kind": "mul-tree",
+      "cost": 24,
+      "depth": 11,
+      "counts": {
+        "A": 6,
+        "E": 4,
+        "T": 14
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 3,
+      "kind": "sub",
+      "cost": 24,
+      "depth": 16,
+      "counts": {
+        "A": 3,
+        "E": 3,
+        "T": 18
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 3,
+      "kind": "lt",
+      "cost": 20,
+      "depth": 16,
+      "counts": {
+        "A": 3,
+        "E": 3,
+        "T": 14
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 3,
+      "kind": "sub-prefix",
+      "cost": 32,
+      "depth": 14,
+      "counts": {
+        "A": 5,
+        "E": 5,
+        "T": 22
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 3,
+      "kind": "lt-prefix",
+      "cost": 28,
+      "depth": 14,
+      "counts": {
+        "A": 5,
+        "E": 5,
+        "T": 18
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 3,
+      "kind": "mul-row",
+      "cost": 71,
+      "depth": 27,
+      "counts": {
+        "A": 15,
+        "E": 9,
+        "T": 47
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 3,
+      "kind": "mul-csa",
+      "cost": 76,
+      "depth": 24,
+      "counts": {
+        "A": 17,
+        "E": 11,
+        "T": 48
+      },
+      "compressors": 2,
+      "rounds": 2
+    },
+    {
+      "n": 3,
+      "kind": "mul-tree",
+      "cost": 76,
+      "depth": 22,
+      "counts": {
+        "A": 17,
+        "E": 11,
+        "T": 48
+      },
+      "compressors": 6,
+      "rounds": 1
+    },
+    {
+      "n": 4,
+      "kind": "sub",
+      "cost": 32,
+      "depth": 21,
+      "counts": {
+        "A": 4,
+        "E": 4,
+        "T": 24
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 4,
+      "kind": "lt",
+      "cost": 27,
+      "depth": 21,
+      "counts": {
+        "A": 4,
+        "E": 4,
+        "T": 19
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 4,
+      "kind": "sub-prefix",
+      "cost": 52,
+      "depth": 15,
+      "counts": {
+        "A": 9,
+        "E": 8,
+        "T": 35
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 4,
+      "kind": "lt-prefix",
+      "cost": 42,
+      "depth": 14,
+      "counts": {
+        "A": 8,
+        "E": 7,
+        "T": 27
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 4,
+      "kind": "mul-row",
+      "cost": 139,
+      "depth": 39,
+      "counts": {
+        "A": 28,
+        "E": 16,
+        "T": 95
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 4,
+      "kind": "mul-csa",
+      "cost": 150,
+      "depth": 36,
+      "counts": {
+        "A": 32,
+        "E": 20,
+        "T": 98
+      },
+      "compressors": 6,
+      "rounds": 3
+    },
+    {
+      "n": 4,
+      "kind": "mul-tree",
+      "cost": 155,
+      "depth": 30,
+      "counts": {
+        "A": 33,
+        "E": 20,
+        "T": 102
+      },
+      "compressors": 16,
+      "rounds": 2
+    },
+    {
+      "n": 5,
+      "kind": "sub",
+      "cost": 40,
+      "depth": 26,
+      "counts": {
+        "A": 5,
+        "E": 5,
+        "T": 30
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 5,
+      "kind": "lt",
+      "cost": 34,
+      "depth": 26,
+      "counts": {
+        "A": 5,
+        "E": 5,
+        "T": 24
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 5,
+      "kind": "sub-prefix",
+      "cost": 64,
+      "depth": 18,
+      "counts": {
+        "A": 11,
+        "E": 10,
+        "T": 43
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 5,
+      "kind": "lt-prefix",
+      "cost": 53,
+      "depth": 18,
+      "counts": {
+        "A": 10,
+        "E": 9,
+        "T": 34
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 5,
+      "kind": "mul-row",
+      "cost": 229,
+      "depth": 51,
+      "counts": {
+        "A": 45,
+        "E": 25,
+        "T": 159
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 5,
+      "kind": "mul-csa",
+      "cost": 254,
+      "depth": 45,
+      "counts": {
+        "A": 53,
+        "E": 32,
+        "T": 169
+      },
+      "compressors": 12,
+      "rounds": 4
+    },
+    {
+      "n": 5,
+      "kind": "mul-tree",
+      "cost": 248,
+      "depth": 38,
+      "counts": {
+        "A": 51,
+        "E": 30,
+        "T": 167
+      },
+      "compressors": 30,
+      "rounds": 3
+    },
+    {
+      "n": 8,
+      "kind": "sub",
+      "cost": 64,
+      "depth": 41,
+      "counts": {
+        "A": 8,
+        "E": 8,
+        "T": 48
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 8,
+      "kind": "lt",
+      "cost": 55,
+      "depth": 41,
+      "counts": {
+        "A": 8,
+        "E": 8,
+        "T": 39
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 8,
+      "kind": "sub-prefix",
+      "cost": 124,
+      "depth": 23,
+      "counts": {
+        "A": 23,
+        "E": 19,
+        "T": 82
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 8,
+      "kind": "lt-prefix",
+      "cost": 95,
+      "depth": 18,
+      "counts": {
+        "A": 19,
+        "E": 15,
+        "T": 61
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 8,
+      "kind": "mul-row",
+      "cost": 631,
+      "depth": 87,
+      "counts": {
+        "A": 120,
+        "E": 64,
+        "T": 447
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 8,
+      "kind": "mul-csa",
+      "cost": 686,
+      "depth": 67,
+      "counts": {
+        "A": 137,
+        "E": 78,
+        "T": 471
+      },
+      "compressors": 42,
+      "rounds": 7
+    },
+    {
+      "n": 8,
+      "kind": "mul-tree",
+      "cost": 736,
+      "depth": 51,
+      "counts": {
+        "A": 146,
+        "E": 85,
+        "T": 505
+      },
+      "compressors": 96,
+      "rounds": 4
+    },
+    {
+      "n": 16,
+      "kind": "sub",
+      "cost": 128,
+      "depth": 81,
+      "counts": {
+        "A": 16,
+        "E": 16,
+        "T": 96
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 16,
+      "kind": "lt",
+      "cost": 111,
+      "depth": 81,
+      "counts": {
+        "A": 16,
+        "E": 16,
+        "T": 79
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 16,
+      "kind": "sub-prefix",
+      "cost": 276,
+      "depth": 31,
+      "counts": {
+        "A": 53,
+        "E": 42,
+        "T": 181
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 16,
+      "kind": "lt-prefix",
+      "cost": 204,
+      "depth": 22,
+      "counts": {
+        "A": 42,
+        "E": 31,
+        "T": 131
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 16,
+      "kind": "mul-row",
+      "cost": 2671,
+      "depth": 183,
+      "counts": {
+        "A": 496,
+        "E": 256,
+        "T": 1919
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 16,
+      "kind": "mul-csa",
+      "cost": 2826,
+      "depth": 122,
+      "counts": {
+        "A": 542,
+        "E": 292,
+        "T": 1992
+      },
+      "compressors": 210,
+      "rounds": 15
+    },
+    {
+      "n": 16,
+      "kind": "mul-tree",
+      "cost": 3093,
+      "depth": 75,
+      "counts": {
+        "A": 592,
+        "E": 334,
+        "T": 2167
+      },
+      "compressors": 448,
+      "rounds": 6
+    },
+    {
+      "n": 32,
+      "kind": "sub",
+      "cost": 256,
+      "depth": 161,
+      "counts": {
+        "A": 32,
+        "E": 32,
+        "T": 192
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 32,
+      "kind": "lt",
+      "cost": 223,
+      "depth": 161,
+      "counts": {
+        "A": 32,
+        "E": 32,
+        "T": 159
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 32,
+      "kind": "sub-prefix",
+      "cost": 588,
+      "depth": 39,
+      "counts": {
+        "A": 115,
+        "E": 89,
+        "T": 384
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 32,
+      "kind": "lt-prefix",
+      "cost": 425,
+      "depth": 26,
+      "counts": {
+        "A": 89,
+        "E": 63,
+        "T": 273
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 32,
+      "kind": "mul-row",
+      "cost": 10975,
+      "depth": 375,
+      "counts": {
+        "A": 2016,
+        "E": 1024,
+        "T": 7935
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 32,
+      "kind": "mul-csa",
+      "cost": 11342,
+      "depth": 225,
+      "counts": {
+        "A": 2123,
+        "E": 1106,
+        "T": 8113
+      },
+      "compressors": 930,
+      "rounds": 31
+    },
+    {
+      "n": 32,
+      "kind": "mul-tree",
+      "cost": 12219,
+      "depth": 95,
+      "counts": {
+        "A": 2287,
+        "E": 1250,
+        "T": 8682
+      },
+      "compressors": 1920,
+      "rounds": 8
+    },
+    {
+      "n": 64,
+      "kind": "sub",
+      "cost": 512,
+      "depth": 321,
+      "counts": {
+        "A": 64,
+        "E": 64,
+        "T": 384
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 64,
+      "kind": "lt",
+      "cost": 447,
+      "depth": 321,
+      "counts": {
+        "A": 64,
+        "E": 64,
+        "T": 319
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 64,
+      "kind": "sub-prefix",
+      "cost": 1220,
+      "depth": 47,
+      "counts": {
+        "A": 241,
+        "E": 184,
+        "T": 795
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 64,
+      "kind": "lt-prefix",
+      "cost": 870,
+      "depth": 30,
+      "counts": {
+        "A": 184,
+        "E": 127,
+        "T": 559
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 64,
+      "kind": "mul-row",
+      "cost": 44479,
+      "depth": 759,
+      "counts": {
+        "A": 8128,
+        "E": 4096,
+        "T": 32255
+      },
+      "compressors": 0,
+      "rounds": 0
+    },
+    {
+      "n": 64,
+      "kind": "mul-csa",
+      "cost": 45282,
+      "depth": 424,
+      "counts": {
+        "A": 8360,
+        "E": 4272,
+        "T": 32650
+      },
+      "compressors": 3906,
+      "rounds": 63
+    },
+    {
+      "n": 64,
+      "kind": "mul-tree",
+      "cost": 47861,
+      "depth": 115,
+      "counts": {
+        "A": 8842,
+        "E": 4704,
+        "T": 34315
+      },
+      "compressors": 7936,
+      "rounds": 10
+    }
+  ],
+  "scope": "all bit inputs to width four; deterministic samples above; multiplier evaluation bounded at width 32, graph counts through 64; shared original rank-count oracle pinned to parent"
+}

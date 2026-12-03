@@ -1,0 +1,2178 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 216,
+    "phaseAddresses": 2916,
+    "reinforcementSteps": 17496,
+    "retentionChecks": 46224,
+    "selectiveEraseChecks": 2916,
+    "signaturePairs": 51840,
+    "addressReadouts": 51840,
+    "phaseDriftTests": 1224,
+    "periodicCases": 3000,
+    "periodicSteps": 121224
+  },
+  "rows": [
+    {
+      "L": 1,
+      "K": 2,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 2,
+      "K": 2,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 2,
+      "K": 3,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 2,
+      "K": 4,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 2,
+      "K": 5,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 2,
+      "K": 7,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 2,
+      "K": 8,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 2,
+      "K": 12,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 2,
+      "K": 13,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 4,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 6,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 8,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 10,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 14,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 16,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 24,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 0,
+      "maximumExtraLifetime": 0
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 1,
+      "maximumExtraLifetime": 1
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 2,
+      "maximumExtraLifetime": 2
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 3,
+      "maximumExtraLifetime": 3
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 6
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 6,
+      "maximumExtraLifetime": 12
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 47
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "distinctInterferenceAddresses": 26,
+      "maxUsefulPulses": 12,
+      "maximumExtraLifetime": 750
+    }
+  ],
+  "scope": "threshold-selective reinforcement and forgetting, universal saturated address readout, aligned periodic survival until first extinction; finite uniform-word sector; exact full state assertions"
+}
