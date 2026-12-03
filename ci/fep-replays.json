@@ -125,6 +125,14 @@
     {
       "script": "verification/boolean/countercheck_graph_inhibition.js",
       "expected": "results/boolean/graph_inhibition_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_attractor_reconfiguration.js",
+      "expected": "results/boolean/attractor_reconfiguration.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_attractor_reconfiguration.js",
+      "expected": "results/boolean/attractor_reconfiguration_countercheck.json"
     }
   ],
   "python": [
