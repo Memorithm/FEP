@@ -117,6 +117,14 @@
     {
       "script": "verification/boolean/countercheck_collective_basins.js",
       "expected": "results/boolean/collective_basins_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_graph_inhibition.js",
+      "expected": "results/boolean/graph_inhibition.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_graph_inhibition.js",
+      "expected": "results/boolean/graph_inhibition_countercheck.json"
     }
   ],
   "python": [
