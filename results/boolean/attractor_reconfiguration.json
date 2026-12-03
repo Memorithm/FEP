@@ -1,0 +1,169 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 5,
+    "graphs": 148,
+    "fixedPairs": 1022,
+    "directSwitches": 1022,
+    "guardedSwitches": 1022,
+    "budgetSwitches": 7954,
+    "preservedLaneChecks": 14076,
+    "nativeRelaxationSteps": 13468,
+    "scalarRelaxationSteps": 104142,
+    "deadlineChecks": 39,
+    "orthantChecks": 112096
+  },
+  "rows": [
+    {
+      "L": 3,
+      "K": 3,
+      "S": 8,
+      "d": 1,
+      "theta": 2,
+      "w": 3,
+      "g": 7,
+      "c": 2,
+      "H": 7,
+      "repeat": 1,
+      "capT": 5,
+      "graphs": 8
+    },
+    {
+      "L": 4,
+      "K": 5,
+      "S": 17,
+      "d": 1,
+      "theta": 5,
+      "w": 4,
+      "g": 15,
+      "c": 4,
+      "H": 16,
+      "repeat": 2,
+      "capT": 4,
+      "graphs": 64
+    },
+    {
+      "L": 4,
+      "K": 4,
+      "S": 32,
+      "d": 2,
+      "theta": 1,
+      "w": 4,
+      "g": 28,
+      "c": 7,
+      "H": 30,
+      "repeat": 2,
+      "capT": 6,
+      "graphs": 64
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 7,
+      "theta": 500,
+      "w": 6,
+      "g": 917,
+      "c": 230,
+      "H": 993,
+      "repeat": 2,
+      "capT": 72,
+      "graphs": 6
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 1,
+      "theta": 50,
+      "w": 6,
+      "g": 917,
+      "c": 230,
+      "H": 999,
+      "repeat": 2,
+      "capT": 49,
+      "graphs": 6
+    }
+  ],
+  "official": {
+    "S": 1000,
+    "L": 6,
+    "K": 8,
+    "d": 7,
+    "theta": 500,
+    "H": 993,
+    "g": 917,
+    "c": 230,
+    "capT": 72,
+    "repeat": 2,
+    "source": 21,
+    "target": 42,
+    "costs": [
+      {
+        "deadline": 0,
+        "cost": 5958,
+        "seed": 993,
+        "retainedLow": 0,
+        "settling": 0
+      },
+      {
+        "deadline": 1,
+        "cost": 5268,
+        "seed": 770,
+        "retainedLow": 7,
+        "settling": 1
+      },
+      {
+        "deadline": 2,
+        "cost": 4578,
+        "seed": 547,
+        "retainedLow": 14,
+        "settling": 2
+      },
+      {
+        "deadline": 3,
+        "cost": 4416,
+        "seed": 500,
+        "retainedLow": 21,
+        "settling": 3
+      },
+      {
+        "deadline": 10,
+        "cost": 4269,
+        "seed": 500,
+        "retainedLow": 70,
+        "settling": 10
+      },
+      {
+        "deadline": 20,
+        "cost": 4059,
+        "seed": 500,
+        "retainedLow": 140,
+        "settling": 20
+      },
+      {
+        "deadline": 40,
+        "cost": 3639,
+        "seed": 500,
+        "retainedLow": 280,
+        "settling": 40
+      },
+      {
+        "deadline": 60,
+        "cost": 3219,
+        "seed": 500,
+        "retainedLow": 420,
+        "settling": 60
+      },
+      {
+        "deadline": 72,
+        "cost": 2982,
+        "seed": 500,
+        "retainedLow": 499,
+        "settling": 72
+      }
+    ],
+    "robustRadius": 493
+  },
+  "scope": "known-source exact and deadline-optimal endpoint switching; unknown-source native missing guards; certified target orthant and relaxation, not global basin optimality"
+}
