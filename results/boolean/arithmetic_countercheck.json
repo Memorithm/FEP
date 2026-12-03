@@ -1,0 +1,50 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      63
+    ],
+    [
+      6,
+      1000
+    ],
+    [
+      8,
+      3
+    ]
+  ],
+  "widths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    15,
+    16,
+    31,
+    32,
+    63,
+    64,
+    127,
+    128
+  ],
+  "cases": 5334,
+  "outputStates": 76902,
+  "intermediateCarryChecks": 76902,
+  "scope": "independent uniform-sector algebra and recursive prefix construction; phase zero, one symbol, no partial motifs"
+}
