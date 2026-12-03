@@ -1,0 +1,13 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 6,
+    "fullSteps": 122983,
+    "exhaustiveStates": 118098,
+    "fixedPoints": 164,
+    "cycleSteps": 1742,
+    "periodicCases": 84,
+    "transientCases": 192
+  },
+  "scope": "native threshold/Boolean/refresh compositions, exhaustive one-step states for four small profiles; all fixed points and sampled official cycles; same full kernel oracle as previous feedback work"
+}
