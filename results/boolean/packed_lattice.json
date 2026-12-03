@@ -10,7 +10,11 @@
     "distributivity": 10960,
     "associativity": 5480,
     "temporaryPairs": 2156,
-    "temporaryJoin": 2156
+    "temporaryJoin": 2156,
+    "complements": 86,
+    "fullWidthComplements": 172,
+    "deMorgan": 4312,
+    "packedNand": 2156
   },
   "rows": [
     {
@@ -23,7 +27,10 @@
       "pairs": 4,
       "temporaryPayloadLanes": 1,
       "temporaryPairs": 4,
-      "activationResilience": 1
+      "activationResilience": 1,
+      "fullComplementWidth": 2,
+      "fullComplementChecks": 4,
+      "notCost": 5
     },
     {
       "B": 2,
@@ -35,7 +42,10 @@
       "pairs": 16,
       "temporaryPayloadLanes": 1,
       "temporaryPairs": 4,
-      "activationResilience": 2
+      "activationResilience": 2,
+      "fullComplementWidth": 2,
+      "fullComplementChecks": 4,
+      "notCost": 5
     },
     {
       "B": 3,
@@ -47,7 +57,10 @@
       "pairs": 16,
       "temporaryPayloadLanes": 2,
       "temporaryPairs": 16,
-      "activationResilience": 3
+      "activationResilience": 3,
+      "fullComplementWidth": 3,
+      "fullComplementChecks": 8,
+      "notCost": 9
     },
     {
       "B": 3,
@@ -59,7 +72,10 @@
       "pairs": 64,
       "temporaryPayloadLanes": 2,
       "temporaryPairs": 16,
-      "activationResilience": 5
+      "activationResilience": 5,
+      "fullComplementWidth": 3,
+      "fullComplementChecks": 8,
+      "notCost": 9
     },
     {
       "B": 4,
@@ -71,7 +87,10 @@
       "pairs": 4,
       "temporaryPayloadLanes": 1,
       "temporaryPairs": 4,
-      "activationResilience": 12
+      "activationResilience": 12,
+      "fullComplementWidth": 2,
+      "fullComplementChecks": 4,
+      "notCost": 5
     },
     {
       "B": 4,
@@ -83,7 +102,10 @@
       "pairs": 256,
       "temporaryPayloadLanes": 3,
       "temporaryPairs": 64,
-      "activationResilience": 16
+      "activationResilience": 16,
+      "fullComplementWidth": 4,
+      "fullComplementChecks": 16,
+      "notCost": 13
     },
     {
       "B": 6,
@@ -95,7 +117,10 @@
       "pairs": 4096,
       "temporaryPayloadLanes": 5,
       "temporaryPairs": 1024,
-      "activationResilience": 59
+      "activationResilience": 59,
+      "fullComplementWidth": 6,
+      "fullComplementChecks": 64,
+      "notCost": 21
     },
     {
       "B": 36,
@@ -107,8 +132,11 @@
       "pairs": 1024,
       "temporaryPayloadLanes": 5,
       "temporaryPairs": 1024,
-      "activationResilience": 917
+      "activationResilience": 917,
+      "fullComplementWidth": 6,
+      "fullComplementChecks": 64,
+      "notCost": 21
     }
   ],
-  "scope": "permanent sentinel shares symbol 0 with first payload lane; temporary sentinel uses a distinct spare symbol; exhaustive pairs and sampled third operands; phase/polarity fixed"
+  "scope": "permanent sentinel shares symbol 0 with first payload lane; temporary sentinel uses a distinct spare symbol; exhaustive pairs, complements and De Morgan, sampled third operands; phase/polarity fixed"
 }
