@@ -98,6 +98,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_prefix_persistence.js",
       "expected": "results/prime_pi/prime_pi_prefix_persistence.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_canonical_transformations.js",
+      "expected": "results/prime_pi/prime_pi_canonical_transformations.json"
     }
   ],
   "python": [
