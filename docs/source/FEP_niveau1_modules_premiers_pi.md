@@ -1213,6 +1213,80 @@ Résultat exécuté : 11 chambres, 361 760 comparaisons affines, 6 341 arcs de c
 
 Rejeu : node verification/prime_pi/verify_prime_pi_full_chain_dynamics.js. Résultat : results/prime_pi/prime_pi_full_chain_dynamics.json. Certificat enregistré au manifeste. Les résultats d'extinction sont spécifiques au module 5π et aux budgets 4..6 ; le budget 7 donne une perte partielle. L'exploration préliminaire d'un automate de précédence des premiers croisements, sans les compteurs individuels, n'a pas suffi à renforcer ces horizons. La nouvelle méthode impose les contraintes temporelles des chaînes complètes, mais ne couple pas les cibles entre différentes chambres de résidus et n'établit pas l'optimum global sans horizon. Suite : extraire des mots témoins locaux, coupler les chambres, et étendre les automates par projections aux modules plus grands. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
 
+## 4 duovicies. Couplage avec une chaîne à égalité et fusion nécessaire (D+V)
+
+Au §4 unvicies, pour 5π et L=19, la réussite simultanée des deux chaînes majoritaires réfléchies n'est possible que pour u∈(eta/2,eta), hors frontières, où Q=5π/2, eta=8-Q, alpha=1/(2Q). Le couplage de plusieurs résidus doit imposer une cible commune à toutes les trajectoires. Cette section établit une nouvelle condition nécessaire de fusion pour toute éventuelle amélioration stricte à cette longueur.
+
+### 1. Chaîne supplémentaire
+
+Pour chaque u∈(eta/2,eta), poser
+
+    c=1-3eta/4, rho=u+c.
+
+Alors rho∈(1-eta/4,1+eta/4), une bande de chaînes à égalité, disjointe des bandes majoritaires. Chaque chaîne de résidu physique rho contient huit représentants, aux positions rho+2j, j=-4,...,3. La cible impose le déplacement +5 pour j<0 et -5 pour j>=0. La borne d'ordre autorise au plus quatre réussites.
+
+Les seules sélections de quatre réussites compatibles avec l'ordre sont
+
+    P = {-4,-3,-2,-1},
+    N = {0,1,2,3},
+    M1 = {-4,-3,-2,3},
+    M2 = {-4,-3,2,3},
+    M3 = {-4,1,2,3}.
+
+En effet, une sélection mixte dont les indices les plus proches du centre sont -i et j exige i+j>=5. Elle contient au plus (5-i)+(4-j)=9-i-j points, donc quatre réussites imposent i+j=5 et tous les indices extérieurs correspondants. Les trois possibilités sont (i,j)=(2,3),(3,2),(4,1). Dans chaque sélection mixte, les sorties prescrites des deux points les plus proches du centre coïncident :
+
+    rho-2i+5 = rho+2j-5.
+
+Il faut autoriser cette fusion dans l'automate. La contrainte pour la chaîne mixte est l'ordre non décroissant des positions, et non l'ordre strict. Les deux chaînes majoritaires, en revanche, ont des sorties prescrites distinctes et ne doivent jamais fusionner en leur sein.
+
+### 2. Théorème de couplage
+
+Pour presque tout u∈(eta/2,eta), aucun mot de 19 lettres, à cibles entières arbitraires ou phases continues, ne peut réaliser simultanément les huit réussites des deux chaînes majoritaires réfléchies et l'une des sélections P,N de la chaîne supplémentaire rho=u+c.
+
+Les trois sélections M1,M2,M3 sont chacune accessibles à l'automate couplé pour chaque chambre ouverte du paramètre u. Cette dernière affirmation est locale : une séquence de cibles peut dépendre de u et de la sélection. Elle ne signifie ni qu'un seul mot réussit sur toute la bande, ni qu'un mot améliore les 50%.
+
+Preuve assistée par certificat exact. Pour chaque sélection de quatre représentants de la chaîne supplémentaire, on forme un automate à douze trajectoires avec trois groupes de quatre compteurs directionnels, à budget R=7 et horizon L=19. La position d'un point initial p, de direction prescrite sigma∈{+1,-1}, est p+sigma*(i-2e) à profondeur i. La prochaine lettre détermine simultanément toutes les directions, et les compteurs évoluent comme au §4 unvicies. Chaque compteur reste dans [max(0,i-12), min(i,7)] et vaut 7 au terme. Les deux groupes majoritaires conservent leurs compteurs non décroissants vers l'extérieur. Pour le groupe supplémentaire, les positions relevées restent non décroissantes en j, y compris les égalités ; aucune fusion nécessaire à une sélection mixte n'est écartée. Une fusion de sorties finales différentes ne peut conduire à l'état terminal, car les transitions utilisent toujours la même cible.
+
+À chaque couche, la partition des phases de cible contient toutes les positions possibles des trois groupes et leurs antipodes. Le vérificateur utilise simultanément les cinq sélections candidates dans la construction de cette partition commune ; cette surpartition ne modifie aucun ensemble de successeurs. Pour un u fixé, tous les arcs ouverts sont examinés. Une cible commune est imposée à chaque transition produit. Les points-frontières sont négligeables pour la conclusion en mesure : pour tout mot fixé, les égalités de décision des douze trajectoires concernent seulement un ensemble fini de u, puisque leurs positions ont pente +1 ou -1 sur chaque préfixe de directions.
+
+La partition paramétrique exacte en u se construit comme au §4 unvicies. Les positions possibles ont la forme +/-u+a ou u+c+a, avec a entier de parité i. L'ordre des frontières ne peut changer que par coïncidence modulo Q ou passage à l'origine. Les pentes identiques donnent des comparaisons indépendantes de u ; les autres donnent des coupures de la forme
+
+    u=z+nQ/2+t*c/2, z,n entiers, t∈{-2,-1,0,1,2}.
+
+Les passages à l'origine sont également inclus. À profondeur i<19, les positions initiales ont magnitude <8 et le déplacement a magnitude <=i ; donc les différences de positions ont magnitude <52 et Q>7. Les indices |n|<=12, |z|<=80 couvrent toutes ces comparaisons (y compris les passages à l'origine). On conserve les coupures strictement dans (eta/2,eta) et les deux extrémités. Les huit chambres obtenues sont certifiées par arithmétique affine exacte aux deux bornes Machin de 1/π. La relation de transition est constante sur chaque chambre ouverte, et le milieu suffit pour le calcul.
+
+### 3. Élagage temporel sans perte
+
+Pour limiter le produit d'états, on calcule d'abord les ensembles atteignables par chaque groupe indépendamment, puis les états coaccessibles à sa sortie prescrite par parcours arrière. Tout état d'une composition réussie appartient nécessairement à ces ensembles, puisque la projection de sa trajectoire est un chemin réussi du groupe. On calcule ensuite le produit des deux groupes majoritaires, avec cible commune et le même filtrage individuel, puis sa coaccessibilité à la sortie prescrite des huit points. Enfin on calcule, pour chaque sélection de la chaîne supplémentaire, le produit des deux groupes majoritaires et de cette sélection, en ne gardant que les états dont la projection majoritaire est coaccessible et dont la projection supplémentaire l'est aussi. L'égalité des compteurs à profondeur égale implique l'égalité des positions ; la déduplication et ces filtrages sont exacts pour la question d'atteignabilité. En particulier, les contraintes individuelles ne permettent pas de choisir des cibles indépendantes dans le produit final.
+
+Le certificat donne, dans chacune des huit chambres, la même classification terminale :
+
+| Sélection de la chaîne à égalité | État terminal accessible avec les deux majorités | Maximum d'états simultanés du produit filtré |
+|---|---|---:|
+| P | non | 116 |
+| N | non | 116 |
+| M1 | oui | 189 |
+| M2 | oui | 140 |
+| M3 | oui | 189 |
+
+Cela établit le théorème. □
+
+### 4. Conséquence globale : une amélioration exige des fusions
+
+Pour un mot W de longueur 19, noter A l'ensemble des u∈(eta/2,eta) où les deux chaînes majoritaires réfléchies réussissent intégralement, et B le sous-ensemble de A où la chaîne supplémentaire rho=u+c atteint quatre réussites. Les ensembles sont mesurables, puisqu'un mot fini donne des déplacements constants par morceaux. On a
+
+    1/2 - E(W) <= alpha * lambda(B).
+
+En effet, la borne par chaînes indépendantes donne une mesure maximale de réussite H+w. Pour u∈(0,eta) hors A, les deux chaînes majoritaires réfléchies perdent au moins une réussite par rapport à la somme de leurs maximums ; l'extinction du §4 unvicies couvre la moitié inférieure. Cette perte intégrée est au moins alpha*(eta-lambda(A)). Pour u∈A hors B, la chaîne à égalité rho=u+c perd au moins une réussite par rapport à son maximum quatre. La bande centrale est disjointe des deux bandes majoritaires, et le changement de variable est une translation de pente un. Cette perte supplémentaire est au moins alpha*(lambda(A)-lambda(B)). La réussite totale est donc au plus H+w-alpha*(eta-lambda(B))=H+alpha*lambda(B). □
+
+En particulier, si E(W)<1/2, alors lambda(B)>0. Pour presque tout u∈B, la sélection de quatre réussites est nécessairement mixte par le théorème de couplage. Les deux représentants les plus proches du centre ont des indices -i,j avec i+j=5 ; ils sont initialement séparés de dix unités physiques, et doivent fusionner au plus tard à la fin du mot. La mesure physique de ces résidus de fusion nécessaire est au moins (1/2-E(W))/alpha. C'est une contrainte nouvelle sur une éventuelle amélioration : elle doit combiner des chaînes majoritaires sans collision interne et une famille de chaînes centrales avec fusion prescrite. Elle ne relève pas la borne numérique du §4 unvicies, car les trois sélections mixtes restent accessibles localement. Elle ne résout pas la question de leur compatibilité globale.
+
+### 5. Certificat reproductible (V)
+
+Résultat exécuté : huit chambres, 8 487 088 comparaisons affines, 8 552 arcs de cible de couches, 350 952 états individuels traités, 478 784 états du produit majoritaire, 45 296 états des produits à douze trajectoires, 18 590 792 transitions individuelles, 13 092 792 transitions majoritaires et 179 936 transitions des produits finaux, comptés avec multiplicité. Zéro assertion échouée. Les traces d'atteignabilité et les bornes exactes de chaque chambre sont enregistrées.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_coupled_tie_chain.js. Résultat : results/prime_pi/prime_pi_coupled_tie_chain.json. Certificat enregistré au manifeste. La bande centrale choisie est une décision de recherche, non une exigence normative ; le résultat est spécifique à 5π, L=19 et ce couplage. La preuve de fusion nécessaire est nouvelle, mais l'optimum global et l'existence d'un mot améliorant restent ouverts. Suite : imposer plusieurs sélections mixtes sur différentes chaînes avec les mêmes cibles, ou exploiter l'irréversibilité des fusions pour obtenir une perte quantitative. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
