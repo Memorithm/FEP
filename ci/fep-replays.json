@@ -166,6 +166,10 @@
     {
       "script": "verification/boolean/verify_order_two_symbolic_exclusion.js",
       "expected": "results/boolean/order_two_symbolic_exclusion.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_three_metric.js",
+      "expected": "results/boolean/order_three_metric.json"
     }
   ],
   "python": [
