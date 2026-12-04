@@ -1,0 +1,356 @@
+{
+  "status": "PASS_EXACT",
+  "feasibleCalls": 42630,
+  "eliminations": 357916,
+  "branches": 32716,
+  "probes": 90,
+  "maxCells": 12,
+  "rangeChecks": 9914,
+  "smallWords": 98,
+  "smallRotations": 1008,
+  "smallSteps": 10458,
+  "rows": [
+    {
+      "id": 0,
+      "off": -3,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 0,
+      "off": -2,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 0,
+      "off": -1,
+      "hist": [
+        1,
+        3,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 0,
+      "off": 0,
+      "hist": [
+        1,
+        8,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 0,
+      "off": 1,
+      "hist": [
+        1,
+        9,
+        7,
+        7,
+        7,
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 0,
+      "off": 2,
+      "hist": [
+        1,
+        9,
+        12,
+        12,
+        12,
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 0,
+      "off": 3,
+      "hist": [
+        1,
+        9,
+        12,
+        12,
+        12,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 0,
+      "off": 4,
+      "hist": [
+        1,
+        9,
+        12,
+        12,
+        12,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": -4,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": -3,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": -2,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": -1,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": 0,
+      "hist": [
+        1,
+        2,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": 1,
+      "hist": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": 2,
+      "hist": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": 3,
+      "hist": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 1,
+      "off": 4,
+      "hist": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": -4,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": -3,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": -2,
+      "hist": [
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": -1,
+      "hist": [
+        1,
+        2,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": 0,
+      "hist": [
+        1,
+        3,
+        1,
+        1,
+        1,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": 1,
+      "hist": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": 2,
+      "hist": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": 3,
+      "hist": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      "survivors": 0
+    },
+    {
+      "id": 2,
+      "off": 4,
+      "hist": [
+        1,
+        3,
+        3,
+        3,
+        3,
+        0
+      ],
+      "survivors": 0
+    }
+  ],
+  "small": [
+    {
+      "m": 7,
+      "K": 14,
+      "result": [
+        {
+          "id": 0,
+          "words": 24,
+          "minimumRank": 3
+        },
+        {
+          "id": 1,
+          "words": 6,
+          "minimumRank": 3
+        },
+        {
+          "id": 2,
+          "words": 5,
+          "minimumRank": 3
+        }
+      ]
+    },
+    {
+      "m": 9,
+      "K": 18,
+      "result": [
+        {
+          "id": 0,
+          "words": 48,
+          "minimumRank": 3
+        },
+        {
+          "id": 1,
+          "words": 8,
+          "minimumRank": 3
+        },
+        {
+          "id": 2,
+          "words": 7,
+          "minimumRank": 3
+        }
+      ]
+    }
+  ]
+}

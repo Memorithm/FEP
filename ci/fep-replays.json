@@ -147,11 +147,32 @@
     {
       "script": "verification/boolean/verify_phase_modular_spectrum.js",
       "expected": "results/boolean/phase_modular_spectrum.json"
+    },
+    {
+      "script": "verification/boolean/verify_modular_word_length.js",
+      "expected": "results/boolean/modular_word_length.json"
+    },
+    {
+      "script": "verification/boolean/verify_maximal_local_word_length.js",
+      "expected": "results/boolean/maximal_local_word_length.json"
+    },
+    {
+      "script": "verification/boolean/verify_marked_subset_word_metrics.js",
+      "expected": "results/boolean/marked_subset_word_metrics.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_two_locality.js",
+      "expected": "results/boolean/order_two_locality.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_two_symbolic_exclusion.js",
+      "expected": "results/boolean/order_two_symbolic_exclusion.json"
     }
   ],
   "python": [
     "verification/boolean/countercheck_minimal_profile.py",
-    "verification/reconstruction/verify_root_split.py"
+    "verification/reconstruction/verify_root_split.py",
+    "verification/reconstruction/verify_ternary_hybrid.py"
   ],
   "rust": [
     {

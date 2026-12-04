@@ -23,36 +23,40 @@ def pack(weights):
     return (end - 1).bit_length()
 
 
-def root_costs(limit):
+def root_costs(limit, terminal_costs=None):
+    terminal_costs = terminal_costs or {}
     costs = [0, 0]
     for n in range(2, limit + 1):
-        costs.append(pack(costs[j] + costs[n-j] for j in range(1, n)))
+        split_cost = pack(costs[j] + costs[n-j] for j in range(1, n))
+        costs.append(min(split_cost, terminal_costs.get(n, split_cost)))
     return costs
 
 
-def induction_certificate(costs):
-    for n in range(1, SMALL):
-        check(10 * costs[n] <= 23 * n, f"small size {n}")
-    for n in range(SMALL, BASE + 1):
-        check((1 << (10 * (costs[n] + 4))) * n**20 <= 1 << (23*n),
+def induction_certificate(costs, small=SMALL, base=BASE, numerator=23, denominator=10):
+    check(base >= 2 * small and len(costs) > base, "induction table size")
+    power = 2 * denominator
+    for n in range(1, small):
+        check(denominator * costs[n] <= numerator * n, f"small size {n}")
+    for n in range(small, base + 1):
+        check((1 << (denominator * (costs[n] + 4))) * n**power <= 1 << (numerator*n),
               f"base of strengthened induction at {n}")
 
     # For larger trees the first question selects a half. These are the
     # remaining code lengths for the size k of the smaller child.
-    lengths = [0] * SMALL
-    for k in range(1, SMALL):
+    lengths = [0] * small
+    for k in range(1, small):
         length = (k*k).bit_length()
-        budget = (1 << (23*k)) * (BASE-k)**20
-        while length >= 1 and (1 << (10*(costs[k]+1+length))) * BASE**20 > budget:
+        budget = (1 << (numerator*k)) * (base-k)**power
+        while length >= 1 and (1 << (denominator*(costs[k]+1+length))) * base**power > budget:
             length -= 1
         check(length >= 1, f"no code length at {k}")
         lengths[k] = length
-    for k in range(SMALL-2, 0, -1):
+    for k in range(small-2, 0, -1):
         lengths[k] = min(lengths[k], lengths[k+1])
 
     mass = sum(Fraction(1, 1 << length) for length in lengths[1:])
-    check(lengths[-1] <= (SMALL**2).bit_length(), "small/large code order")
-    check(mass + Fraction(1, SMALL-1) <= 1, "Kraft bound including infinite tail")
+    check(lengths[-1] <= (small**2).bit_length(), "small/large code order")
+    check(mass + Fraction(1, small-1) <= 1, "Kraft bound including infinite tail")
     return lengths, mass
 
 
@@ -100,17 +104,17 @@ def decode(starts, depth, is_at_most):
     return first+1
 
 
-def split_reader(costs, lengths):
+def split_reader(costs, lengths, base=BASE):
     @cache
     def code(n, upper_half=False):
-        if n <= BASE:
+        if n <= base:
             return ordered_codes([costs[n]-costs[j]-costs[n-j] for j in range(1,n)])
         largest = (n-1)//2 if upper_half else n//2
-        return ordered_codes([lengths[k] if k < SMALL else (k*k).bit_length()
+        return ordered_codes([lengths[k] if k < len(lengths) else (k*k).bit_length()
                               for k in range(1, largest+1)])
 
     def read(n, at_most):
-        if n <= BASE:
+        if n <= base:
             return decode(*code(n), at_most)
         if at_most(n//2):
             return decode(*code(n), at_most)
@@ -119,12 +123,13 @@ def split_reader(costs, lengths):
     return read
 
 
-def ask_cut(n, left, right, t, ancestors, oracle):
-    """Prepare a global FEP word. The hidden object is accessible only via oracle."""
-    word = [1]*n
-    word[left:left+t] = [0]*t
-    word[left+t:right] = [2]*(right-left-t)
-    yes, no = 1, 2
+def ask_local(n, left, local_word, ancestors, oracle):
+    """Report the local ternary answer using a single whole-tree evaluation."""
+    word = [1] * n
+    word[left:left+len(local_word)] = local_word
+    active_leaf = local_word[-1]
+    check(active_leaf in (0, 2), "local query must have an active last leaf")
+    yes, no = 1, active_leaf
     for sibling_left, sibling_right, target_is_left in reversed(ancestors):
         if target_is_left:
             active = no if yes == 1 else yes
@@ -133,10 +138,10 @@ def ask_cut(n, left, right, t, ancestors, oracle):
             yes, no = (opposite if yes == 1 else 1), (opposite if no == 1 else 1)
     answer = oracle(word)
     check(answer in (yes,no), "unexpected ternary oracle value")
-    return answer == yes
+    return 1 if answer == yes else active_leaf
 
 
-def reconstruct(n, oracle, read):
+def reconstruct(n, oracle, read, terminals=None):
     """Return all internal splits by interval, with explicit traversal stack."""
     pending = [(0,n,())]
     splits = {}
@@ -144,9 +149,19 @@ def reconstruct(n, oracle, read):
         left, right, ancestors = pending.pop()
         if right-left == 1:
             continue
+        size = right - left
+
+        def local(word):
+            return ask_local(n, left, word, ancestors, oracle)
+
+        if terminals is not None and size in terminals:
+            splits.update(terminals[size](left, local))
+            continue
+
         def at_most(t):
-            return ask_cut(n,left,right,t,ancestors,oracle)
-        cut = left+read(right-left, at_most)
+            return local([0]*t + [2]*(size-t)) == 1
+
+        cut = left + read(size, at_most)
         splits[left,right] = cut
         pending.append((left,cut,ancestors+((cut,right,True),)))
         pending.append((cut,right,ancestors+((left,cut,False),)))

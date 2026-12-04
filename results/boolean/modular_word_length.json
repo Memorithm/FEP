@@ -1,0 +1,1428 @@
+{
+  "status": "PASS_EXACT",
+  "subsets": 131053,
+  "injectiveSubsets": 65521,
+  "words": 263987,
+  "cycles": 270,
+  "boundChecks": 65655,
+  "witnessChecks": 15,
+  "familySteps": 2597,
+  "cases": [
+    {
+      "K": 2,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 2,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 4,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 8,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 16,
+          "cycleOrders": []
+        }
+      ],
+      "witnesses": [],
+      "primeMinima": []
+    },
+    {
+      "K": 3,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 3,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 9,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 27,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 81,
+          "cycleOrders": []
+        }
+      ],
+      "witnesses": [],
+      "primeMinima": []
+    },
+    {
+      "K": 4,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 4,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 16,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 64,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 256,
+          "cycleOrders": []
+        }
+      ],
+      "witnesses": [],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 4,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    },
+    {
+      "K": 5,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 5,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 25,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 125,
+          "cycleOrders": [
+            2
+          ]
+        },
+        {
+          "L": 5,
+          "words": 625,
+          "cycleOrders": [
+            2,
+            3
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 2,
+          "lower": 3,
+          "minimum": 4,
+          "word": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "cycle": [
+            3,
+            2
+          ],
+          "winding": 1
+        },
+        {
+          "r": 3,
+          "lower": 5,
+          "minimum": 5,
+          "word": [
+            0,
+            2,
+            4,
+            1,
+            3
+          ],
+          "cycle": [
+            2,
+            3,
+            4
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": 4,
+          "witnessOrder": 2
+        },
+        {
+          "p": 3,
+          "lower": 5,
+          "minimum": 5,
+          "witnessOrder": 3
+        }
+      ]
+    },
+    {
+      "K": 6,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 6,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 36,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 216,
+          "cycleOrders": [
+            3
+          ]
+        },
+        {
+          "L": 5,
+          "words": 1296,
+          "cycleOrders": [
+            2,
+            3
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 2,
+          "lower": 3,
+          "minimum": 5,
+          "word": [
+            0,
+            0,
+            1,
+            3,
+            4
+          ],
+          "cycle": [
+            3,
+            4
+          ],
+          "winding": 1
+        },
+        {
+          "r": 3,
+          "lower": 3,
+          "minimum": 4,
+          "word": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "cycle": [
+            3,
+            4,
+            5
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 2
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": 4,
+          "witnessOrder": 3
+        }
+      ]
+    },
+    {
+      "K": 7,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 7,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 49,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 343,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 2401,
+          "cycleOrders": [
+            2,
+            3
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 2,
+          "lower": 4,
+          "minimum": 5,
+          "word": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "cycle": [
+            4,
+            2
+          ],
+          "winding": 1
+        },
+        {
+          "r": 3,
+          "lower": 3,
+          "minimum": 5,
+          "word": [
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "cycle": [
+            3,
+            4,
+            2
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 4,
+          "minimum": 5,
+          "witnessOrder": 2
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 3
+        },
+        {
+          "p": 5,
+          "lower": 7,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    },
+    {
+      "K": 8,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 8,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 64,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 512,
+          "cycleOrders": [
+            5
+          ]
+        },
+        {
+          "L": 5,
+          "words": 4096,
+          "cycleOrders": [
+            4,
+            5
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 4,
+          "lower": 3,
+          "minimum": 5,
+          "word": [
+            0,
+            0,
+            2,
+            4,
+            5
+          ],
+          "cycle": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "winding": 1
+        },
+        {
+          "r": 5,
+          "lower": 4,
+          "minimum": 4,
+          "word": [
+            0,
+            2,
+            4,
+            6
+          ],
+          "cycle": [
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 4
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 5,
+          "lower": 4,
+          "minimum": 4,
+          "witnessOrder": 5
+        }
+      ]
+    },
+    {
+      "K": 9,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 9,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 81,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 729,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 6561,
+          "cycleOrders": [
+            4,
+            5
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 4,
+          "lower": 3,
+          "minimum": 5,
+          "word": [
+            0,
+            1,
+            3,
+            4,
+            6
+          ],
+          "cycle": [
+            0,
+            4,
+            5,
+            6
+          ],
+          "winding": 1
+        },
+        {
+          "r": 5,
+          "lower": 3,
+          "minimum": 5,
+          "word": [
+            0,
+            0,
+            3,
+            4,
+            6
+          ],
+          "cycle": [
+            0,
+            3,
+            4,
+            5,
+            6
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 4
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 5,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 5
+        },
+        {
+          "p": 7,
+          "lower": 9,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    },
+    {
+      "K": 10,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 10,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 100,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 1000,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 10000,
+          "cycleOrders": [
+            6
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 6,
+          "lower": 4,
+          "minimum": 5,
+          "word": [
+            0,
+            2,
+            4,
+            6,
+            8
+          ],
+          "cycle": [
+            0,
+            3,
+            5,
+            6,
+            7,
+            8
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 6
+        },
+        {
+          "p": 3,
+          "lower": 4,
+          "minimum": 5,
+          "witnessOrder": 6
+        },
+        {
+          "p": 5,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 7,
+          "lower": 5,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    },
+    {
+      "K": 11,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 11,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 121,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 1331,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 14641,
+          "cycleOrders": [
+            6,
+            7
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 6,
+          "lower": 3,
+          "minimum": 5,
+          "word": [
+            0,
+            1,
+            4,
+            5,
+            8
+          ],
+          "cycle": [
+            0,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "winding": 1
+        },
+        {
+          "r": 7,
+          "lower": 4,
+          "minimum": 5,
+          "word": [
+            0,
+            1,
+            4,
+            6,
+            8
+          ],
+          "cycle": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            1
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 6
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 6
+        },
+        {
+          "p": 5,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 7,
+          "lower": 4,
+          "minimum": 5,
+          "witnessOrder": 7
+        }
+      ]
+    },
+    {
+      "K": 12,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 12,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 144,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 1728,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 20736,
+          "cycleOrders": []
+        }
+      ],
+      "witnesses": [],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 5,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 7,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    },
+    {
+      "K": 13,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 13,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 169,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 2197,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 28561,
+          "cycleOrders": [
+            9
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 9,
+          "lower": 5,
+          "minimum": 5,
+          "word": [
+            0,
+            2,
+            5,
+            7,
+            10
+          ],
+          "cycle": [
+            2,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            1
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": 5,
+          "witnessOrder": 9
+        },
+        {
+          "p": 5,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 7,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 11,
+          "lower": 13,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    },
+    {
+      "K": 14,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 14,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 196,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 2744,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 38416,
+          "cycleOrders": []
+        }
+      ],
+      "witnesses": [],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 5,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 7,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 11,
+          "lower": 7,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    },
+    {
+      "K": 15,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 15,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 225,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 3375,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 50625,
+          "cycleOrders": [
+            11
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "r": 11,
+          "lower": 5,
+          "minimum": 5,
+          "word": [
+            0,
+            3,
+            6,
+            9,
+            12
+          ],
+          "cycle": [
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "winding": 1
+        }
+      ],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 5,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 7,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 11,
+          "lower": 5,
+          "minimum": 5,
+          "witnessOrder": 11
+        },
+        {
+          "p": 13,
+          "lower": 15,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    },
+    {
+      "K": 16,
+      "layers": [
+        {
+          "L": 1,
+          "words": 1,
+          "cycleOrders": []
+        },
+        {
+          "L": 2,
+          "words": 16,
+          "cycleOrders": []
+        },
+        {
+          "L": 3,
+          "words": 256,
+          "cycleOrders": []
+        },
+        {
+          "L": 4,
+          "words": 4096,
+          "cycleOrders": []
+        },
+        {
+          "L": 5,
+          "words": 65536,
+          "cycleOrders": []
+        }
+      ],
+      "witnesses": [],
+      "primeMinima": [
+        {
+          "p": 2,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 3,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 5,
+          "lower": 4,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 7,
+          "lower": 3,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 11,
+          "lower": 4,
+          "minimum": null,
+          "witnessOrder": null
+        },
+        {
+          "p": 13,
+          "lower": 8,
+          "minimum": null,
+          "witnessOrder": null
+        }
+      ]
+    }
+  ],
+  "oddFamily": [
+    {
+      "K": 5,
+      "order": 3,
+      "minimum": 5,
+      "winding": 1
+    },
+    {
+      "K": 7,
+      "order": 5,
+      "minimum": 7,
+      "winding": 1
+    },
+    {
+      "K": 9,
+      "order": 7,
+      "minimum": 9,
+      "winding": 1
+    },
+    {
+      "K": 11,
+      "order": 9,
+      "minimum": 11,
+      "winding": 1
+    },
+    {
+      "K": 13,
+      "order": 11,
+      "minimum": 13,
+      "winding": 1
+    },
+    {
+      "K": 15,
+      "order": 13,
+      "minimum": 15,
+      "winding": 1
+    },
+    {
+      "K": 17,
+      "order": 15,
+      "minimum": 17,
+      "winding": 1
+    },
+    {
+      "K": 19,
+      "order": 17,
+      "minimum": 19,
+      "winding": 1
+    },
+    {
+      "K": 21,
+      "order": 19,
+      "minimum": 21,
+      "winding": 1
+    },
+    {
+      "K": 23,
+      "order": 21,
+      "minimum": 23,
+      "winding": 1
+    },
+    {
+      "K": 25,
+      "order": 23,
+      "minimum": 25,
+      "winding": 1
+    },
+    {
+      "K": 27,
+      "order": 25,
+      "minimum": 27,
+      "winding": 1
+    },
+    {
+      "K": 29,
+      "order": 27,
+      "minimum": 29,
+      "winding": 1
+    },
+    {
+      "K": 31,
+      "order": 29,
+      "minimum": 31,
+      "winding": 1
+    },
+    {
+      "K": 33,
+      "order": 31,
+      "minimum": 33,
+      "winding": 1
+    },
+    {
+      "K": 35,
+      "order": 33,
+      "minimum": 35,
+      "winding": 1
+    },
+    {
+      "K": 37,
+      "order": 35,
+      "minimum": 37,
+      "winding": 1
+    },
+    {
+      "K": 39,
+      "order": 37,
+      "minimum": 39,
+      "winding": 1
+    },
+    {
+      "K": 41,
+      "order": 39,
+      "minimum": 41,
+      "winding": 1
+    },
+    {
+      "K": 43,
+      "order": 41,
+      "minimum": 43,
+      "winding": 1
+    },
+    {
+      "K": 45,
+      "order": 43,
+      "minimum": 45,
+      "winding": 1
+    },
+    {
+      "K": 47,
+      "order": 45,
+      "minimum": 47,
+      "winding": 1
+    },
+    {
+      "K": 49,
+      "order": 47,
+      "minimum": 49,
+      "winding": 1
+    },
+    {
+      "K": 51,
+      "order": 49,
+      "minimum": 51,
+      "winding": 1
+    },
+    {
+      "K": 53,
+      "order": 51,
+      "minimum": 53,
+      "winding": 1
+    },
+    {
+      "K": 55,
+      "order": 53,
+      "minimum": 55,
+      "winding": 1
+    },
+    {
+      "K": 57,
+      "order": 55,
+      "minimum": 57,
+      "winding": 1
+    },
+    {
+      "K": 59,
+      "order": 57,
+      "minimum": 59,
+      "winding": 1
+    },
+    {
+      "K": 61,
+      "order": 59,
+      "minimum": 61,
+      "winding": 1
+    },
+    {
+      "K": 63,
+      "order": 61,
+      "minimum": 63,
+      "winding": 1
+    },
+    {
+      "K": 65,
+      "order": 63,
+      "minimum": 65,
+      "winding": 1
+    },
+    {
+      "K": 67,
+      "order": 65,
+      "minimum": 67,
+      "winding": 1
+    },
+    {
+      "K": 69,
+      "order": 67,
+      "minimum": 69,
+      "winding": 1
+    },
+    {
+      "K": 71,
+      "order": 69,
+      "minimum": 71,
+      "winding": 1
+    },
+    {
+      "K": 73,
+      "order": 71,
+      "minimum": 73,
+      "winding": 1
+    },
+    {
+      "K": 75,
+      "order": 73,
+      "minimum": 75,
+      "winding": 1
+    },
+    {
+      "K": 77,
+      "order": 75,
+      "minimum": 77,
+      "winding": 1
+    },
+    {
+      "K": 79,
+      "order": 77,
+      "minimum": 79,
+      "winding": 1
+    },
+    {
+      "K": 81,
+      "order": 79,
+      "minimum": 81,
+      "winding": 1
+    },
+    {
+      "K": 83,
+      "order": 81,
+      "minimum": 83,
+      "winding": 1
+    },
+    {
+      "K": 85,
+      "order": 83,
+      "minimum": 85,
+      "winding": 1
+    },
+    {
+      "K": 87,
+      "order": 85,
+      "minimum": 87,
+      "winding": 1
+    },
+    {
+      "K": 89,
+      "order": 87,
+      "minimum": 89,
+      "winding": 1
+    },
+    {
+      "K": 91,
+      "order": 89,
+      "minimum": 91,
+      "winding": 1
+    },
+    {
+      "K": 93,
+      "order": 91,
+      "minimum": 93,
+      "winding": 1
+    },
+    {
+      "K": 95,
+      "order": 93,
+      "minimum": 95,
+      "winding": 1
+    },
+    {
+      "K": 97,
+      "order": 95,
+      "minimum": 97,
+      "winding": 1
+    },
+    {
+      "K": 99,
+      "order": 97,
+      "minimum": 99,
+      "winding": 1
+    },
+    {
+      "K": 101,
+      "order": 99,
+      "minimum": 101,
+      "winding": 1
+    }
+  ]
+}

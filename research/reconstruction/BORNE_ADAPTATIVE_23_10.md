@@ -2,6 +2,8 @@
 
 Note de recherche du 4 décembre 2026 pour FEP 6.0, référentiel de Tarek Zekriti. Le résultat est une démonstration assistée par un certificat fini en entiers exacts. La relecture scientifique reste ouverte.
 
+La [suite sur les interrogations ternaires](QUESTIONS_TERNAIRES_43_20.md) réutilise cette construction, établit les optima jusqu’à onze feuilles et abaisse le coefficient à 43/20.
+
 ## 1. Résultat et modèle
 
 Un parenthésage binaire inconnu, fixe, possède n feuilles ordonnées. Une interrogation choisit leurs valeurs dans A = {0,1,2} et renvoie la phase à la racine. Dans le domaine de la [PR 24](https://github.com/Memorithm/FEP/pull/24), notamment pour tout module entier K ≥ 5, la restriction à A est la loi L(a,b) = a + signe(b−a). Le coût est le nombre maximal d'interrogations adaptatives sur un même arbre. Tous les logarithmes sont en base deux.
