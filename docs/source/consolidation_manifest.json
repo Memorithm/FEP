@@ -2,7 +2,7 @@
   "schema": 2,
   "source_commit": "646820cd7e096656ba3867eeeaeeb63279a6bed7",
   "base_pdf": {
-    "path": "docs/FEP_Release_1.0_Niveau_1_manuel.pdf",
+    "path": "docs/archive/FEP_Release_1.0_Niveau_1_manuel_32p.pdf",
     "blob": "cd552e5465408f1d1cef38f3ea87d4b5bf8eaa68",
     "pages": 32
   },
@@ -87,7 +87,7 @@
     {
       "path": "docs/source/FEP_niveau1_consolidation_oubli_equilibre.md",
       "blob": "3ce7f8b57d8d4e6f2735a2cfc52d4187d9013894",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_croissance_synchrone_modules_reels.md",
@@ -97,12 +97,12 @@
     {
       "path": "docs/source/FEP_niveau1_echo_polarite_survie.md",
       "blob": "5f0ed5491a72999a516f646d3469f8ef560e9973",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_echo_retour_scalaire.md",
       "blob": "f038e693ab0d4c5a4bfd04d206f7487edc66ffeb",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_extension_accessibilite.md",
@@ -112,17 +112,17 @@
     {
       "path": "docs/source/FEP_niveau1_fibres_assemblage.md",
       "blob": "72b338de9898c6c085e1c5067018fb91d1f08b93",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_fibres_echo.md",
       "blob": "5e5fbba09a3632af12268ba4ae786d9ae908476b",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_fibres_oubli_effacement.md",
       "blob": "9b04fd3cb52329e4b1de14d685b8948c82eee0e1",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_filtration_factorielle.md",
@@ -157,7 +157,7 @@
     {
       "path": "docs/source/FEP_niveau1_laboratoire_etats_complets.md",
       "blob": "3b4d7f9e539b69d3bc8dd4812b716dedda1a385b",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_loi_delais_extremes.md",
@@ -237,7 +237,7 @@
     {
       "path": "docs/source/FEP_niveau1_oubli_utilite_assemblage.md",
       "blob": "f70bd5fd406d359e3b75dfb2f7ef80e28ed1b241",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_positionnement_OP.md",
@@ -297,7 +297,7 @@
     {
       "path": "docs/source/FEP_niveau1_robustesse_occurrences.md",
       "blob": "2bf72465aa1b32b207303a71b8342d2aaf727998",
-      "status": "synthese_candidate"
+      "status": "integre_partie_IV_chapitre_19"
     },
     {
       "path": "docs/source/FEP_niveau1_saturation_singularites_reciproques.md",
@@ -387,7 +387,8 @@
         "903",
         "955630956187015459418620250912",
         "A.11"
-      ]
+      ],
+      "superseded_by": "docs/source/FEP_niveau1_partie4.src.html"
     },
     {
       "path": "docs/source/FEP_niveau1_modules_reels.src.html",
@@ -424,6 +425,31 @@
         "B.22",
         "34 081"
       ]
+    }
+  ],
+  "edition_courante": {
+    "path": "docs/FEP_Release_1.0_Niveau_1_manuel.pdf",
+    "blob": "e8e9b68ece2f7707a8c3d74ab5ad9097cc20fa24",
+    "pages": 44,
+    "contenu": "pages 1-32 identiques à l'édition de base ; pages 33-44 = partie IV (chapitres 19 à 21 : PR #51-#59, #81, #82)",
+    "review": "relecture_independante_etablie_partie_IV_2026-12-04",
+    "relecture": "verification/relecture_independante/"
+  },
+  "sources_partie_IV": [
+    {
+      "path": "docs/source/FEP_niveau1_partie4.src.html",
+      "blob": "ac4ed844a6763e8d0ed09008f7401fa4c34078f7",
+      "status": "partie_IV_chapitres_19_21"
+    },
+    {
+      "path": "research/transition_monoid/RECHERCHE.md",
+      "blob": "b29e75cee372f185f6c9cb7aa7615e855fa746ba",
+      "status": "integre_partie_IV_chapitre_20"
+    },
+    {
+      "path": "research/boolean/RECHERCHE.md",
+      "blob": "f6130c11f949eab4ac643d3310804c89495a37e0",
+      "status": "integre_partie_IV_chapitre_21"
     }
   ]
 }
