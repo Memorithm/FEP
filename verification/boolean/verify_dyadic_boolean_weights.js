@@ -72,6 +72,35 @@ function verify(){
   const terms=[[a,fs[1]],[b,fs[2]],[c,fs[5]],[3n,fs[7]],[-2n,fs[8]]];
   cases.push({terms,p:3,...audit(terms,3)})
  }
+ // Integer multilinear Moebius and Walsh transforms, on the same
+ // Boolean domain as the bit-plane ANFs (but with different arithmetic).
+ let mobiusChecks=0,walshChecks=0,partitionChecks=0,partitionObstructions=0;
+ for(const A of cases){
+  let a=A.all.slice();
+  for(let k=0;k<d;k++)for(let i=0;i<N;i++)if(i&(1<<k))a[i]-=a[i^(1<<k)];
+  let H=A.all.slice();
+  for(let k=0;k<d;k++)for(let i=0;i<N;i++)if(!(i&(1<<k))){let j=i|(1<<k),v=H[i],w=H[j];H[i]=v+w;H[j]=v-w}
+  for(let i=0;i<N;i++){
+   let v=0n;for(let j=i;;j=(j-1)&i){v+=a[j];if(j===0)break}
+   check(v===A.all[i],"integer Moebius inverse");mobiusChecks++;
+   let z=0n;for(let j=0;j<N;j++){let s=1n;for(let k=0;k<d;k++)if((i&j)&(1<<k))s=-s;z+=s*H[j]}
+   check(z===BigInt(N)*A.all[i],"Walsh inverse");walshChecks++;
+  }
+ }
+ // The generated algebra is exactly the functions constant on the
+ // joint fibres of the chosen Boolean features.
+ for(const features of [[x&y,x^z], [x|y,z&t,x^z], [x,y,z,t], [0n,U]]){
+  const n=1<<features.length,atoms=Array(n).fill(0n);
+  for(let s=0;s<n;s++){let a=U;for(let j=0;j<features.length;j++)a&=(s&(1<<j))?features[j]:(U^features[j]);atoms[s]=a}
+  let union=0n;for(const a of atoms){check((union&a)===0n,"disjoint atoms");union|=a}check(union===U,"partition");
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+   const same=features.every(f=>get(f,i)===get(f,j)),a=atoms.findIndex(f=>get(f,i)),b=atoms.findIndex(f=>get(f,j));
+   check(same===(a===b),"joint fibre equivalence");partitionChecks++;
+   if(same&&i!==j){check(a===b,"cannot separate through generated algebra");partitionObstructions++}
+  }
+  const weights=atoms.map((_,j)=>BigInt(3*j-7)),terms=atoms.map((f,j)=>[weights[j],f]),R=signedBits(terms,8);
+  for(let i=0;i<N;i++){const j=atoms.findIndex(f=>get(f,i));check(decode(R,i)===weights[j],"arbitrary fibre values");partitionChecks++}
+ }
  // Product of weighted functions uses only conjunctions and coefficient products.
  for(let i=0;i<cases.length;i++)for(const j of [0,17,53,104]){
   const A=cases[i],B=cases[j],terms=A.terms.flatMap(([a,f])=>B.terms.map(([b,g])=>[a*b,f&g]));
@@ -117,6 +146,6 @@ function verify(){
   if(p){const prev=layers.at(-1);for(let i=0;i<N;i++){check(L[i]>=2n*BigInt(prev.lower[i])&&H[i]<=2n*BigInt(prev.upper[i]),"nested pointwise root");refinementChecks++}}
   layers.push({p,lower:L.map(String),upper:H.map(String),planes:R.map(String)})
  }
- return{status:"PASS_EXACT",words,assignments,carryChecks,bitChecks,minPrecisionChecks,anfChecks,products,pointwiseChecks,rootChecks,bracketChecks,refinementChecks,nonDyadic,fullAdderChecks,layers}
+ return{status:"PASS_EXACT",words,assignments,carryChecks,bitChecks,minPrecisionChecks,anfChecks,products,pointwiseChecks,rootChecks,bracketChecks,refinementChecks,nonDyadic,fullAdderChecks,mobiusChecks,walshChecks,partitionChecks,partitionObstructions,layers}
 }
 console.log(JSON.stringify(verify(),null,2));
