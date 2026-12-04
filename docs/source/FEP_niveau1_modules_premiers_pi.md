@@ -535,6 +535,55 @@ Banc total : 30 618 normalisations, 207 888 cellules ouvertes, 105 806 évaluati
 
 Rejeu : node verification/prime_pi/verify_prime_pi_canonical_transformations.js. Résultat : results/prime_pi/prime_pi_canonical_transformations.json. Certificat enregistré au manifeste. La méthode de représentation et de composition s'étend à tout alpha irrationnel à pas unité ; le vérificateur concret utilise les bornes Machin pour les modules mπ. Pour d'autres paramètres, il faut un oracle exact ou des bornes certifiées adaptées. Les résultats d'infinitude et d'élagage ne résolvent pas la conjecture des 50%. Suite : recherche avec normalisation et alphabet borné, puis quotient préservant le coût et les suffixes ou nouvelles contraintes intrinsèques. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
 
+## 4 terdecies. Congruence presque partout et recherche à horizon fini (D)
+
+Conventions précédentes : m=d>=5, alpha=1/(mπ), s=2alpha, H=1/2, cible finale zéro. Les formes canoniques exactes du §4 duodecies conservent les valeurs isolées des points réalisés. Pour l'objectif de densité d'erreur, une congruence plus grossière est suffisante.
+
+**Théorème 1 : congruence asymptotique.** Pour deux mots F et G, les conditions suivantes sont équivalentes :
+
+1. leurs déplacements coïncident presque partout sur le cercle des phases ;
+2. leurs actions sur Z diffèrent sur au plus un ensemble fini d'indices ;
+3. leurs listes de frontières significatives et déplacements latéraux, avec ancrage en zéro mais sans valeurs ponctuelles, sont identiques.
+
+En effet, les déplacements sont constants par morceaux sur des partitions finies. Une différence sur une cellule ouverte a une mesure positive et, par densité du registre, une infinité d'indices. En l'absence de telles différences, seules les frontières réalisées peuvent différer ; chaque frontière réalisée correspond à un unique indice. La suppression des frontières sans saut latéral, sauf l'ancrage en zéro, donne une liste unique. L'équivalence ainsi définie est stable par composition des deux côtés. Un suffixe commun ne peut introduire de différence à un indice où F et G coïncidaient. Pour un préfixe commun P, le désaccord éventuel est contenu dans la préimage de l'ensemble fini de désaccords ; celle-ci est finie puisque |P(x)-x| est borné. Ceci démontre la congruence. □
+
+La densité d'erreur E et le filtre L du §4 decies sont invariants par cette congruence : les différences sur un nombre fini de phases ne changent aucune intégrale. Une recherche de mots de longueur au plus M à alphabet fixé peut donc utiliser la clé générique, conserver pour chaque clé le représentant de longueur minimale rencontré par parcours en largeur, et supprimer les représentants suivants. Tout suffixe admissible du représentant plus long peut être appliqué au plus court sans augmenter la longueur totale, avec une densité d'erreur identique. Ce procédé ne préserve pas nécessairement les valeurs ponctuelles exactes ; la forme canonique complète reste nécessaire pour un objectif d'égalité sur Z. Le quotient générique demeure infini pour un alphabet entier non borné : les idempotents quasi-antipodaux du §4 duodecies diffèrent déjà sur des intervalles ouverts.
+
+**Théorème 2 : filtre à horizon fini.** Pour un préfixe P et un nombre maximal r>=0 de lettres restantes, reprendre les chaînes de résidus et leurs sorties relevées z_j et y_j du §4 decies. Dans chaque chaîne, interdire d'emblée les représentants qui ne satisfont pas
+
+    |y_j-z_j|<=r.
+
+Parmi les représentants restants, calculer le maximum A_(P,r)(rho) de représentants compatibles avec l'ordre et les collisions de P, selon les mêmes conditions par paires. Définir
+
+    L_r(P)=integral_(0,s) (nombre de représentants - A_(P,r)(rho)) d rho.
+
+Pour tout suffixe V de longueur au plus r, on a
+
+    E(PV)>=L_r(P)>=L(P).
+
+En effet, chaque lettre déplace d'au plus une unité, donc un succès final impose la condition de faisabilité individuelle. Les autres contraintes sont les conditions nécessaires d'ordre et de collision déjà démontrées. L'intégration et l'équidistribution donnent les deux inégalités. Pour r>=1, on a de plus
+
+    L_(r-1)(P T_b)>=L_r(P).
+
+Une sélection compatible après la lettre T_b est compatible avant elle (monotonie des collisions et de l'ordre) et chacun de ses représentants satisfait |y_j-z'_j|<=r-1, donc |y_j-z_j|<=r par |z'_j-z_j|<=1. L'ensemble des sélections admissibles ne peut donc que rétrécir. Enfin, L_0(P)=E(P), car les seuls représentants faisables vérifient y_j=z_j, et ils sont tous compatibles simultanément. □
+
+Pour une recherche visant E<1/2 et une longueur totale au plus M, tout préfixe de longueur L tel que L_(M-L)(P)>=1/2 est définitivement exclu dans cet horizon. Cette exclusion est plus forte que L(P)>=1/2 ; elle n'est pas revendiquée au-delà de M. Le filtre ignore volontairement la contrainte de parité du suffixe, qui pourrait encore le renforcer.
+
+### Recherche exhaustive bornée (V)
+
+Deux parcours en largeur ont été comparés sur chacun des alphabets de sept cibles ci-dessous : un parcours utilisant seulement L et la congruence asymptotique, puis un parcours utilisant en plus L_(M-L). Le calcul de L_r emploie la programmation dynamique quadratique des chaînes, en retirant les représentants non faisables. Les cellules sont calculées à partir de la partition canonique exacte, avec ordre et quotients de réduction certifiés aux deux extrémités de l'encadrement Machin. La comparaison à H est effectuée aux deux extrémités. Le parcours en largeur ne retient que la première occurrence de chaque clé générique admissible ; celle-ci dispose d'au moins autant de lettres restantes que toute occurrence ultérieure. Le fait de conserver la représentation ponctuelle complète d'un représentant permet de vérifier explicitement les équivalences génériques entre transformations qui diffèrent aux frontières. La congruence garantit que cela ne change pas l'objectif asymptotique.
+
+| Module | Alphabet de cibles | Longueur maximale M | Prolongements avec L | Prolongements avec L_r | États visités avec L | États visités avec L_r |
+|---|---|---:|---:|---:|---:|---:|
+| 5π | -8,-7,-1,0,1,7,8 | 7 | 12950 | 84 | 3858 | 12 |
+| 7π | -11,-10,-1,0,1,10,11 | 9 | 12145 | 56 | 2274 | 8 |
+
+Aucun des deux parcours ne trouve de mot d'erreur strictement inférieure à H. La recherche à horizon fini épuise sa frontière dès la profondeur quatre pour 5π et trois pour 7π : il n'existe aucun mot améliorant les 50% dans les alphabets et longueurs spécifiés. Le résultat est une exclusion exhaustive de ces domaines bornés, pas une preuve globale. Le champ bestError du certificat décrit seulement la meilleure erreur parmi les mots effectivement évalués (avec le mot vide comme référence) ; il ne prétend pas donner l'optimum sur toutes les branches élaguées pour l'objectif strict E<H.
+
+Les deux parcours ordinaires ont évalué 25 095 prolongements ; les deux parcours à horizon fini en évaluent 140, soit une réduction de 99,44% du nombre de prolongements évalués. Ce chiffre mesure les évaluations, non le temps CPU. Le banc compte 26 133 normalisations, 242 761 cellules ouvertes, 115 028 points-frontières, 90 contrôles de la borne à horizon fini, 3 056 occurrences d'une clé générique commune mais d'une forme exacte différente, et 448 contrôles de congruence après suffixe (64 paires, sept cibles). Zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_bounded_search.js. Résultat : results/prime_pi/prime_pi_bounded_search.json. Certificat enregistré au manifeste. La congruence asymptotique est valable pour tout module de phase irrationnel à pas unité ; les partitions de résidus et le filtre concret de cette section concernent les décimations totales mπ étudiées ici. Suite : ajouter la faisabilité par parité, élargir les alphabets, et rechercher un argument qui couvre les cibles arbitraires sans horizon fixé. La conjecture des 50% reste ouverte hors des domaines bornés certifiés. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
