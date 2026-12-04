@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>FEP Release 1.0 — Niveau 1, partie IV</title>
+<style>
+/*KATEXCSS*/
+@page{size:A4}
+body{font-family:"Bitstream Charter","Caladea",serif;font-size:10.3pt;line-height:1.45;color:#16181d;margin:0}
+h1,h2,h3,.kicker,.badge,th,.toc,.cover-meta{font-family:Inter,sans-serif}
+.chapter{page-break-before:always}.chapter:first-of-type{page-break-before:auto}
+.kicker{font-size:8pt;letter-spacing:.14em;color:#8a5a00;font-weight:600;text-transform:uppercase;margin-bottom:2px}
+h1{font-size:19pt;margin:0 0 10px;font-weight:700;color:#0f1a2e}
+h2{font-size:12.2pt;margin:16px 0 6px;color:#0f1a2e}
+h3{font-size:10.5pt;margin:12px 0 4px;color:#0f1a2e}
+p{margin:5px 0;text-align:justify;hyphens:auto}
+.box{border-left:3px solid #c08a1e;background:#fbf6ec;padding:6px 10px;margin:9px 0;page-break-inside:avoid}
+.thm{border:1px solid #cfd6e2;background:#f6f8fb;padding:7px 10px;margin:9px 0;page-break-inside:avoid}
+.thm .t{font-family:Inter,sans-serif;font-weight:700;font-size:9.4pt;color:#0f1a2e}
+.note{font-size:9pt;color:#444}
+.badge{display:inline-block;font-size:7.2pt;font-weight:700;border-radius:3px;padding:1px 5px;margin-left:4px;vertical-align:1px}
+.D{background:#dff0e3;color:#1d5f2c}.DA{background:#dfe9f7;color:#1c4688}.V{background:#f1ecda;color:#6b5200}.C{background:#f7e0e0;color:#8a1f1f}
+table{border-collapse:collapse;width:100%;margin:7px 0;font-size:9.2pt;page-break-inside:avoid}
+th{font-size:8.2pt;text-align:left;background:#eef1f6;border-bottom:1px solid #b9c2d0;padding:3px 5px}
+td{border-bottom:1px solid #e1e5ec;padding:3px 5px;vertical-align:top}
+td.n,th.n{text-align:center}
+code,pre{font-family:"JetBrains Mono",monospace;font-size:8.3pt}
+pre{background:#f3f4f6;padding:6px 8px;white-space:pre-wrap;page-break-inside:avoid}
+.cover{height:250mm;display:flex;flex-direction:column;justify-content:space-between}
+.cover h1{font-size:30pt;line-height:1.1;margin-top:40mm}
+.cover .sub{font-family:Inter;font-size:13pt;color:#8a5a00;font-weight:600}
+.toc{font-size:9.6pt;columns:2;column-gap:10mm}
+.toc div{break-inside:avoid;padding:1px 0}
+.katex{font-size:1.02em}
+ul{margin:4px 0 4px 18px;padding:0}li{margin:2px 0}
+.H{background:#ece6f5;color:#4b2a7a}.F{background:#fde8cf;color:#8a4500}.R{background:#e3f1f1;color:#185c5c}
+.legend td{font-size:8.8pt}
+</style></head><body>
+<section class="chapter">
+<div class="kicker">Partie IV — algèbre complète · consolidation du 4 décembre 2026</div>
+<h1>Partie IV — L’algèbre complète : dynamique, information et calcul</h1>
+<p>Les chapitres 15 et 16 portent sur la loi réduite $f_K$ du secteur saturé. La partie IV revient à l’<b>algèbre complète</b> : l’état $x=(m,r,\theta,\sigma,h)$ entier et les quatre transformations $\oplus$, $\otimes$, $\ominus$, $F_d$ du référentiel. Elle rassemble les résultats des notes de recherche du 1<sup>er</sup> au 3 décembre 2026 (PR #51 à #59, #81 et #82), après une relecture indépendante.</p>
+<div class="box"><p><b>Ce qui ne change pas.</b> Les lois, les constantes et le texte de FEP 6.0 release 1.0 (chapitres 1 à 14 et annexes, pages 1 à 22) sont le référentiel. Aucune loi n’est modifiée ici. Tous les énoncés valent pour des paramètres entiers $B\ge2$, $L\ge1$, $K\ge2$, $S\ge1$, avec les constantes du profil de référence : $\tau=\lceil S/4\rceil$, diviseur de renforcement $4$, friction $\lfloor Sn/(2L)\rfloor$, coefficients d’écho $(1/5,4/5,1/10)$. Le profil officiel est $B=36$, $L=6$, $K=8$, $S=1000$.</p></div>
+<h2>Trois objets à ne pas confondre</h2>
+<table>
+<tr><th>Objet</th><th>Ce qu’il décrit</th><th>Où</th></tr>
+<tr><td>L’algèbre complète</td><td>l’espace $E$ des états et les quatre transformations</td><td>chapitres 1–4, 19–21</td></tr>
+<tr><td>La loi réduite $f_K$</td><td>la phase dans le secteur saturé, $f_K(a,b)=a+u_K(b-a)$</td><td>chapitres 7, 10–16</td></tr>
+<tr><td>Le monoïde $M_K$</td><td>le monoïde de transition de $f_K$ seule, sous-monoïde de $\mathcal{OP}_K$</td><td>chapitres 17–18 (réservés)</td></tr>
+</table>
+<p class="note">Les numéros 17 et 18 restent réservés aux chapitres déjà rédigés sur $M_K$ (sources <code>FEP_niveau1_chapitre17.md</code> et <code>…18.md</code>), qui ne sont pas intégrés dans cette édition. La partie IV commence donc au chapitre 19. Le monoïde de l’état complet (chapitre 20) est un objet différent de $M_K$ : $M_K$ est résoluble, le monoïde complet ne l’est pas.</p>
+<h2>Légende des statuts</h2>
+<p>Chaque énoncé porte deux marques. La première dit <b>d’où vient</b> l’idée, la seconde dit <b>comment elle est établie</b>.</p>
+<table class="legend">
+<tr><th>Marque</th><th>Sens</th></tr>
+<tr><td><span class="badge H">H</span> hérité</td><td>notion ou théorème classique, cité avec sa source ; FEP n’en revendique rien</td></tr>
+<tr><td><span class="badge F">F</span> propre à FEP</td><td>énoncé sur les lois FEP elles-mêmes ; aucune antériorité connue, mais aucune recherche bibliographique exhaustive n’a été faite</td></tr>
+<tr><td><span class="badge D">D</span> preuve analytique</td><td>démonstration complète, valable pour tous les paramètres entiers admissibles</td></tr>
+<tr><td><span class="badge DA">DA</span> preuve assistée</td><td>démonstration qui ramène l’énoncé à un calcul fini, effectué et certifié</td></tr>
+<tr><td><span class="badge V">V</span> vérification finie</td><td>calcul exact sur des profils finis ; ne prouve pas l’énoncé général</td></tr>
+<tr><td><span class="badge C">C</span> conjecture</td><td>énoncé ouvert</td></tr>
+<tr><td><span class="badge R">R</span> relu</td><td>énoncé recontrôlé lors de la relecture indépendante du 4 décembre (voir 19.10)</td></tr>
+</table>
+<h2>Relecture indépendante</h2>
+<p>Le noyau a été réécrit en Python à partir du seul texte des chapitres 1 à 4 (<code>verification/relecture_independante/fep_noyau.py</code>), sans reprendre le code du laboratoire. Sur cinq profils exhaustifs, ses tables de $\oplus$, $\otimes$ et $\ominus$ coïncident avec celles du noyau JavaScript du laboratoire sur 8 045 976 couples : l’effacement, qui n’avait pas encore de second oracle, en a désormais un. Chaque énoncé marqué <span class="badge R">R</span> a ensuite été confronté au calcul direct exhaustif, sur six profils dont trois n’avaient servi à aucun banc d’origine. Les détails sont en 19.10, 20.8 et 21.6.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie IV — chapitre 19</div>
+<h1>Dynamique et information à entrée fixe</h1>
+<p>On fixe une entrée droite $b$ et l’on étudie la transformation $T_b:x\mapsto x\ \square\ b$ de l’espace fini $E$, pour $\square\in\{\oplus,\otimes,\ominus\}$, ainsi que $F_d$. Deux questions : où va une trajectoire (19.2–19.4), et que perd-on en un pas (19.5–19.9).</p>
+<p class="note">Notions héritées <span class="badge H">H</span> : graphe fonctionnel d’une application finie, fibre $T^{-1}(y)$, noyau d’une application, préimages d’applications croissantes. Une fibre de cardinal $>1$ est une perte de distinction irréversible pour toute suite déterministe identique ; ce n’est pas une entropie de Shannon, qui demanderait une distribution. $\log_2|\operatorname{im}T|$ est une capacité de distinction, pas une entropie moyenne.</p>
+
+<h2>19.1 Convergence de l’assemblage et de l’effacement</h2>
+<div class="thm"><span class="t">Théorème 19.1 (assemblage à entrée fixe)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Pour tout $b$, toute trajectoire de $x\mapsto x\oplus b$ atteint un point fixe en au plus $LS+\lfloor K/2\rfloor+S$ pas. Il n’existe aucun cycle de période $>1$.</p></div>
+<p><b>Preuve.</b> Soit $H(x)$ la somme des forces et $\rho(x)$ la distance cyclique de la phase de $x$ à celle de $b$. Les confirmations augmentent ou saturent les forces ; la sélection garde les $L$ plus fortes, résidentes prioritaires à égalité ; une candidate ne remplace une résidente que si elle est strictement plus forte, et une place libre ajoute une force positive. Donc $H$ ne décroît jamais, et si $H$ ne change pas, le motif et ses forces ne changent pas. La phase prend celle de $b$ à l’initialisation, ou avance d’un cran vers elle : $\rho$ ne croît jamais. La polarité reste fixe après l’initialisation, qui augmente $H$. La partie décorée, la phase et la polarité de $x\oplus b$ ne dépendent pas de la résilience de $x$. Si elles sont stables en un pas, elles le restent ; la liste $V$ des évidences est alors constante et la résilience suit $r\mapsto\operatorname{clamp}(r+c)$, $c$ constant, qui se stabilise en au plus $S$ pas. Avant ce plateau, chaque pas structurel augmente l’entier $H+\lfloor K/2\rfloor-\rho\in[0,LS+\lfloor K/2\rfloor]$. $\square$</p>
+<div class="thm"><span class="t">Proposition 19.2 (effacement à entrée fixe)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Toute trajectoire de $x\mapsto x\ominus b$ atteint un point fixe en au plus $LS$ pas : chaque pas non trivial diminue $H$ d’au moins une unité.</p></div>
+
+<h2>19.2 Écho à entrée fixe : période exacte et retour scalaire</h2>
+<div class="thm"><span class="t">Théorème 19.3 (période de l’écho)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Soit $b=(v,r_b,\theta_b,\sigma_b,h_b)$ et $d=\operatorname{lcm}\!\big(K/\gcd(K,\theta_b),\ \operatorname{ord}\sigma_b\big)$, avec $\operatorname{ord}(+1)=1$, $\operatorname{ord}(-1)=2$, $\gcd(K,0)=K$. Toute trajectoire de $x\mapsto x\otimes b$ atteint un cycle de période minimale <b>exactement</b> $d$ après au plus $1+Sd$ pas. Les périodes réalisées quand $b$ varie sont exactement les diviseurs de $\operatorname{lcm}(K,2)$.</p></div>
+<p><b>Preuve.</b> Le théorème 8.1 dit que la partie décorée de l’écho est une bande régulière à gauche : $(w\star v)\star v=w\star v$. Après un pas, le motif et les forces sont donc stationnaires. Phase et polarité évoluent par translation dans $\Z/K\times\{\pm1\}$, de période exactement $d$. Pour le motif stationnaire, $c=|w|$ et $\ell=\operatorname{LCS}(w,v)$ sont constants. À la position $j$ du cycle de phase, la résilience suit $f_j(r)=\min(S,\lfloor\lambda_j r\rfloor)$ avec $\lambda_j=(r_b/S)A_j$, application croissante de $\{0,\dots,S\}$. Le retour $G=f_{d-1}\circ\dots\circ f_0$ est croissant : ses itérés sont monotones et atteignent un point fixe en au plus $S$ tours. Aucune période plus petite que $d$ n’est possible, car la projection sur la phase et la polarité l’interdit. $\square$</p>
+<div class="thm"><span class="t">Corollaire 19.4 (critère de cycle)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Un état est périodique si et seulement si son mot décoré est fixé par l’écho droit et $G(r)=r$. Le nombre de cycles est le nombre de tels états divisé par $d$.</p></div>
+<p><b>Régimes.</b> Avec $\Lambda=\prod_j\lambda_j$, on a $G(r)\le\Lambda r$ car planchers et saturations ne font que baisser. Si $\Lambda<1$, toute résilience finit à $0$. Comme $A\le11/10$, la condition $r_b<10S/11$ suffit. $\Lambda\ge1$ est nécessaire, pas suffisant. La périodicité de l’état n’implique pas une résilience positive : phase et polarité peuvent tourner avec $r=0$. <span class="badge D">D</span></p>
+<p class="note">Exemples au profil officiel <span class="badge V">V</span><span class="badge R">R</span>. Avec $a=(\texttt{0},1000,0,+1,(1000))$ et $b=(\texttt{0},1000,0,-1,(1000))$, la résilience passe $1000\to900\to990$ et $\Lambda=0{,}99$ : pas de cycle positif. Avec $b=(\texttt{0},1000,4,+1,(1000))$, les gains sont $1$ puis $1{,}1$ et la résilience reste $1000$ : cycle de période 2 à résilience positive.</p>
+
+<h2>19.3 Écho sous polarité négative : quels cycles survivent</h2>
+<p>Soit $\sigma_b=-1$, $t=\theta_b$, $g=\gcd(K,t)$, $q=K/g$, $x=\theta_a-t\bmod K$ et $s=\sigma_a$. Après stabilisation, l’interférence au pas $j$ vaut $z_j=-s(-1)^jF(x+jt)$ avec $F(y)=K-2d_K(y,0)$.</p>
+<div class="thm"><span class="t">Proposition 19.5 (somme alternée exacte)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Si $q$ est impair, la somme sur un cycle est nulle. Si $q$ est pair, en écrivant $x=a+lg$ avec $0\le a\lt g$,
+$$\sum_{j=0}^{q-1}z_j=\begin{cases}-s(-1)^l(2g-4a) & q\equiv2\pmod4,\\ 0 & q\equiv0\pmod4.\end{cases}$$</p></div>
+<div class="thm"><span class="t">Théorème 19.6 (sélection des cycles positifs)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Sous polarité négative, un cycle à résilience positive exige $q=1$ ou $q\equiv2\pmod 4$. Pour $q=1$ il existe exactement si $K$ est pair, $t=0$, $x=K/2$, $r_b=S$ et les deux mots stationnaires sont égaux et non vides. Pour $q\equiv2\pmod4$, il faut $r_b/S\ge5q^2/(5q^2+1)$ et $Q\ge4q^2/(4q^2+1)$. Pour $L\le6$, toute persistance positive exige l’égalité des deux mots non vides après stabilisation.</p></div>
+<p><b>Preuve.</b> L’inégalité arithmético-géométrique donne $\Lambda^{1/d}\le(r_b/S)\big[1/5+(4/5+\bar z/(10K))Q\big]$ <span class="badge H">H</span>. Si $\bar z=0$, le membre de droite est $\le1$ et l’égalité force $r_b=S$, $Q=1$ et $z_j=0$ pour tout $j$, impossible si $q>1$. Pour $q\equiv2\pmod 4$, la proposition 19.5 borne $|\bar z/K|\le2/q^2$, d’où les deux seuils. Si $L\le6$ et les mots diffèrent, $Q\le1-1/(2L)\le11/12\lt 16/17$. $\square$</p>
+<div class="thm"><span class="t">Proposition 19.7 (seuil exact de survie)</span><span class="badge F">F</span><span class="badge D">D</span><p>Pour $f_j(r)=\min(S,\lfloor n_jr/D_j\rfloor)$ et un seuil $y\in\{1,\dots,S\}$ : si $n_j>0$, $f_j(r)\ge y$ équivaut à $r\ge\lceil yD_j/n_j\rceil$ ; si $n_j=0$ (par exemple $r_b=0$) ou si ce seuil dépasse $S$, aucun état ne satisfait l’inégalité et l’on pose la sentinelle $S+1$. En composant ces seuils à rebours, on obtient $J:\{1,\dots,S+1\}\to\{1,\dots,S+1\}$, croissante, avec $J(S+1)=S+1$ et $G(r)\ge y\iff r\ge J(y)$. La suite $t_0=1$, $t_{k+1}=J(t_k)$ est non décroissante et se stabilise en au plus $S$ pas stricts sur $t_\infty\le S+1$. Si $t_\infty=S+1$, toute résilience finit à $0$. Sinon, les résiliences $r\ge t_\infty$ restent positives pour toujours et les autres finissent à $0$. Le bassin positif croît avec $r_b$, ce qui permet une dichotomie sur $r_b$.</p></div>
+<table>
+<tr><th>$t$</th><th>$x=\theta_a-t \bmod 8$</th><th>$s$</th><th class="n">$r_b$ critique</th><th class="n">seuil résident</th></tr>
+<tr><td>0</td><td>4</td><td>$\pm1$</td><td class="n">1000</td><td class="n">1</td></tr>
+<tr><td>4</td><td>0</td><td>$-1$</td><td class="n">954</td><td class="n">41</td></tr>
+<tr><td>4</td><td>1, 7</td><td>$-1$</td><td class="n">977</td><td class="n">20</td></tr>
+<tr><td>4</td><td>3, 5</td><td>$+1$</td><td class="n">977</td><td class="n">21</td></tr>
+<tr><td>4</td><td>4</td><td>$+1$</td><td class="n">954</td><td class="n">43</td></tr>
+</table>
+<p class="note">Profil officiel, polarité entrante $-1$, mots identiques ($Q=1$). Toutes les autres combinaisons sont exclues par le théorème 19.6 ou par le seuil exact. <span class="badge V">V</span></p>
+<h2>19.4 Fibres de l’oubli et de l’effacement</h2>
+<div class="thm"><span class="t">Théorème 19.8 (fibres de $F_d$)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Soit $D=\min(d,S)$. L’image de $F_d$ est l’ensemble des états dont toutes les forces et la résilience sont $\le S-D$. Pour $y$ de longueur $l$ dans l’image, avec $c_r=D+1$ si $r_y=0$ et $c_r=1$ sinon,
+$$|F_d^{-1}(y)|=c_r\sum_{j=0}^{L-l}\binom{l+j}{j}(BD)^j,\qquad |\operatorname{im}F_d|=2K(S-D+1)\sum_{j=0}^{L}\big[B(S-D)\big]^j.$$</p></div>
+<p><b>Preuve.</b> Chaque occurrence survivante avait la force $h_i+D$. Si $j$ occurrences ont disparu, on choisit leurs positions parmi $l+j$, puis $B$ symboles et $D$ forces pour chacune ; la force initiale $\le D$ ou $>D$ distingue sans ambiguïté les positions disparues, même avec des symboles répétés. La résilience initiale est unique si $r_y>0$, et vaut $0,\dots,D$ sinon. $\square$ En particulier, une sortie pleine ($l=L$) de résilience positive a une fibre réduite à un point : l’oubli ne détruit pas toute distinction. Les partitions en fibres s’agrègent strictement de $d$ à $d+1$ tant que $d\lt S$.</p>
+<p class="note">Profil officiel, $d=10$ : la capacité passe de $104{,}78$ à $104{,}68$ bits, alors que la sortie vide de résilience nulle a exactement $24\,011\,303\,762\,005\,571$ antécédents. Une faible baisse de capacité globale peut coexister avec une fibre particulière énorme. Sous la loi uniforme (hypothèse de calcul, pas d’usage), la perte moyenne est de $0{,}70$ bit à $d=10$, $9{,}13$ bits à $d=100$ et $50{,}56$ bits à $d=500$. <span class="badge V">V</span></p>
+<div class="thm"><span class="t">Théorème 19.9 (fibres de l’effacement)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Pour $b$ fixé, la fibre $|\{a: a\ominus b=y\}|$ se calcule exactement par une programmation dynamique sur les $q=|v|$ positions du préfixe, d’état (nombre de survivantes appariées à $y$, perte totale de force), suivie d’un inverse scalaire de la résilience. Les antécédents inactifs (motif sans préfixe $v$) contribuent $1$ si $y$ ne commence pas par $v$, $0$ sinon.</p></div>
+<p class="note">La récurrence vaut avec symboles répétés et seuils $c_j=\lfloor\min(r_b,h_{b,j})(-z)/K\rfloor$ nuls. Coût $O(q(\min(q,l)+1)(D_b+1))$ opérations, $D_b=\sum_jc_j$. Exemple officiel : $b=(\texttt{aaa},1000,0,-1,(1000,500,250))$ et $y$ vide donnent $36\,604\,166\,668$ antécédents. <span class="badge V">V</span></p>
+
+<h2>19.5 Fibres de l’écho et de l’assemblage</h2>
+<div class="thm"><span class="t">Théorème 19.10 (fibres de l’écho)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Pour $b$ et $y=(m,r_y,t_y,s_y,h_y)$ fixés, la phase et la polarité de l’antécédent sont imposées ($t_a=t_y-t_b$, $s_a=s_y\sigma_b$). Alors
+$$|\{a: a\otimes b=y\}|=W\sum_{l,\ell}H(l,\ell)\,P\big(r_y;N(l,\ell),D(l)\big),$$
+où $W=\prod$ (1 si $h\lt h_{b,j}$, $S-h_{b,j}+1$ si $h=h_{b,j}$) compte les forces appariées, $H(l,\ell)$ est le poids $S^{l-|m|}$ des mots résidents de longueur $l$ de mot commun $m$ et de LCS $\ell$ (programmation dynamique sur la ligne de LCS), et $P$ compte l’intervalle d’antécédents de la résilience.</p></div>
+<p class="note">La fibre est majorée par $|E|/(2K)$, atteint pour $b$ et $y$ vides de résilience nulle. Pour $b=(\texttt{012345},1000,0,+1,(1000,\dots))$ au profil officiel, la sortie identique à $b$ de résilience $1000$ a $91$ antécédents ($r_a\in[910,1000]$), celle de résilience $999$ n’en a qu’un ($r_a=909$) : un écart d’une unité en sortie vient du plancher et de la saturation. <span class="badge V">V</span><span class="badge R">R</span></p>
+<div class="thm"><span class="t">Théorème 19.11 (fibres de l’assemblage)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Pour $b$ et $y$ fixés, la fibre de $\oplus b$ est la somme, sur les longueurs résidentes, les phases $\{t,t\pm1\}$ et les masques de positions retenues, de produits de facteurs indépendants : un facteur par force retenue (1, 0 ou $\min(S,c_i+1)$ selon la saturation), un facteur par force évincée borné par la frontière de sélection, le poids des symboles absents de $b$, et l’inverse scalaire de la résilience. Le résident vide est traité à part.</p></div>
+<table>
+<tr><th>Sortie (phase 0, polarité $+1$)</th><th class="n">résilience</th><th>forces</th><th class="n">cardinal de la fibre</th></tr>
+<tr><td>666666</td><td class="n">1000</td><td>toutes 1000</td><td class="n">955 630 956 187 015 459 418 620 250 912</td></tr>
+<tr><td>066666</td><td class="n">1000</td><td>toutes 1000</td><td class="n">203 829 346 543 570 438 582 336 670</td></tr>
+<tr><td>012345</td><td class="n">1000</td><td>toutes 1000</td><td class="n">1</td></tr>
+<tr><td>vide</td><td class="n">0</td><td>—</td><td class="n">0</td></tr>
+</table>
+<p class="note">Entrée $b=(\texttt{666666},1000,0,+1,(1000,\dots))$, profil officiel. Avec la même entrée et les mêmes niveaux maximaux, une sortie peut avoir une fibre singleton ou une fibre immense. <span class="badge V">V</span> Les quatre transformations ont désormais une méthode de comptage inverse exacte, à entrée droite connue.</p>
+
+<h2>19.6 Ce que l’assemblage peut encore distinguer après l’oubli</h2>
+<p>Deux entrées $b,b'$ sont <i>équivalentes pour l’assemblage</i> si $a\oplus b=a\oplus b'$ pour tout résident $a$ <span class="badge H">H</span> (noyau de $b\mapsto(\cdot\oplus b)$). Soit $W(b)$ la suite des couples $(v_j,\min(r_b,h_{b,j}))$ dont l’évidence brute atteint $\tau$, et $U(b)=(W(b),\theta_b,\sigma_b)$ si $W(b)$ est non vide, une signature inactive unique sinon.</p>
+<div class="thm"><span class="t">Théorème 19.12 (quotient des entrées)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>$b$ et $b'$ sont équivalentes pour l’assemblage si et seulement si $U(b)=U(b')$. Le nombre de classes est $C_0=1+2K\sum_{l=1}^{L}[B(S-\tau+1)]^l$.</p></div>
+<p><b>Preuve.</b> Une occurrence d’évidence brute $\lt \tau$ n’est admise par aucun résident, car le facteur de phase est $\le1$ ; le reste ne dépend que de l’ordre relatif. Réciproquement, le résident vide de résilience nulle recopie $W(b)$ avec la phase et la polarité de $b$ : il sépare toutes les signatures. $\square$</p>
+<div class="thm"><span class="t">Théorème 19.13 (horizon exact d’oubli)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Si $d$ est connu, la signature $U(b)$ se reconstruit à partir de $F_d(b)$ pour tout $b$ si et seulement si $d\lt \tau$. Au-delà, $U$ est constante sur la fibre de $y$ si et seulement si $|m_y|=L$ et $r_y>0$.</p></div>
+<p>Au profil officiel, l’horizon universel est $d=249$, soit 24 pas usuels de 10. Ce n’est pas une invariance du comportement : $b=(\texttt{0},1000,0,+1,(250))$ est admis face au résident vide, $F_1(b)$ ne l’est plus. Et aucun horizon positif ne protège les trois opérations à la fois : dès $d=1$, l’oubli confond deux entrées que l’écho ou l’effacement distinguent.</p>
+
+<h2>19.7 Consolidation contre oubli</h2>
+<p>Secteur étudié : un motif $w$ de longueur $n\le L$, une entrée de même motif, même phase et même polarité ($z=K$), d’évidences $e_j\ge\tau$. On alterne « une confirmation complète, puis $F_d$ ». Avec $c_j=\lceil e_j/4\rceil$, $g=\lfloor\sum e_j/n\rfloor$, $\varphi=\lfloor Sn/(2L)\rfloor$ et $a=g-\varphi$, forces et résilience évoluent séparément par $x\mapsto\max(0,\min(S-d,x+\delta))$ avec $\delta=c_j-d$ ou $a-d$.</p>
+<div class="thm"><span class="t">Théorème 19.14 (intervalle constant)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Une trajectoire initialement $\ge\tau$ le reste indéfiniment si et seulement si $S-d\ge\tau$, $\min_jc_j\ge d$ et $a\ge d$. Un point fixe hors de toute saturation existe si et seulement si $c_j=d$ pour tout $j$, $a=d$ et $S-d>\tau$, c’est-à-dire si $g=\varphi+d\in[\max(\tau,4d-3),\min(S,4d)]$ avec $d\lt S-\tau$.</p></div>
+<table>
+<tr><th>$n$</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>$d$ admissible</td><td>aucun</td><td>aucun</td><td>84</td><td>111, 112</td><td>139</td><td>167</td></tr>
+<tr><td>évidence uniforme</td><td>—</td><td>—</td><td>334</td><td>444, 445</td><td>555</td><td>667</td></tr>
+</table>
+<p class="note">Profil officiel, liste exhaustive <span class="badge R">R</span>. Aucun $d$ n’est multiple du pas usuel 10 : pas d’équilibre strict à confirmations identiques espacées d’un nombre <i>constant</i> de pas usuels, dans ce secteur.</p>
+<div class="thm"><span class="t">Théorème 19.15 (calendriers périodiques)</span><span class="badge F">F</span><span class="badge D">D</span><p>Pour une période de $m$ événements de durées $d_i$ et de gains $a_i$, avec $P_i=\sum_{k\le i}(a_k-d_k)$ et $C_i=\min(S-d_i,C_{i-1}+a_i-d_i)$, on a $x_i=\min(C_i,x_0+P_i)$ tant que la trajectoire est protégée. La protection indéfinie équivaut à : tous les $C_i\ge\tau$, $P_m\ge0$, $R=\max(\tau,\max_i(\tau-P_i))\le\min(S,C_m)$ et $x_0\ge R$. Un cycle sans aucune saturation existe exactement si, pour chaque coordonnée, $P_m=0$ et $[R,\ \min(S-1,\min_i(S-1-d_i-P_i))]$ est non vide.</p></div>
+<p class="note">Témoin au pas usuel <span class="badge V">V</span><span class="badge R">R</span> : $w=\texttt{012}$, entrée $(w,334,0,+1,(334,334,334))$, durées $(80,80,80,90,90)$ soit $8,8,8,9,9$ pas usuels. Départ $500$ : résilience et forces passent par $500,504,508,512,506,500$ et reviennent exactement à l’état initial, sans saturation (maximum 596). L’intervalle de départ protégé est $[250,903]$. Ce calendrier est un témoin d’existence, pas une prescription.</p>
+
+<h2>19.8 Robustesse d’une occurrence</h2>
+<p>Une occurrence peut être évincée à la sélection, supprimée par l’oubli, ou rester présente mais devenir inadmissible comme entrée ($\min(r,h_i)\lt \tau$). Ce sont trois événements distincts.</p>
+<div class="thm"><span class="t">Proposition 19.16 (certificat de sélection)</span><span class="badge F">F</span><span class="badge D">D</span><p>La résidente $i$ est retenue si et seulement si $A_i+C_i\lt L$, où $A_i$ compte les résidentes qui la précèdent dans le tri et $C_i$ les candidates d’évidence strictement supérieure à sa force après confirmation $H_i$.</p></div>
+<div class="thm"><span class="t">Théorème 19.17 (pire résilience et rétention sous plafond)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Si toute évidence brute entrante est $\le E$, la résilience minimale après assemblage est $r$ si $E\lt \tau$, et $\max\big(0,r+\min(0,\tau-\lfloor S/2\rfloor)\big)$ sinon. Si l’alphabet contient un symbole absent du motif, la résidente $i$ est retenue pour toute entrée autorisée si et seulement si $E\lt \tau$ ou $h_i\ge E$.</p></div>
+<p>Au profil officiel, un assemblage admissible peut ôter 250 unités de résilience même si toutes les occurrences sont confirmées : c’est la friction, pas l’oubli. Sans plafond, seule la force $S$ garantit la rétention contre toute entrée ; après un oubli positif, plus aucune force n’est garantie. Témoins <span class="badge V">V</span><span class="badge R">R</span> : le résident $\texttt{012345}$ de forces $(1000,990,900,800,700,600)$ et l’entrée alignée $\texttt{666666}$ à évidence 1000 donnent $\texttt{066666}$ (cinq évictions, résilience intacte) ; l’entrée $\texttt{012345}$ à évidence 250 confirme tout, n’évince rien, et fait pourtant tomber la résilience de 1000 à 750.</p>
+<h2>19.9 Bilan du chapitre</h2>
+<table>
+<tr><th>Résultat</th><th>Origine</th><th>Statut</th><th>Source</th></tr>
+<tr><td>19.1–19.2 convergence de $\oplus$ et $\ominus$ à entrée fixe</td><td>F</td><td>D, R</td><td>#51</td></tr>
+<tr><td>19.3–19.4 période exacte de l’écho, critère de cycle</td><td>F (bande : ch. 8)</td><td>D, R</td><td>#52</td></tr>
+<tr><td>19.5–19.6 somme alternée, sélection des cycles positifs</td><td>F (AM-GM : H)</td><td>D, R</td><td>#53</td></tr>
+<tr><td>19.7 seuil exact de survie</td><td>F (préimages monotones : H)</td><td>D</td><td>#53</td></tr>
+<tr><td>19.8–19.9 fibres de l’oubli et de l’effacement</td><td>F</td><td>D, R</td><td>#54</td></tr>
+<tr><td>19.10–19.11 fibres de l’écho et de l’assemblage</td><td>F (DP de LCS : H)</td><td>D, R</td><td>#58, #59</td></tr>
+<tr><td>19.12–19.13 quotient des entrées, horizon $d\lt \tau$</td><td>F (noyau d’application : H)</td><td>D, R</td><td>#55</td></tr>
+<tr><td>19.14 équilibres à intervalle constant</td><td>F</td><td>D, R</td><td>#56</td></tr>
+<tr><td>19.15 calendriers périodiques</td><td>F</td><td>D</td><td>#56</td></tr>
+<tr><td>19.16–19.17 sélection, pire résilience, rétention</td><td>F</td><td>D, R (pire résilience)</td><td>#57</td></tr>
+</table>
+<p><b>Ouvert.</b> Ces résultats portent sur une transformation à la fois, entrée connue. Les interactions entre opérations, les entrées variables et une notion d’utilité fondée sur une tâche restent hors du champ <span class="badge C">C</span>. L’antériorité n’a pas été recherchée systématiquement ; les ingrédients hérités sont signalés.</p>
+
+<h2>19.10 Relecture indépendante (4 décembre 2026)</h2>
+<p>Programme : <code>verification/relecture_independante/relecture_51_59.py</code>, sur le noyau Python réécrit depuis le manuel. Profils exhaustifs $(B,L,K,S)$ : $(2,1,3,2)$, $(2,1,4,4)$, $(2,2,4,2)$, et trois profils nouveaux $(3,2,3,2)$, $(2,3,2,1)$, $(2,1,6,5)$, soit 2 640 états au total.</p>
+<table>
+<tr><th>Contrôle</th><th class="n">Nombre</th><th>Résultat</th></tr>
+<tr><td>Noyau Python contre noyau du laboratoire ($\oplus,\otimes,\ominus$, 5 profils)</td><td class="n">8 045 976</td><td>identiques</td></tr>
+<tr><td>Trajectoires $\oplus$ et $\ominus$ : période 1 et bornes 19.1–19.2</td><td class="n">3 264 912</td><td>conformes</td></tr>
+<tr><td>Écho : période $d$, prépériode $\le1+Sd$, critère 19.4, pour chaque entrée</td><td class="n">2 640 entrées</td><td>conformes</td></tr>
+<tr><td>Cycles positifs sous polarité $-1$ contre théorème 19.6</td><td class="n">1 312</td><td>conformes</td></tr>
+<tr><td>Somme alternée 19.5, $K=2,\dots,40$</td><td class="n">44 278</td><td>conformes</td></tr>
+<tr><td>Fibres de $F_d$ (formule 19.8 et cardinal d’image), $d=0,\dots,S+1$</td><td class="n">13 536</td><td>conformes</td></tr>
+<tr><td>Comptages inverses de $\ominus$, $\otimes$, $\oplus$ (#54, #58, #59) contre comptage direct</td><td class="n">3 × 1 632 456</td><td>identiques</td></tr>
+<tr><td>Quotient 19.12 (nombre de classes $C_0$) et horizon 19.13</td><td class="n">6 profils</td><td>conformes</td></tr>
+<tr><td>Pire résilience 19.17, pour tout plafond $E$</td><td class="n">10 068</td><td>conforme</td></tr>
+<tr><td>Table 19.14, témoin 19.7, exemples 19.3, 19.10, 19.17, cardinaux officiels</td><td class="n">—</td><td>reproduits</td></tr>
+</table>
+<p class="note">Non recontrôlés indépendamment : le seuil de survie 19.7, les calendriers 19.15, le certificat 19.16 et la rétention universelle 19.17 (ils restent couverts par les bancs d’origine), ainsi que les grands cardinaux officiels des fibres de $\oplus$, calculés par le compteur inverse dont l’exactitude est confirmée sur les petits profils.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie IV — chapitre 20</div>
+<h1>Le monoïde de l’état complet n’est pas résoluble</h1>
+<p>Soit $M=M_{(B,L,K,S)}$ le monoïde de transformations de $E$ engendré par les translations droites $x\mapsto x\oplus b$, $x\mapsto x\otimes b$, $x\mapsto x\ominus b$ et par les $F_d$. Les produits s’écrivent dans l’ordre d’exécution, de gauche à droite.</p>
+<div class="box"><p><b>Contraste.</b> Le monoïde $M_K$ de la seule loi $f_K$ est un sous-monoïde de $\mathcal{OP}_K$, dont les sous-groupes sont cycliques (Catarino et Higgins, 1999) <span class="badge H">H</span> : il est résoluble. Le monoïde de l’état complet contient au contraire une copie du monoïde symétrique $T_n$ avec $n\ge7$, donc $A_5$ <span class="badge F">F</span>. C’est le résultat structurel le plus net obtenu sur l’algèbre complète.</p></div>
+
+<h2>20.1 Unités et groupe local</h2>
+<p>Toute translation non identique est non injective : $M$ n’a pas d’autre unité que l’identité. Mais $F_S$ est un idempotent qui projette sur les $2K$ états vides de résilience nulle ; sur ce secteur les échos translatent la phase et multiplient la polarité. On obtient un groupe local $C_K\times C_2$ d’identité $F_S$. $M$ n’est donc jamais apériodique. <span class="badge F">F</span><span class="badge D">D</span></p>
+
+<h2>20.2 Codes au seuil d’admission</h2>
+<p>Pour chaque symbole $a$, phase $t$ et polarité $s$, on pose $g=\max(0,\tau-\lfloor S/2\rfloor)$ et
+$$C_{(a,t,s)}=(a^L,\,g,\,t,\,s,\,(\tau,\dots,\tau)),\quad U=(a^L,1,t,-s,(1,\dots,1)),\quad J=(a^L,\tau,t,s,(\tau,\dots,\tau)).$$
+Il y a $m=2BK$ codes. Notons $D_i$ la suite de $\tau$ effacements par $U_i$ et $I_i$ l’assemblage par $J_i$.</p>
+<div class="thm"><span class="t">Lemme 20.1 (sélectivité)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>$D_i$ envoie $C_i$ sur l’état vide de résilience nulle (même phase et polarité) et fixe tous les autres codes. $I_i$ fixe tous les codes autres que $C_i$ et envoie tout état vide de résilience nulle sur $C_i$.</p></div>
+<p><b>Preuve.</b> Pour l’effacement, une perte unitaire exige $z=-K$, donc même mot, même phase et polarité opposée ; sinon $\lfloor(-z)/K\rfloor=0$. Pour l’assemblage sur un état non vide, $\lfloor\tau(K+z)/(2K)\rfloor\ge\tau$ équivaut à $z=K$ ; parmi les codes alignés, un symbole différent ne produit que des candidates de force $\tau$, rejetées à égalité par la priorité résidente. $\square$</p>
+
+<h2>20.3 Transferts, transpositions et fusions</h2>
+<div class="thm"><span class="t">Proposition 20.2</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Avec un code auxiliaire $\omega$ et $V_{(i,j)}=D_iI_j$, le mot $P_{(i,j)}=V_{(i,\omega)}V_{(j,i)}V_{(\omega,j)}$ échange $C_i$ et $C_j$ et fixe les autres codes de $D=C\setminus\{C_\omega\}$, en $3(\tau+1)$ opérations. Le mot $R_{(i,j)}=D_iD_jI_j$ fusionne $C_i$ sur $C_j$ et fixe les autres codes, en $2\tau+1$ opérations.</p></div>
+<p>Les transpositions engendrent $S_n$, transpositions et fusions engendrent $T_n$, pour $n=2BK-1$ <span class="badge H">H</span>. Un argument d’idempotent de rang minimal relève $S_n$ en quotient d’un vrai groupe local de $M$. La preuve n’utilise que $\oplus$ et $\ominus$.</p>
+
+<h2>20.4 Rétraction universelle et plongement exact</h2>
+<div class="thm"><span class="t">Théorème 20.3 (capture)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Pour tout $x\in E$, il existe un mot $A_x$ de $M$ qui fixe chaque code et envoie $x$ dans $C$. Pour un motif constant de symbole $a$, $A_x=I_iW_i^{LS}I_i(W_i^{L\tau}I_i)^q$ avec $W_i$ l’effacement par une entrée de longueur un et $q=\lceil(S-1)/(L\tau)\rceil$ ; un motif mixte est d’abord effacé entièrement par son propre mot de polarité opposée.</p></div>
+<p>En composant les captures le long d’une énumération de $E$, choisies hors ligne, on obtient une rétraction $\pi\in M$ : $\pi(E)=C$ et $\pi|_C=\mathrm{id}$. Avec $e=\pi R_{(\omega,a)}$, idempotent d’image $D$, les transformations $eWe$ ne dépendent que de la restriction de $W$ à $D$.</p>
+<div class="thm"><span class="t">Théorème 20.4 (plongement)</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Pour tous $B\ge2$, $L\ge1$, $K\ge2$, $S\ge1$, le monoïde $T_{2BK-1}$ se plonge dans $M_{(B,L,K,S)}$, avec identité locale $e$ et groupe d’unités $S_{2BK-1}$. Comme $2BK-1\ge7$, $A_5$ se plonge dans $M$ : <b>le monoïde de l’état complet n’est résoluble pour aucun profil admissible.</b></p></div>
+<p class="note">Il s’agit d’un plongement effectif dans les transformations de $E$ entier, pas d’une action sur les seuls codes. Au profil officiel : $T_{575}$ et $S_{575}$.</p>
+
+<h2>20.5 Codes saturés : des quotients beaucoup plus grands</h2>
+<p>Avec les codes $(u,S,t,s,(S,\dots,S))$ pour tous les mots $u$ de longueur $L$, et $t\in\{0\}$ (ou $\{0,K/2\}$ si $K$ est pair), un transfert en trois opérations réalise les fusions élémentaires. On obtient $S_{m-1}$ comme quotient d’un groupe local et $|M|\ge(m-1)^{m-1}$, avec $m=2(1+[K\text{ pair}])B^L$. Au profil officiel, $m-1=8\,707\,129\,343$. Pour $K=2$, une projection explicite donne un plongement exact ; au profil minimal $(2,1,2,1)$, sur 24 états, un certificat énumère $S_7$ (5 040 éléments) et les 42 fusions. <span class="badge F">F</span><span class="badge D">D</span><span class="badge V">V</span></p>
+<p class="note">Ne pas confondre : au profil officiel, le plongement exact démontré est $T_{575}$ ; le quotient $S_{8\,707\,129\,343}$ n’est pas revendiqué comme plongement.</p>
+
+<h2>20.6 Conséquence de complexité</h2>
+<div class="thm"><span class="t">Corollaire 20.5</span><span class="badge H">H</span><span class="badge D">D</span><p>Pour chaque profil fixé, le problème d’évaluation d’un mot de $M$ est NC¹-complet (sous réductions AC⁰).</p></div>
+<p>L’appartenance à NC¹ vient de la finitude de $M$ ; la difficulté vient du théorème de Barrington et de son extension aux monoïdes finis non résolubles (Barrington 1989 ; Barrington et Thérien 1988 ; Beaudry, McKenzie, Péladeau et Thérien 1997) <span class="badge H">H</span>. La part propre à FEP est l’encodage sélectif au seuil, qui réalise les permutations de Barrington avec un nombre constant d’opérations du noyau <span class="badge F">F</span>. Cela ne dit rien de NC¹ contre ACC⁰, ni d’une vitesse de calcul.</p>
+
+<h2>20.7 Ce qui reste ouvert</h2>
+<p>Le cardinal exact de $M$, ses classes de Green et ses groupes maximaux ; le plus grand $n$ tel que $T_n$ se plonge au profil officiel ; la recherche d’antériorité sur l’encodage au seuil <span class="badge C">C</span>.</p>
+
+<h2>20.8 Relecture indépendante</h2>
+<p>Programme <code>verification/relecture_independante/relecture_81_82.py</code>, sur le noyau Python indépendant.</p>
+<table>
+<tr><th>Contrôle</th><th class="n">Nombre</th><th>Résultat</th></tr>
+<tr><td>Sélectivité de $D_i$ et $I_i$ sur tous les codes, 80 profils ($B\le3$, $L\le3$, $K\le5$, $S\le8$)</td><td class="n">45 360</td><td>conforme</td></tr>
+<tr><td>Fusions $R_{(i,j)}$ sur tous les codes</td><td class="n">434 280</td><td>conformes</td></tr>
+<tr><td>Transpositions $P_{(i,j)}$ avec auxiliaire</td><td class="n">11 800</td><td>conformes</td></tr>
+<tr><td>Rétraction gloutonne $\pi$ par captures, profils $(2,2,2,2)$, $(2,2,3,2)$, $(2,3,2,1)$</td><td class="n">50 blocs</td><td>$\pi(E)=C$, $\pi|_C=\mathrm{id}$</td></tr>
+<tr><td>Groupe engendré par $e\,P\,e$ et $e\,(\text{cycle})\,e$ sur $E$ entier, $(2,2,2,2)$ et $(2,3,2,1)$</td><td class="n">5 040 chacun</td><td>$S_7$, restrictions distinctes</td></tr>
+</table>
+<p class="note">Le vérificateur Rust natif de #81 (<code>verify_singleton_projection.rs</code>), non compilé à l’origine, a été compilé et rejoué : PASS.</p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie IV — chapitre 21</div>
+<h1>Calcul booléen natif — piste close</h1>
+<p>Question posée le 30 novembre : le noyau calcule-t-il nativement des fonctions booléennes, sur un encodage fixe et sans nouvelle loi ? La réponse est oui, et la piste est close après ce chapitre.</p>
+<h2>21.1 Encodage et XOR en une opération</h2>
+<p>Fixons un symbole $a$, $M=a^L$, et pour $x\in\{0,1\}$ :
+$$C_x=(M,0,0,(-1)^x,(\tau,\dots,\tau)),\qquad J_x=(M,\tau,0,(-1)^x,(\tau,\dots,\tau)).$$</p>
+<div class="thm"><span class="t">Proposition 21.1</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>$C_x\otimes C_y=C_{x\oplus y}$ (XOR) et $C_x\otimes C_1=C_{1-x}$ (NOT), exactement, pour tous paramètres admissibles. Une opération est nécessaire et suffisante.</p></div>
+<h2>21.2 Un gabarit pour les huit fonctions non affines</h2>
+<div class="thm"><span class="t">Théorème 21.2</span><span class="badge F">F</span><span class="badge D">D</span><span class="badge R">R</span><p>Pour $b,c,d\in\{0,1\}$, la formule à quatre opérations (effacement, écho, assemblage, écho)
+$$G_{(b,c,d)}(X,Y)=\big((X\otimes(Y\ominus J_{1-b}))\oplus J_{c\oplus d}\big)\otimes C_d$$
+vaut $C_c$ si $y=b$, et $C_{x\oplus y\oplus d}$ sinon. Les huit choix de $(b,c,d)$ réalisent exactement les huit fonctions binaires non affines ; par exemple AND $=G_{(0,0,1)}$, NAND $=G_{(0,1,0)}$, OR $=G_{(1,1,0)}$, NOR $=G_{(1,0,1)}$.</p></div>
+<p>L’égalité porte sur les cinq composantes de l’état, pas seulement sur la polarité : le dernier écho renormalise forces et résilience.</p>
+<h2>21.3 Complétude fonctionnelle</h2>
+<div class="thm"><span class="t">Théorème 21.3</span><span class="badge F">F</span><span class="badge D">D</span><p>Le noyau $\{\oplus,\otimes,\ominus\}$ est fonctionnellement complet sur l’encodage commun $\{C_0,C_1\}$, pour tous les profils entiers admissibles.</p></div>
+<p>Toute table de vérité se compile par sa forme normale algébrique (transformée de Möbius sur $\mathbb{F}_2$, Carlet 2021, §2.2) <span class="badge H">H</span>, en réalisant les monômes par AND et les sommes par XOR. Borne constructive : $4\sum_i\max(0,k_i-1)+(t-1)$ opérations pour $t$ monômes de degrés $k_i$. La parité de $n$ bits coûte $n-1$ échos, ce qui est optimal pour des portes binaires ; la majorité de trois bits coûte 7 opérations (profondeur 6) ou 10 (profondeur 5). Ce sont des bornes, pas des minima.</p>
+<h2>21.4 Minima exacts sur le profil minimal</h2>
+<p>Profil $(2,1,2,1)$, 24 états, grammaire de formules sur les 24 constantes, $x$, $y$, $\oplus,\otimes,\ominus$ et $F_1$. Énumération par nombre de nœuds avec mémoire des vecteurs de sortie : 26, 23, 115, 759 et 2 643 vecteurs nouveaux aux coûts 0 à 4. Coûts minimaux des 16 fonctions binaires, par masque de vérité 0 à 15 : $[0,4,4,1,4,1,1,4,4,2,0,4,0,4,4,0]$. Les huit fonctions non affines exigent exactement 4 opérations : le gabarit 21.2 est optimal comme borne uniforme. <span class="badge F">F</span><span class="badge V">V</span> (second oracle Python indépendant d’origine, rejoué par la CI.)</p>
+<h2>21.5 Statut de la piste</h2>
+<p><b>Close.</b> La question est résolue par 21.1–21.3. Les minima sur d’autres profils ou encodages et les circuits avec partage ne sont pas poursuivis. Les constructions de type circuit qui ont suivi (additionneurs, routage entre voies, rétention cadencée, rétroaction) relèvent de l’ingénierie des circuits classique : elles sont rangées en annexe de recherche hors manuel (<code>research/annexe_circuits/</code>), gelées, et n’entrent pas dans ce manuel.</p>
+<h2>21.6 Relecture indépendante</h2>
+<p>Sur le noyau Python indépendant : XOR, NOT et les 32 instances du gabarit (8 fonctions × 4 entrées) sur 112 profils ($B=2$, $L\in\{1,2,3,6\}$, $K\in\{2,3,5,8\}$, $S\in\{1,2,3,4,5,16,1000\}$) et au profil officiel : 3 616 évaluations, égalité exacte des cinq composantes. <span class="badge R">R</span></p>
+</section>
+
+<section class="chapter">
+<div class="kicker">Partie IV — bilan</div>
+<h1>Bilan de la partie IV et suite du programme</h1>
+<table>
+<tr><th>Piste</th><th>État après la partie IV</th><th>Statut</th></tr>
+<tr><td>Dynamique à entrée fixe</td><td>convergence de $\oplus$, $\ominus$ ; période exacte de l’écho ; cycles positifs classés sous polarité $-1$</td><td>D, R</td></tr>
+<tr><td>Information (fibres)</td><td>comptage inverse exact pour les quatre transformations ; horizon $d\lt \tau$ pour l’assemblage</td><td>D, R</td></tr>
+<tr><td>Consolidation et oubli</td><td>équilibres et calendriers périodiques exacts dans le secteur aligné ; rétention sous plafond</td><td>D (R partiel)</td></tr>
+<tr><td>Structure du monoïde complet</td><td>$T_{2BK-1}$ plongé pour tout profil ; non résoluble ; mot NC¹-complet</td><td>D, R ; H pour Barrington</td></tr>
+<tr><td>Calcul booléen</td><td>complétude fonctionnelle, minima exacts au profil minimal ; <b>piste close</b></td><td>D, V, R</td></tr>
+</table>
+<p><b>Prochaines étapes, dans l’ordre.</b> (1) Antériorité du chapitre 20 : situer l’encodage au seuil et le plongement de $T_n$ par rapport aux résultats connus sur les monoïdes de transformations d’automates et les machines à mémoire bornée. (2) Conjecture P′ sur les noyaux pairs de $M_K$. (3) Croissance de $\nu_n$. Ensuite : interactions entre opérations, information historique, spectres hors du secteur saturé.</p>
+<p class="note">Programmes de relecture : <code>verification/relecture_independante/</code> (Python 3, sans dépendance). Notes sources : <code>docs/source/FEP_niveau1_*.md</code> (#51–#59), <code>research/transition_monoid/RECHERCHE.md</code> (#81), <code>research/boolean/RECHERCHE.md</code> (#82). Certificats : <code>results/full_state/</code>, <code>results/transition_monoid/</code>, <code>results/boolean/</code>.</p>
+</section>
+</body></html>

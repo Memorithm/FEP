@@ -1,0 +1,1679 @@
+{
+  "status": "PASS_EXACT",
+  "affineChecks": 5096561,
+  "candidateChecks": 883,
+  "occupationChecks": 377,
+  "directOracleChecks": 1709,
+  "dominanceChecks": 264559,
+  "monotoneChecks": 264559,
+  "evaluations": 521,
+  "partialChecks": 402,
+  "rows": [
+    {
+      "m": 5,
+      "k": 3,
+      "C": 13,
+      "criticalDiameters": 2,
+      "last": {
+        "L": 11,
+        "capacityAtEta": 11,
+        "capacityAtZeroRight": 11,
+        "capacityAtCut": 11,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "929581789406512",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "929581789406496",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "50000000000000000",
+          "denominator": "100000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "50000000000000000",
+          "denominator": "100000000000000000"
+        }
+      },
+      "first": {
+        "L": 13,
+        "capacityAtEta": 13,
+        "capacityAtZeroRight": 13,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 13,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "49070418210593488",
+          "denominator": "100000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "49070418210593504",
+          "denominator": "100000000000000000"
+        }
+      },
+      "mid": {
+        "L": 13,
+        "capacityAtEta": 13,
+        "capacityAtZeroRight": 13,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 13,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "49070418210593488",
+          "denominator": "100000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "49070418210593504",
+          "denominator": "100000000000000000"
+        }
+      },
+      "final": {
+        "L": 13,
+        "capacityAtEta": 13,
+        "capacityAtZeroRight": 13,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 13,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "49070418210593488",
+          "denominator": "100000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "49070418210593504",
+          "denominator": "100000000000000000"
+        }
+      }
+    },
+    {
+      "m": 7,
+      "k": 5,
+      "C": 26,
+      "criticalDiameters": 3,
+      "last": {
+        "L": 21,
+        "capacityAtEta": 24,
+        "capacityAtZeroRight": 21,
+        "capacityAtCut": 24,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "6338022763241860",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "6338022763241880",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "70000000000000000",
+          "denominator": "140000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "70000000000000000",
+          "denominator": "140000000000000000"
+        }
+      },
+      "first": {
+        "L": 23,
+        "capacityAtEta": 28,
+        "capacityAtZeroRight": 23,
+        "capacityAtCut": 23,
+        "capacityAtCutRight": 28,
+        "excludedWidthAtQLower": {
+          "numerator": "28174960433954",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "28174960433932",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "63690152197192094",
+          "denominator": "140000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "63690152197192052",
+          "denominator": "140000000000000000"
+        }
+      },
+      "mid": {
+        "L": 25,
+        "capacityAtEta": 32,
+        "capacityAtZeroRight": 25,
+        "capacityAtCut": 25,
+        "capacityAtCutRight": 32,
+        "excludedWidthAtQLower": {
+          "numerator": "28174960433954",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "28174960433932",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "63690152197192094",
+          "denominator": "140000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "63690152197192052",
+          "denominator": "140000000000000000"
+        }
+      },
+      "final": {
+        "L": 27,
+        "capacityAtEta": 36,
+        "capacityAtZeroRight": 27,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 27,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "63661977236758140",
+          "denominator": "140000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "63661977236758120",
+          "denominator": "140000000000000000"
+        }
+      }
+    },
+    {
+      "m": 11,
+      "k": 8,
+      "C": 60,
+      "criticalDiameters": 3,
+      "last": {
+        "L": 43,
+        "capacityAtEta": 58,
+        "capacityAtZeroRight": 43,
+        "capacityAtCut": 58,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "4591559026164652",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "4591559026164616",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "110000000000000000",
+          "denominator": "220000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "110000000000000000",
+          "denominator": "220000000000000000"
+        }
+      },
+      "first": {
+        "L": 45,
+        "capacityAtEta": 62,
+        "capacityAtZeroRight": 45,
+        "capacityAtCut": 45,
+        "capacityAtCutRight": 62,
+        "excludedWidthAtQLower": {
+          "numerator": "1774638697511162",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1774638697511196",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "107183079671346510",
+          "denominator": "220000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "107183079671346580",
+          "denominator": "220000000000000000"
+        }
+      },
+      "mid": {
+        "L": 53,
+        "capacityAtEta": 78,
+        "capacityAtZeroRight": 53,
+        "capacityAtCut": 53,
+        "capacityAtCutRight": 78,
+        "excludedWidthAtQLower": {
+          "numerator": "1774638697511162",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1774638697511196",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "107183079671346510",
+          "denominator": "220000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "107183079671346580",
+          "denominator": "220000000000000000"
+        }
+      },
+      "final": {
+        "L": 61,
+        "capacityAtEta": 94,
+        "capacityAtZeroRight": 61,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 61,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "105408440973835348",
+          "denominator": "220000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "105408440973835384",
+          "denominator": "220000000000000000"
+        }
+      }
+    },
+    {
+      "m": 13,
+      "k": 10,
+      "C": 85,
+      "criticalDiameters": 3,
+      "last": {
+        "L": 79,
+        "capacityAtEta": 84,
+        "capacityAtZeroRight": 79,
+        "capacityAtCut": 84,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "2676045526483720",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "2676045526483760",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "130000000000000000",
+          "denominator": "260000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "130000000000000000",
+          "denominator": "260000000000000000"
+        }
+      },
+      "first": {
+        "L": 81,
+        "capacityAtEta": 88,
+        "capacityAtZeroRight": 81,
+        "capacityAtCut": 81,
+        "capacityAtCutRight": 88,
+        "excludedWidthAtQLower": {
+          "numerator": "1014106670708374",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1014106670708292",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "128338061144224654",
+          "denominator": "260000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "128338061144224532",
+          "denominator": "260000000000000000"
+        }
+      },
+      "mid": {
+        "L": 83,
+        "capacityAtEta": 92,
+        "capacityAtZeroRight": 83,
+        "capacityAtCut": 83,
+        "capacityAtCutRight": 92,
+        "excludedWidthAtQLower": {
+          "numerator": "1014106670708374",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1014106670708292",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "128338061144224654",
+          "denominator": "260000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "128338061144224532",
+          "denominator": "260000000000000000"
+        }
+      },
+      "final": {
+        "L": 85,
+        "capacityAtEta": 96,
+        "capacityAtZeroRight": 85,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 85,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "127323954473516280",
+          "denominator": "260000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "127323954473516240",
+          "denominator": "260000000000000000"
+        }
+      }
+    },
+    {
+      "m": 17,
+      "k": 13,
+      "C": 141,
+      "criticalDiameters": 5,
+      "last": {
+        "L": 91,
+        "capacityAtEta": 138,
+        "capacityAtZeroRight": 91,
+        "capacityAtCut": 138,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "4478859184428836",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "4478859184428888",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "170000000000000000",
+          "denominator": "340000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "170000000000000000",
+          "denominator": "340000000000000000"
+        }
+      },
+      "first": {
+        "L": 93,
+        "capacityAtEta": 142,
+        "capacityAtZeroRight": 93,
+        "capacityAtCut": 93,
+        "capacityAtCutRight": 142,
+        "excludedWidthAtQLower": {
+          "numerator": "1887338539246978",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1887338539246924",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "167408479354818142",
+          "denominator": "340000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "167408479354818036",
+          "denominator": "340000000000000000"
+        }
+      },
+      "mid": {
+        "L": 117,
+        "capacityAtEta": 209,
+        "capacityAtZeroRight": 117,
+        "capacityAtCut": 117,
+        "capacityAtCutRight": 190,
+        "excludedWidthAtQLower": {
+          "numerator": "1887338539246978",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1887338539246924",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "167408479354818142",
+          "denominator": "340000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "167408479354818036",
+          "denominator": "340000000000000000"
+        }
+      },
+      "final": {
+        "L": 141,
+        "capacityAtEta": 281,
+        "capacityAtZeroRight": 141,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 141,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "165521140815571164",
+          "denominator": "340000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "165521140815571112",
+          "denominator": "340000000000000000"
+        }
+      }
+    },
+    {
+      "m": 19,
+      "k": 14,
+      "C": 170,
+      "criticalDiameters": 2,
+      "last": {
+        "L": 169,
+        "capacityAtEta": 169,
+        "capacityAtZeroRight": 169,
+        "capacityAtCut": 169,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "985931710274420",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "985931710274360",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "190000000000000000",
+          "denominator": "380000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "190000000000000000",
+          "denominator": "380000000000000000"
+        }
+      },
+      "first": {
+        "L": 171,
+        "capacityAtEta": 171,
+        "capacityAtZeroRight": 171,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 171,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "189014068289725580",
+          "denominator": "380000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "189014068289725640",
+          "denominator": "380000000000000000"
+        }
+      },
+      "mid": {
+        "L": 171,
+        "capacityAtEta": 171,
+        "capacityAtZeroRight": 171,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 171,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "189014068289725580",
+          "denominator": "380000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "189014068289725640",
+          "denominator": "380000000000000000"
+        }
+      },
+      "final": {
+        "L": 171,
+        "capacityAtEta": 171,
+        "capacityAtZeroRight": 171,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 171,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "189014068289725580",
+          "denominator": "380000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "189014068289725640",
+          "denominator": "380000000000000000"
+        }
+      }
+    },
+    {
+      "m": 23,
+      "k": 18,
+      "C": 256,
+      "criticalDiameters": 2,
+      "last": {
+        "L": 255,
+        "capacityAtEta": 255,
+        "capacityAtZeroRight": 255,
+        "capacityAtCut": 255,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "816881947670696",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "816881947670768",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "230000000000000000",
+          "denominator": "460000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "230000000000000000",
+          "denominator": "460000000000000000"
+        }
+      },
+      "first": {
+        "L": 257,
+        "capacityAtEta": 257,
+        "capacityAtZeroRight": 257,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 257,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "229183118052329304",
+          "denominator": "460000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "229183118052329232",
+          "denominator": "460000000000000000"
+        }
+      },
+      "mid": {
+        "L": 257,
+        "capacityAtEta": 257,
+        "capacityAtZeroRight": 257,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 257,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "229183118052329304",
+          "denominator": "460000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "229183118052329232",
+          "denominator": "460000000000000000"
+        }
+      },
+      "final": {
+        "L": 257,
+        "capacityAtEta": 257,
+        "capacityAtZeroRight": 257,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 257,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "229183118052329304",
+          "denominator": "460000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "229183118052329232",
+          "denominator": "460000000000000000"
+        }
+      }
+    },
+    {
+      "m": 29,
+      "k": 22,
+      "C": 393,
+      "criticalDiameters": 5,
+      "last": {
+        "L": 279,
+        "capacityAtEta": 392,
+        "capacityAtZeroRight": 279,
+        "capacityAtCut": 392,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "2845095289087444",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "2845095289087352",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "290000000000000000",
+          "denominator": "580000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "290000000000000000",
+          "denominator": "580000000000000000"
+        }
+      },
+      "first": {
+        "L": 281,
+        "capacityAtEta": 396,
+        "capacityAtZeroRight": 281,
+        "capacityAtCut": 281,
+        "capacityAtCutRight": 396,
+        "excludedWidthAtQLower": {
+          "numerator": "676007145500926",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "676007145501108",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "287830911856413482",
+          "denominator": "580000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "287830911856413756",
+          "denominator": "580000000000000000"
+        }
+      },
+      "mid": {
+        "L": 337,
+        "capacityAtEta": 508,
+        "capacityAtZeroRight": 337,
+        "capacityAtCut": 337,
+        "capacityAtCutRight": 508,
+        "excludedWidthAtQLower": {
+          "numerator": "676007145500926",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "676007145501108",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "287830911856413482",
+          "denominator": "580000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "287830911856413756",
+          "denominator": "580000000000000000"
+        }
+      },
+      "final": {
+        "L": 393,
+        "capacityAtEta": 665,
+        "capacityAtZeroRight": 393,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 393,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "287154904710912556",
+          "denominator": "580000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "287154904710912648",
+          "denominator": "580000000000000000"
+        }
+      }
+    },
+    {
+      "m": 31,
+      "k": 24,
+      "C": 454,
+      "criticalDiameters": 7,
+      "last": {
+        "L": 237,
+        "capacityAtEta": 453,
+        "capacityAtZeroRight": 237,
+        "capacityAtCut": 453,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "4422509263560928",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "4422509263561024",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "310000000000000000",
+          "denominator": "620000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "310000000000000000",
+          "denominator": "620000000000000000"
+        }
+      },
+      "first": {
+        "L": 239,
+        "capacityAtEta": 459,
+        "capacityAtZeroRight": 239,
+        "capacityAtCut": 398,
+        "capacityAtCutRight": 459,
+        "excludedWidthAtQLower": {
+          "numerator": "3887376920229772",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "3887376920229576",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "309464867656668844",
+          "denominator": "620000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "309464867656668552",
+          "denominator": "620000000000000000"
+        }
+      },
+      "mid": {
+        "L": 347,
+        "capacityAtEta": 783,
+        "capacityAtZeroRight": 347,
+        "capacityAtCut": 420,
+        "capacityAtCutRight": 614,
+        "excludedWidthAtQLower": {
+          "numerator": "1943688460114886",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1943688460114788",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "307521179196553958",
+          "denominator": "620000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "307521179196553764",
+          "denominator": "620000000000000000"
+        }
+      },
+      "final": {
+        "L": 455,
+        "capacityAtEta": 1190,
+        "capacityAtZeroRight": 455,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 455,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "305577490736439072",
+          "denominator": "620000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "305577490736438976",
+          "denominator": "620000000000000000"
+        }
+      }
+    },
+    {
+      "m": 53,
+      "k": 41,
+      "C": 1299,
+      "criticalDiameters": 12,
+      "last": {
+        "L": 577,
+        "capacityAtEta": 1293,
+        "capacityAtZeroRight": 577,
+        "capacityAtCut": 1293,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "4760608788768376",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "4760608788768208",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "530000000000000000",
+          "denominator": "1060000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "530000000000000000",
+          "denominator": "1060000000000000000"
+        }
+      },
+      "first": {
+        "L": 579,
+        "capacityAtEta": 1299,
+        "capacityAtZeroRight": 579,
+        "capacityAtCut": 1131,
+        "capacityAtCutRight": 1299,
+        "excludedWidthAtQLower": {
+          "numerator": "3211177869814876",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "3211177869815208",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "528450569081046500",
+          "denominator": "1060000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "528450569081047000",
+          "denominator": "1060000000000000000"
+        }
+      },
+      "mid": {
+        "L": 939,
+        "capacityAtEta": 2819,
+        "capacityAtZeroRight": 939,
+        "capacityAtCut": 1242,
+        "capacityAtCutRight": 1408,
+        "excludedWidthAtQLower": {
+          "numerator": "1549430918953500",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1549430918953000",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "526788822130185124",
+          "denominator": "1060000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "526788822130184792",
+          "denominator": "1060000000000000000"
+        }
+      },
+      "final": {
+        "L": 1299,
+        "capacityAtEta": 4950,
+        "capacityAtZeroRight": 1299,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 1299,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "525239391211231624",
+          "denominator": "1060000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "525239391211231792",
+          "denominator": "1060000000000000000"
+        }
+      }
+    },
+    {
+      "m": 61,
+      "k": 47,
+      "C": 1709,
+      "criticalDiameters": 4,
+      "last": {
+        "L": 1315,
+        "capacityAtEta": 1706,
+        "capacityAtZeroRight": 1315,
+        "capacityAtCut": 1706,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "1154981472878144",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1154981472877952",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "610000000000000000",
+          "denominator": "1220000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "610000000000000000",
+          "denominator": "1220000000000000000"
+        }
+      },
+      "first": {
+        "L": 1317,
+        "capacityAtEta": 1710,
+        "capacityAtZeroRight": 1317,
+        "capacityAtCut": 1518,
+        "capacityAtCutRight": 1710,
+        "excludedWidthAtQLower": {
+          "numerator": "591290359285094",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "591290359286052",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "609436308886406950",
+          "denominator": "1220000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "609436308886408100",
+          "denominator": "1220000000000000000"
+        }
+      },
+      "mid": {
+        "L": 1513,
+        "capacityAtEta": 2102,
+        "capacityAtZeroRight": 1513,
+        "capacityAtCut": 1513,
+        "capacityAtCutRight": 1910,
+        "excludedWidthAtQLower": {
+          "numerator": "563691113593050",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "563691113591900",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "609408709640714906",
+          "denominator": "1220000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "609408709640713948",
+          "denominator": "1220000000000000000"
+        }
+      },
+      "final": {
+        "L": 1709,
+        "capacityAtEta": 2494,
+        "capacityAtZeroRight": 1709,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 1709,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "608845018527121856",
+          "denominator": "1220000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "608845018527122048",
+          "denominator": "1220000000000000000"
+        }
+      }
+    },
+    {
+      "m": 101,
+      "k": 79,
+      "C": 4689,
+      "criticalDiameters": 20,
+      "last": {
+        "L": 1763,
+        "capacityAtEta": 4686,
+        "capacityAtZeroRight": 1763,
+        "capacityAtCut": 4686,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "4140759659221388",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "4140759659221704",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "1010000000000000000",
+          "denominator": "2020000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "1010000000000000000",
+          "denominator": "2020000000000000000"
+        }
+      },
+      "first": {
+        "L": 1765,
+        "capacityAtEta": 4694,
+        "capacityAtZeroRight": 1765,
+        "capacityAtCut": 4378,
+        "capacityAtCutRight": 4694,
+        "excludedWidthAtQLower": {
+          "numerator": "2535554534141890",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "2535554534140620",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "1008394794874920502",
+          "denominator": "2020000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "1008394794874918916",
+          "denominator": "2020000000000000000"
+        }
+      },
+      "mid": {
+        "L": 3227,
+        "capacityAtEta": 13526,
+        "capacityAtZeroRight": 3227,
+        "capacityAtCut": 3227,
+        "capacityAtCutRight": 5560,
+        "excludedWidthAtQLower": {
+          "numerator": "310116469687464",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "310116469686512",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "1006169356810466076",
+          "denominator": "2020000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "1006169356810464808",
+          "denominator": "2020000000000000000"
+        }
+      },
+      "final": {
+        "L": 4689,
+        "capacityAtEta": 26782,
+        "capacityAtZeroRight": 4689,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 4689,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "1005859240340778612",
+          "denominator": "2020000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "1005859240340778296",
+          "denominator": "2020000000000000000"
+        }
+      }
+    },
+    {
+      "m": 223,
+      "k": 175,
+      "C": 22720,
+      "criticalDiameters": 20,
+      "last": {
+        "L": 8911,
+        "capacityAtEta": 22716,
+        "capacityAtZeroRight": 8911,
+        "capacityAtCut": 22716,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "1830796713465100",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1830796713465800",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2230000000000000000",
+          "denominator": "4460000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2230000000000000000",
+          "denominator": "4460000000000000000"
+        }
+      },
+      "first": {
+        "L": 8913,
+        "capacityAtEta": 22724,
+        "capacityAtZeroRight": 8913,
+        "capacityAtCut": 22024,
+        "capacityAtCutRight": 22724,
+        "excludedWidthAtQLower": {
+          "numerator": "1747615166561028",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1747615166556824",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2229916818453095928",
+          "denominator": "4460000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2229916818453091024",
+          "denominator": "4460000000000000000"
+        }
+      },
+      "mid": {
+        "L": 15817,
+        "capacityAtEta": 63145,
+        "capacityAtZeroRight": 15817,
+        "capacityAtCut": 15817,
+        "capacityAtCutRight": 26858,
+        "excludedWidthAtQLower": {
+          "numerator": "83181546904072",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "83181546908976",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2228252384833438972",
+          "denominator": "4460000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2228252384833443176",
+          "denominator": "4460000000000000000"
+        }
+      },
+      "final": {
+        "L": 22721,
+        "capacityAtEta": 122572,
+        "capacityAtZeroRight": 22721,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 22721,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2228169203286534900",
+          "denominator": "4460000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2228169203286534200",
+          "denominator": "4460000000000000000"
+        }
+      }
+    },
+    {
+      "m": 233,
+      "k": 182,
+      "C": 24711,
+      "criticalDiameters": 2,
+      "last": {
+        "L": 24709,
+        "capacityAtEta": 24709,
+        "capacityAtZeroRight": 24709,
+        "capacityAtCut": 24709,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "28366865347924",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "28366865347192",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2330000000000000000",
+          "denominator": "4660000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2330000000000000000",
+          "denominator": "4660000000000000000"
+        }
+      },
+      "first": {
+        "L": 24711,
+        "capacityAtEta": 24711,
+        "capacityAtZeroRight": 24711,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 24711,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2329971633134652076",
+          "denominator": "4660000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2329971633134652808",
+          "denominator": "4660000000000000000"
+        }
+      },
+      "mid": {
+        "L": 24711,
+        "capacityAtEta": 24711,
+        "capacityAtZeroRight": 24711,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 24711,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2329971633134652076",
+          "denominator": "4660000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2329971633134652808",
+          "denominator": "4660000000000000000"
+        }
+      },
+      "final": {
+        "L": 24711,
+        "capacityAtEta": 24711,
+        "capacityAtZeroRight": 24711,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 24711,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2329971633134652076",
+          "denominator": "4660000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2329971633134652808",
+          "denominator": "4660000000000000000"
+        }
+      }
+    },
+    {
+      "m": 251,
+      "k": 197,
+      "C": 28764,
+      "criticalDiameters": 20,
+      "last": {
+        "L": 11157,
+        "capacityAtEta": 28761,
+        "capacityAtZeroRight": 11157,
+        "capacityAtCut": 28761,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "1718096871729284",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1718096871730072",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2510000000000000000",
+          "denominator": "5020000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2510000000000000000",
+          "denominator": "5020000000000000000"
+        }
+      },
+      "first": {
+        "L": 11159,
+        "capacityAtEta": 28771,
+        "capacityAtZeroRight": 11159,
+        "capacityAtCut": 28508,
+        "capacityAtCutRight": 28771,
+        "excludedWidthAtQLower": {
+          "numerator": "1411434690493280",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "1411434690482240",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2509693337818763996",
+          "denominator": "5020000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2509693337818752168",
+          "denominator": "5020000000000000000"
+        }
+      },
+      "mid": {
+        "L": 19961,
+        "capacityAtEta": 81840,
+        "capacityAtZeroRight": 19961,
+        "capacityAtCut": 19961,
+        "capacityAtCutRight": 31392,
+        "excludedWidthAtQLower": {
+          "numerator": "199527582005318",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "199527581996644",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2508481430710276034",
+          "denominator": "5020000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2508481430710266572",
+          "denominator": "5020000000000000000"
+        }
+      },
+      "final": {
+        "L": 28765,
+        "capacityAtEta": 161200,
+        "capacityAtZeroRight": 28765,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 28765,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "2508281903128270716",
+          "denominator": "5020000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "2508281903128269928",
+          "denominator": "5020000000000000000"
+        }
+      }
+    },
+    {
+      "m": 997,
+      "k": 783,
+      "C": 451921,
+      "criticalDiameters": 26,
+      "last": {
+        "L": 162593,
+        "capacityAtEta": 451913,
+        "capacityAtZeroRight": 162593,
+        "capacityAtCut": 451913,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "534364723675276",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "534364723678408",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "9970000000000000000",
+          "denominator": "19940000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "9970000000000000000",
+          "denominator": "19940000000000000000"
+        }
+      },
+      "first": {
+        "L": 162595,
+        "capacityAtEta": 451923,
+        "capacityAtZeroRight": 162595,
+        "capacityAtCut": 439395,
+        "capacityAtCutRight": 451923,
+        "excludedWidthAtQLower": {
+          "numerator": "488185763247778",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "488185763213324",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "9969953821039572502",
+          "denominator": "19940000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "9969953821039534916",
+          "denominator": "19940000000000000000"
+        }
+      },
+      "mid": {
+        "L": 307257,
+        "capacityAtEta": 1441833,
+        "capacityAtZeroRight": 307257,
+        "capacityAtCut": 307257,
+        "capacityAtCutRight": 577498,
+        "excludedWidthAtQLower": {
+          "numerator": "46178960427498",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "46178960465084",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "9969511814236752222",
+          "denominator": "19940000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "9969511814236786676",
+          "denominator": "19940000000000000000"
+        }
+      },
+      "final": {
+        "L": 451921,
+        "capacityAtEta": 2990821,
+        "capacityAtZeroRight": 451921,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 451921,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "9969465635276324724",
+          "denominator": "19940000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "9969465635276321592",
+          "denominator": "19940000000000000000"
+        }
+      }
+    },
+    {
+      "m": 1009,
+      "k": 792,
+      "C": 462673,
+      "criticalDiameters": 275,
+      "last": {
+        "L": 52349,
+        "capacityAtEta": 462656,
+        "capacityAtZeroRight": 52349,
+        "capacityAtCut": 462656,
+        "capacityAtCutRight": null,
+        "excludedWidthAtQLower": {
+          "numerator": "5942805697510624",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "5942805697513792",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "10090000000000000000",
+          "denominator": "20180000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "10090000000000000000",
+          "denominator": "20180000000000000000"
+        }
+      },
+      "first": {
+        "L": 52351,
+        "capacityAtEta": 462688,
+        "capacityAtZeroRight": 52351,
+        "capacityAtCut": 459520,
+        "capacityAtCutRight": 462688,
+        "excludedWidthAtQLower": {
+          "numerator": "5927488366312660",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "5927488366268280",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "10089984682668802036",
+          "denominator": "20180000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "10089984682668754488",
+          "denominator": "20180000000000000000"
+        }
+      },
+      "mid": {
+        "L": 257511,
+        "capacityAtEta": 10058143,
+        "capacityAtZeroRight": 257511,
+        "capacityAtCut": 257511,
+        "capacityAtCutRight": 468050,
+        "excludedWidthAtQLower": {
+          "numerator": "15317331197964",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "15317331245512",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "10084072511633687340",
+          "denominator": "20180000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "10084072511633731720",
+          "denominator": "20180000000000000000"
+        }
+      },
+      "final": {
+        "L": 462673,
+        "capacityAtEta": 32051472,
+        "capacityAtZeroRight": 462673,
+        "capacityAtCut": 0,
+        "capacityAtCutRight": 462673,
+        "excludedWidthAtQLower": {
+          "numerator": "0",
+          "denominator": "6366197723675814"
+        },
+        "excludedWidthAtQUpper": {
+          "numerator": "0",
+          "denominator": "6366197723675812"
+        },
+        "errorBoundAtQLower": {
+          "numerator": "10084057194302489376",
+          "denominator": "20180000000000000000"
+        },
+        "errorBoundAtQUpper": {
+          "numerator": "10084057194302486208",
+          "denominator": "20180000000000000000"
+        }
+      }
+    }
+  ]
+}

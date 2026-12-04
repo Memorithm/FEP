@@ -1,0 +1,197 @@
+{
+  "status": "PASS_EXACT",
+  "prefixes": 24219,
+  "residueCells": 295300,
+  "statesChecked": 7762605,
+  "monotoneExtensions": 24210,
+  "actualChecks": 24219,
+  "partitionCrossChecks": 8199,
+  "summaries": [
+    {
+      "m": 5,
+      "firstTargets": 33,
+      "firstAllowed": 8,
+      "pairs": 2145,
+      "firstExcludedPairs": 1625,
+      "secondExcludedPairs": 365,
+      "pairsAllowed": 155,
+      "uncertain": 0,
+      "strictStrengthening": 1045,
+      "examples": [
+        [
+          0,
+          -26
+        ],
+        [
+          0,
+          -25
+        ],
+        [
+          0,
+          -24
+        ]
+      ]
+    },
+    {
+      "m": 7,
+      "firstTargets": 33,
+      "firstAllowed": 5,
+      "pairs": 2145,
+      "firstExcludedPairs": 1820,
+      "secondExcludedPairs": 279,
+      "pairsAllowed": 46,
+      "uncertain": 0,
+      "strictStrengthening": 1113,
+      "examples": [
+        [
+          0,
+          -32
+        ],
+        [
+          0,
+          -31
+        ],
+        [
+          0,
+          -12
+        ]
+      ]
+    },
+    {
+      "m": 11,
+      "firstTargets": 33,
+      "firstAllowed": 3,
+      "pairs": 2145,
+      "firstExcludedPairs": 1950,
+      "secondExcludedPairs": 180,
+      "pairsAllowed": 15,
+      "uncertain": 0,
+      "strictStrengthening": 1082,
+      "examples": [
+        [
+          0,
+          -19
+        ],
+        [
+          0,
+          -18
+        ],
+        [
+          0,
+          -17
+        ]
+      ]
+    },
+    {
+      "m": 13,
+      "firstTargets": 33,
+      "firstAllowed": 1,
+      "pairs": 2145,
+      "firstExcludedPairs": 2080,
+      "secondExcludedPairs": 61,
+      "pairsAllowed": 4,
+      "uncertain": 0,
+      "strictStrengthening": 1065,
+      "examples": [
+        [
+          0,
+          -21
+        ],
+        [
+          0,
+          -20
+        ],
+        [
+          0,
+          20
+        ]
+      ]
+    },
+    {
+      "m": 17,
+      "firstTargets": 33,
+      "firstAllowed": 2,
+      "pairs": 2145,
+      "firstExcludedPairs": 2015,
+      "secondExcludedPairs": 121,
+      "pairsAllowed": 9,
+      "uncertain": 0,
+      "strictStrengthening": 1108,
+      "examples": [
+        [
+          0,
+          -28
+        ],
+        [
+          0,
+          -27
+        ],
+        [
+          0,
+          -26
+        ]
+      ]
+    },
+    {
+      "m": 19,
+      "firstTargets": 33,
+      "firstAllowed": 4,
+      "pairs": 2145,
+      "firstExcludedPairs": 1885,
+      "secondExcludedPairs": 240,
+      "pairsAllowed": 20,
+      "uncertain": 0,
+      "strictStrengthening": 1171,
+      "examples": [
+        [
+          0,
+          -32
+        ],
+        [
+          0,
+          -31
+        ],
+        [
+          0,
+          -30
+        ]
+      ]
+    },
+    {
+      "m": 23,
+      "firstTargets": 33,
+      "firstAllowed": 1,
+      "pairs": 2145,
+      "firstExcludedPairs": 2080,
+      "secondExcludedPairs": 65,
+      "pairsAllowed": 0,
+      "uncertain": 0,
+      "strictStrengthening": 1064,
+      "examples": []
+    },
+    {
+      "m": 29,
+      "firstTargets": 33,
+      "firstAllowed": 1,
+      "pairs": 2145,
+      "firstExcludedPairs": 2080,
+      "secondExcludedPairs": 65,
+      "pairsAllowed": 0,
+      "uncertain": 0,
+      "strictStrengthening": 1073,
+      "examples": []
+    },
+    {
+      "m": 31,
+      "firstTargets": 33,
+      "firstAllowed": 1,
+      "pairs": 2145,
+      "firstExcludedPairs": 2080,
+      "secondExcludedPairs": 65,
+      "pairsAllowed": 0,
+      "uncertain": 0,
+      "strictStrengthening": 1081,
+      "examples": []
+    }
+  ]
+}
