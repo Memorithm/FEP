@@ -887,6 +887,132 @@ Résultat exécuté : 214 évaluations de capacité et contrôles de la borne fe
 
 La nouvelle borne ne dépend d'aucune fenêtre d'indices de cibles. Elle s'étend aux modules irrationnels à pas unité satisfaisant les hypothèses initiales. L'optimum sans horizon reste ouvert ; les capacités utilisées sont des majorants, non des capacités simultanément réalisables. Le cas 5π reste mieux couvert par l'automate multi-erreurs. Suite : exploiter les croisements inverses, les contraintes temporelles sur les centres et les pertes dans les chaînes non majoritaires pour renforcer la borne. Référentiel normatif inchangé ; relecture scientifique indépendante et antériorité bibliographique non établies.
 
+## 4 octodecies. Espacement arithmétique des croisements et résonances irrationnelles (D+V)
+
+Le §4 septdecies borne le nombre de croisements dirigés en utilisant seulement l'espacement des copies du centre attractif sur la droite. On renforce cet invariant : les milieux des paires susceptibles de se croiser appartiennent eux-mêmes à un réseau entier de pas deux. La compatibilité de ces deux réseaux introduit un facteur arithmétique dépendant de la proximité du module avec une résonance.
+
+Conserver alpha irrationnel dans (0,1/12), k=floor(1/(4alpha)), d entier>=k+2, et les notations H,s,r,w du §4 septdecies. Définir la demi-circonférence physique Q, son résidu theta, la largeur physique eta et l'indice de séparation q :
+
+    Q=1/(2alpha)=2k+theta,
+    theta=r/alpha dans (0,2),
+    eta=w/alpha=min(theta,2-theta) dans (0,1),
+    q=floor(1/eta).
+
+Comme Q est irrationnel, theta et eta sont irrationnels. Poser l'entier M :
+
+    M=floor(q Q-eta)+1
+     = 2kq+1 si theta<1,
+       2(k+1)q-1 si theta>1.
+
+En particulier M>=2k+1. Pour mπ, avec alpha=1/(mπ), d=m, on a eta=2||mπ/4||, où ||.|| est la distance à l'entier le plus proche. L'indice q est donc grand lorsque mπ/4 est proche d'un entier.
+
+### 1. Théorème de séparation
+
+Fixer un mot de longueur L=d+2R et une paire de chaînes majoritaires réfléchies dont tous les représentants réussissent. Les coordonnées physiques initiales sont x_j=-u-2j et y_l=u+2l, 0<=j,l<=k, pour 0<u<eta. Écarter les frontières de décision, comme dans la preuve précédente.
+
+Après i lettres, écrire J_j=j+e_j et K_l=l+e'_l, où les compteurs d'erreurs directionnelles appartiennent à [e_min(i),e_max(i)]. Les positions des trajectoires sont
+
+    x_j(i)=i-2J_j-u,
+    y_l(i)=-i+2K_l+u.
+
+Un croisement dirigé requiert 0<y_l(i)-x_j(i)<2 et les directions +1,-1. La différence vaut 2(J_j+K_l-i+u), avec J_j+K_l-i entier et 0<u<1. Il en résulte nécessairement
+
+    J_j+K_l=i,
+    x_j(i)=i-2J_j-u,
+    y_l(i)=i-2J_j+u.
+
+Ainsi le milieu de chaque paire qui se croise est un entier de parité i. Le centre attractif servant à ce croisement est strictement compris entre ces deux positions. Deux croisements dirigés simultanés distincts utilisent deux copies distinctes du même centre attractif (preuve du §4 septdecies), séparées de 2nQ avec n entier positif. Leur différence de milieux appartient à 2Z. On a donc
+
+    |nQ-|J_j-J_j'|| < u < eta,
+    ||nQ|| < eta.
+
+Or Q est congru à theta, donc à eta ou -eta modulo 1. Pour 1<=n<q, on a eta<=n eta<=1-eta, car q eta<1. Ainsi ||nQ||>=eta, ce qui contredit la condition précédente. Par conséquent n>=q. De plus,
+
+    |J_j-J_j'| > nQ-eta >= qQ-eta,
+
+d'où la séparation entière |J_j-J_j'|>=M. La formule fermée de M résulte de 0<eta<1, q eta<1<(q+1)eta : si theta=eta, qQ-eta=2kq+(q-1)eta ; si theta=2-eta, qQ-eta=2(k+1)q-(q+1)eta. □
+
+Le facteur q est optimal pour la seule condition arithmétique ||nQ||<eta : pour n=q, la distance ||qQ||=1-q eta<eta (pour q=1, eta>1/2, la même formule vaut). On peut choisir u entre cette distance et eta. Cela n'affirme pas que deux croisements ainsi espacés soient globalement réalisables par un mot préservant toutes les réussites. Des configurations locales admissibles témoignant de la séparation minimale sont vérifiées ci-dessous.
+
+### 2. Nouvelle capacité entière et monotonie
+
+Noter l=e_min(i), h=e_max(i), Delta=h-l. Tout croisement dirigé satisfait J,K dans [l,k+h] et J+K=i. Par intersection des deux intervalles, J appartient à
+
+    [max(l,i-k-h), min(k+h,i-l)].
+
+La largeur entière de cet intervalle est
+
+    D_i=min(k+Delta, i-2l, 2(k+h)-i).
+
+Pour D_i<0 il est vide. Sinon, le théorème de séparation impose que les valeurs de J associées à des croisements distincts soient espacées d'au moins M. Le nombre de croisements dirigés est donc au plus
+
+    c_i^arith = 0                              si D_i<0,
+                min(k+1, 1+floor(D_i/M))       sinon.
+
+La capacité arithmétique totale est S_R^arith=sum_(i=0)^(L-1) c_i^arith. On conserve le nombre C(d,k) de paires à inverser défini au §4 septdecies. Toute amélioration stricte sous 1/2 impose nécessairement
+
+    C(d,k) <= S_R^arith.
+
+En effet, une réussite totale de mesure supérieure à H exige une paire de chaînes majoritaires entièrement réussies hors frontières. Chaque paire à inverser nécessite au moins un croisement dirigé, et la nouvelle capacité majore leur nombre total. Si S_R^arith<C, l'intégration des pertes sur les bandes majoritaires réfléchies donne E>=1/2, exactement comme dans le théorème précédent.
+
+À i fixé, lorsque R croît, l décroît et h croît. Les trois termes dont D_i est le minimum ne décroissent pas. La capacité locale, puis la somme (avec ajout de termes non négatifs), sont donc non décroissantes en R. Une exclusion à R couvre toutes les longueurs jusqu'à d+2R par magnitude et parité ; le mot mobile de longueur d atteint toujours 1/2.
+
+Cette nouvelle capacité domine la précédente au sens de l'élagage : c_i^arith<=c_i. En effet, M>=2k+1, D_i<=k+Delta, D_i<=i-2l et D_i<=2(k+h)-i. Pour D_i>=0, 1+floor(D_i/M)<=ceil((k+Delta+1)/(2k)), et aussi <=ceil(min(i-2l+2,2k+1-i+2h)/(2k)). Pour D_i<0, la capacité nouvelle vaut zéro. On améliore donc la borne même lorsque q=1. □
+
+### 3. Borne fermée et régime à un seul croisement
+
+Par c_i^arith<=1+(k+Delta)/M et sum Delta=R(R+d), toute amélioration stricte impose
+
+    C <= L(1+k/M)+(L²-d²)/(4M),
+
+donc
+
+    L >= sqrt(4(M+k)^2+d²+4MC)-2(M+k).
+
+Une autre conséquence, plus forte dans les résonances étroites : si R<M-k, alors D_i<=k+R<M et chaque lettre permet au plus un croisement dirigé. Si de plus L<C, l'amélioration est impossible. En particulier, lorsque
+
+    2(M-k) >= C-d,
+
+tout L<C est exclu. Une éventuelle longueur minimale est alors au moins C, arrondi vers le haut à la parité de d. L'exclusion est quadratique en m pour mπ dans ce régime, puisque C(m,k)~gamma m², avec gamma=π²/16-(π/2-1)²/2 défini au §4 septdecies.
+
+Il existe une infinité d'entiers m satisfaisant asymptotiquement ce régime. En effet, par le principe des tiroirs appliqué aux N+1 parties fractionnaires de jπ/4, j=0,...,N, il existe 1<=m<=N avec ||mπ/4||<=1/N<=1/m. Ces m sont non bornés par irrationalité. Sur une suite croissante de tels m, eta<=2/m, q>=floor(m/2), M>=2kq+1. Comme k~πm/4, M/m² a une limite inférieure au moins π/4, strictement supérieure à gamma/2. Pour tous les m assez grands de cette suite, 2(M-k)>=C-d. En notant ell_m la première longueur d'amélioration stricte (ou +infini si elle n'existe pas), on a donc une suite infinie de modules entiers sur laquelle
+
+    ell_m >= C(m,k) = (gamma+o(1)) m².
+
+Ceci ne démontre pas l'existence d'une suite infinie de nombres premiers satisfaisant eta<=2/p : le principe des tiroirs ne préserve pas la primalité. Les exemples premiers ci-dessous sont individuellement certifiés, sans hypothèse sur leur distribution. Aucune existence de mot améliorant ni borne supérieure de ell_m n'est revendiquée.
+
+### 4. Certificat arithmétique exact (V)
+
+Les seuils sont déterminés par doublement puis dichotomie, avec les paramètres k,q,M certifiés par encadrement rationnel de π via les bornes Machin de 1/π. La comparaison des deux extrémités certifie le plancher k, la branche theta<1 ou theta>1, le plancher q et la formule de M. Les capacités et seuils sont calculés dans le domaine des entiers JavaScript exacts (contrôle explicite de la plage de calcul), sans échantillonnage des phases du registre. La nouvelle somme est confrontée à la précédente et à sa borne fermée.
+
+| m | q | M | C | Horizon exclu précédent (capacité seule) | Nouvel horizon exclu | Première longueur non exclue par ce critère |
+|---:|---:|---:|---:|---:|---:|---:|
+| 5 | 6 | 47 | 13 | 9 | 11 | 13 |
+| 7 | 1 | 11 | 26 | 19 | 21 | 23 |
+| 11 | 1 | 17 | 60 | 41 | 43 | 45 |
+| 13 | 2 | 41 | 85 | 57 | 79 | 81 |
+| 17 | 1 | 27 | 141 | 89 | 91 | 93 |
+| 19 | 6 | 179 | 170 | 105 | 169 | 171 |
+| 23 | 7 | 253 | 256 | 147 | 255 | 257 |
+| 29 | 2 | 91 | 393 | 207 | 279 | 281 |
+| 31 | 1 | 49 | 454 | 233 | 237 | 239 |
+| 53 | 1 | 83 | 1299 | 547 | 551 | 553 |
+| 61 | 5 | 479 | 1709 | 681 | 1315 | 1317 |
+| 101 | 1 | 159 | 4689 | 1521 | 1527 | 1529 |
+| 223 | 3 | 1051 | 22720 | 5177 | 8645 | 8647 |
+| 233 | 224 | 81983 | 24711 | 5519 | 24709 | 24711 |
+| 251 | 3 | 1183 | 28764 | 6219 | 10369 | 10371 |
+| 997 | 11 | 17227 | 451921 | 51101 | 158835 | 158837 |
+| 1009 | 1 | 1585 | 462673 | 52015 | 52033 | 52035 |
+
+Le cas 5π atteint désormais, par la seule capacité, l'horizon 11 déjà obtenu avec l'automate. Pour 19π,23π,233π, le régime à un seul croisement exclut tous les mots de longueur strictement inférieure à C. Les valeurs de la dernière colonne ne constituent pas des longueurs réalisables connues.
+
+En complément, un oracle local construit des chaînes rationnelles ordonnées avec compteurs admissibles et examine les arcs ouverts de cible. Il compte directement les croisements de paires, vérifie l'équation J+K=i, retrouve les centres et vérifie l'espacement n>=q et |J-J'|>=M. Pour contrôler le caractère localement atteignable de l'espacement arithmétique, on construit également des configurations pour k=3..8, q=1..16 et les deux branches de theta. On prend eta=2/(2q+1), u=3/[2(2q+1)], theta=eta ou 2-eta, v=theta-u. Alors |qQ-M|=1/(2q+1)<u. À i=M, avec budget R=M-k et compteurs e_j=e'_j=floor(Rj/k), les deux paires extrêmes ont pour milieux ±M. Les centres ±qQ sont copies d'un même centre attractif et provoquent simultanément les deux croisements. Le certificat vérifie directement leur présence, la séparation exacte q,M et la capacité. Ces configurations ne sont pas revendiquées comme accessibles depuis les chaînes initiales par un mot réussi : elles montrent seulement que la séparation arithmétique ne suffit pas à les exclure localement.
+
+Résultat exécuté : 17 modules, 317 évaluations de capacité pour recherche de seuil, 351 contrôles de la borne fermée, 259 169 contrôles de monotonie et autant de dominance, 2 486 configurations locales (dont 192 témoins explicites), 61 838 arcs ou cibles témoins, 8 670 croisements observés, 213 comparaisons de centres simultanés, zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_arithmetic_crossing_spacing.js. Résultat : results/prime_pi/prime_pi_arithmetic_crossing_spacing.json. Certificat enregistré au manifeste. Le théorème de séparation repose sur les deux réseaux de centres et de milieux ; il s'étend à tout module irrationnel à pas unité dans les hypothèses initiales. Le banc de seuils porte seulement sur les modules indiqués. Suite : remplacer le seul espacement minimal par la contrainte d'occupation de l'orbite de rotation dans un arc étroit, et intégrer la dynamique des compteurs pour limiter les configurations localement possibles mais globalement inaccessibles. L'optimum sans horizon, la répartition des résonances étroites parmi les premiers et l'antériorité bibliographique restent non établis. Référentiel normatif inchangé ; relecture scientifique indépendante requise.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
