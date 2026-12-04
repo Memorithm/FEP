@@ -10,7 +10,8 @@
     "rankConfigurations": 296246,
     "rankBoundChecks": 38675,
     "globalLowerChecks": 122,
-    "officialSingleSeeds": 2002
+    "officialSingleSeeds": 2002,
+    "nonSufficientRankSteps": 751
   },
   "rows": [
     {
@@ -82,7 +83,8 @@
           "other": 8,
           "minSeed": null
         }
-      ]
+      ],
+      "insufficientWitness": null
     },
     {
       "d": 10,
@@ -93,7 +95,8 @@
       "attaining": 4,
       "symmetricUpper": 1473,
       "degreeMargin": 0,
-      "single": []
+      "single": [],
+      "insufficientWitness": null
     },
     {
       "d": 1,
@@ -104,7 +107,27 @@
       "attaining": 3,
       "symmetricUpper": 2250,
       "degreeMargin": -501,
-      "single": []
+      "single": [],
+      "insufficientWitness": {
+        "h": [
+          999,
+          999,
+          999,
+          0,
+          249,
+          0
+        ],
+        "entry": [
+          478,
+          478,
+          478,
+          0,
+          999,
+          0
+        ],
+        "transient": 521,
+        "period": 230
+      }
     }
   ],
   "scope": "rank-lock and deletion residual graph checks; exact finite lower-bound minimization (not full six-dimensional basin enumeration); single-seed exhaustive force scan on C4/C6"
