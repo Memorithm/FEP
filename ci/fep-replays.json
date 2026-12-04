@@ -122,6 +122,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_crossing_capacity.js",
       "expected": "results/prime_pi/prime_pi_crossing_capacity.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_arithmetic_crossing_spacing.js",
+      "expected": "results/prime_pi/prime_pi_arithmetic_crossing_spacing.json"
     }
   ],
   "python": [
