@@ -1095,9 +1095,67 @@ Un oracle indépendant énumère directement les résidus j mod Q pour chaque la
 
 Six horizons sont strictement renforcés. Pour 13 modules, la première longueur non exclue est encore strictement inférieure à C, et le certificat calcule un encadrement rationnel de delta_R strictement positif à cette longueur. Les deux valeurs sont enregistrées dans la sortie JSON en fonction des extrémités de Q, sans les confondre avec des bornes ordonnées si l'expression est décroissante en Q.
 
-Résultat exécuté : 705 480 contrôles de signes affines, 883 candidats examinés, 377 mises à jour d'occupation, 1 709 comparaisons à l'oracle circulaire indépendant, 264 559 contrôles de dominance et autant de monotonie, 453 évaluations de sommes de capacité, 13 minorations partielles, zéro assertion échouée.
+Résultat exécuté : 1 616 811 contrôles de signes affines (tri déterministe, voir §4 vicies), 883 candidats examinés, 377 mises à jour d'occupation, 1 709 comparaisons à l'oracle circulaire indépendant, 264 559 contrôles de dominance et autant de monotonie, 453 évaluations de sommes de capacité, 13 minorations partielles, zéro assertion échouée.
 
 Rejeu : node verification/prime_pi/verify_prime_pi_rotation_occupation.js. Résultat : results/prime_pi/prime_pi_rotation_occupation.json. Certificat enregistré au manifeste. La preuve vaut aussi pour les modules irrationnels généraux du §4 octodecies ; les seuils numériques ne concernent que les 17 modules vérifiés. La capacité est encore une relaxation : elle ne couple pas les états de compteurs à des profondeurs successives, et ne garantit aucune réalisabilité globale. L'optimum sans horizon reste ouvert. Suite : calculer le véritable seuil d'exclusion partielle en fonction de u, puis intégrer la dynamique des compteurs et les contraintes de précédence entre croisements. Référentiel normatif inchangé ; relecture scientifique indépendante et antériorité bibliographique non établies.
+
+## 4 vicies. Seuil exact de perte partielle par diamètres critiques (D+V)
+
+Le §4 novendecies donne une minoration de l'erreur dépendant de la mesure de la bande des résidus exclue par la capacité de rotation. On calcule maintenant **exactement cette mesure pour cette relaxation**, au lieu de la minorer seulement par le premier espacement non nul. Il ne s'agit pas de l'erreur optimale réelle du monoïde.
+
+Conserver Q, eta, alpha, k, d, R et L=d+2R, ainsi que D_i et C(d,k) des sections précédentes. Fixer un majorant entier Dmax>=max_i D_i. Soit E_D(eta) l'ensemble des résidus signés défini au §4 novendecies. Former la liste finie des diamètres critiques
+
+    B = {0, eta} ∪ {|x-y| : x,y∈E_Dmax(eta), 0<|x-y|<eta}.
+
+Les valeurs répétées sont identifiées et les valeurs rangées dans l'ordre croissant. Pour a∈(0,eta], l'occupation A_Q(D,a) est exactement le cardinal maximal d'une sous-collection de E_D(eta) de diamètre strictement inférieur à a. En effet, la preuve par soustraction du plus petit indice du §4 novendecies produit une sous-collection de E_D(a), donc de E_D(eta). Réciproquement, une sous-collection de E_D(eta) de diamètre <a est contenue dans un arc ouvert de longueur a modulo Q. Il n'est donc pas nécessaire de reconstruire les candidats lorsque a varie.
+
+À chaque b∈B avec b<eta, définir A_Q^+(D,b) par le même calcul avec diamètre <=b. Cette quantité est la limite à droite de A_Q(D,a) en b : il existe une marge positive jusqu'au diamètre critique suivant. Pour b=0, elle vaut un si D>=0, zéro sinon, par irrationalité. La version stricte à b=0 est définie comme zéro, par convention de calcul. Noter S_R^+(b) la somme des capacités calculées avec cette comparaison fermée. Cette convention de limite à droite n'autorise pas de croisement exactement sur une frontière de décision.
+
+**Théorème.** Le seuil exact de la relaxation est
+
+    b_R = eta                               si S_R^rot(eta)<C,
+          min{b∈B, b<eta : S_R^+(b)>=C}     sinon.
+
+Alors
+
+    lambda{u∈(0,eta): S_R^rot(u)<C}=b_R,
+    E(W) >= H - alpha*(eta-b_R).
+
+Preuve. Chaque occupation est une fonction en escalier, constante sur les intervalles ouverts entre deux diamètres consécutifs ; son augmentation éventuelle à un diamètre critique n'est effective que strictement à droite de celui-ci. La somme de capacités a les mêmes propriétés. Elle est non décroissante et prend à eta la valeur de son dernier intervalle ouvert avant eta, car l'occupation est définie par diamètre strict. Si cette valeur est <C, tout (0,eta) est exclu. Sinon le premier diamètre dont la limite à droite atteint C existe et est <eta. Pour tout u inférieur à ce diamètre la somme est <C ; pour tout u strictement supérieur, elle est >=C. La longueur de l'ensemble exclu vaut donc b_R. L'intégration du §4 novendecies donne l'inégalité annoncée. □
+
+Comme les capacités sont monotones en R, b_R ne peut croître lorsque R augmente. La formule est valable à longueur exacte et fournit aussi une minoration uniforme pour les longueurs de même parité inférieures, ainsi que pour les longueurs incompatibles de parité ou de magnitude (erreur 1 presque partout). Elle n'est pas une preuve d'existence de mot atteignant la borne.
+
+### Calcul du seuil
+
+On précalcule les candidats de E_Dmax(eta) avec leurs indices j. Pour chaque largeur critique b testée, on ajoute les candidats dans l'ordre croissant de j, en maintenant leurs résidus triés et en calculant le cardinal maximal de fenêtre, avec comparaison stricte ou fermée. Les augmentations unitaires de ce cardinal donnent la table T_h(b) des plus petites largeurs D pour obtenir h résidus. On regroupe ensuite les D_i identiques dans un histogramme : la somme de capacité est la somme pondérée des occupations aux largeurs distinctes. Une dichotomie sur B trouve le premier b dont la somme à droite atteint C. Le certificat vérifie que la somme stricte à b reste <C, que la somme fermée atteint C, et, si elle existe, que la limite droite au diamètre précédent est <C. Dans le cas b_R=eta, il vérifie S_R^rot(eta)<C.
+
+Le calcul utilise les mêmes encadrements rationnels de Q que précédemment. Pour mπ, chaque diamètre est affine en Q sur l'encadrement certifié, et les comparaisons vérifient le signe aux deux extrémités. L'expression d'erreur H-alpha*(eta-b_R), avec alpha=1/(2Q), est enregistrée exactement aux deux extrémités rationnelles. Les valeurs décimales suivantes sont des arrondis indicatifs de ces bornes, non des mesures de performance d'un mot.
+
+| m | Première longueur non exclue par occupation | Borne d'erreur au seuil (en %) |
+|---:|---:|---:|
+| 7 | 23 | 45,492966 |
+| 11 | 45 | 48,719582 |
+| 13 | 81 | 49,360793 |
+| 17 | 93 | 49,237788 |
+| 29 | 281 | 49,626019 |
+| 31 | 239 | 49,913688 |
+| 53 | 579 | 49,853827 |
+| 61 | 1317 | 49,953796 |
+| 101 | 1765 | 49,920534 |
+| 223 | 8913 | 49,998135 |
+| 251 | 11159 | 49,993891 |
+| 997 | 162595 | 49,999768 |
+| 1009 | 52351 | 49,999924 |
+
+Pour les 13 modules ci-dessus, le seuil est strictement positif à cette première longueur non exclue. Dans huit cas (31,53,61,101,223,251,997,1009), il est strictement supérieur au premier espacement non nul fourni par delta_R du §4 novendecies. Pour les quatre autres modules du banc (5,19,23,233), la première longueur non exclue est déjà >=C, et le seuil vaut zéro. Une valeur proche de 50% ne constitue pas un nouveau théorème d'exclusion à 50% : elle limite uniquement l'amplitude de l'éventuel gain. À 52351 lettres pour 1009π, le gain maximal éventuel est inférieur à 0,000076 point de pourcentage.
+
+### Rejeu exact et correction de reproductibilité (V)
+
+Le banc couvre 17 modules et quatre horizons par module : dernier horizon exclu totalement, premier horizon non exclu, horizon intermédiaire et horizon terminal de parité correcte L>=C. Il vérifie la capacité aux deux extrémités de l'intervalle de diamètres (la limite droite à zéro vaut L dans ces domaines), et certifie les deux côtés du diamètre critique. Résultat exécuté : 5 096 561 comparaisons affines, 402 évaluations de capacité partielle, 1 709 comparaisons à l'oracle circulaire hérité, 521 évaluations de sommes d'occupation de référence, zéro assertion échouée.
+
+Une anomalie de reproductibilité de la CI du §4 novendecies a été détectée : le compteur de comparaisons de Array.sort dépend du moteur JavaScript. Le tri est désormais explicitement déterministe dans ce vérificateur, et le seul champ modifié de son JSON est le compteur affineChecks (1 616 811 au lieu de 705 480). Les seuils, capacités et minorations ont été comparés champ par champ et restent identiques. Le nouveau vérificateur utilise un tri fusion itératif déterministe afin de maîtriser le nombre de comparaisons pour les diamètres critiques. Aucune tolérance ni modification du comparateur strict de la CI n'est introduite.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_partial_threshold.js. Résultat : results/prime_pi/prime_pi_partial_threshold.json. Certificat enregistré au manifeste. Les résultats restent des bornes de la relaxation d'occupation ; les contraintes de précédence et de continuité temporelle ne sont pas encore intégrées. L'optimum global sans horizon reste ouvert, ainsi que l'antériorité bibliographique. Référentiel normatif inchangé, relecture indépendante requise.
 
 ## 5. Premiers exemples (V)
 
