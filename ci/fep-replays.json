@@ -200,6 +200,10 @@
     {
       "script": "verification/boolean/verify_dyadic_linear_solver.js",
       "expected": "results/boolean/dyadic_linear_solver.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_weight_purification.js",
+      "expected": "results/boolean/dyadic_weight_purification.json"
     }
   ],
   "python": [
