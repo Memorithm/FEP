@@ -178,6 +178,10 @@
     {
       "script": "verification/boolean/verify_order_four_local_upper.js",
       "expected": "results/boolean/order_four_local_upper.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_odd_local.js",
+      "expected": "results/boolean/order_four_odd_local.json"
     }
   ],
   "python": [
