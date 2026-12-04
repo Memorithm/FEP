@@ -1,0 +1,82 @@
+{
+  "status": "PASS_EXACT",
+  "modules": 60,
+  "representatives": 180,
+  "targetCells": 34326,
+  "targetEvaluations": 68832,
+  "residueCells": 477489,
+  "statesChecked": 32326437,
+  "fenwickQueries": 32326437,
+  "examples": [
+    {
+      "m": 5,
+      "k": 3,
+      "nearerLower": false,
+      "antipodalStartCoefficient": 5,
+      "antipodalEndOffset": "(2k-1)alpha+w"
+    },
+    {
+      "m": 7,
+      "k": 5,
+      "nearerLower": true,
+      "antipodalStartCoefficient": 9,
+      "antipodalEndOffset": "H-alpha"
+    },
+    {
+      "m": 11,
+      "k": 8,
+      "nearerLower": false,
+      "antipodalStartCoefficient": 15,
+      "antipodalEndOffset": "(2k-1)alpha+w"
+    },
+    {
+      "m": 13,
+      "k": 10,
+      "nearerLower": true,
+      "antipodalStartCoefficient": 19,
+      "antipodalEndOffset": "H-alpha"
+    },
+    {
+      "m": 17,
+      "k": 13,
+      "nearerLower": true,
+      "antipodalStartCoefficient": 25,
+      "antipodalEndOffset": "H-alpha"
+    },
+    {
+      "m": 19,
+      "k": 14,
+      "nearerLower": false,
+      "antipodalStartCoefficient": 27,
+      "antipodalEndOffset": "(2k-1)alpha+w"
+    },
+    {
+      "m": 23,
+      "k": 18,
+      "nearerLower": true,
+      "antipodalStartCoefficient": 35,
+      "antipodalEndOffset": "H-alpha"
+    },
+    {
+      "m": 31,
+      "k": 24,
+      "nearerLower": true,
+      "antipodalStartCoefficient": 47,
+      "antipodalEndOffset": "H-alpha"
+    },
+    {
+      "m": 53,
+      "k": 41,
+      "nearerLower": false,
+      "antipodalStartCoefficient": 81,
+      "antipodalEndOffset": "(2k-1)alpha+w"
+    },
+    {
+      "m": 61,
+      "k": 47,
+      "nearerLower": false,
+      "antipodalStartCoefficient": 93,
+      "antipodalEndOffset": "(2k-1)alpha+w"
+    }
+  ]
+}
