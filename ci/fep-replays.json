@@ -134,6 +134,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_partial_threshold.js",
       "expected": "results/prime_pi/prime_pi_partial_threshold.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_full_chain_dynamics.js",
+      "expected": "results/prime_pi/prime_pi_full_chain_dynamics.json"
     }
   ],
   "python": [
