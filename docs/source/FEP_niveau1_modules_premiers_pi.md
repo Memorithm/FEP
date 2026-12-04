@@ -1157,6 +1157,62 @@ Une anomalie de reproductibilité de la CI du §4 novendecies a été détectée
 
 Rejeu : node verification/prime_pi/verify_prime_pi_partial_threshold.js. Résultat : results/prime_pi/prime_pi_partial_threshold.json. Certificat enregistré au manifeste. Les résultats restent des bornes de la relaxation d'occupation ; les contraintes de précédence et de continuité temporelle ne sont pas encore intégrées. L'optimum global sans horizon reste ouvert, ainsi que l'antériorité bibliographique. Référentiel normatif inchangé, relecture indépendante requise.
 
+## 4 unvicies. Dynamique exacte des chaînes complètes : module 5π (D+V)
+
+Les capacités de croisement précédentes maximisent séparément les événements de chaque profondeur. On impose maintenant une continuité temporelle exacte à l'ensemble des représentants des deux chaînes majoritaires réfléchies. La méthode est générale pour un budget fini ; le certificat de cette section traite le module 5π.
+
+**Théorème.** Pour alpha=1/(5π), d=5, et toutes cibles entières arbitraires (ou phases continues), on a
+
+    min_(|W|<=17) E_(5π)(W) = 1/2.
+
+De plus,
+
+    min_(|W|<=19) E_(5π)(W) >= 1/2 - w/2
+                              = 3/4 - 4/(5π)
+                              = 0,495352091052967...,
+
+où w=alpha*(8-5π/2). Toute amélioration stricte sous 50% exige donc au moins 19 translations, mais aucune réalisation améliorante à cette longueur n'est démontrée.
+
+### 1. Automate temporel des chaînes
+
+Dans les coordonnées physiques, poser Q=5π/2, k=3, eta=8-Q, et 0<u<eta. Les deux chaînes majoritaires réfléchies comportent chacune k+1=4 points. Si elles réussissent intégralement, leurs positions initiales sont x_j=-u-2j et y_j=u+2j, j=0,...,k, et leurs déplacements finaux prescrits sont respectivement +d et -d.
+
+Pour une longueur L=d+2R, un état à profondeur i est constitué des deux vecteurs de compteurs d'erreurs directionnelles e^L, e^R dans {0,...,R}^(k+1). Les deux vecteurs commencent à zéro et doivent finir à la constante R. L'ordre sans collision dans chaque chaîne impose e_j<=e_(j+1) : la différence ordonnée entre deux voisins vaut 2+2(e_(j+1)-e_j), strictement positive, donc au moins 2. À profondeur i, chaque compteur doit en outre appartenir à
+
+    [max(0,i-d-R), min(i,R)].
+
+Les positions sont x_j(i)=i-2(j+e^L_j)-u et y_j(i)=-i+2(j+e^R_j)+u. Une lettre de phase physique b est commune aux huit points, et donne +1 sur (b-Q,b) modulo 2Q, -1 sur (b,b+Q). Pour chaque état, on calcule simultanément les huit nouvelles directions, puis on ajoute 1 aux compteurs correspondant aux erreurs. On ne garde que les états dont les deux vecteurs restent non décroissants et dans les bornes temporelles de la profondeur suivante.
+
+L'ensemble des états atteignables est calculé exactement, par induction depuis le couple de vecteurs nuls. À chaque couche, il suffit d'explorer les arcs ouverts de cible découpés par toutes les positions possibles et leurs antipodes. Les directions sont constantes sur chacun de ces arcs. Les compteurs déterminent complètement les positions ; dédupliquer les états égaux à la même profondeur ne perd donc aucune continuation possible. Pour tout mot fixé, les égalités de décision ne concernent qu'un ensemble fini de u et peuvent être écartées dans l'intégrale. L'extinction du graphe interdit une réussite simultanée des deux chaînes. Réciproquement, l'atteignabilité de l'état terminal dans cet automate fournit seulement une réussite des huit points pour une valeur fixée de u, en autorisant des phases de cibles choisies pour cette valeur ; elle ne certifie pas une densité d'erreur globale inférieure à 1/2.
+
+### 2. Partition exacte du paramètre de résidu
+
+Les positions possibles à profondeur i sont de la forme +/-u+a, a entier de parité i et |a|<=2k+i. Les frontières des décisions sont ces positions et leurs antipodes modulo 2Q. Une modification de leur ordre cyclique exige une coïncidence de deux frontières, ou un passage à l'origine. Une comparaison entre frontières de même pente est indépendante de u. Les comparaisons entre pentes opposées donnent 2u+2z+nQ=0, avec z,n entiers, et les passages à l'origine donnent +/-u+a+nQ=0. Tous les points de coupure sont donc de la forme u=z+nQ/2. Pour i<L, |n|<=2+ceil((4k+2L+2)/6) suffit, car Q>6, |a|<=2k+i, u<1 et les comparaisons entre frontières modulo 2Q sont équivalentes à des égalités entre positions modulo Q. Pour les z des coïncidences, |z|<=2k+L+4*nMax+2 est un majorant, puisque Q<8 ; il contient aussi les passages à l'origine. On énumère ces formes et conserve les valeurs strictement dans (0,eta), puis ajoute 0 et eta. Sur chaque chambre ouverte, l'ordre des frontières et l'ensemble des transitions de chaque état sont constants. Le milieu exact de la chambre suffit donc pour le calcul de l'automate. Aucun échantillonnage uniforme du registre n'intervient.
+
+Les quotients de réduction, l'ordre des coupures et les comparaisons de directions sont certifiés aux deux extrémités de l'encadrement Machin de 1/π. Tous les numérateurs affines sont représentés en BigInt sur une échelle commune à chaque extrémité. Les signes sont stables sur l'intérieur de l'encadrement. Les opérations sur les identifiants d'état sont entières, dans le domaine exact vérifié de JavaScript. Le tri est déterministe.
+
+### 3. Résultats d'extinction et d'atteignabilité
+
+| R | L | Chambres | Chambres avec état terminal atteignable | Maximum d'états simultanés |
+|---:|---:|---:|---:|---:|
+| 4 | 13 | 2 | 0 | 574 |
+| 5 | 15 | 2 | 0 | 1763 |
+| 6 | 17 | 2 | 0 | 5219 |
+| 7 | 19 | 2 | 1 | 13176 |
+| 8 | 21 | 3 | 3 | 29451 |
+
+Pour L=13,15,17, les deux chambres sont (0,eta/2) et (eta/2,eta), et l'état terminal est inaccessible dans chacune. Pour L=19, seule la seconde chambre permet d'atteindre l'état terminal. Pour L=21, les trois chambres sont toutes atteignables : ce test dynamique ne produit plus de perte supplémentaire pour ce seul budget et ce module. Le troisième résultat ne constitue ni une preuve de réussite globale ni un témoin d'une amélioration des 50%.
+
+L'intégration utilise la borne indépendante par chaînes du §4 quindecies : sur chaque u où les deux chaînes majoritaires ne peuvent réussir simultanément, une perte d'au moins un représentant est imposée. L'extinction sur tout (0,eta) donne E>=1/2 à L=13,15,17. Les horizons <=11 sont couverts par les théorèmes précédents et les autres longueurs jusqu'à 17 par magnitude ou parité. Le mot mobile de longueur cinq atteint 1/2. À L=19, l'extinction sur (0,eta/2) donne E>=1/2-w+alpha*eta/2=1/2-w/2. Cette borne vaut également pour les longueurs inférieures. □
+
+### 4. Certificat reproductible (V)
+
+Pour améliorer les performances, le vérificateur énumère les vecteurs non décroissants de chaque chaîne séparément. Il précompile, pour chaque arc de cible à profondeur i, les tables de transition gauche et droite ; le produit des deux transitions utilise le même arc. Cette factorisation ne permet donc pas de choisir des cibles différentes pour les deux chaînes. Il vérifie également, sur le premier état de chaque couche non vide, l'égalité de l'ensemble des successeurs avec une énumération directe des arcs définis par les huit positions réellement occupées. Ce contrôle indépendant est local, non une seconde exploration complète.
+
+Résultat exécuté : 11 chambres, 361 760 comparaisons affines, 6 341 arcs de couches, 695 444 états traités (comptés avec multiplicité entre couches et chambres), 13 354 336 transitions admissibles comptées avec multiplicité, 189 comparaisons à l'oracle local, zéro assertion échouée lors du rejeu final. La trace contient les effectifs de chaque couche, les bornes exactes de chaque chambre et l'accessibilité de l'état terminal.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_full_chain_dynamics.js. Résultat : results/prime_pi/prime_pi_full_chain_dynamics.json. Certificat enregistré au manifeste. Les résultats d'extinction sont spécifiques au module 5π et aux budgets 4..6 ; le budget 7 donne une perte partielle. L'exploration préliminaire d'un automate de précédence des premiers croisements, sans les compteurs individuels, n'a pas suffi à renforcer ces horizons. La nouvelle méthode impose les contraintes temporelles des chaînes complètes, mais ne couple pas les cibles entre différentes chambres de résidus et n'établit pas l'optimum global sans horizon. Suite : extraire des mots témoins locaux, coupler les chambres, et étendre les automates par projections aux modules plus grands. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
