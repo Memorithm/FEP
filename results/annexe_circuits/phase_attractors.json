@@ -1,0 +1,1750 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 216,
+    "phaseSteps": 57996,
+    "liftChecks": 16200,
+    "captureCases": 75498,
+    "captureSteps": 138954,
+    "survivingCaptures": 42462,
+    "failedCaptures": 33036,
+    "twoPulseMaps": 23685,
+    "twoPulseOrbits": 461993,
+    "threePulseMaps": 9587,
+    "threePulseOrbits": 125987,
+    "oscillationSteps": 84,
+    "officialOscillationSteps": 72
+  },
+  "rows": [
+    {
+      "L": 1,
+      "K": 2,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 2,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 3,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 4,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 1
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 2
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 2
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 2
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 2
+    },
+    {
+      "L": 1,
+      "K": 5,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 2
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 7,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 8,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 3
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 5
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 5
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 5
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 5
+    },
+    {
+      "L": 1,
+      "K": 12,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 5
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 6
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 6
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 6
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 6
+    },
+    {
+      "L": 1,
+      "K": 13,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 6
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 2,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 3,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 4,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 1
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 2
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 2
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 2
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 2
+    },
+    {
+      "L": 3,
+      "K": 5,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 2
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 7,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 8,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 3
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 5
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 5
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 5
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 5
+    },
+    {
+      "L": 3,
+      "K": 12,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 5
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 6
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 6
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 6
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 6
+    },
+    {
+      "L": 3,
+      "K": 13,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 6
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 2,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 3,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 4,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 1
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 2
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 2
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 2
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 2
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 2
+    },
+    {
+      "L": 6,
+      "K": 5,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 2
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 7,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 3
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 5
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 5
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 5
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 5
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 5
+    },
+    {
+      "L": 6,
+      "K": 12,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 5
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 1,
+      "tau": 1,
+      "maxRadius": 0
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 2,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 3,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 4,
+      "tau": 1,
+      "maxRadius": 6
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 5,
+      "tau": 2,
+      "maxRadius": 6
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 8,
+      "tau": 2,
+      "maxRadius": 6
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 17,
+      "tau": 5,
+      "maxRadius": 6
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 63,
+      "tau": 16,
+      "maxRadius": 6
+    },
+    {
+      "L": 6,
+      "K": 13,
+      "S": 1000,
+      "tau": 250,
+      "maxRadius": 6
+    }
+  ],
+  "maxTransient": 11,
+  "witness": {
+    "K": 5,
+    "S": 16,
+    "w": 8,
+    "d": 1,
+    "targets": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "radius": 2,
+    "stroboscopicMap": [
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "cycle": [
+      1,
+      2
+    ],
+    "traces": [
+      {
+        "L": 1,
+        "phasePaths": [
+          [
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            1
+          ],
+          [
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            0,
+            4,
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "L": 2,
+        "phasePaths": [
+          [
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            1
+          ],
+          [
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            0,
+            4,
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "L": 6,
+        "phasePaths": [
+          [
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            0,
+            4,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            1
+          ],
+          [
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            0,
+            4,
+            3,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  "official": {
+    "B": 36,
+    "L": 6,
+    "K": 8,
+    "S": 1000,
+    "w": 500,
+    "d": 1,
+    "targets": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "radius": 3,
+    "stroboscopicMap": [
+      2,
+      2,
+      4,
+      4,
+      5,
+      6,
+      7,
+      2
+    ],
+    "cycle": [
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "initialForce": 998,
+    "trace": [
+      {
+        "period": 1,
+        "t": 4,
+        "h": 999
+      },
+      {
+        "period": 2,
+        "t": 5,
+        "h": 999
+      },
+      {
+        "period": 3,
+        "t": 6,
+        "h": 999
+      },
+      {
+        "period": 4,
+        "t": 7,
+        "h": 999
+      },
+      {
+        "period": 5,
+        "t": 2,
+        "h": 998
+      },
+      {
+        "period": 6,
+        "t": 4,
+        "h": 999
+      },
+      {
+        "period": 7,
+        "t": 5,
+        "h": 999
+      },
+      {
+        "period": 8,
+        "t": 6,
+        "h": 999
+      },
+      {
+        "period": 9,
+        "t": 7,
+        "h": 999
+      },
+      {
+        "period": 10,
+        "t": 2,
+        "h": 998
+      }
+    ]
+  },
+  "scope": "full uniform motif and same-polarity fixed pulse; capture before first extinction; abstract two-pulse map exhaustive through K=24, equal-radius three-pulse through K=16; full-state persistent four-pulse counterexample"
+}
