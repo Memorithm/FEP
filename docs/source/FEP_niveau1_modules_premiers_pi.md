@@ -101,6 +101,48 @@ Banc exécuté : 150 couples (m,d), 150 mots de répétition, 1950 autres mots (
 
 Rejeu : node verification/prime_pi/verify_prime_pi_decimation_obstruction.js. Résultat exact dans results/prime_pi/prime_pi_decimation_obstruction.json ; inscrit au manifeste CI.
 
+## 4 ter. Obstruction de parité, décimation optimale et limite sur les premiers (D)
+
+Conventions du §4 bis. Par covariance, on peut prendre c=0. Posons alpha=1/(mπ), d|m et d>=2. Pour un mot fixe W de longueur L, hors d'un ensemble fini de phases initiales, chaque déplacement élémentaire vaut +1 ou -1. Il en résulte W(x)-x≡L mod 2. Le déplacement recherché vaut +d ou -d hors des frontières. Si L et d ont des parités différentes, la densité d'erreur est exactement 1.
+
+**Borne universelle renforcée.** Pour tout mot fini W,
+
+    E_W >= B(m,d) = max_{1<=j<d} min(2j alpha,1-2j alpha).
+
+Preuve : fixer j dans [1,d-1] et considérer deux trajectoires relevées initialement séparées de 2j indices, dont la première phase t est dans le demi-cercle de direction +1 vers la cible et la seconde t+2j alpha dans celui de direction -1. Les déplacements recherchés sont alors +d et -d, de sorte que leur différence finale serait 2j-2d<0. Or, hors des ensembles finis de frontières des deux trajectoires, leurs déplacements élémentaires sont ±1. Leur différence reste paire et ne varie que de -2,0,+2. Elle ne peut devenir négative sans passer par zéro, et une collision est irréversible : les deux trajectoires ont ensuite la même phase et les mêmes déplacements relevés. Elles ne peuvent donc toutes deux réaliser G_0. Le raisonnement sur les phases génériques est valide même si les deux indices initiaux ne sont pas simultanément dans dZ : on suit les déplacements relevés sur le cercle et la collision se produit lorsque la différence des indices relevés est zéro.
+
+L'ensemble A_j des phases t de la première trajectoire avec directions opposées dans l'ordre requis est l'intersection du demi-cercle de direction +1 et du translaté de -2j alpha du demi-cercle de direction -1. Puisque 0<2j alpha<1, sa mesure vaut min(2j alpha,1-2j alpha). Les ensembles A_j et A_j+2j alpha appartiennent à deux demi-cercles disjoints. Pour presque tout t de A_j, au moins une des phases t et t+2j alpha est en erreur. L'intégration donne E_W>=measure(A_j), puis maximiser sur j donne la borne. La rotation irrationnelle de pas d alpha transforme de nouveau cette mesure en densité naturelle sur dZ. □
+
+**Optimalité de la répétition dans un domaine exact.** Si d-1<=mπ/4, prendre j=d-1 dans la borne. On obtient
+
+    e*(m,d,c)=2(d-1)/(mπ).
+
+Cela inclut tout diviseur propre 2<=d<m, car d<=m/2 et m/2<mπ/4. Ainsi toutes les décimations intermédiaires propres des modules composés sont optimales par simple répétition. Cela inclut aussi les décimations totales m=d=2,3,4. En particulier, pour 3π le défaut optimal est 4/(3π). Il ne s'agit pas d'une qualification numérique mais d'une égalité entre une borne universelle et une construction explicite.
+
+**Construction à cible mobile.** Appliquer successivement les d translations dont les cibles sont c,c+1,...,c+d-1, indépendamment de l'état initial. Alors
+
+    E_mobile(m,d)=min(2(d-1)/(mπ),1/2).
+
+Preuve. On prend c=0. Pour les phases initiales t dans le demi-cercle de direction positive (1/2,1), la trajectoire avance d'une unité à chaque lettre : après j lettres, la différence entre la prochaine cible j et l'indice x+j est toujours -x. Elle atteint donc exactement x+d. Pour les phases t dans (0,1/2), le déplacement requis est -d ; comme le mot a exactement d lettres, cela exige d déplacements -1. Après j déplacements négatifs, l'indice vaut x-j et la prochaine cible est j. Le signe reste négatif exactement si frac(t-2j alpha) appartient à (0,1/2). Par induction, pour satisfaire les j+1 premières lettres, il faut et il suffit que t>2j alpha (et t<1/2). En effet, si les j premières lettres sont négatives, t>2(j-1)alpha ; lorsque t<=2j alpha, t-2j alpha appartient à (-2alpha,0], ce qui ne peut donner une phase dans (0,1/2) puisque 2alpha<1/2. Les points frontières sont de mesure nulle. L'ensemble des phases négatives correctes a donc longueur max(1/2-2(d-1)alpha,0). La moitié positive étant entièrement correcte, la mesure d'erreur est la formule annoncée. □
+
+**Conséquence asymptotique sur les premiers.** Pour p premier>=5, l'entier le plus proche de pπ/4 appartient à [1,p-1]. En choisissant cet entier j dans la borne, on obtient
+
+    1/2 - 1/(pπ) <= B(p,p) <= e*(p,p,c) <= 1/2.
+
+Par encadrement,
+
+    lim_(p premier, p→∞) e*(p,p,c) = 1/2.
+
+La même limite vaut pour la décimation totale des multiples composés mπ lorsque m tend vers l'infini. La répétition à cible fixe a une limite 2/π, tandis que la construction à cible mobile est asymptotiquement optimale. Il n'est pas affirmé que le défaut optimal soit exactement 1/2 pour chaque p>=5 ; les bornes finies laissent un intervalle ouvert.
+
+### Contrôle exact (V)
+
+Un nouveau vérificateur de phase BigInt certifie les bornes et les défauts affines aux deux extrémités de l'encadrement Machin de 1/π. Il énumère 150 couples (m,d), m=2..48, d|m, d>=2, et évalue 2253 mots sur 351650 cellules. Il confirme les 103 décimations propres optimales, 106 cas de répétition optimale au total, 967 mots de parité incorrecte (défaut 1), les 150 constructions mobiles et leurs 44 cas de défaut 1/2. Zéro assertion échouée.
+
+Une exploration heuristique C++ séparée (MT19937 graine 173181, 384 phases échantillonnées, longueurs p à p+16 de même parité, 16 redémarrages et 500 mutations) a fourni à 7π le mot (-88,45,46,3,26,-39,50), certifié ensuite à E=132/(7π)-11/2, strictement meilleur que la répétition fixe mais dominé par la construction mobile à erreur 1/2. À 5π, le candidat exploré n'améliore pas la répétition fixe après certification. Ces témoins ne constituent pas une recherche exhaustive ; le certificat est indépendant de l'heuristique.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_parity_obstruction.js. Résultat exact : results/prime_pi/prime_pi_parity_obstruction.json. Le manifeste CI contient le nouveau certificat. Les politiques adaptatives, les valeurs optimales exactes pour les décimations totales m>=5, et un invariant propre à la primalité restent ouverts.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
