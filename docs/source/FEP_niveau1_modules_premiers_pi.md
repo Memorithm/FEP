@@ -359,6 +359,99 @@ Banc BigInt exécuté pour m=5..64, aux deux bornes de Machin et à leur milieu 
 
 Rejeu : node verification/prime_pi/verify_prime_pi_two_target_prefix.js. Résultat exact : results/prime_pi/prime_pi_two_target_prefix.json. Certificat inscrit au manifeste CI. Suite : étendre aux premières cibles arbitraires, puis classifier les préfixes de longueur trois et rechercher un suffixe global compatible. La conjecture des 50% reste ouverte. Aucune propriété exclusive des nombres premiers ni priorité bibliographique n'est revendiquée ; relecture indépendante requise. Noyau normatif inchangé.
 
+## 4 nonies. Classification de la première cible arbitraire (D)
+
+Conventions précédentes : m=d>=5, alpha=1/(mπ), s=2alpha, H=1/2, k=floor(H/s), r=H-ks, w=min(r,s-r). Cible finale ramenée à zéro. Pour un mot commençant par T_b, noter beta=||b alpha||∈[0,H]. Par réflexion, la phase de la première cible peut être ramenée à beta. On conserve clip_w(x)=max(0,min(w,x)).
+
+**Théorème.** Quel que soit le suffixe,
+
+    E_W >= L1_m(beta) = H-w+clip_w(beta)-clip_w(beta-ks).
+
+Cette borne est exactement l'optimum de la relaxation indépendante des chaînes de résidus, avec contraintes d'ordre et de collisions de la première lettre. Elle ne prétend pas être atteinte par un suffixe FEP. Les quatre régimes sont :
+
+| beta | L1_m(beta) |
+|---|---|
+| 0<=beta<=w | H-w+beta |
+| w<=beta<=ks | H |
+| ks<=beta<=ks+w | H+ks-beta |
+| ks+w<=beta<=H | H-w |
+
+Il y a quatre régimes pour la première cible, contre cinq pour la deuxième cible après T_0. Les expressions coïncident aux frontières.
+
+Preuve. Sur la chaîne t_j=js+rho∈(-H,H), 0<rho<s, les effectifs a,n des côtés P,N sont ceux des §4 septies et octies. Une réussite mixte est bornée en cardinalité par a+n+1-m, au plus max(a,n), strictement inférieure lorsque a!=n. Une collision interne au côté strictement majoritaire fait donc perdre au moins un représentant par rapport à max(a,n). Dans la première translation, les seules collisions entre deux indices distincts de cette chaîne sont celles entre voisins d'écart 2 dont les phases relevées encadrent beta. En effet, deux déplacements ±1 ne peuvent fusionner des indices plus éloignés ; pour une paire adjacente, la condition est t_j∈(beta-s,beta) modulo 1. Puisque beta∈[0,H], s<H et t_j∈(-H,H), les translatés de cet arc par des entiers non nuls ne rencontrent pas la plage utile des paires. L'arc de longueur s contient au plus un représentant de la chaîne. En particulier, il ne peut y avoir simultanément collision interne aux deux côtés. Une sélection pure peut conserver tous les représentants de son côté sauf un s'il y a collision interne ; elle est compatible avec les seules contraintes d'ordre et de collision. Si les effectifs sont égaux, un côté intact atteint max(a,n). Si la majorité stricte perd un représentant, l'autre côté intact atteint max(a,n)-1. Sinon le côté majoritaire intact atteint max(a,n).
+
+Le côté P ne peut subir de collision interne lorsque beta>=0, car ses deux phases sont négatives et ne peuvent encadrer beta. N est strictement majoritaire pour rho∈(0,w). Les n=k+1 représentants de ce côté couvrent, par leurs intervalles adjacents, (rho,rho+ks), hors jonctions négligeables. La collision interne est donc équivalente à rho<beta<rho+ks. La mesure des résidus concernés est clip_w(beta)-clip_w(beta-ks). L'intégration de la cardinalité maximale donne une réussite au plus H+w moins cette mesure, et l'équidistribution convertit la mesure en densité sur dZ. □
+
+**Conséquence : exclusion universelle de la plupart des premières cibles.** Une amélioration sous 50% exige beta<w ou beta>ks. En distance physique circulaire (phase divisée par alpha), ces régions sont :
+
+    distance < 2||mπ/4||, ou distance > 2 floor(mπ/4).
+
+La densité des indices b non exclus par cette seule borne est
+
+    rho1(m)=2(w+r)=min(4r,4alpha)
+           = (4/(mπ)) min(2 frac(mπ/4),1).
+
+Elle est au plus 4/(mπ) et tend vers zéro. Le complément est exclu pour tout suffixe de longueur arbitraire. Il s'agit d'une condition nécessaire, non d'une probabilité de réussite. La formule vaut pour les composés comme les premiers.
+
+### Certificat (V)
+
+Le vérificateur indépendant utilise les frontières fixes 0,s,r,s-r et les frontières mobiles beta+nH modulo s, n=-1,0,1. Les coïncidences donnent une partition finie de beta∈[0,H] ; l'erreur optimale par chaînes est affine entre les coïncidences. Un arbre de Fenwick de maxima détermine le maximum de réussites compatible avec les sorties ordonnées et les collisions de la première translation, sans utiliser la formule analytique. Le banc couvre chaque cellule et ses extrémités, pour trois représentants rationnels (bornes Machin et milieu). Il a vérifié 60 modules m=5..64, 180 représentants, 24 375 cellules de cible, 48 930 évaluations, 249 267 cellules de résidus, 16 898 718 états, zéro assertion échouée. La preuve analytique porte sur l'irrationnel exact.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_first_target.js. Résultat : results/prime_pi/prime_pi_first_target.json.
+
+## 4 decies. Filtre exact pour les préfixes arbitraires (D)
+
+On généralise les relaxations indépendantes des chaînes à tout mot fini P=(b_0,...,b_(L-1)), sans hypothèse sur sa première cible. Conventions m=d>=5. Pour chaque résidu rho∈(0,s), on considère tous les indices j tels que t_j=js+rho∈(-H,H). Soit z_j=2j+displacement_P(t_j) la sortie relevée du préfixe et y_j=2j+m g(t_j) la sortie prescrite, où g=+1 dans P négatif et -1 dans N positif (dans cette section le symbole P de préfixe ne doit pas être confondu avec le demi-cercle positif des sections précédentes).
+
+Définir A_P(rho) comme le nombre maximal de représentants sélectionnables tels que pour chaque paire sélectionnée j<j' :
+
+    z_j < z_j'  implique y_j <= y_j',
+    z_j = z_j'  implique y_j = y_j'.
+
+On a z_j<=z_j' hors des frontières par conservation de l'ordre des indices de même parité. La première condition est nécessaire pour un suffixe ordonné et la seconde pour l'irréversibilité des collisions. On définit
+
+    L(P)=integral_(0,s) (nombre de représentants - A_P(rho)) d rho.
+
+**Théorème de filtrage.** Pour tout suffixe fixe V, E_(PV)>=L(P). En outre L(Pb)>=L(P) pour toute lettre b. Toute branche de recherche avec L(P)>=H peut donc être élaguée définitivement si l'objectif est une amélioration stricte sous 50%.
+
+Preuve. La première assertion découle des deux conditions nécessaires précédentes et de l'intégration sur les résidus, puis de l'équidistribution. Pour la seconde, la lettre b conserve l'ordre des z_j et toutes leurs égalités. Une paire compatible après la lettre ne peut avoir été incompatible avant elle : une égalité antérieure demeure, et une inégalité stricte antérieure devient soit stricte, soit une égalité, ce qui ne relâche jamais la condition sur y. Toute sélection compatible après la lettre est donc compatible avant. Ceci implique A_(Pb)(rho)<=A_P(rho) presque partout et la monotonie de L. □
+
+### Partition exacte réduite à la parité
+
+Après i lettres, le déplacement entier accumulé v vérifie |v|<=i et v≡i mod2 hors des frontières finies. Pour une phase initiale t_j=js+rho, la prochaine décision vers b_i change de signe seulement quand
+
+    t_j+v alpha = b_i alpha+nH, n entier.
+
+Modulo s=2alpha, ces frontières deviennent
+
+    rho ≡ (b_i-(i mod2)) alpha+nH (mod s).
+
+Ainsi la liste des frontières ne dépend pas des trajectoires individuelles : la parité de i suffit. Il suffit de normaliser la phase de b_i dans [-H,H), ce qui change n d'un entier pair, et de retenir |n|<=3+floor(i alpha/H), car |t_j|<H et |v|<=i. On ajoute les frontières fixes 0,s,r,s-r qui délimitent le nombre et le signe des représentants. Sur chaque cellule ouverte de résidu, toutes les décisions du préfixe pour tous les représentants sont constantes par induction. L'intégrale L(P) est donc une somme finie de largeurs de cellules multipliées par des coûts entiers. Ce calcul est exact et indépendant d'un échantillonnage uniforme.
+
+Pour calculer A_P, grouper les sorties z égales et associer à chaque sortie y possible du groupe son effectif. Choisir au plus un y par groupe, puis une sous-suite non décroissante des y parmi les groupes croissants. Un arbre de Fenwick de maxima calcule cette sous-suite pondérée en O(N log N), N étant le nombre de représentants de la chaîne. Les mises à jour sont différées jusqu'à la fin du groupe, afin d'empêcher la sélection simultanée de deux y distincts pour le même z. Un oracle quadratique indépendant est également utilisé dans le banc.
+
+### Banc exact d'élagage (V)
+
+Le vérificateur certifie l'ordre des frontières et les quotients de réduction aux deux extrémités de l'encadrement Machin. Les coefficients sont affines en alpha ; les décisions évaluées au milieu sont valides sur tout l'encadrement tant que ces tests réussissent. Les coûts sont calculés aux deux extrémités afin de certifier la comparaison à H pour l'irrationnel. La preuve de partition et de filtrage est générale ; le banc ci-dessous est fini.
+
+Pour p=5,7,11,13,17,19,23,29,31, on examine les 33 premières cibles b=0..32 (la réflexion couvre les cibles négatives si l'on réfléchit aussi le suffixe), et les 65 deuxièmes cibles c=-32..32, soit 2145 couples par module. On examine aussi 64 mots déterministes pseudo-aléatoires par module et leurs huit préfixes successifs. Le banc vérifie L(P)<=erreur du préfixe lui-même, la monotonie, la formule de première cible, et la concordance avec l'oracle quadratique sur un sous-ensemble.
+
+| p | couples | exclus dès la 1re cible | exclus à la 2e cible | non exclus après 2 |
+|---:|---:|---:|---:|---:|
+| 5 | 2145 | 1625 | 365 | 155 |
+| 7 | 2145 | 1820 | 279 | 46 |
+| 11 | 2145 | 1950 | 180 | 15 |
+| 13 | 2145 | 2080 | 61 | 4 |
+| 17 | 2145 | 2015 | 121 | 9 |
+| 19 | 2145 | 1885 | 240 | 20 |
+| 23 | 2145 | 2080 | 65 | 0 |
+| 29 | 2145 | 2080 | 65 | 0 |
+| 31 | 2145 | 2080 | 65 | 0 |
+
+Au total : 19 305 couples, 24 219 préfixes évalués, 295 300 cellules de résidus, 7 762 605 états, 24 210 contrôles de monotonie, 24 219 comparaisons à l'erreur réelle, 8 199 confrontations à l'oracle quadratique. Zéro assertion échouée, zéro classement indéterminé sur le banc. Les 249 couples non exclus ne sont pas des témoins d'amélioration effective. Les trois modules sans couple non exclu le sont uniquement dans la fenêtre de cibles testée ; cela ne démontre pas la conjecture pour ces modules. Le filtre est valable pour tout mot fini et toute cible entière, mais ce banc ne constitue pas une classification fermée de tous les couples arbitraires. La réalisation d'un suffixe FEP et la conjecture globale des 50% restent ouvertes.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_general_prefix.js. Résultat : results/prime_pi/prime_pi_general_prefix.json. Les deux certificats sont enregistrés dans ci/fep-replays.json. Le référentiel normatif est inchangé ; relecture indépendante, antériorité bibliographique et qualification CI distante restent à confirmer.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
