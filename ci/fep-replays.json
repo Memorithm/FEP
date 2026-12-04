@@ -86,6 +86,14 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_two_target_prefix.js",
       "expected": "results/prime_pi/prime_pi_two_target_prefix.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_first_target.js",
+      "expected": "results/prime_pi/prime_pi_first_target.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_general_prefix.js",
+      "expected": "results/prime_pi/prime_pi_general_prefix.json"
     }
   ],
   "python": [
