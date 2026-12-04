@@ -1,11 +1,13 @@
 {
   "status": "PASS_EXACT",
   "profiles": 150,
-  "words": 2103,
-  "cells": 340358,
+  "words": 2253,
+  "cells": 351650,
   "proper": 103,
   "optimalRepeat": 106,
   "parityMismatch": 967,
+  "moving": 150,
+  "movingHalf": 44,
   "examples": [
     {
       "m": 3,
