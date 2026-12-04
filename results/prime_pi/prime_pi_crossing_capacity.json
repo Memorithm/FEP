@@ -1,0 +1,152 @@
+{
+  "status": "PASS_EXACT",
+  "evaluations": 214,
+  "monotoneChecks": 61890,
+  "coarseChecks": 214,
+  "localConfigurations": 1872,
+  "targetArcs": 49881,
+  "positiveCrossings": 8223,
+  "maxLocalCrossings": 2,
+  "rows": [
+    {
+      "m": 5,
+      "k": 3,
+      "requiredCrossings": 13,
+      "excludedBudget": 2,
+      "excludedLength": 9,
+      "capacityAtExcluded": 9,
+      "firstUnexcludedLength": 11,
+      "capacityAtNext": 13
+    },
+    {
+      "m": 7,
+      "k": 5,
+      "requiredCrossings": 26,
+      "excludedBudget": 6,
+      "excludedLength": 19,
+      "capacityAtExcluded": 23,
+      "firstUnexcludedLength": 21,
+      "capacityAtNext": 27
+    },
+    {
+      "m": 11,
+      "k": 8,
+      "requiredCrossings": 60,
+      "excludedBudget": 15,
+      "excludedLength": 41,
+      "capacityAtExcluded": 57,
+      "firstUnexcludedLength": 43,
+      "capacityAtNext": 61
+    },
+    {
+      "m": 13,
+      "k": 10,
+      "requiredCrossings": 85,
+      "excludedBudget": 22,
+      "excludedLength": 57,
+      "capacityAtExcluded": 83,
+      "firstUnexcludedLength": 59,
+      "capacityAtNext": 87
+    },
+    {
+      "m": 17,
+      "k": 13,
+      "requiredCrossings": 141,
+      "excludedBudget": 36,
+      "excludedLength": 89,
+      "capacityAtExcluded": 137,
+      "firstUnexcludedLength": 91,
+      "capacityAtNext": 141
+    },
+    {
+      "m": 19,
+      "k": 14,
+      "requiredCrossings": 170,
+      "excludedBudget": 43,
+      "excludedLength": 105,
+      "capacityAtExcluded": 169,
+      "firstUnexcludedLength": 107,
+      "capacityAtNext": 175
+    },
+    {
+      "m": 23,
+      "k": 18,
+      "requiredCrossings": 256,
+      "excludedBudget": 62,
+      "excludedLength": 147,
+      "capacityAtExcluded": 255,
+      "firstUnexcludedLength": 149,
+      "capacityAtNext": 261
+    },
+    {
+      "m": 29,
+      "k": 22,
+      "requiredCrossings": 393,
+      "excludedBudget": 89,
+      "excludedLength": 207,
+      "capacityAtExcluded": 391,
+      "firstUnexcludedLength": 209,
+      "capacityAtNext": 397
+    },
+    {
+      "m": 31,
+      "k": 24,
+      "requiredCrossings": 454,
+      "excludedBudget": 101,
+      "excludedLength": 233,
+      "capacityAtExcluded": 449,
+      "firstUnexcludedLength": 235,
+      "capacityAtNext": 455
+    },
+    {
+      "m": 53,
+      "k": 41,
+      "requiredCrossings": 1299,
+      "excludedBudget": 247,
+      "excludedLength": 547,
+      "capacityAtExcluded": 1297,
+      "firstUnexcludedLength": 549,
+      "capacityAtNext": 1305
+    },
+    {
+      "m": 61,
+      "k": 47,
+      "requiredCrossings": 1709,
+      "excludedBudget": 310,
+      "excludedLength": 681,
+      "capacityAtExcluded": 1701,
+      "firstUnexcludedLength": 683,
+      "capacityAtNext": 1709
+    },
+    {
+      "m": 101,
+      "k": 79,
+      "requiredCrossings": 4689,
+      "excludedBudget": 710,
+      "excludedLength": 1521,
+      "capacityAtExcluded": 4681,
+      "firstUnexcludedLength": 1523,
+      "capacityAtNext": 4693
+    },
+    {
+      "m": 251,
+      "k": 197,
+      "requiredCrossings": 28764,
+      "excludedBudget": 2984,
+      "excludedLength": 6219,
+      "capacityAtExcluded": 28763,
+      "firstUnexcludedLength": 6221,
+      "capacityAtNext": 28781
+    },
+    {
+      "m": 1009,
+      "k": 792,
+      "requiredCrossings": 462673,
+      "excludedBudget": 25503,
+      "excludedLength": 52015,
+      "capacityAtExcluded": 462639,
+      "firstUnexcludedLength": 52017,
+      "capacityAtNext": 462673
+    }
+  ]
+}

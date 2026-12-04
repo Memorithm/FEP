@@ -1,0 +1,104 @@
+{
+  "status": "PASS_EXACT",
+  "rows": [
+    {
+      "m": 5,
+      "limit": 7,
+      "B": 21,
+      "symbolicTargetsPerLetter": 86,
+      "complete": true,
+      "depths": [
+        {
+          "L": 1,
+          "tested": 86,
+          "pruned": 66,
+          "duplicates": 0,
+          "newStates": 20
+        },
+        {
+          "L": 2,
+          "tested": 1720,
+          "pruned": 1690,
+          "duplicates": 0,
+          "newStates": 30
+        },
+        {
+          "L": 3,
+          "tested": 2580,
+          "pruned": 2280,
+          "duplicates": 119,
+          "newStates": 181
+        },
+        {
+          "L": 4,
+          "tested": 15566,
+          "pruned": 15566,
+          "duplicates": 0,
+          "newStates": 0
+        }
+      ],
+      "evaluated": 19952,
+      "movingWitness": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "optimumUpToLimit": "1/2"
+    },
+    {
+      "m": 7,
+      "limit": 9,
+      "B": 36,
+      "symbolicTargetsPerLetter": 146,
+      "complete": true,
+      "depths": [
+        {
+          "L": 1,
+          "tested": 146,
+          "pruned": 124,
+          "duplicates": 0,
+          "newStates": 22
+        },
+        {
+          "L": 2,
+          "tested": 3212,
+          "pruned": 2998,
+          "duplicates": 0,
+          "newStates": 214
+        },
+        {
+          "L": 3,
+          "tested": 31244,
+          "pruned": 30060,
+          "duplicates": 665,
+          "newStates": 519
+        },
+        {
+          "L": 4,
+          "tested": 75774,
+          "pruned": 75774,
+          "duplicates": 0,
+          "newStates": 0
+        }
+      ],
+      "evaluated": 110376,
+      "movingWitness": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "optimumUpToLimit": "1/2"
+    }
+  ],
+  "normalizations": 130342,
+  "openCells": 863403,
+  "globalCuts": 260,
+  "monotoneChecks": 130328,
+  "terminalChecks": 2
+}

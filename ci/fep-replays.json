@@ -82,6 +82,66 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_prefix_hierarchy.js",
       "expected": "results/prime_pi/prime_pi_prefix_hierarchy.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_two_target_prefix.js",
+      "expected": "results/prime_pi/prime_pi_two_target_prefix.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_first_target.js",
+      "expected": "results/prime_pi/prime_pi_first_target.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_general_prefix.js",
+      "expected": "results/prime_pi/prime_pi_general_prefix.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_prefix_persistence.js",
+      "expected": "results/prime_pi/prime_pi_prefix_persistence.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_canonical_transformations.js",
+      "expected": "results/prime_pi/prime_pi_canonical_transformations.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_bounded_search.js",
+      "expected": "results/prime_pi/prime_pi_bounded_search.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_global_horizon.js",
+      "expected": "results/prime_pi/prime_pi_global_horizon.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_four_endpoint_obstruction.js",
+      "expected": "results/prime_pi/prime_pi_four_endpoint_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_multi_error_obstruction.js",
+      "expected": "results/prime_pi/prime_pi_multi_error_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_crossing_capacity.js",
+      "expected": "results/prime_pi/prime_pi_crossing_capacity.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_arithmetic_crossing_spacing.js",
+      "expected": "results/prime_pi/prime_pi_arithmetic_crossing_spacing.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_rotation_occupation.js",
+      "expected": "results/prime_pi/prime_pi_rotation_occupation.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_partial_threshold.js",
+      "expected": "results/prime_pi/prime_pi_partial_threshold.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_full_chain_dynamics.js",
+      "expected": "results/prime_pi/prime_pi_full_chain_dynamics.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_coupled_tie_chain.js",
+      "expected": "results/prime_pi/prime_pi_coupled_tie_chain.json"
     }
   ],
   "python": [

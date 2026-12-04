@@ -1,0 +1,61 @@
+{
+  "status": "PASS_EXACT",
+  "modules": 60,
+  "representatives": 180,
+  "targetCells": 24375,
+  "targetEvaluations": 48930,
+  "residueCells": 249267,
+  "statesChecked": 16898718,
+  "examples": [
+    {
+      "m": 5,
+      "k": 3,
+      "nearerLower": false
+    },
+    {
+      "m": 7,
+      "k": 5,
+      "nearerLower": true
+    },
+    {
+      "m": 11,
+      "k": 8,
+      "nearerLower": false
+    },
+    {
+      "m": 13,
+      "k": 10,
+      "nearerLower": true
+    },
+    {
+      "m": 17,
+      "k": 13,
+      "nearerLower": true
+    },
+    {
+      "m": 19,
+      "k": 14,
+      "nearerLower": false
+    },
+    {
+      "m": 23,
+      "k": 18,
+      "nearerLower": true
+    },
+    {
+      "m": 31,
+      "k": 24,
+      "nearerLower": true
+    },
+    {
+      "m": 53,
+      "k": 41,
+      "nearerLower": false
+    },
+    {
+      "m": 61,
+      "k": 47,
+      "nearerLower": false
+    }
+  ]
+}
