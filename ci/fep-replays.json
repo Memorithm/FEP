@@ -196,6 +196,10 @@
     {
       "script": "verification/boolean/verify_dyadic_number_unification.js",
       "expected": "results/boolean/dyadic_number_unification.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_adaptive_arithmetic.js",
+      "expected": "results/boolean/dyadic_adaptive_arithmetic.json"
     }
   ],
   "python": [
