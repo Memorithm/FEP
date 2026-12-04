@@ -170,6 +170,10 @@
     {
       "script": "verification/boolean/verify_order_three_metric.js",
       "expected": "results/boolean/order_three_metric.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_cyclic_metric.js",
+      "expected": "results/boolean/order_four_cyclic_metric.json"
     }
   ],
   "python": [
