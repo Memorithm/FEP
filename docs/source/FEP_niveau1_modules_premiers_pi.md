@@ -1013,6 +1013,92 @@ Résultat exécuté : 17 modules, 317 évaluations de capacité pour recherche d
 
 Rejeu : node verification/prime_pi/verify_prime_pi_arithmetic_crossing_spacing.js. Résultat : results/prime_pi/prime_pi_arithmetic_crossing_spacing.json. Certificat enregistré au manifeste. Le théorème de séparation repose sur les deux réseaux de centres et de milieux ; il s'étend à tout module irrationnel à pas unité dans les hypothèses initiales. Le banc de seuils porte seulement sur les modules indiqués. Suite : remplacer le seul espacement minimal par la contrainte d'occupation de l'orbite de rotation dans un arc étroit, et intégrer la dynamique des compteurs pour limiter les configurations localement possibles mais globalement inaccessibles. L'optimum sans horizon, la répartition des résonances étroites parmi les premiers et l'antériorité bibliographique restent non établis. Référentiel normatif inchangé ; relecture scientifique indépendante requise.
 
+## 4 novendecies. Occupation exacte de l'orbite et pertes partielles (D+V)
+
+L'espacement minimal M du §4 octodecies ne caractérise pas l'occupation simultanée d'un arc : plusieurs écarts admissibles pris séparément peuvent être incompatibles avec un même centre de cible. On conserve les hypothèses, les notations Q, eta, k, d, R et L=d+2R de cette section. Dans les deux chaînes majoritaires réfléchies, les croisements dirigés d'une même lettre ont des milieux i-2J, J entier dans un intervalle de largeur D_i. Le centre attractif de chaque croisement appartient à l'intervalle ouvert de rayon u autour de son milieu, avec 0<u<eta.
+
+### 1. Théorème d'occupation de rotation
+
+Pour un entier D>=0 et 0<a<=eta, définir
+
+    A_Q(D,a)=max_(I) #{j∈{0,...,D} : j mod Q ∈ I},
+
+où I parcourt les arcs ouverts de longueur a sur le cercle de circonférence Q. Pour D<0, poser A_Q(D,a)=0. L'arc de longueur a est exprimé en coordonnées physiques sur ce cercle, non en phase normalisée de période 1.
+
+Si les deux chaînes majoritaires réussissent intégralement, le nombre de croisements dirigés à profondeur i est au plus
+
+    c_i^rot(u)=min(k+1,A_Q(D_i,u)).
+
+En effet, les milieux i-2J et les centres attractifs b+2nQ vérifient |i-2J-b-2nQ|<u. Après division par deux et réduction modulo Q, cela impose que les J mod Q appartiennent tous au même arc ouvert de longueur u, centré en (i-b)/2 modulo Q. Une translation entière de l'intervalle de valeurs possibles de J déplace simplement cet arc ; sa position ne change pas le maximum d'occupation. Le nombre de croisements ne peut pas dépasser k+1 par l'espacement des membres de chaque chaîne. □
+
+Définir S_R^rot(a)=sum_(i=0)^(L-1) min(k+1,A_Q(D_i,a)). Une réussite simultanée des deux chaînes exige C(d,k)<=S_R^rot(u). L'occupation est non décroissante en D et a, et la largeur D_i est non décroissante en R à profondeur fixée. Ainsi S_R^rot(a) est non décroissante en R et en a. En particulier, S_R^rot(eta)<C exclut toute amélioration stricte sous 1/2 jusqu'à longueur L. L'égalité 1/2 est toujours atteinte à longueur d par le mot mobile déjà démontré.
+
+La nouvelle capacité domine la capacité arithmétique précédente : A_Q(D,eta)<=1+floor(D/M) pour D>=0. En effet, pour deux indices distincts dans un même arc, leurs différences modulo Q peuvent être relevées avec un écart strictement inférieur à eta ; la démonstration de séparation du §4 octodecies s'applique à ces indices et impose un écart d'au moins M. L'occupation peut toutefois être strictement inférieure à cette borne de séparation.
+
+### 2. Calcul fini exact sans grille de phases
+
+Pour D>=0 et 0<a<=eta<1, considérer l'ensemble des résidus signés
+
+    E_D(a)={j-nQ : 0<=j<=D, j entier, n entier, |j-nQ|<a}.
+
+Chaque j possède au plus un tel n puisque Q>6. Le zéro figure dans l'ensemble. Alors A_Q(D,a) est exactement le cardinal maximal d'une sous-collection de E_D(a) de diamètre strictement inférieur à a.
+
+Preuve du sens direct : choisir un ensemble d'indices réalisant l'occupation maximale, et soustraire son plus petit indice j_min à tous les indices. Ils restent dans [0,D], et le premier devient zéro. L'arc contenant leurs résidus peut être relevé en un intervalle ouvert de longueur a contenant zéro. Les résidus relevés appartiennent à (-a,a) et leur diamètre est strictement inférieur à a. Pour le sens réciproque, toute sous-collection de résidus signés de diamètre strictement inférieur à a est contenue dans un intervalle ouvert de longueur a, puis dans un arc modulo Q. Ses indices distincts appartiennent à [0,D] et réalisent cette occupation. □
+
+Pour construire E_D(eta), il suffit de parcourir les entiers n=1,...,floor((D+1)/Q) et de tester j=floor(nQ) et j+1, en ajoutant le zéro. En effet, tout résidu non nul avec j>0 et |j-nQ|<eta<1 provient d'un n positif, et nQ<D+1. Une fois les résidus triés, un balayage à deux pointeurs calcule le plus grand cardinal dans une fenêtre de diamètre strictement inférieur à eta. On peut ainsi construire une table de seuils T_h : plus petite largeur D permettant A_Q(D,eta)>=h. À chaque ajout d'un candidat j, le cardinal maximal ne peut augmenter que d'une unité. Pour un D donné, une recherche dichotomique parmi les seuils donne l'occupation exacte. Par convention T_1=0 ; les seuils absents dans la plage calculée ne sont pas déclarés impossibles au-delà de cette plage.
+
+Exemple : pour 101π, les premiers seuils sont 0,159,476,635,952,1111,1428. L'ancien espacement M=159 aurait autorisé trois croisements à D=318 ; l'occupation exacte ne les autorise qu'à D=476. Pour 31π, le quatrième seuil est 195, alors que le seul espacement minimal donnerait 147. Le renforcement local n'implique pas systématiquement un renforcement du dernier horizon exclu.
+
+### 3. Borne quantitative au-delà de l'exclusion totale
+
+Noter lambda la mesure de Lebesgue en coordonnées physiques sur (0,eta). Pour tout mot W de longueur d+2R, on obtient
+
+    E(W) >= H-w + alpha * lambda{u∈(0,eta): S_R^rot(u)<C(d,k)}.
+
+Preuve : la borne par chaînes indépendantes donne une mesure maximale de réussite H+w. Pour chaque u tel que S_R^rot(u)<C, les deux chaînes de résidus réfléchies ne peuvent réussir intégralement ensemble. Elles perdent au moins un représentant par rapport à la somme de leurs deux majorités strictes. Comme rho=alpha*u, intégrer cette perte sur l'ensemble indiqué retranche alpha fois sa mesure à la réussite maximale. L'équation suit, avec les mêmes exclusions de frontières de mesure nulle que précédemment. □
+
+L'ensemble des u exclus est un intervalle initial, à un éventuel point-frontière près, par monotonie de S_R^rot en u. Une borne inférieure explicite de sa longueur s'obtient sans recalculer tous les seuils pour chaque u. Poser Dmax=k+R et
+
+    delta_R=min({eta} ∪ {|j-nQ| : 1<=j<=Dmax, n entier, |j-nQ|<eta}).
+
+Cet entier de largeur Dmax est une majoration de toutes les largeurs D_i ; delta_R est une quantité physique strictement positive (minimum fini, irrationalité). Pour 0<u<=delta_R, aucun arc de longueur u ne peut contenir deux des résidus d'indices séparés d'au plus Dmax. Ainsi S_R^rot(u)<=L. Lorsque L<C(d,k),
+
+    E(W) >= H-w+alpha*delta_R > H-w.
+
+Cette minoration est valable même lorsque S_R^rot(eta)>=C et que l'exclusion totale sous 1/2 n'est plus obtenue. Elle ne prétend pas atteindre 1/2 dans ce cas. Le calcul du véritable seuil d'exclusion partielle peut encore améliorer delta_R.
+
+### 4. Certificat exact et nouveaux horizons (V)
+
+Pour chacun des 17 modules premiers étudiés au §4 octodecies, le nouveau vérificateur utilise la borne Machin de 1/π et représente toutes les expressions physiques affines en Q par leurs valeurs rationnelles aux deux extrémités de l'encadrement. Il vérifie la stabilité des planchers et le signe des comparaisons des résidus, de leur tri et des diamètres d'intervalles. Une égalité aux deux extrémités représente une identité affine ; le test de diamètre strict exclut ces égalités. Une égalité à une seule extrémité est traitée par le signe strict sur l'intérieur de l'encadrement. Les seuils de largeur sont construits jusqu'à k+ceil((C-d)/2). Cela suffit pour rechercher la première longueur non exclue : dans le domaine d=m<=2k, D_i>=0 à toute profondeur 0<=i<L, et S_R^rot(eta)>=L. À L>=C, le critère ne peut plus exclure. Les valeurs d'occupation calculées sont donc exactes dans la plage nécessaire aux dichotomies.
+
+Un oracle indépendant énumère directement les résidus j mod Q pour chaque largeur testée, les trie sur le cercle, double la liste pour gérer le passage par zéro et calcule le cardinal maximal dans un arc ouvert de longueur eta. Il est comparé à la table de seuils pour toutes les largeurs jusqu'à min(128,Dmax), et aux seuils et largeurs immédiatement précédentes jusqu'à 512. Ce contrôle fini complète la preuve générale de la réduction aux résidus signés.
+
+| m | Ancien horizon arithmétique | Horizon par occupation | Capacité au nouvel horizon | C |
+|---:|---:|---:|---:|---:|
+| 5 | 11 | 11 | 11 | 13 |
+| 7 | 21 | 21 | 24 | 26 |
+| 11 | 43 | 43 | 58 | 60 |
+| 13 | 79 | 79 | 84 | 85 |
+| 17 | 91 | 91 | 138 | 141 |
+| 19 | 169 | 169 | 169 | 170 |
+| 23 | 255 | 255 | 255 | 256 |
+| 29 | 279 | 279 | 392 | 393 |
+| 31 | 237 | 237 | 453 | 454 |
+| 53 | 551 | 577 | 1293 | 1299 |
+| 61 | 1315 | 1315 | 1706 | 1709 |
+| 101 | 1527 | 1763 | 4686 | 4689 |
+| 223 | 8645 | 8911 | 22716 | 22720 |
+| 233 | 24709 | 24709 | 24709 | 24711 |
+| 251 | 10369 | 11157 | 28761 | 28764 |
+| 997 | 158835 | 162593 | 451913 | 451921 |
+| 1009 | 52033 | 52349 | 462656 | 462673 |
+
+Six horizons sont strictement renforcés. Pour 13 modules, la première longueur non exclue est encore strictement inférieure à C, et le certificat calcule un encadrement rationnel de delta_R strictement positif à cette longueur. Les deux valeurs sont enregistrées dans la sortie JSON en fonction des extrémités de Q, sans les confondre avec des bornes ordonnées si l'expression est décroissante en Q.
+
+Résultat exécuté : 705 480 contrôles de signes affines, 883 candidats examinés, 377 mises à jour d'occupation, 1 709 comparaisons à l'oracle circulaire indépendant, 264 559 contrôles de dominance et autant de monotonie, 453 évaluations de sommes de capacité, 13 minorations partielles, zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_rotation_occupation.js. Résultat : results/prime_pi/prime_pi_rotation_occupation.json. Certificat enregistré au manifeste. La preuve vaut aussi pour les modules irrationnels généraux du §4 octodecies ; les seuils numériques ne concernent que les 17 modules vérifiés. La capacité est encore une relaxation : elle ne couple pas les états de compteurs à des profondeurs successives, et ne garantit aucune réalisabilité globale. L'optimum sans horizon reste ouvert. Suite : calculer le véritable seuil d'exclusion partielle en fonction de u, puis intégrer la dynamique des compteurs et les contraintes de précédence entre croisements. Référentiel normatif inchangé ; relecture scientifique indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
