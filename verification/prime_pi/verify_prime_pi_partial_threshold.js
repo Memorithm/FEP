@@ -12,8 +12,16 @@ function verify(){
  function sign(x){affineChecks++;check(!(x[0]<0n&&x[1]>0n||x[0]>0n&&x[1]<0n),"unstable affine sign");const s=x[0]||x[1];return s<0n?-1:s>0n?1:0}
  const cmp=(x,y)=>sign(sub(x,y)),zero=[0n,0n];
 
- // Insertion sort fixes the number and order of comparisons across JS engines.
- function stableSort(arr){for(let i=1;i<arr.length;i++){const x=arr[i];let j=i;while(j>0&&cmp(arr[j-1],x)>0){arr[j]=arr[j-1];j--}arr[j]=x;}return arr;}
+ // Fixed bottom-up merge sort: deterministic comparison count, O(n log n).
+ function stableSort(arr){
+  const n=arr.length,tmp=new Array(n);
+  for(let w=1;w<n;w*=2)for(let l=0;l<n;l+=2*w){
+   const mid=min(l+w,n),end=min(l+2*w,n);let i=l,j=mid,h=l;
+   while(i<mid&&j<end)tmp[h++]=cmp(arr[i],arr[j])<=0?arr[i++]:arr[j++];
+   while(i<mid)tmp[h++]=arr[i++];while(j<end)tmp[h++]=arr[j++];
+   for(let z=l;z<end;z++)arr[z]=tmp[z];
+  }return arr;
+ }
  function engine(m){
   const N=BigInt(m)*Q,den=[2n*B,2n*A],half=[N,N];
   const k0=N/(2n*den[0]),k1=N/(2n*den[1]);check(k0===k1,"stable k");
