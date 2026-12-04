@@ -373,21 +373,6 @@
       "path": "docs/source/FEP_niveau1_valuation_factorielle.md",
       "blob": "518fc67ce33ffb0353e077053df9df06977e2b56",
       "status": "a_examiner_et_integrer"
-    },
-    {
-      "path": "docs/source/FEP_niveau1_partie4.src.html",
-      "blob": "8f835cc5cc79259aae2c21100ba5a21ffa6d5cc2",
-      "status": "partie_IV_chapitres_19_21"
-    },
-    {
-      "path": "research/transition_monoid/RECHERCHE.md",
-      "blob": "b29e75cee372f185f6c9cb7aa7615e855fa746ba",
-      "status": "integre_partie_IV_chapitre_20"
-    },
-    {
-      "path": "research/boolean/RECHERCHE.md",
-      "blob": "f6130c11f949eab4ac643d3310804c89495a37e0",
-      "status": "integre_partie_IV_chapitre_21"
     }
   ],
   "candidate_sections": [
@@ -444,10 +429,27 @@
   ],
   "edition_courante": {
     "path": "docs/FEP_Release_1.0_Niveau_1_manuel.pdf",
-    "blob": "73857e904321177212d8ce6b8db5bde59dc74f1d",
+    "blob": "e8e9b68ece2f7707a8c3d74ab5ad9097cc20fa24",
     "pages": 44,
     "contenu": "pages 1-32 identiques à l'édition de base ; pages 33-44 = partie IV (chapitres 19 à 21 : PR #51-#59, #81, #82)",
     "review": "relecture_independante_etablie_partie_IV_2026-12-04",
     "relecture": "verification/relecture_independante/"
-  }
+  },
+  "sources_partie_IV": [
+    {
+      "path": "docs/source/FEP_niveau1_partie4.src.html",
+      "blob": "ac4ed844a6763e8d0ed09008f7401fa4c34078f7",
+      "status": "partie_IV_chapitres_19_21"
+    },
+    {
+      "path": "research/transition_monoid/RECHERCHE.md",
+      "blob": "b29e75cee372f185f6c9cb7aa7615e855fa746ba",
+      "status": "integre_partie_IV_chapitre_20"
+    },
+    {
+      "path": "research/boolean/RECHERCHE.md",
+      "blob": "f6130c11f949eab4ac643d3310804c89495a37e0",
+      "status": "integre_partie_IV_chapitre_21"
+    }
+  ]
 }
