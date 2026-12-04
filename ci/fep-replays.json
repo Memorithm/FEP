@@ -141,6 +141,14 @@
     {
       "script": "verification/boolean/countercheck_global_switch.js",
       "expected": "results/boolean/global_switch_countercheck.json"
+    },
+    {
+      "script": "verification/boolean/verify_cascade_lock.js",
+      "expected": "results/boolean/cascade_lock.json"
+    },
+    {
+      "script": "verification/boolean/countercheck_cascade_lock.js",
+      "expected": "results/boolean/cascade_lock_countercheck.json"
     }
   ],
   "python": [
