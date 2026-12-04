@@ -267,6 +267,50 @@ Domaine m=2..64, d|m et (d-1)s>1/2 : 60 couples, trois représentants rationnels
 
 Rejeu : node verification/prime_pi/verify_prime_pi_factorization_obstruction.js. Résultat exact : results/prime_pi/prime_pi_factorization_obstruction.json ; inscrit au manifeste CI. Suite : classifier les autres optima relaxés satisfaisant l'invariant du premier générateur, puis étudier les collisions imposées par les préfixes successifs. Le référentiel normatif est inchangé.
 
+## 4 septies. Hiérarchie des préfixes : première lettre compatible, répétition initiale pénalisée (D)
+
+Conventions des §4 quinquies et 4 sexies. Dans cette section, m=d>=5, alpha=1/(mπ), s=2alpha, H=1/2, k=floor(H/s), r=H-ks, w=min(r,s-r). Ainsi 0<w<alpha, k<=d-2, (d-1)s>H et 3alpha<H. Par covariance, la cible finale c est ramenée à zéro. L'optimum relaxé vaut B=H-w.
+
+**Théorème 1 : la relaxation qui impose le premier générateur T_0 conserve exactement l'optimum B.** Il existe une fonction de déplacement h du type R_(d-1), de magnitude au plus d-1, telle que la transformation obtenue en appliquant T_0 puis h atteigne l'erreur B. Ici h n'est pas revendiquée comme mot FEP. La composition est donc une factorisation dans une classe élargie, et non une factorisation dans le monoïde.
+
+Preuve. Reprendre l'ensemble C de réussite prescrite du §4 quinquies, avec choix de N en cas d'égalité : pour chaque résidu rho modulo s dans les demi-cercles relevés P=(-H,0) et N=(0,H), conserver le côté ayant le plus de représentants. La mesure de C est H+w. Il ne contient pas de couple de phases positives et négatives dont la différence orientée t_N-t_P, réduite modulo 1, égale js pour 1<=j<d. Les représentants relevés ont une différence dans (0,1), donc une telle égalité serait aussi une égalité réelle et contredirait le choix d'un seul côté par résidu.
+
+Poser Q_+=C∩P+alpha et Q_-=C∩N-alpha, avec les additions prises modulo 1. Ce sont les phases après la première translation des points prescrits de C. Le déplacement restant à réaliser vaut respectivement d-1 et -(d-1). Les deux ensembles sont disjoints et, plus généralement, ne contiennent pas de couple q_+∈Q_+, q_-∈Q_- tel que q_--q_+=js modulo 1 pour 0<=j<d-1 : cela donnerait t_N-t_P=(j+1)s modulo 1, ce qui est interdit.
+
+Construire alors
+
+    h(q)=max({-(d-1)} ∪ {(d-1)-2j : 0<=j<d-1, q-js mod 1∈Q_+}).
+
+Comme au §4 quinquies, h est constante par morceaux, de parité d-1, de magnitude au plus d-1 et 2+h(q+s)-h(q)>=0. La disjonction ci-dessus garantit h=d-1 sur Q_+ et h=-(d-1) sur Q_-. La transformation T_0 suivie de h réalise donc le déplacement souhaité sur C. La composition conserve l'ordre des indices de même parité presque partout : pour deux trajectoires de différence initiale 2, T_0 produit une différence non négative paire, puis h conserve cet ordre par itération de son inégalité, hors frontières. Elle est de parité d et de magnitude au plus d. Elle appartient à R_d. Sa réussite est au moins measure(C)=1-B ; la borne du §4 quinquies force l'erreur exactement B. □
+
+Ce résultat complète, sans contredire, la non-factorisation du témoin particulier du §4 sexies. Il existe un autre témoin optimal qui satisfait exactement l'invariant du premier générateur. L'invariant de collision d'un seul préfixe ne suffit donc pas à établir une borne universelle strictement supérieure à B pour le monoïde.
+
+**Théorème 2 : toute répétition initiale de la cible finale est pénalisée.** Si un mot W commence par deux translations successives T_0,T_0, alors, quelle que soit sa longueur et quelles que soient ses cibles suivantes,
+
+    E_W >= H+w = 1/2 + (2/(mπ)) ||mπ/4|| > 1/2.
+
+Cette borne vaut également si le suffixe est une transformation générique conservant l'ordre sur chaque classe de parité ; la preuve exploite l'irréversibilité des collisions du préfixe.
+
+Preuve. Pour rho∈(0,s), hors des frontières finies ou nulles des trajectoires, les représentants relevés de ce résidu sont les phases js+rho dans (-H,H). Ils forment deux groupes : a représentants dans P, n dans N, avec
+
+    a=k+[rho>s-r],  n=k+[rho<r].
+
+Les indices j de P sont -a,...,-1 et ceux de N sont 0,...,n-1. Deux réussites de signes opposés, aux indices -i et j, exigent i+j>=d : sinon les déplacements finaux +d,-d inverseraient l'ordre des trajectoires relevées initialement séparées de 2(i+j). Cette inversion est impossible pour une composition FEP, sauf sur des frontières négligeables. Si les deux signes réussissent, prendre les réussites les plus proches du centre, d'indices -i et j ; le total de réussites est au plus (a-i+1)+(n-j)<=a+n+1-d. Comme min(a,n)<=k+1<=d-1, le total ne dépasse jamais max(a,n). Lorsque a!=n, min(a,n)=k<=d-2 ; toute réussite mixte est alors strictement inférieure à max(a,n). En particulier, atteindre max(a,n) sur un résidu à majorité stricte impose de réussir sur tous les représentants du côté majoritaire.
+
+Sur rho∈(0,w), N est strictement majoritaire. Les deux phases rho et rho+s sont dans N puisque 3alpha<H. Comme rho<alpha, T_0^2 a un déplacement nul sur rho (aller-retour autour de zéro) et -2 sur rho+s ; leurs trajectoires, séparées initialement de deux indices, fusionnent. Les deux déplacements recherchés étant -d, la réussite simultanée est impossible. Le nombre de réussites sur ce résidu est donc au plus max(a,n)-1.
+
+Symétriquement, sur rho∈(s-w,s), P est strictement majoritaire. Les phases rho-s et rho-2s sont dans P et fusionnent sous T_0^2 (déplacements respectifs 0,+2). Là encore, une réussite est perdue par rapport à max(a,n). La mesure totale des deux bandes majoritaires est 2w. En intégrant la cardinalité des réussites sur rho∈(0,s), on obtient une mesure de réussite au plus (H+w)-2w=H-w, soit une erreur au moins H+w. Le passage à la densité sur dZ est celui des sections précédentes. □
+
+Pour p premier>=5, la première lettre vers la cible finale est donc compatible avec l'optimum dans une relaxation, mais la répétition de cette même lettre interdit toute amélioration sous 50 %, même avec un suffixe arbitrairement long. Cette borne est strictement au-dessus de l'optimum relaxé B, d'une quantité 2w. Elle ne s'applique pas aux préfixes arbitraires T_b,T_c' ni aux mots commençant par une cible différente de la cible finale. L'optimum FEP global demeure encadré par B et 1/2.
+
+### Contrôle indépendant (V)
+
+Un nouveau vérificateur BigInt construit h à partir des graines positives décalées, puis mesure la réussite de la composition avec T_0 sur les cellules du cercle. Il vérifie également l'ordre, la parité et le déplacement borné du suffixe relaxé. Un second calcul partitionne l'intervalle de résidus (0,s) aux frontières des deux premières translations, des demi-cercles et des effectifs. Pour chaque cellule, une programmation dynamique détermine le nombre maximal de représentants compatibles avec les sorties ordonnées du préfixe T_0^2 : lorsque deux sorties de préfixe sont identiques, les sorties finales prescrites doivent être identiques ; lorsqu'elles sont strictement ordonnées, les sorties finales ne doivent pas inverser cet ordre. Ce calcul ne suppose pas l'atteignabilité de ses choix par un suffixe FEP. Les bornes de Machin et leur milieu sont trois contrôles rationnels exacts distincts ; les preuves analytiques établissent les résultats sur le registre irrationnel.
+
+Domaine m=d=5..64 : 60 modules, 180 représentants, 53 976 cellules de phase, 1 080 cellules de résidus, 1 954 914 comparaisons de paires dans les chaînes, 546 cellules de majorité stricte, 180 compositions relaxées avec premier préfixe atteignant B et 180 contrôles de la borne H+w pour le double préfixe. Zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_prefix_hierarchy.js. Résultat exact : results/prime_pi/prime_pi_prefix_hierarchy.json ; septième certificat inscrit au manifeste CI. Suite : classifier les préfixes de longueur deux à cibles distinctes et examiner les contraintes sur les suffixes factorisables. Aucun changement du référentiel normatif ; antériorité bibliographique et relecture indépendante non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
