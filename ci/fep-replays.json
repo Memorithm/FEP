@@ -61,6 +61,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_parity_obstruction.js",
       "expected": "results/prime_pi/prime_pi_parity_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_minimal_length.js",
+      "expected": "results/prime_pi/prime_pi_minimal_length.json"
     }
   ],
   "python": [
