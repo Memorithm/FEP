@@ -7,6 +7,7 @@
   "verifier_areas": [
     "boolean",
     "transition_monoid",
+    "real_phase_local_groups",
     "prime_pi"
   ],
   "json_replays": [
@@ -49,6 +50,10 @@
     {
       "script": "verification/boolean/countercheck_arithmetic.js",
       "expected": "results/boolean/arithmetic_countercheck.json"
+    },
+    {
+      "script": "verification/real_phase_local_groups/verify_pi_local_cyclic_six_eight_eighteen.js",
+      "expected": "results/real_phase_local_groups/pi_local_cyclic_six_eight_eighteen.json"
     },
     {
       "script": "verification/prime_pi/verify_prime_pi_modules.js",
