@@ -494,6 +494,47 @@ Banc exécuté : 19 825 préfixes évalués au total (reconstruction de la cohor
 
 Rejeu : node verification/prime_pi/verify_prime_pi_prefix_persistence.js. Résultat : results/prime_pi/prime_pi_prefix_persistence.json. Le certificat est enregistré au manifeste. Suite : construire une normalisation exacte des transformations par leurs partitions de déplacement, réduire les préfixes équivalents, puis étudier les suffixes des représentants distincts. La conjecture des 50% et les invariants propres à la primalité restent ouverts. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
 
+## 4 duodecies. Forme canonique exacte et infinitude des transformations non exclues (D)
+
+Fixer alpha=1/(mπ), m>=5, et le registre minimal Z. La phase d'un indice x est t=frac(x alpha). Un mot W de L lettres définit W(x)=x+f_W(t), où f_W est un déplacement entier borné par L. Les seules frontières possibles de ses cellules de déplacement sont c(j,h)=frac(j alpha+h/2), j entier, h∈{0,1}. En effet, la décision de la i-ième lettre b_i dépend du signe de frac((b_i-v)alpha-t), où v est le déplacement accumulé, |v|<=i. On peut donc construire une partition finie en prenant les deux frontières j=b_i-v pour chaque -i<=v<=i, et en ajoutant l'origine.
+
+**Théorème de forme canonique.** Pour alpha irrationnel, les étiquettes (j,h) des frontières sont injectives. Une frontière est réalisée sur le registre entier si et seulement si h=0, auquel cas elle correspond à x=j. Sur chaque cellule ouverte, le déplacement est constant. Conserver l'origine et, parmi les autres frontières, uniquement celles dont les deux déplacements latéraux diffèrent ou dont la valeur au point réalisé diffère du déplacement latéral commun. Pour chaque frontière conservée, enregistrer (j,h, déplacement de la cellule à droite, déplacement au point si h=0, sinon null). Les enregistrements sont rangés dans l'ordre des phases, à partir de zéro. Cette liste est une forme canonique complète : deux mots ont même liste si et seulement s'ils induisent exactement la même transformation de Z.
+
+Preuve. Une égalité entre deux frontières implique (j-j')alpha+(h-h')/2 entier ; par irrationalité elle impose j=j', h=h'. Une frontière h=1 ne peut être congrue à x alpha pour x entier. La densité du registre impose l'égalité des valeurs sur chaque cellule ouverte commune à deux mots égaux sur Z. Les valeurs aux points h=0 doivent également coïncider. Les frontières conservées sont intrinsèques à ces valeurs latérales et ponctuelles ; une frontière non réalisée sans saut est inutile, comme une frontière réalisée dont les trois valeurs coïncident. L'ancrage en zéro rend la liste unique. Réciproquement, la liste reconstruit toutes les valeurs sur le registre, et donc l'égalité des listes entraîne celle des transformations. □
+
+Il ne suffit pas de normaliser presque partout : par exemple, les valeurs isolées des générateurs à leurs cibles doivent être conservées. La liste est un invariant exact, non une empreinte probabiliste. Elle est définie pour un alpha fixé ; on ne compare pas des clés de modules différents.
+
+**Composition incrémentale.** Soit F une transformation normalisée et b la prochaine cible. Dans une cellule ouverte de déplacement v de F, ajouter seulement les deux frontières c(b-v,0), c(b-v,1) qui appartiennent à cette cellule. Conserver provisoirement les frontières de F. Sur la partition raffinée, le nouveau déplacement vaut
+
+    f_(T_b∘F)(t)=f_F(t)+u(b alpha-t-f_F(t)alpha),
+
+où u vaut +1 sur (0,1/2), -1 sur (1/2,1) et 0 aux frontières, avec argument réduit modulo 1. Évaluer les cellules ouvertes et les points réalisés, puis normaliser à nouveau. Les anciennes frontières suffisent à traiter les valeurs isolées ; leur déplacement exact est utilisé indépendamment des valeurs latérales. La règle est exacte par construction. Si F a q cellules ancrées, le raffinement comporte au plus 3q frontières avant réduction. Un calcul direct sur les frontières b_i-v et une construction incrémentale indépendante donnent donc la même forme canonique. L'égalité est une congruence à droite pour la concaténation des mots (même suffixe), et aussi à gauche. Le filtre L et l'erreur par rapport à la cible dépendent de la transformation, non de la syntaxe du mot. On peut supprimer une branche dont la transformation a déjà été visitée, dans une recherche à alphabet fixé sans contrainte dépendant de l'historique ; sous contrainte de longueur, conserver la profondeur minimale.
+
+**Théorème d'infinitude dès la profondeur deux.** L'ensemble des transformations FEP satisfaisant L(W)<1/2 est infini, même en ne considérant que les mots de longueur deux, pour tout m entier>=5. Il contient une infinité d'idempotents non triviaux, deux à deux différents même presque partout. En effet, les phases b alpha, b entier, sont injectives et denses. L'intervalle (H-alpha,H) contient donc une infinité de telles phases. Pour chacune, U_b=T_b∘T_0 est idempotent et L(U_b)=H-w par le §4 undecies. Si epsilon_b=H-frac(b alpha), le déplacement +2 occupe la bande (-alpha-epsilon_b,0), et -2 la bande (0,alpha-epsilon_b). Deux cibles distinctes de cet intervalle ont des epsilon distincts ; les bandes de déplacement diffèrent sur un intervalle ouvert. Les transformations sont donc distinctes sur Z. Aucune n'est réalisable en longueur zéro (non-identité) ni en longueur un (une lettre déplace au plus d'une unité, tandis que U_b a des déplacements de magnitude deux). □
+
+En conséquence, la normalisation ne fournit pas un quotient fini par égalité exacte lorsque toutes les cibles entières sont autorisées. Le résultat ne préjuge pas de l'existence d'un quotient plus grossier préservant les décisions d'amélioration, ni de la finitude d'une exploration à alphabet fixé. En outre, les transformations non exclues ne forment pas nécessairement un sous-monoïde : la propriété L<1/2 n'est pas affirmée stable par composition. L'infinitude concerne le sous-ensemble admissible du monoïde. Cette distinction évite de confondre une famille de témoins du filtre avec des témoins d'amélioration réelle.
+
+### Banc exact de normalisation (V)
+
+Un vérificateur JavaScript BigInt implémente la liste canonique, la composition incrémentale et le calcul direct. Il certifie les quotients et l'ordre des frontières aux deux extrémités de l'encadrement Machin de 1/π ; le milieu exact n'est utilisé que pour les décisions stables. Il recalcule L à partir des frontières de la transformation, au moyen de l'oracle quadratique de chaînes de résidus, indépendamment de la partition dépendant de la syntaxe du §4 decies.
+
+Reconstruction de la cohorte bornée : 249 couples non exclus (tous distincts par module) ; 16 185 prolongements évalués, 3 787 triplets non exclus. Tous ces triplets ont été confrontés à la normalisation directe. Les 3 787 triplets donnent 3 142 transformations distinctes, soit 645 répétitions supprimables à cette profondeur (environ 17,03%). Les comptes sont séparés par module ; on n'identifie jamais des transformations de modules différents.
+
+| p | Triplets non exclus | Transformations distinctes |
+|---:|---:|---:|
+| 5 | 2763 | 2275 |
+| 7 | 636 | 511 |
+| 11 | 135 | 126 |
+| 13 | 20 | 15 |
+| 17 | 63 | 56 |
+| 19 | 170 | 159 |
+
+Pour chacune des 645 répétitions, trois prolongements (-3,0,3) sont comparés : 1 935 vérifications d'égalité après suffixe. En complément, parmi les cibles b=1..4096 pour chacun des neuf modules premiers 5,7,11,13,17,19,23,29,31, sélectionner celles dont la phase appartient à (H-alpha,H), certifier U_b^2=U_b, L(U_b)<H, et l'unicité des clés. On obtient 956 idempotents distincts (comptés séparément par module) : 261,186,119,100,77,69,57,45,42 respectivement. Ce contrôle fini complète la preuve d'infinitude ; il ne la remplace pas.
+
+Banc total : 30 618 normalisations, 207 888 cellules ouvertes, 105 806 évaluations de points-frontières réalisés, 3 787 comparaisons direct/incrémental et 1 935 comparaisons après suffixe. Zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_canonical_transformations.js. Résultat : results/prime_pi/prime_pi_canonical_transformations.json. Certificat enregistré au manifeste. La méthode de représentation et de composition s'étend à tout alpha irrationnel à pas unité ; le vérificateur concret utilise les bornes Machin pour les modules mπ. Pour d'autres paramètres, il faut un oracle exact ou des bornes certifiées adaptées. Les résultats d'infinitude et d'élagage ne résolvent pas la conjecture des 50%. Suite : recherche avec normalisation et alphabet borné, puis quotient préservant le coût et les suffixes ou nouvelles contraintes intrinsèques. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
