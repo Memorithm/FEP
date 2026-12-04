@@ -9,7 +9,8 @@
     "transition_monoid",
     "real_phase_local_groups",
     "prime_pi",
-    "reconstruction"
+    "reconstruction",
+    "fusions"
   ],
   "json_replays": [
     {
@@ -196,7 +197,8 @@
   "python": [
     "verification/boolean/countercheck_minimal_profile.py",
     "verification/reconstruction/verify_root_split.py",
-    "verification/reconstruction/verify_ternary_hybrid.py"
+    "verification/reconstruction/verify_ternary_hybrid.py",
+    "verification/fusions/verify_fusions.py"
   ],
   "rust": [
     {
