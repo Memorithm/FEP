@@ -18,7 +18,7 @@ En conséquence e=W^6, g=W^7, h=W^8 sont distincts et vérifient e^2=e, eg=ge=g,
 
 ## 2. Principe de certification universelle (D)
 
-Pour une phase initiale t=frac(x alpha), après k lettres, la valeur de l'indice est x+s avec |s|<=k. La décision suivante à cible b dépend de frac((b-s)alpha-t). Ses seules frontières sont frac((b-s)alpha) et frac((b-s)alpha+1/2). Dans les sept répétitions de W il y a 168 lettres ; par conséquent il suffit de prendre toutes les frontières frac(j alpha+h/2), h=0,1, pour -207<=j<=206. Ce sur-ensemble couvre chaque décision possible. Entre deux frontières consécutives, chaque déplacement cumulé est constant par induction sur les lettres. Sur les frontières elles-mêmes il faut traiter les égalités ; les frontières h=1 ne sont pas dans le registre minimal pour alpha irrationnel, puisque (x-j)alpha ne peut être congru à 1/2 modulo 1.
+Pour une phase initiale t=frac(x alpha), après k lettres, la valeur de l'indice est x+s avec |s|<=k. La décision suivante à cible b dépend de frac((b-s)alpha-t). Ses seules frontières sont frac((b-s)alpha) et frac((b-s)alpha+1/2). Dans les sept répétitions de W il y a 168 lettres ; par conséquent il suffit de prendre toutes les frontières frac(j alpha+h/2), h=0,1, pour -207<=j<=205. Ce sur-ensemble couvre chaque décision possible. Entre deux frontières consécutives, chaque déplacement cumulé est constant par induction sur les lettres. Sur les frontières elles-mêmes il faut traiter les égalités ; les frontières h=1 ne sont pas dans le registre minimal pour alpha irrationnel, puisque (x-j)alpha ne peut être congru à 1/2 modulo 1.
 
 Le calcul utilise l'encadrement strict
 
