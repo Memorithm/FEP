@@ -150,6 +150,10 @@
     {
       "script": "verification/boolean/verify_modular_word_length.js",
       "expected": "results/boolean/modular_word_length.json"
+    },
+    {
+      "script": "verification/boolean/verify_maximal_local_word_length.js",
+      "expected": "results/boolean/maximal_local_word_length.json"
     }
   ],
   "python": [
