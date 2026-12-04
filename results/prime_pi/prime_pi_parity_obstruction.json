@@ -1,0 +1,66 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": 150,
+  "words": 2253,
+  "cells": 351650,
+  "proper": 103,
+  "optimalRepeat": 106,
+  "parityMismatch": 967,
+  "moving": 150,
+  "movingHalf": 44,
+  "examples": [
+    {
+      "m": 3,
+      "word": [
+        0,
+        0,
+        0
+      ],
+      "lowerJ": 2,
+      "coefficient": 4,
+      "halfConstant": 0,
+      "cells": 14,
+      "strictImprovement": false
+    },
+    {
+      "m": 5,
+      "word": [
+        0,
+        0,
+        -38,
+        -1,
+        1,
+        -1,
+        -41,
+        -33,
+        56,
+        84,
+        33,
+        -34,
+        -17
+      ],
+      "lowerJ": 4,
+      "coefficient": 8,
+      "halfConstant": 0,
+      "cells": 304,
+      "strictImprovement": false
+    },
+    {
+      "m": 7,
+      "word": [
+        -88,
+        45,
+        46,
+        3,
+        26,
+        -39,
+        50
+      ],
+      "lowerJ": 5,
+      "coefficient": 132,
+      "halfConstant": -11,
+      "cells": 306,
+      "strictImprovement": true
+    }
+  ]
+}

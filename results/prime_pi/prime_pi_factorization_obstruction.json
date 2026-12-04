@@ -1,0 +1,70 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": 60,
+  "representatives": 180,
+  "cells": 22344,
+  "windows": 21759,
+  "collisionRuns": 12420,
+  "examples": [
+    {
+      "p": 5,
+      "k": 3,
+      "nearerLower": false,
+      "strictWindowBound": false
+    },
+    {
+      "p": 7,
+      "k": 5,
+      "nearerLower": true,
+      "strictWindowBound": true
+    },
+    {
+      "p": 11,
+      "k": 8,
+      "nearerLower": false,
+      "strictWindowBound": true
+    },
+    {
+      "p": 13,
+      "k": 10,
+      "nearerLower": true,
+      "strictWindowBound": false
+    },
+    {
+      "p": 17,
+      "k": 13,
+      "nearerLower": true,
+      "strictWindowBound": true
+    },
+    {
+      "p": 19,
+      "k": 14,
+      "nearerLower": false,
+      "strictWindowBound": false
+    },
+    {
+      "p": 23,
+      "k": 18,
+      "nearerLower": true,
+      "strictWindowBound": false
+    },
+    {
+      "p": 31,
+      "k": 24,
+      "nearerLower": true,
+      "strictWindowBound": true
+    },
+    {
+      "p": 53,
+      "k": 41,
+      "nearerLower": false,
+      "strictWindowBound": true
+    },
+    {
+      "p": 61,
+      "k": 47,
+      "nearerLower": false,
+      "strictWindowBound": false
+    }
+  ]
+}

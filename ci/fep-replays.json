@@ -7,7 +7,8 @@
   "verifier_areas": [
     "boolean",
     "transition_monoid",
-    "real_phase_local_groups"
+    "real_phase_local_groups",
+    "prime_pi"
   ],
   "json_replays": [
     {
@@ -53,6 +54,34 @@
     {
       "script": "verification/real_phase_local_groups/verify_pi_local_cyclic_six_eight_eighteen.js",
       "expected": "results/real_phase_local_groups/pi_local_cyclic_six_eight_eighteen.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_modules.js",
+      "expected": "results/prime_pi/prime_pi_modules.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_decimation_obstruction.js",
+      "expected": "results/prime_pi/prime_pi_decimation_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_parity_obstruction.js",
+      "expected": "results/prime_pi/prime_pi_parity_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_minimal_length.js",
+      "expected": "results/prime_pi/prime_pi_minimal_length.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_order_relaxation.js",
+      "expected": "results/prime_pi/prime_pi_order_relaxation.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_factorization_obstruction.js",
+      "expected": "results/prime_pi/prime_pi_factorization_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_prefix_hierarchy.js",
+      "expected": "results/prime_pi/prime_pi_prefix_hierarchy.json"
     }
   ],
   "python": [
