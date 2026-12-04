@@ -82,6 +82,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_prefix_hierarchy.js",
       "expected": "results/prime_pi/prime_pi_prefix_hierarchy.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_two_target_prefix.js",
+      "expected": "results/prime_pi/prime_pi_two_target_prefix.json"
     }
   ],
   "python": [
