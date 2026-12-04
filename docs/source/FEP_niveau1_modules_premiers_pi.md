@@ -1,0 +1,348 @@
+# FEP — Modules premiers multipliés par π
+
+Référentiel ZEKRITI TAREK, FEP 6.0 niveau 1. Chapitre de recherche autonome destiné au manuel cumulatif ; numérotation définitive réservée à l'intégration éditoriale. Extension expérimentale à pas unitaire, sans modification du noyau normatif. D = démonstration ; V = vérification finie ; O = question ouverte.
+
+## 1. Domaine et hypothèses (D)
+
+Noter P l'ensemble des nombres premiers positifs. Le nouvel axe est K=pπ, p∈P, avec les modules signés -pπ et les copies réciproques sous l'unité comme prolongements. Pour distinguer un phénomène premier d'un simple effet d'échelle, comparer systématiquement avec K=mπ, m entier positif composé, et avec m=1.
+
+Pour M=mπ, le paramètre de phase est α_m=1/(mπ)∈(0,1/2). Le registre minimal est Z, plongé dans R/MZ par les classes des entiers. Il est injectif et dense : M est irrationnel. La loi saturée de la phase, en indices, est F_m(x,y)=x+u_m(y-x), où u_m(d) vaut +1 si 0<frac(d/(mπ))<1/2, -1 si 1/2<frac(d/(mπ))<1, et 0 aux frontières. La seule frontière réalisée pour d entier est l'égalité d=0.
+
+La transcendance de mπ découle de celle de π : le quotient d'un nombre algébrique par un entier non nul serait algébrique. Cette propriété ne distingue pas les premiers des composés.
+
+## 2. Temps transitoire exact vers les cycles (D)
+
+Pour une cible fixe b, soit r_m(x,b)=min_{k∈Z}|x-b-kmπ| la distance physique circulaire. Elle appartient à [0,mπ/2) sur le registre minimal. On note D_m(x,b) le plus petit nombre d'itérations de T_b(x)=F_m(x,b) avant d'atteindre une phase de période 1 ou 2.
+
+    D_m(x,b)=floor(r_m(x,b)).
+    H_m=max_x D_m(x,b)=floor(mπ/2).
+
+Preuve : si la distance r est au moins une unité, le déplacement de longueur une unité vers la cible la réduit exactement de 1. Si r=0, le point est fixe ; si 0<r<1, l'opération traverse la cible et l'opération suivante revient à la phase précédente, donnant un cycle de période exactement 2. L'antipode n'est pas accessible sur le registre entier. Ainsi floor(r) est exactement le temps transitoire, y compris pour r entier. La densité du registre et l'irrationalité de mπ/2 permettent d'atteindre l'intervalle de distances [floor(mπ/2),mπ/2), ce qui démontre le maximum.
+
+Pour les premiers, H_p=floor(pπ/2). Cette suite est une restriction aux indices premiers d'une suite de Beatty ; la formule est également valable pour tout m composé. Elle ne constitue pas un critère de primalité.
+
+## 3. Distribution asymptotique des délais (D)
+
+La densité naturelle est définie sur les indices x=0,...,N-1 lorsque N tend vers l'infini. La rotation irrationnelle x/(mπ) est équidistribuée : pour tout entier h non nul, la moyenne des exp(2πih x/(mπ)) tend vers 0 par somme géométrique bornée, puis le critère classique d'équidistribution s'applique. Le même résultat vaut pour toute cible b.
+
+Pour tout entier t>=0, la densité des indices tels que D_m>=t est
+
+    P(D_m>=t)=max(1-2t/(mπ),0).
+
+En effet, l'ensemble des phases à distance au moins t de la cible a longueur max(mπ-2t,0) sur le cercle. Les frontières ont mesure nulle. En sommant les queues pour t=1,...,H_m, on obtient
+
+    μ_m=H_m-H_m(H_m+1)/(mπ).
+
+Si f_m=frac(mπ/2), cette expression est aussi
+
+    μ_m=mπ/4-1/2+f_m(1-f_m)/(mπ).
+
+En particulier 0<=μ_m-(mπ/4-1/2)<=1/(4mπ). La croissance du délai moyen et du maximum est donc linéaire en m à une erreur explicitement bornée. Cela ne suppose aucune statistique particulière de π sur les nombres premiers. La proportion asymptotique des indices déjà périodiques vaut 2/(mπ) (le point fixe unique a densité zéro).
+
+Le maximum de délai, la loi asymptotique et la moyenne portent uniquement sur les translations à cible fixe, non sur la longueur minimale d'un mot à cibles variables ni sur le noyau complet.
+
+## 4. Décimation exacte et primalité (D)
+
+Pour m entier positif et d diviseur positif de m, écrire n=m/d. On a l'identité
+
+    u_m(dk)=u_n(k), pour tout k∈Z.
+
+Elle résulte immédiatement de dk/(mπ)=k/(nπ). En particulier u_p(pk)=u_1(k). Cette identité des suites de signes est une décimation exacte, sans approximation de π.
+
+Sur le sous-registre dZ, définir explicitement une autre loi, à pas physique d, par
+
+    F_m^[d](x,y)=x+d u_m(y-x), x,y∈dZ.
+
+Alors l'application k↦dk est un isomorphisme de magmas de (Z,F_n) vers (dZ,F_m^[d]) : F_m^[d](dx,dy)=dF_n(x,y).
+
+Attention : F_m^[d] n'est pas la restriction de F_m (pas unité) lorsque d>1 ; F_m ne conserve pas en général dZ. Cette construction n'établit ni un quotient ni un sous-magma de la loi originale à pas unité.
+
+Dans la famille de décimations dont d divise m, les possibilités sont en bijection avec les diviseurs positifs de m. Si m=p est premier, les seuls pas sont d=1 et d=p, correspondant à pπ et π. Si m est composé, il existe au moins une échelle intermédiaire d, 1<d<m, donnant un module (m/d)π. Ainsi la propriété « aucune décimation entière intermédiaire dans la famille des multiples entiers de π » équivaut exactement à la primalité de m>=2. Cette distinction découle de la divisibilité et de la définition de la famille ; elle ne prouve pas une signature intrinsèque de la primalité dans le monoïde original.
+
+## 4 bis. Obstruction de simulation de la décimation par mots à pas unité (D)
+
+Soit m>=2, d|m et d>=2, alpha=1/(mπ). On fixe une cible c∈dZ. La translation à pas d recherchée est G_c(x)=x+d u_m(c-x). On souhaite la réaliser sur dZ par un mot fini W de translations ordinaires T_b à pas unité, avec des cibles b∈Z arbitraires, indépendantes de l'état initial. Noter E_W la densité naturelle, dans x=dk, k=0,...,N-1, des indices tels que W(x)!=G_c(x).
+
+**Théorème.** Pour tout tel mot W, y compris le mot vide,
+
+    E_W >= 2/(mπ) > 0.
+
+Aucun mot fini ne réalise donc exactement G_c sur dZ, même si les cibles peuvent être choisies hors de dZ et si la longueur du mot n'est pas bornée a priori.
+
+Preuve. Chaque déplacement W(x)-x est une fonction constante par morceaux de t=frac(x alpha), à frontières finies : après L lettres, l'indice est x+s avec |s|<=L et chaque décision dépend de frac((b-s)alpha-t). Le même fait vaut pour G_c(x)-x. La mesure de Lebesgue normalisée de leur ensemble de désaccords E sur le cercle est exactement E_W par équidistribution de kd alpha, qui est irrationnel. Les valeurs aux frontières, en nombre fini, ne changent pas la densité.
+
+Si W est vide, E_W=1. Sinon noter b sa première cible. Sur l'arc ouvert A=(b alpha-2 alpha,b alpha) modulo 1, les points de phases t et t+2 alpha reçoivent respectivement les déplacements +1 et -1 de T_b. En termes d'indices relevés x et x+2, les deux sorties coïncident (x+1). Cette égalité persiste sous tout suffixe du mot. Par contraste, hors des frontières de G_c, ses deux déplacements sont dans {-d,+d}. La différence de ses deux sorties appartient à {2-2d,2,2+2d}, dont aucun élément n'est nul pour d>=2. Ces affirmations portent sur les déplacements relevés ; elles ne supposent pas que les deux phases initiales appartiennent simultanément à dZ. Pour chaque t de A hors frontières, il y a donc un désaccord à t ou à t+2 alpha. Comme m>=2, 4 alpha<1 ; les arcs A et A+2 alpha sont disjoints. En intégrant les deux indicatrices de désaccord sur A, on obtient
+
+    measure(E)>=measure(E∩A)+measure(E∩(A+2 alpha))>=2 alpha.
+
+L'équidistribution transforme cette mesure en densité sur le seul sous-registre dZ. Cela prouve l'obstruction, même pour d>2 lorsque les deux indices fusionnés par la première lettre ne sont pas tous deux multiples de d. □
+
+**Défaut exact de la répétition naïve.** Pour W=T_c^d, on a
+
+    E_(T_c^d)=2(d-1)/(mπ).
+
+En effet, pour une phase générique à distance physique r de c, si r>=d la direction ne change pas avant le d-ième déplacement. Si d-1<r<d, elle ne change pas non plus avant le dernier déplacement, qui traverse la cible. Dans ces deux cas, W=G_c. Si 0<r<d-1, la direction s'inverse avant le dernier déplacement ; la trajectoire oscille alors à distance inférieure à une unité. Le déplacement total ne peut être +d ou -d dans la direction initiale. Les cas limites de distance entière et les points fixes sont de mesure nulle. Puisque d<=m et mπ/2>d-1, l'arc de distances r<d-1 a longueur 2(d-1). L'équidistribution donne la formule. □
+
+Il s'ensuit, pour le meilleur défaut accessible e*(m,d,c)=inf_W E_W,
+
+    2/(mπ) <= e*(m,d,c) <= 2(d-1)/(mπ).
+
+Pour d=2 ces bornes coïncident : deux répétitions de T_c sont optimales parmi tous les mots finis, sans restriction de longueur. Pour un module premier m=p, la décimation propre vers π impose d=p, et
+
+    2/(pπ) <= e*(p,p,c) <= (2/π)(1-1/p).
+
+Le défaut de la répétition naïve tend donc vers 2/π lorsque p tend vers l'infini. La valeur de l'infimum optimal, et son comportement asymptotique lorsque d=p>2, restent ouverts. Le même théorème vaut pour les composés : ce n'est pas une signature intrinsèque propre aux nombres premiers. Il exclut uniquement les mots fixes de translations, non les politiques adaptatives qui choisissent la cible selon l'état initial ou intermédiaire.
+
+### Contrôle exact indépendant (V)
+
+Pour m=2..48 et chaque diviseur d>=2, construire la partition du cercle induite par toutes les frontières possibles du mot et de G_0. Calculer le déplacement exact dans chaque cellule et additionner la longueur des cellules de désaccord. L'encadrement Machin est certifié à nouveau ; les quotients de réduction et l'ordre des frontières sont identiques aux deux bornes. Les longueurs des cellules sont affines en alpha, ce qui permet de vérifier les inégalités à ces deux bornes, pas seulement au représentant médian. Les frontières individuelles ont mesure nulle et n'interviennent pas dans la densité.
+
+Banc exécuté : 150 couples (m,d), 150 mots de répétition, 1950 autres mots (dont les mots vides et 12 mots pseudo-aléatoires déterministes par couple), 339734 cellules et contrôles d'ordre, 24 cas de doublement optimal, zéro échec. La borne universelle provient de la preuve et non de la seule recherche finie.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_decimation_obstruction.js. Résultat exact dans results/prime_pi/prime_pi_decimation_obstruction.json ; inscrit au manifeste CI.
+
+## 4 ter. Obstruction de parité, décimation optimale et limite sur les premiers (D)
+
+Conventions du §4 bis. Par covariance, on peut prendre c=0. Posons alpha=1/(mπ), d|m et d>=2. Pour un mot fixe W de longueur L, hors d'un ensemble fini de phases initiales, chaque déplacement élémentaire vaut +1 ou -1. Il en résulte W(x)-x≡L mod 2. Le déplacement recherché vaut +d ou -d hors des frontières. Si L et d ont des parités différentes, la densité d'erreur est exactement 1.
+
+**Borne universelle renforcée.** Pour tout mot fini W,
+
+    E_W >= B(m,d) = max_{1<=j<d} min(2j alpha,1-2j alpha).
+
+Preuve : fixer j dans [1,d-1] et considérer deux trajectoires relevées initialement séparées de 2j indices, dont la première phase t est dans le demi-cercle de direction +1 vers la cible et la seconde t+2j alpha dans celui de direction -1. Les déplacements recherchés sont alors +d et -d, de sorte que leur différence finale serait 2j-2d<0. Or, hors des ensembles finis de frontières des deux trajectoires, leurs déplacements élémentaires sont ±1. Leur différence reste paire et ne varie que de -2,0,+2. Elle ne peut devenir négative sans passer par zéro, et une collision est irréversible : les deux trajectoires ont ensuite la même phase et les mêmes déplacements relevés. Elles ne peuvent donc toutes deux réaliser G_0. Le raisonnement sur les phases génériques est valide même si les deux indices initiaux ne sont pas simultanément dans dZ : on suit les déplacements relevés sur le cercle et la collision se produit lorsque la différence des indices relevés est zéro.
+
+L'ensemble A_j des phases t de la première trajectoire avec directions opposées dans l'ordre requis est l'intersection du demi-cercle de direction +1 et du translaté de -2j alpha du demi-cercle de direction -1. Puisque 0<2j alpha<1, sa mesure vaut min(2j alpha,1-2j alpha). Les ensembles A_j et A_j+2j alpha appartiennent à deux demi-cercles disjoints. Pour presque tout t de A_j, au moins une des phases t et t+2j alpha est en erreur. L'intégration donne E_W>=measure(A_j), puis maximiser sur j donne la borne. La rotation irrationnelle de pas d alpha transforme de nouveau cette mesure en densité naturelle sur dZ. □
+
+**Optimalité de la répétition dans un domaine exact.** Si d-1<=mπ/4, prendre j=d-1 dans la borne. On obtient
+
+    e*(m,d,c)=2(d-1)/(mπ).
+
+Cela inclut tout diviseur propre 2<=d<m, car d<=m/2 et m/2<mπ/4. Ainsi toutes les décimations intermédiaires propres des modules composés sont optimales par simple répétition. Cela inclut aussi les décimations totales m=d=2,3,4. En particulier, pour 3π le défaut optimal est 4/(3π). Il ne s'agit pas d'une qualification numérique mais d'une égalité entre une borne universelle et une construction explicite.
+
+**Construction à cible mobile.** Appliquer successivement les d translations dont les cibles sont c,c+1,...,c+d-1, indépendamment de l'état initial. Alors
+
+    E_mobile(m,d)=min(2(d-1)/(mπ),1/2).
+
+Preuve. On prend c=0. Pour les phases initiales t dans le demi-cercle de direction positive (1/2,1), la trajectoire avance d'une unité à chaque lettre : après j lettres, la différence entre la prochaine cible j et l'indice x+j est toujours -x. Elle atteint donc exactement x+d. Pour les phases t dans (0,1/2), le déplacement requis est -d ; comme le mot a exactement d lettres, cela exige d déplacements -1. Après j déplacements négatifs, l'indice vaut x-j et la prochaine cible est j. Le signe reste négatif exactement si frac(t-2j alpha) appartient à (0,1/2). Par induction, pour satisfaire les j+1 premières lettres, il faut et il suffit que t>2j alpha (et t<1/2). En effet, si les j premières lettres sont négatives, t>2(j-1)alpha ; lorsque t<=2j alpha, t-2j alpha appartient à (-2alpha,0], ce qui ne peut donner une phase dans (0,1/2) puisque 2alpha<1/2. Les points frontières sont de mesure nulle. L'ensemble des phases négatives correctes a donc longueur max(1/2-2(d-1)alpha,0). La moitié positive étant entièrement correcte, la mesure d'erreur est la formule annoncée. □
+
+**Conséquence asymptotique sur les premiers.** Pour p premier>=5, l'entier le plus proche de pπ/4 appartient à [1,p-1]. En choisissant cet entier j dans la borne, on obtient
+
+    1/2 - 1/(pπ) <= B(p,p) <= e*(p,p,c) <= 1/2.
+
+Par encadrement,
+
+    lim_(p premier, p→∞) e*(p,p,c) = 1/2.
+
+La même limite vaut pour la décimation totale des multiples composés mπ lorsque m tend vers l'infini. La répétition à cible fixe a une limite 2/π, tandis que la construction à cible mobile est asymptotiquement optimale. Il n'est pas affirmé que le défaut optimal soit exactement 1/2 pour chaque p>=5 ; les bornes finies laissent un intervalle ouvert.
+
+### Contrôle exact (V)
+
+Un nouveau vérificateur de phase BigInt certifie les bornes et les défauts affines aux deux extrémités de l'encadrement Machin de 1/π. Il énumère 150 couples (m,d), m=2..48, d|m, d>=2, et évalue 2253 mots sur 351650 cellules. Il confirme les 103 décimations propres optimales, 106 cas de répétition optimale au total, 967 mots de parité incorrecte (défaut 1), les 150 constructions mobiles et leurs 44 cas de défaut 1/2. Zéro assertion échouée.
+
+Une exploration heuristique C++ séparée (MT19937 graine 173181, 384 phases échantillonnées, longueurs p à p+16 de même parité, 16 redémarrages et 500 mutations) a fourni à 7π le mot (-88,45,46,3,26,-39,50), certifié ensuite à E=132/(7π)-11/2, strictement meilleur que la répétition fixe mais dominé par la construction mobile à erreur 1/2. À 5π, le candidat exploré n'améliore pas la répétition fixe après certification. Ces témoins ne constituent pas une recherche exhaustive ; le certificat est indépendant de l'heuristique.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_parity_obstruction.js. Résultat exact : results/prime_pi/prime_pi_parity_obstruction.json. Le manifeste CI contient le nouveau certificat. Les politiques adaptatives, les valeurs optimales exactes pour les décimations totales m>=5, et un invariant propre à la primalité restent ouverts.
+
+## 4 quater. Longueur minimale : optimum exact et séparation des réussites directionnelles (D)
+
+Conventions des §4 bis et 4 ter : alpha=1/(mπ), d|m, d>=2, cible c=0. L'erreur E_W est une densité naturelle, égale à la mesure normalisée de désaccord des déplacements sur le cercle.
+
+**Théorème.** Pour les mots de longueur au plus d, le minimum est atteint par un mot de longueur d et vaut exactement
+
+    e*_{<=d}(m,d) = min(2(d-1)/(mπ),1/2).
+
+En outre, tout mot de longueur d ayant une mesure de réussite strictement positive dans chacun des deux demi-cercles a nécessairement
+
+    E_W >= 2(d-1)/(mπ).
+
+Preuve. Hors des frontières, une translation déplace d'une unité dans l'un des deux sens. Aucun mot de longueur L<d ne peut donc réaliser le déplacement requis ±d ; son erreur est 1. Pour L=d, la réussite dans le demi-cercle positif exige que toutes les lettres déplacent de +1, et la réussite dans le demi-cercle négatif exige que toutes déplacent de -1. Noter P l'ensemble des phases correctes dans le premier demi-cercle et N celui des phases correctes dans le second, en négligeant les frontières de mesure nulle.
+
+Pour chaque lettre j (0<=j<d), la condition de déplacement positif pour une phase initiale t se calcule à la phase t+j alpha ; la condition négative pour une phase initiale s se calcule à s-j alpha. Chacune est un demi-cercle ouvert translaté. L'intersection de ce demi-cercle avec le demi-cercle initial correspondant est un intervalle (éventuellement vide) dans ses coordonnées relevées. En intersectant toutes les conditions, P et N sont donc chacun un intervalle dans les relèvements respectifs (-1/2,0) et (0,1/2).
+
+Si l'un est de mesure nulle, la mesure totale de réussite est au plus 1/2. Si les deux ont une mesure positive, l'ensemble N-P={s-t : s∈N,t∈P} est un intervalle ouvert inclus dans (0,1), de longueur measure(P)+measure(N). Il ne peut contenir aucun des points 2j alpha, j=0,...,d-1 : si s-t=2j alpha, les phases au moment de la lettre j seraient identiques alors que les deux trajectoires exigeraient des directions opposées vers la même cible. Contradiction. Ce raisonnement sur les phases génériques ne suppose pas que les deux phases initiales appartiennent simultanément au registre dZ ; la mesure est transférée à sa densité par équidistribution.
+
+L'intervalle N-P est donc contenu dans un des intervalles ouverts entre les points successifs
+
+    0, 2 alpha, 4 alpha, ..., 2(d-1) alpha, 1.
+
+Leur plus grande longueur est 1-2(d-1)alpha, car 2d alpha<=2/π<1. Il vient measure(P)+measure(N)<=1-2(d-1)alpha. D'où la seconde assertion. En combinant les cas unilatéral et bilatéral, le succès total est au plus max(1/2,1-2(d-1)alpha), soit l'erreur au moins min(1/2,2(d-1)alpha). La construction à cible mobile du §4 ter atteint exactement cette valeur avec d lettres. □
+
+Pour p premier>=5 et m=d=p, la borne optimale à longueur p vaut 1/2, et une réussite bilatérale de mesure positive est même strictement moins bonne. En effet 2(p-1)/(pπ)>1/2 pour p>=5. Tout éventuel mot meilleur que 50% doit avoir au moins p+2 lettres : L<p est impossible, L=p est résolu, et L=p+1 a une parité incorrecte (erreur 1 par §4 ter). Une amélioration n'est pas exclue pour L>=p+2 de même parité. Il n'est pas affirmé que ce seuil de longueur suffise.
+
+### Contrôle exact (V)
+
+Le vérificateur de longueur minimale reconstruit les partitions de phase et mesure séparément les réussites dans les deux demi-cercles. Les mesures sont certifiées aux deux extrémités de l'encadrement Machin. Il vérifie la connexité des cellules de réussite directionnelle, la borne bilatérale et l'optimalité de la construction mobile. Domaine m=2..48, d|m, d>=2 : 150 couples, 2700 mots (répétition, cible mobile et 16 mots déterministes pseudo-aléatoires par couple), 425212 cellules, 252 mots unilatéraux, 929 bilatéraux, 1519 de réussite nulle, 256 témoins optimaux parmi les 300 constructions fixe et mobile, 44 couples pour lesquels une amélioration exige au moins d+2 lettres. Toutes assertions réussies.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_minimal_length.js. Résultat exact dans results/prime_pi/prime_pi_minimal_length.json, inscrit dans ci/fep-replays.json.
+
+### Exploration des mots plus longs (O)
+
+Une recherche heuristique C++ effectivement exécutée sur p=5,7,11, longueurs p+2,p+4,...,p+14, 384 phases médianes uniformément espacées, MT19937 graine 481223, 16 redémarrages et 500 mutations par longueur (168000 mutations au total), n'a trouvé aucun score supérieur à 192/384. Les cibles étaient choisies dans une fenêtre bornée ; le calcul utilisait des flottants pour le filtrage. Ce résultat négatif ne démontre ni l'optimalité globale à 1/2 ni l'absence de mots améliorants dans ces longueurs. Le témoin mobile exact reste la meilleure construction certifiée dans ce travail. La recherche d'ordres locaux et d'un invariant propre à la primalité demeure ouverte.
+
+## 4 quinquies. Optimum exact de la relaxation ordre-parité (D)
+
+Conventions des §4 bis à 4 quater. Écrire alpha=1/(mπ), s=2alpha, H=1/2, d|m et d>=2. Une transformation de déplacement est décrite par f(t), entier borné, constant par morceaux sur le cercle des phases, t=frac(x alpha). On considère la classe relaxée R_d des fonctions f telles que, presque partout,
+
+    f(t) ≡ d (mod 2),   2+f(t+s)-f(t)>=0,
+
+où les arguments sont réduits modulo 1. La seconde condition exprime la conservation de l'ordre des indices de même parité. Les mots FEP de longueur congrue à d modulo 2 satisfont ces contraintes presque partout, par le raisonnement du §4 ter. Les mots de parité opposée ont déjà une erreur de densité 1. La classe R_d ne suppose pas la réalisabilité par une composition FEP. Le déplacement à approcher est g(t)=+d sur le demi-cercle P=(-H,0), -d sur N=(0,H), en coordonnées relevées, avec frontières négligées pour la mesure.
+
+**Théorème.** Le minimum de la densité d'erreur sur R_d est exactement
+
+    B(m,d)=max_{1<=j<d} min(js,1-js).
+
+Il est atteint par une fonction à déplacement de magnitude au plus d. En particulier, pour m=d=p premier>=5,
+
+    min_R E = 1/2 - (2/(pπ)) ||pπ/4||,
+
+où ||z|| est la distance à l'entier le plus proche. Cette valeur est strictement inférieure à 1/2, car π est irrationnel. Ce n'est pas une nouvelle borne supérieure pour les mots FEP.
+
+Preuve de la borne. Par itération de l'inégalité de R_d sur un ensemble de mesure pleine, 2j+f(t+js)-f(t)>=0 pour chaque j=1,...,d-1. Si les deux phases ont respectivement les déplacements requis +d,-d, la quantité vaut 2j-2d<0, contradiction. Comme dans le §4 ter, l'intersection des demi-cercles correspondants a mesure min(js,1-js) et les deux ensembles de phases sont disjoints. D'où E>=B.
+
+Construction atteignant la borne. Si (d-1)s<=H, la répétition de d translations vers la cible fixe atteint B par le §4 ter et a déplacement borné par d. Il reste (d-1)s>H. Poser k=floor(H/s), r=H-ks, avec 0<r<s ; les égalités rationnelles sont exclues par l'irrationalité de π. Dans chaque demi-cercle relevé, grouper les phases selon leur résidu rho modulo s, 0<rho<s, en excluant les frontières rho=0,r,s-r. Le nombre de représentants de rho dans N est k+[rho<r], et dans P il est k+[rho>s-r]. Conserver, pour chaque rho, tous les points du demi-cercle ayant le plus de représentants ; en cas d'égalité, conserver N. Appeler C cet ensemble de phases correctes prescrites. Il s'agit d'une union finie d'intervalles, et jamais deux phases de C dans des demi-cercles opposés n'ont une différence positive js avec 1<=j<d : elles auraient le même résidu rho. Le choix de coordonnées relevées est essentiel ici, puisque 0<js<1.
+
+Par intégration du maximum des deux effectifs sur rho∈(0,s), on obtient
+
+    measure(C)=ks+min(2r,s)=H+min(r,s-r).
+
+La seconde égalité suit de H=ks+r. Dans le régime considéré, les deux indices k,k+1 sont admissibles dans le maximum définissant B (k>=1 puisque s<H, et k+1<=d-1). Ainsi B=H-min(r,s-r) et measure(C)=1-B.
+
+Construire maintenant l'enveloppe monotone à déplacement borné
+
+    f(t)=max( {-d} ∪ { g(t-js)-2j : 0<=j<d, t-js mod 1∈C } ).
+
+Tous les termes sont congrus à d modulo 2, entre -d et d après prise du maximum avec -d ; la fonction est constante par morceaux. Pour vérifier l'inégalité d'ordre, chaque terme de l'enveloppe à t d'indice j<=d-2 réapparaît à t+s avec indice j+1 et une diminution de 2. Le terme éventuel d'indice d-1 est <=-d+2 et sa diminution de 2 est couverte par le terme constant -d. Le terme constant lui-même satisfait également l'inégalité. Par conséquent f appartient à R_d.
+
+Pour t∈C, le terme j=0 impose f(t)>=g(t). Si g(t)=+d, l'égalité suit de la borne supérieure d. Si g(t)=-d, aucun terme positif provenant d'une phase antérieure de C dans P ne peut dépasser -d : pour 0<=j<d, cela nécessiterait deux phases conservées de demi-cercles opposés de différence js modulo 1. Pour P=(-H,0) et N=(0,H), leur différence relevée appartient à (0,1), donc serait exactement js, ce que le choix par résidus interdit. Ainsi f=g sur C, donnant E<=B. La borne universelle donne E=B. □
+
+Pour p>=5, (p-1)s>H et k=floor(pπ/4). On obtient la formule en distance à l'entier en écrivant min(r,s-r)=s||H/s||. La même formule vaut pour les décimations totales composées m>=5. Elle isole exactement la fluctuation arithmétique que laisse l'obstruction ordre-parité, sans établir de propriété spécifique aux nombres premiers.
+
+**Conséquence méthodologique.** Pour démontrer E_W>=1/2 dans le monoïde FEP, une preuve reposant seulement sur la parité, la conservation de l'ordre de chaque classe de parité et l'existence d'un déplacement borné ne peut suffire : la relaxation possède des témoins strictement meilleurs. Il reste à étudier les contraintes supplémentaires dues à la factorisation en translations, ou à produire une telle factorisation. L'infimum effectif des mots FEP demeure encadré par B et 1/2.
+
+### Contrôle indépendant (V)
+
+Le nouveau vérificateur reconstruit les partitions de phase de l'enveloppe, mesure les erreurs et vérifie l'ordre, la parité, la borne de déplacement et les valeurs prescrites sur C. Il teste les deux bornes rationnelles certifiées par Machin et leur milieu (les trois représentants ne sont pas assimilés au registre irrationnel). Les vérifications finies complètent la preuve analytique ; elles ne certifient pas à elles seules la stabilité de toute la combinatoire sur l'intervalle. Domaine m=2..64 et d|m, d>=2 : 216 couples, 156 dans le régime de répétition et 60 dans le régime d'enveloppe ; 61 560 cellules et vérifications d'ordre, 19 080 vérifications sur les ensembles prescrits, 60 optima relaxés strictement inférieurs à 1/2 dans le régime d'enveloppe. Zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_order_relaxation.js. Résultat exact : results/prime_pi/prime_pi_order_relaxation.json ; les exemples sont codés sous forme E=coefficient/(mπ)+halfConstant/2. Le manifeste CI contient le nouveau certificat. La réalisation par mots FEP, l'optimalité globale dans le monoïde et une signature intrinsèque de la primalité restent ouvertes. Aucun changement du référentiel normatif.
+
+## 4 sexies. Obstruction de factorisation du témoin relaxé (D)
+
+Conventions du §4 quinquies : alpha=1/(mπ), s=2alpha, H=1/2, d|m et d>=2. On se place dans le régime (d-1)s>H. Poser k=floor(H/s), r=H-ks, w=min(r,s-r). L'irrationalité de π donne 0<w<s/2. Soit f_* l'enveloppe monotone explicite du §4 quinquies, avec choix de N en cas d'égalité des effectifs. Son erreur vis-à-vis du déplacement recherché est B=H-w.
+
+**Invariant du premier générateur.** Tout mot non vide W de translations ordinaires à pas unité possède un arc A de longueur s tel que son déplacement f_W vérifie
+
+    2+f_W(t+s)-f_W(t)=0
+
+pour presque tout t∈A. En effet, si b est la première cible, prendre A=(b alpha-s,b alpha) modulo 1. Pour t dans A, les trajectoires initiales relevées séparées de deux indices reçoivent respectivement les déplacements +1,-1. Elles fusionnent dès la première lettre et restent fusionnées sous tout suffixe. Les frontières individuelles sont négligeables. L'arc A et A+s sont disjoints puisque 2s<1. Cette condition est plus forte que la simple inégalité d'ordre de R_d.
+
+**Théorème.** Le témoin f_* n'est réalisable ni par un mot fini de translations FEP, ni comme limite en mesure de tels déplacements. Plus précisément, pour tout mot fini W,
+
+    dist(f_W,f_*) = measure{t : f_W(t)!=f_*(t)} >= s-2w > 0.
+
+La même distance est la densité naturelle de désaccord des déplacements sur dZ.
+
+Preuve. Dans la construction de f_*, le demi-cercle P=(-H,0) est conservé seulement quand son nombre de représentants du résidu rho modulo s excède strictement celui de N=(0,H). D'après le comptage du §4 quinquies, cela équivaut, hors frontières, à rho>max(r,s-r)=s-w. Les graines positives C_P sont donc contenues dans l'intervalle de résidus J=(s-w,s), de largeur w, à l'intérieur de (-H,0).
+
+L'enveloppe du §4 quinquies vaut -d sauf aux phases issues d'une graine positive déplacée de js, 0<=j<d. En effet, les graines négatives de déplacement -d ne peuvent augmenter le maximum avec le terme constant -d. Sur la droite des phases relevées, le support de f_*>-d est donc contenu dans les translatés entiers de
+
+    U = union_{0<=j<d}(C_P+js).
+
+L'ensemble U est contenu dans (-H,(d-1)s) et tous ses éléments ont leur résidu modulo s dans J. Un intervalle réel I de longueur s ne peut rencontrer plus de deux translatés U+n : trois translatés exigeraient de rencontrer deux enveloppes séparées d'au moins deux unités dans leurs indices de translation, ce qui imposerait H+ds>=2. Or H+ds<=1/2+2/π<2. Dans I, la mesure de chacun des deux ensembles de résidus possibles est au plus w, puisque I a exactement une période s. On obtient, pour tout arc A de longueur s,
+
+    measure{t∈A : f_*(t)=-d} >= s-2w.
+
+Pour t de cet ensemble, 2+f_*(t+s)-f_*(t)>=2 car f_*>=-d. La condition de collision du premier générateur impose alors que f_W diffère de f_* en t ou en t+s. En intégrant sur A et en utilisant la disjonction de A et A+s, on obtient dist(f_W,f_*)>=s-2w. Le mot vide est également séparé puisque son déplacement est zéro et f_* vaut -d sur un ensemble de mesure au moins s-2w. Enfin, la rotation irrationnelle d alpha et les partitions finies des deux fonctions donnent la même densité sur le sous-registre dZ. □
+
+Pour une décimation totale de pπ avec p>=5, la séparation certifiée s'écrit
+
+    dist(f_W,f_*) >= (2/(pπ)) [1-2||pπ/4||] > 0.
+
+Elle porte sur la différence entre les déplacements du mot et ceux du témoin relaxé, non sur leur différence d'erreurs vis-à-vis de G_0. En particulier, cette preuve n'interdit pas à un autre optimum relaxé d'être réalisable par un mot FEP. Elle ne démontre ni E_W>=1/2, ni une borne strictement supérieure à B pour l'erreur FEP. L'égalité de l'optimum relaxé et de l'infimum FEP reste donc ouverte. Le résultat exclut une stratégie particulière de factorisation directe ou d'approximation en mesure du témoin explicite.
+
+### Contrôle indépendant (V)
+
+Un nouveau vérificateur BigInt reconstruit uniquement les graines positives du témoin, puis sa fonction de déplacement par maximum de contributions. Il partitionne le cercle par les frontières des graines décalées, y compris les décalages nécessaires à f_*(t+s). Il vérifie l'inégalité d'ordre et calcule les intervalles sur lesquels la collision est réalisée. La masse de l'ensemble f_*=-d dans une fenêtre glissante de longueur s est affine par morceaux en son origine ; ses minima sont atteints à une frontière ou à une frontière décalée de -s. Le banc examine exhaustivement ces origines pour les représentants considérés.
+
+Domaine m=2..64, d|m et (d-1)s>1/2 : 60 couples, trois représentants rationnels par couple (bornes Machin et milieu), 180 profils, 22 344 cellules, 21 759 origines critiques de fenêtres et 12 420 segments maximaux de collision comptés sur deux tours. Pour chaque représentant, le minimum de la masse f_*=-d dans une fenêtre de longueur s est au moins s-2w ; aucun arc de collision n'atteint s. Toutes assertions réussies. Les trois représentants sont des contrôles finis exacts ; la propriété universelle repose sur la démonstration.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_factorization_obstruction.js. Résultat exact : results/prime_pi/prime_pi_factorization_obstruction.json ; inscrit au manifeste CI. Suite : classifier les autres optima relaxés satisfaisant l'invariant du premier générateur, puis étudier les collisions imposées par les préfixes successifs. Le référentiel normatif est inchangé.
+
+## 4 septies. Hiérarchie des préfixes : première lettre compatible, répétition initiale pénalisée (D)
+
+Conventions des §4 quinquies et 4 sexies. Dans cette section, m=d>=5, alpha=1/(mπ), s=2alpha, H=1/2, k=floor(H/s), r=H-ks, w=min(r,s-r). Ainsi 0<w<alpha, k<=d-2, (d-1)s>H et 3alpha<H. Par covariance, la cible finale c est ramenée à zéro. L'optimum relaxé vaut B=H-w.
+
+**Théorème 1 : la relaxation qui impose le premier générateur T_0 conserve exactement l'optimum B.** Il existe une fonction de déplacement h du type R_(d-1), de magnitude au plus d-1, telle que la transformation obtenue en appliquant T_0 puis h atteigne l'erreur B. Ici h n'est pas revendiquée comme mot FEP. La composition est donc une factorisation dans une classe élargie, et non une factorisation dans le monoïde.
+
+Preuve. Reprendre l'ensemble C de réussite prescrite du §4 quinquies, avec choix de N en cas d'égalité : pour chaque résidu rho modulo s dans les demi-cercles relevés P=(-H,0) et N=(0,H), conserver le côté ayant le plus de représentants. La mesure de C est H+w. Il ne contient pas de couple de phases positives et négatives dont la différence orientée t_N-t_P, réduite modulo 1, égale js pour 1<=j<d. Les représentants relevés ont une différence dans (0,1), donc une telle égalité serait aussi une égalité réelle et contredirait le choix d'un seul côté par résidu.
+
+Poser Q_+=C∩P+alpha et Q_-=C∩N-alpha, avec les additions prises modulo 1. Ce sont les phases après la première translation des points prescrits de C. Le déplacement restant à réaliser vaut respectivement d-1 et -(d-1). Les deux ensembles sont disjoints et, plus généralement, ne contiennent pas de couple q_+∈Q_+, q_-∈Q_- tel que q_--q_+=js modulo 1 pour 0<=j<d-1 : cela donnerait t_N-t_P=(j+1)s modulo 1, ce qui est interdit.
+
+Construire alors
+
+    h(q)=max({-(d-1)} ∪ {(d-1)-2j : 0<=j<d-1, q-js mod 1∈Q_+}).
+
+Comme au §4 quinquies, h est constante par morceaux, de parité d-1, de magnitude au plus d-1 et 2+h(q+s)-h(q)>=0. La disjonction ci-dessus garantit h=d-1 sur Q_+ et h=-(d-1) sur Q_-. La transformation T_0 suivie de h réalise donc le déplacement souhaité sur C. La composition conserve l'ordre des indices de même parité presque partout : pour deux trajectoires de différence initiale 2, T_0 produit une différence non négative paire, puis h conserve cet ordre par itération de son inégalité, hors frontières. Elle est de parité d et de magnitude au plus d. Elle appartient à R_d. Sa réussite est au moins measure(C)=1-B ; la borne du §4 quinquies force l'erreur exactement B. □
+
+Ce résultat complète, sans contredire, la non-factorisation du témoin particulier du §4 sexies. Il existe un autre témoin optimal qui satisfait exactement l'invariant du premier générateur. L'invariant de collision d'un seul préfixe ne suffit donc pas à établir une borne universelle strictement supérieure à B pour le monoïde.
+
+**Théorème 2 : toute répétition initiale de la cible finale est pénalisée.** Si un mot W commence par deux translations successives T_0,T_0, alors, quelle que soit sa longueur et quelles que soient ses cibles suivantes,
+
+    E_W >= H+w = 1/2 + (2/(mπ)) ||mπ/4|| > 1/2.
+
+Cette borne vaut également si le suffixe est une transformation générique conservant l'ordre sur chaque classe de parité ; la preuve exploite l'irréversibilité des collisions du préfixe.
+
+Preuve. Pour rho∈(0,s), hors des frontières finies ou nulles des trajectoires, les représentants relevés de ce résidu sont les phases js+rho dans (-H,H). Ils forment deux groupes : a représentants dans P, n dans N, avec
+
+    a=k+[rho>s-r],  n=k+[rho<r].
+
+Les indices j de P sont -a,...,-1 et ceux de N sont 0,...,n-1. Deux réussites de signes opposés, aux indices -i et j, exigent i+j>=d : sinon les déplacements finaux +d,-d inverseraient l'ordre des trajectoires relevées initialement séparées de 2(i+j). Cette inversion est impossible pour une composition FEP, sauf sur des frontières négligeables. Si les deux signes réussissent, prendre les réussites les plus proches du centre, d'indices -i et j ; le total de réussites est au plus (a-i+1)+(n-j)<=a+n+1-d. Comme min(a,n)<=k+1<=d-1, le total ne dépasse jamais max(a,n). Lorsque a!=n, min(a,n)=k<=d-2 ; toute réussite mixte est alors strictement inférieure à max(a,n). En particulier, atteindre max(a,n) sur un résidu à majorité stricte impose de réussir sur tous les représentants du côté majoritaire.
+
+Sur rho∈(0,w), N est strictement majoritaire. Les deux phases rho et rho+s sont dans N puisque 3alpha<H. Comme rho<alpha, T_0^2 a un déplacement nul sur rho (aller-retour autour de zéro) et -2 sur rho+s ; leurs trajectoires, séparées initialement de deux indices, fusionnent. Les deux déplacements recherchés étant -d, la réussite simultanée est impossible. Le nombre de réussites sur ce résidu est donc au plus max(a,n)-1.
+
+Symétriquement, sur rho∈(s-w,s), P est strictement majoritaire. Les phases rho-s et rho-2s sont dans P et fusionnent sous T_0^2 (déplacements respectifs 0,+2). Là encore, une réussite est perdue par rapport à max(a,n). La mesure totale des deux bandes majoritaires est 2w. En intégrant la cardinalité des réussites sur rho∈(0,s), on obtient une mesure de réussite au plus (H+w)-2w=H-w, soit une erreur au moins H+w. Le passage à la densité sur dZ est celui des sections précédentes. □
+
+Pour p premier>=5, la première lettre vers la cible finale est donc compatible avec l'optimum dans une relaxation, mais la répétition de cette même lettre interdit toute amélioration sous 50 %, même avec un suffixe arbitrairement long. Cette borne est strictement au-dessus de l'optimum relaxé B, d'une quantité 2w. Elle ne s'applique pas aux préfixes arbitraires T_b,T_c' ni aux mots commençant par une cible différente de la cible finale. L'optimum FEP global demeure encadré par B et 1/2.
+
+### Contrôle indépendant (V)
+
+Un nouveau vérificateur BigInt construit h à partir des graines positives décalées, puis mesure la réussite de la composition avec T_0 sur les cellules du cercle. Il vérifie également l'ordre, la parité et le déplacement borné du suffixe relaxé. Un second calcul partitionne l'intervalle de résidus (0,s) aux frontières des deux premières translations, des demi-cercles et des effectifs. Pour chaque cellule, une programmation dynamique détermine le nombre maximal de représentants compatibles avec les sorties ordonnées du préfixe T_0^2 : lorsque deux sorties de préfixe sont identiques, les sorties finales prescrites doivent être identiques ; lorsqu'elles sont strictement ordonnées, les sorties finales ne doivent pas inverser cet ordre. Ce calcul ne suppose pas l'atteignabilité de ses choix par un suffixe FEP. Les bornes de Machin et leur milieu sont trois contrôles rationnels exacts distincts ; les preuves analytiques établissent les résultats sur le registre irrationnel.
+
+Domaine m=d=5..64 : 60 modules, 180 représentants, 53 976 cellules de phase, 1 080 cellules de résidus, 1 954 914 comparaisons de paires dans les chaînes, 546 cellules de majorité stricte, 180 compositions relaxées avec premier préfixe atteignant B et 180 contrôles de la borne H+w pour le double préfixe. Zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_prefix_hierarchy.js. Résultat exact : results/prime_pi/prime_pi_prefix_hierarchy.json ; septième certificat inscrit au manifeste CI. Suite : classifier les préfixes de longueur deux à cibles distinctes et examiner les contraintes sur les suffixes factorisables. Aucun changement du référentiel normatif ; antériorité bibliographique et relecture indépendante non établies.
+
+## 5. Premiers exemples (V)
+
+| p | Module | H_p |
+|---:|---|---:|
+| 2 | 2π | 3 |
+| 3 | 3π | 4 |
+| 5 | 5π | 7 |
+| 7 | 7π | 10 |
+| 11 | 11π | 17 |
+| 13 | 13π | 20 |
+| 17 | 17π | 26 |
+| 19 | 19π | 29 |
+| 23 | 23π | 36 |
+| 29 | 29π | 45 |
+| 31 | 31π | 48 |
+
+Le vérificateur utilise un encadrement strict de 1/π obtenu par la formule de Machin et une série alternée avec bornes entières dirigées. Les décisions de signe sont certifiées par concordance des planchers aux deux bornes ; les trajectoires sont exécutées jusqu'à un point fixe ou un cycle de deux. Le représentant rationnel médian sert à calculer la formule de délai ; les indices ne sont jamais réduits modulo le dénominateur du représentant. Les contrôles de décimation comparent les signes calculés sur les indices dilatés aux signes sur le module réduit.
+
+Banc exécuté : m=1..64 (18 premiers, 45 composés, une référence), 16 448 délais, 915 044 évaluations de transition, 36 120 contrôles de décimation et 63 contrôles de la propriété de divisibilité. Zéro assertion échouée. Ce banc ne couvre pas tous les modules ni tous les indices ; les résultats universels reposent sur les preuves analytiques.
+
+Reproduction : node verification/prime_pi/verify_prime_pi_modules.js
+
+Résultat enregistré : results/prime_pi/prime_pi_modules.json. Certificat enregistré dans ci/fep-replays.json.
+
+## 6. Programme de recherche propre aux premiers (O)
+
+- Comparer les spectres de rang et groupes locaux à pπ à ceux des multiples composites de taille comparable ; distinguer longueur de cycle, ordre global et groupe local.
+- Étudier la suite frac(pπ/2) et les fluctuations des délais normalisés sur les premiers, sans déduire une loi empirique de quelques exemples.
+- Déterminer si la primalité possède une signature dans la loi F_m à pas unité elle-même, au-delà de la reconstruction du paramètre et de la famille de décimations définie au §4.
+- Étudier les relations entre pπ, qπ et pqπ, et la compatibilité des décimations avec les compositions de translations.
+- Examiner les copies exactes pπ/(1+jpπ), j>=1, leurs opposés et leurs accumulations sous l'unité ; celles-ci ont le même paramètre intrinsèque α_p, par la rigidité des modules réels.
+
+L'existence de groupes locaux de tailles arbitraires à pπ, les effets propres aux premiers et l'antériorité bibliographique spécifique ne sont pas établis. Ce chapitre constitue une première base de recherche, non une qualification complète.
+
+Sources internes : [modules non entiers à pas unité](FEP_niveau1_modules_non_entiers_pas_unite.md), [rigidité des modules réels](FEP_niveau1_rigidite_modules_reels.md), [modules premiers entiers](FEP_niveau1_modules_premiers.md). Le résultat d'équidistribution utilisé est le critère classique de Weyl ; les démonstrations de la densité, de la dynamique et de la décimation ci-dessus sont indépendantes des bancs finis. Relecture indépendante et rejeu CI distant à confirmer.

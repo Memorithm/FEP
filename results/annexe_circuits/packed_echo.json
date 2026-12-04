@@ -1,0 +1,87 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 6,
+    "pairs": 52628,
+    "forgetChecks": 52628,
+    "associativity": 52628,
+    "identities": 2338,
+    "localInverses": 2338,
+    "packedBits": 5568
+  },
+  "rows": [
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 1,
+      "d": 1,
+      "states": "8",
+      "exhaustivePairs": true,
+      "bitLanes": 3,
+      "andLanes": 1,
+      "xorLanes": 2
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 2,
+      "d": 2,
+      "states": "54",
+      "exhaustivePairs": true,
+      "bitLanes": 3,
+      "andLanes": 2,
+      "xorLanes": 1
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 4,
+      "S": 3,
+      "d": 2,
+      "states": "128",
+      "exhaustivePairs": true,
+      "bitLanes": 4,
+      "andLanes": 2,
+      "xorLanes": 2
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 2,
+      "S": 2,
+      "d": 3,
+      "states": "108",
+      "exhaustivePairs": true,
+      "bitLanes": 5,
+      "andLanes": 3,
+      "xorLanes": 2
+    },
+    {
+      "B": 4,
+      "L": 2,
+      "K": 5,
+      "S": 1,
+      "d": 2,
+      "states": "40",
+      "exhaustivePairs": true,
+      "bitLanes": 3,
+      "andLanes": 2,
+      "xorLanes": 1
+    },
+    {
+      "B": 36,
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "d": 6,
+      "states": "16096240320240096016",
+      "exhaustivePairs": false,
+      "bitLanes": 8,
+      "andLanes": 6,
+      "xorLanes": 2
+    }
+  ],
+  "scope": "fixed ordered distinct-symbol sector; zero resilience; exact echo and diagonal forgetting"
+}
