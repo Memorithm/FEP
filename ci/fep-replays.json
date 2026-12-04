@@ -118,6 +118,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_multi_error_obstruction.js",
       "expected": "results/prime_pi/prime_pi_multi_error_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_crossing_capacity.js",
+      "expected": "results/prime_pi/prime_pi_crossing_capacity.json"
     }
   ],
   "python": [
