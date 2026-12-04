@@ -1,5 +1,15 @@
 # Journal des versions
 
+## Niveau 1 — partie IV du manuel cumulatif (4 décembre 2026, Claude)
+
+Aucune loi modifiée. FEP 6.0 release 1.0 inchangé.
+
+- Manuel cumulatif niveau 1 : 44 pages (32 inchangées + partie IV, chapitres 19 à 21).
+- Chapitre 19 : intégration des PR #51 à #59 (convergence à entrée fixe, période de l’écho, fibres des quatre transformations, horizon d’oubli, consolidation contre oubli, robustesse).
+- Chapitre 20 : intégration de la PR #81 (plongement de $T_{2BK-1}$, non-résolubilité universelle, mot NC¹-complet).
+- Chapitre 21 : intégration de la PR #82 ; piste calcul booléen close.
+- Relecture indépendante : `verification/relecture_independante/` (noyau Python réécrit depuis le manuel, trois programmes, tous PASS).
+
 ## Niveau 1 — compléments du 30 novembre 2026 (Claude, après la PR #15)
 
 Aucune loi modifiée.
