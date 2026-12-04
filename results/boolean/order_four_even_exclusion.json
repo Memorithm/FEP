@@ -1,0 +1,275 @@
+{
+  "status": "PASS_EXACT",
+  "roots": 161,
+  "liveRoots": 101,
+  "markedStates": 2748,
+  "markedEdges": 5756,
+  "fullStates": 1703187,
+  "duplicateStates": 742138,
+  "terminalStates": 709606,
+  "fullEdges": 2445224,
+  "rows": [
+    {
+      "K": 12,
+      "cycleMinimum": 6,
+      "localMinimum": 7,
+      "counts": {
+        "roots": 6,
+        "liveRoots": 5,
+        "markedStates": 36,
+        "markedEdges": 30,
+        "fullStates": 35,
+        "duplicateStates": 0,
+        "terminalStates": 5,
+        "fullEdges": 30
+      },
+      "rankHistogram": [
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ]
+    },
+    {
+      "K": 16,
+      "cycleMinimum": 8,
+      "localMinimum": 9,
+      "counts": {
+        "roots": 13,
+        "liveRoots": 11,
+        "markedStates": 138,
+        "markedEdges": 176,
+        "fullStates": 467,
+        "duplicateStates": 13,
+        "terminalStates": 95,
+        "fullEdges": 469
+      },
+      "rankHistogram": [
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          28
+        ],
+        [
+          8,
+          34
+        ],
+        [
+          9,
+          22
+        ]
+      ]
+    },
+    {
+      "K": 18,
+      "cycleMinimum": 9,
+      "localMinimum": 10,
+      "counts": {
+        "roots": 28,
+        "liveRoots": 7,
+        "markedStates": 127,
+        "markedEdges": 230,
+        "fullStates": 4206,
+        "duplicateStates": 793,
+        "terminalStates": 1710,
+        "fullEdges": 4992
+      },
+      "rankHistogram": [
+        [
+          7,
+          44
+        ],
+        [
+          8,
+          398
+        ],
+        [
+          9,
+          827
+        ],
+        [
+          10,
+          413
+        ],
+        [
+          11,
+          28
+        ]
+      ]
+    },
+    {
+      "K": 20,
+      "cycleMinimum": 10,
+      "localMinimum": 11,
+      "counts": {
+        "roots": 25,
+        "liveRoots": 23,
+        "markedStates": 551,
+        "markedEdges": 979,
+        "fullStates": 22420,
+        "duplicateStates": 4101,
+        "terminalStates": 5670,
+        "fullEdges": 26498
+      },
+      "rankHistogram": [
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          45
+        ],
+        [
+          7,
+          291
+        ],
+        [
+          8,
+          945
+        ],
+        [
+          9,
+          1865
+        ],
+        [
+          10,
+          1759
+        ],
+        [
+          11,
+          696
+        ],
+        [
+          12,
+          67
+        ]
+      ]
+    },
+    {
+      "K": 22,
+      "cycleMinimum": 11,
+      "localMinimum": 12,
+      "counts": {
+        "roots": 46,
+        "liveRoots": 15,
+        "markedStates": 363,
+        "markedEdges": 866,
+        "fullStates": 130233,
+        "duplicateStates": 43084,
+        "terminalStates": 54418,
+        "fullEdges": 173302
+      },
+      "rankHistogram": [
+        [
+          7,
+          45
+        ],
+        [
+          8,
+          878
+        ],
+        [
+          9,
+          5286
+        ],
+        [
+          10,
+          13455
+        ],
+        [
+          11,
+          18980
+        ],
+        [
+          12,
+          12739
+        ],
+        [
+          13,
+          2985
+        ],
+        [
+          14,
+          50
+        ]
+      ]
+    },
+    {
+      "K": 24,
+      "cycleMinimum": 12,
+      "localMinimum": 13,
+      "counts": {
+        "roots": 43,
+        "liveRoots": 40,
+        "markedStates": 1533,
+        "markedEdges": 3475,
+        "fullStates": 1545826,
+        "duplicateStates": 694147,
+        "terminalStates": 647708,
+        "fullEdges": 2239933
+      },
+      "rankHistogram": [
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          33
+        ],
+        [
+          7,
+          388
+        ],
+        [
+          8,
+          3066
+        ],
+        [
+          9,
+          17308
+        ],
+        [
+          10,
+          67852
+        ],
+        [
+          11,
+          165659
+        ],
+        [
+          12,
+          219146
+        ],
+        [
+          13,
+          137809
+        ],
+        [
+          14,
+          34212
+        ],
+        [
+          15,
+          2225
+        ],
+        [
+          16,
+          9
+        ]
+      ]
+    }
+  ]
+}

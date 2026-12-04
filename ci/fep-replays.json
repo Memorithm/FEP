@@ -167,6 +167,30 @@
     {
       "script": "verification/boolean/verify_order_two_symbolic_exclusion.js",
       "expected": "results/boolean/order_two_symbolic_exclusion.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_three_metric.js",
+      "expected": "results/boolean/order_three_metric.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_cyclic_metric.js",
+      "expected": "results/boolean/order_four_cyclic_metric.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_local_upper.js",
+      "expected": "results/boolean/order_four_local_upper.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_odd_local.js",
+      "expected": "results/boolean/order_four_odd_local.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_even_exclusion.js",
+      "expected": "results/boolean/order_four_even_exclusion.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_periodic_filter.js",
+      "expected": "results/boolean/order_four_periodic_filter.json"
     }
   ],
   "python": [
