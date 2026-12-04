@@ -11,6 +11,9 @@ function verify(){
  let affineChecks=0,candidateChecks=0,occupationChecks=0,directOracleChecks=0,dominanceChecks=0,monotoneChecks=0,evaluations=0,partialChecks=0;
  function sign(x){affineChecks++;check(!(x[0]<0n&&x[1]>0n||x[0]>0n&&x[1]<0n),"unstable affine sign");const s=x[0]||x[1];return s<0n?-1:s>0n?1:0}
  const cmp=(x,y)=>sign(sub(x,y)),zero=[0n,0n];
+
+ // Insertion sort fixes the number and order of comparisons across JS engines.
+ function stableSort(arr){for(let i=1;i<arr.length;i++){const x=arr[i];let j=i;while(j>0&&cmp(arr[j-1],x)>0){arr[j]=arr[j-1];j--}arr[j]=x;}return arr;}
  function engine(m){
   const N=BigInt(m)*Q,den=[2n*B,2n*A],half=[N,N];
   const k0=N/(2n*den[0]),k1=N/(2n*den[1]);check(k0===k1,"stable k");
@@ -32,7 +35,7 @@ function verify(){
     const r=den.map(d=>j*d-BigInt(n)*N);candidateChecks++;
     if(cmp(r,eta)>=0||cmp(r,eta.map(x=>-x))<=0)continue;
     const J=num(j);check(J>candidates.at(-1).j,"ordered candidate indices");
-    candidates.push({j:J,r});sorted.push(r);sorted.sort(cmp);
+    candidates.push({j:J,r});sorted.push(r);stableSort(sorted);
     let l=0,current=0;
     for(let h=0;h<sorted.length;h++){
      while(cmp(sub(sorted[h],sorted[l]),eta)>=0)l++;
@@ -52,7 +55,7 @@ function verify(){
     const x=den.map(d=>BigInt(j)*d),n0=x[0]/N,n1=x[1]/N;check(n0===n1,"stable direct quotient");
     points.push(x.map(v=>v-n0*N));
    }
-   points.sort(cmp);const all=[...points,...points.map(x=>add(x,half))];
+   stableSort(points);const all=[...points,...points.map(x=>add(x,half))];
    let l=0,b=1;
    for(let h=0;h<all.length;h++){while(h-l>=points.length||cmp(sub(all[h],all[l]),eta)>=0)l++;b=max(b,h-l+1)}
    return b;
