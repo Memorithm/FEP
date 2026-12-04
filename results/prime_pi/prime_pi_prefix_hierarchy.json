@@ -1,0 +1,73 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": 60,
+  "representatives": 180,
+  "phaseCells": 53976,
+  "residueCells": 1080,
+  "chainPairs": 1954914,
+  "forcedBands": 546,
+  "exactPrefixOne": 180,
+  "strictPrefixTwo": 180,
+  "examples": [
+    {
+      "p": 5,
+      "k": 3,
+      "nearerLower": false,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 7,
+      "k": 5,
+      "nearerLower": true,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 11,
+      "k": 8,
+      "nearerLower": false,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 13,
+      "k": 10,
+      "nearerLower": true,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 17,
+      "k": 13,
+      "nearerLower": true,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 19,
+      "k": 14,
+      "nearerLower": false,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 23,
+      "k": 18,
+      "nearerLower": true,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 31,
+      "k": 24,
+      "nearerLower": true,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 53,
+      "k": 41,
+      "nearerLower": false,
+      "chainLower": "H+w"
+    },
+    {
+      "p": 61,
+      "k": 47,
+      "nearerLower": false,
+      "chainLower": "H+w"
+    }
+  ]
+}

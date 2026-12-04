@@ -1,0 +1,56 @@
+{
+  "status": "PASS_EXACT",
+  "modules": 64,
+  "primes": 18,
+  "composites": 45,
+  "delayChecks": 16448,
+  "transitions": 915044,
+  "decimationChecks": 36120,
+  "divisorChecks": 63,
+  "examples": [
+    {
+      "p": 2,
+      "maxDelay": 3
+    },
+    {
+      "p": 3,
+      "maxDelay": 4
+    },
+    {
+      "p": 5,
+      "maxDelay": 7
+    },
+    {
+      "p": 7,
+      "maxDelay": 10
+    },
+    {
+      "p": 11,
+      "maxDelay": 17
+    },
+    {
+      "p": 13,
+      "maxDelay": 20
+    },
+    {
+      "p": 17,
+      "maxDelay": 26
+    },
+    {
+      "p": 19,
+      "maxDelay": 29
+    },
+    {
+      "p": 23,
+      "maxDelay": 36
+    },
+    {
+      "p": 29,
+      "maxDelay": 45
+    },
+    {
+      "p": 31,
+      "maxDelay": 48
+    }
+  ]
+}

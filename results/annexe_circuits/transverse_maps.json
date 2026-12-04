@@ -1,0 +1,58 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 5,
+    "truthTables": 532,
+    "truthTableStates": 4168,
+    "mixedMaps": 50,
+    "mixedMapStates": 860
+  },
+  "rows": [
+    {
+      "B": 2,
+      "L": 1,
+      "S": 1,
+      "d": 1,
+      "states": 2,
+      "allScalarFunctions": 4,
+      "mixedMaps": 10
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "S": 5,
+      "d": 2,
+      "states": 4,
+      "allScalarFunctions": 16,
+      "mixedMaps": 10
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "S": 1,
+      "d": 3,
+      "states": 8,
+      "allScalarFunctions": 256,
+      "mixedMaps": 10
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "S": 17,
+      "d": 3,
+      "states": 8,
+      "allScalarFunctions": 256,
+      "mixedMaps": 10
+    },
+    {
+      "B": 36,
+      "L": 6,
+      "S": 1000,
+      "d": 6,
+      "states": 64,
+      "allScalarFunctions": 0,
+      "mixedMaps": 10
+    }
+  ],
+  "scope": "independent phase-zero rank-count oracle; offline vector ANF on broadcast inputs; all scalar functions through three bits and sampled complete vector maps at six bits"
+}
