@@ -1,0 +1,891 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 97,
+    "singleRoutes": 3072,
+    "negativeRoutes": 4288,
+    "rawRoutes": 4288,
+    "packedGathers": 33408,
+    "packedOutputLanes": 104576,
+    "presencePolarity": 1216,
+    "polarityPresence": 4288,
+    "phaseRoundTrips": 5600,
+    "emptyCongruence": 4119184
+  },
+  "rows": [
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 1,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 24
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 2,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 60
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 5,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 2,
+      "S": 17,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 1,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 36
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 2,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 90
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 5,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 3,
+      "S": 17,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 1,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 60
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 2,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 150
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 5,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 5,
+      "S": 17,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 8,
+      "S": 1,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 96
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 8,
+      "S": 2,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 240
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 8,
+      "S": 5,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 1,
+      "K": 8,
+      "S": 17,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 56
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 252
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 2,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 84
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 378
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 3,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 140
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 630
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 5,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 224
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 1008
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 2,
+      "K": 8,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 2,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 2,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 2,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 2,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 3,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 3,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 3,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 3,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 5,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 5,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 5,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 5,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 8,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 8,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 8,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 2,
+      "L": 3,
+      "K": 8,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 2,
+      "S": 1,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 32
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 2,
+      "S": 2,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 84
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 2,
+      "S": 5,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 2,
+      "S": 17,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 3,
+      "S": 1,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 48
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 3,
+      "S": 2,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 126
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 3,
+      "S": 5,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 3,
+      "S": 17,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 5,
+      "S": 1,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 80
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 5,
+      "S": 2,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 210
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 5,
+      "S": 5,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 5,
+      "S": 17,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 8,
+      "S": 1,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 8,
+      "S": 2,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 336
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 8,
+      "S": 5,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 1,
+      "K": 8,
+      "S": 17,
+      "width": 1,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 2,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 104
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 2,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 516
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 2,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 2,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 3,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 156
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 3,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 774
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 3,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 3,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 5,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 260
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 5,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 1290
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 5,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 5,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 8,
+      "S": 1,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 416
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 8,
+      "S": 2,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 2064
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 8,
+      "S": 5,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 2,
+      "K": 8,
+      "S": 17,
+      "width": 2,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 2,
+      "S": 1,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 2,
+      "S": 2,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 2,
+      "S": 5,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 2,
+      "S": 17,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 3,
+      "S": 1,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 3,
+      "S": 2,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 3,
+      "S": 5,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 3,
+      "S": 17,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 5,
+      "S": 1,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 5,
+      "S": 2,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 5,
+      "S": 5,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 5,
+      "S": 17,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 8,
+      "S": 1,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 8,
+      "S": 2,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 8,
+      "S": 5,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 3,
+      "L": 3,
+      "K": 8,
+      "S": 17,
+      "width": 3,
+      "gatherDomain": "exhaustive signed gathers",
+      "congruenceOtherStates": 128
+    },
+    {
+      "B": 36,
+      "L": 6,
+      "K": 8,
+      "S": 1000,
+      "width": 6,
+      "gatherDomain": "40 seeded signed gathers per input",
+      "congruenceOtherStates": 128
+    }
+  ],
+  "scope": "fixed ordered presence codes, native signed gathers, phase conversions and empty-state congruence; complete comparison except congruence quotient; no runtime bit tests in the constructed words"
+}
