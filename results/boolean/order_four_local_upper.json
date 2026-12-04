@@ -1,0 +1,5629 @@
+{
+  "status": "PASS_EXACT",
+  "feasibleCalls": 5199,
+  "eliminations": 37294,
+  "branches": 3727,
+  "rangeChecks": 1200,
+  "outputChecks": 272,
+  "layerCells": 296,
+  "replaySteps": 23009,
+  "symbolicRows": [
+    {
+      "residue": 0,
+      "parameterLower": 4,
+      "image": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          -1
+        ],
+        [
+          3,
+          0,
+          1
+        ]
+      ],
+      "wordLength": [
+        2,
+        0,
+        1
+      ],
+      "wholeHist": [
+        1,
+        7,
+        9,
+        11,
+        12,
+        12
+      ],
+      "pointHists": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "residue": 1,
+      "parameterLower": 4,
+      "image": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ]
+      ],
+      "wordLength": [
+        2,
+        0,
+        1
+      ],
+      "wholeHist": [
+        1,
+        5,
+        7,
+        9,
+        9
+      ],
+      "pointHists": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "residue": 2,
+      "parameterLower": 4,
+      "image": [
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          2
+        ]
+      ],
+      "wordLength": [
+        2,
+        0,
+        2
+      ],
+      "wholeHist": [
+        1,
+        7,
+        9,
+        11,
+        12,
+        12
+      ],
+      "pointHists": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "residue": 3,
+      "parameterLower": 4,
+      "image": [
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          5
+        ],
+        [
+          3,
+          0,
+          3
+        ]
+      ],
+      "wordLength": [
+        2,
+        0,
+        3
+      ],
+      "wholeHist": [
+        1,
+        5,
+        7,
+        11,
+        13,
+        14,
+        15,
+        15
+      ],
+      "pointHists": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "K": 7,
+      "cycleMinimum": 6,
+      "localUpper": 6,
+      "rank": 4,
+      "image": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "permutation": [
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "K": 8,
+      "cycleMinimum": 5,
+      "localUpper": 5,
+      "rank": 4,
+      "image": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "permutation": [
+        1,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "K": 9,
+      "cycleMinimum": 5,
+      "localUpper": 5,
+      "rank": 4,
+      "image": [
+        2,
+        5,
+        7,
+        8
+      ],
+      "permutation": [
+        8,
+        2,
+        5,
+        7
+      ]
+    },
+    {
+      "K": 10,
+      "cycleMinimum": 6,
+      "localUpper": 6,
+      "rank": 4,
+      "image": [
+        4,
+        5,
+        7,
+        8
+      ],
+      "permutation": [
+        5,
+        7,
+        8,
+        4
+      ]
+    },
+    {
+      "K": 11,
+      "cycleMinimum": 6,
+      "localUpper": 6,
+      "rank": 4,
+      "image": [
+        2,
+        4,
+        6,
+        10
+      ],
+      "permutation": [
+        4,
+        6,
+        10,
+        2
+      ]
+    },
+    {
+      "K": 12,
+      "cycleMinimum": 6,
+      "localUpper": 7,
+      "rank": 4,
+      "image": [
+        4,
+        5,
+        8,
+        10
+      ],
+      "permutation": [
+        5,
+        8,
+        10,
+        4
+      ]
+    },
+    {
+      "K": 13,
+      "cycleMinimum": 7,
+      "localUpper": 7,
+      "rank": 4,
+      "image": [
+        3,
+        6,
+        10,
+        11
+      ],
+      "permutation": [
+        11,
+        3,
+        6,
+        10
+      ]
+    },
+    {
+      "K": 14,
+      "cycleMinimum": 8,
+      "localUpper": 8,
+      "rank": 4,
+      "image": [
+        5,
+        6,
+        10,
+        11
+      ],
+      "permutation": [
+        6,
+        10,
+        11,
+        5
+      ]
+    },
+    {
+      "K": 15,
+      "cycleMinimum": 8,
+      "localUpper": 8,
+      "rank": 8,
+      "image": [
+        0,
+        3,
+        8,
+        9,
+        10,
+        12,
+        13,
+        14
+      ],
+      "permutation": [
+        13,
+        14,
+        0,
+        3,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "K": 16,
+      "cycleMinimum": 8,
+      "localUpper": 9,
+      "rank": 4,
+      "image": [
+        5,
+        6,
+        11,
+        13
+      ],
+      "permutation": [
+        6,
+        11,
+        13,
+        5
+      ]
+    },
+    {
+      "K": 17,
+      "cycleMinimum": 9,
+      "localUpper": 9,
+      "rank": 4,
+      "image": [
+        5,
+        6,
+        12,
+        13
+      ],
+      "permutation": [
+        6,
+        12,
+        13,
+        5
+      ]
+    },
+    {
+      "K": 18,
+      "cycleMinimum": 9,
+      "localUpper": 10,
+      "rank": 4,
+      "image": [
+        6,
+        7,
+        13,
+        14
+      ],
+      "permutation": [
+        7,
+        13,
+        14,
+        6
+      ]
+    },
+    {
+      "K": 19,
+      "cycleMinimum": 10,
+      "localUpper": 11,
+      "rank": 4,
+      "image": [
+        3,
+        4,
+        9,
+        15
+      ],
+      "permutation": [
+        4,
+        9,
+        15,
+        3
+      ]
+    },
+    {
+      "K": 20,
+      "cycleMinimum": 10,
+      "localUpper": 11,
+      "rank": 4,
+      "image": [
+        6,
+        7,
+        14,
+        16
+      ],
+      "permutation": [
+        7,
+        14,
+        16,
+        6
+      ]
+    },
+    {
+      "K": 21,
+      "cycleMinimum": 11,
+      "localUpper": 11,
+      "rank": 4,
+      "image": [
+        6,
+        7,
+        15,
+        16
+      ],
+      "permutation": [
+        7,
+        15,
+        16,
+        6
+      ]
+    },
+    {
+      "K": 22,
+      "cycleMinimum": 11,
+      "localUpper": 12,
+      "rank": 4,
+      "image": [
+        7,
+        8,
+        16,
+        17
+      ],
+      "permutation": [
+        8,
+        16,
+        17,
+        7
+      ]
+    },
+    {
+      "K": 23,
+      "cycleMinimum": 12,
+      "localUpper": 13,
+      "rank": 4,
+      "image": [
+        4,
+        5,
+        10,
+        18
+      ],
+      "permutation": [
+        5,
+        10,
+        18,
+        4
+      ]
+    },
+    {
+      "K": 24,
+      "cycleMinimum": 12,
+      "localUpper": 13,
+      "rank": 4,
+      "image": [
+        7,
+        8,
+        17,
+        19
+      ],
+      "permutation": [
+        8,
+        17,
+        19,
+        7
+      ]
+    },
+    {
+      "K": 25,
+      "cycleMinimum": 13,
+      "localUpper": 13,
+      "rank": 4,
+      "image": [
+        7,
+        8,
+        18,
+        19
+      ],
+      "permutation": [
+        8,
+        18,
+        19,
+        7
+      ]
+    },
+    {
+      "K": 26,
+      "cycleMinimum": 13,
+      "localUpper": 14,
+      "rank": 4,
+      "image": [
+        8,
+        9,
+        19,
+        20
+      ],
+      "permutation": [
+        9,
+        19,
+        20,
+        8
+      ]
+    },
+    {
+      "K": 27,
+      "cycleMinimum": 14,
+      "localUpper": 15,
+      "rank": 4,
+      "image": [
+        5,
+        6,
+        11,
+        21
+      ],
+      "permutation": [
+        6,
+        11,
+        21,
+        5
+      ]
+    },
+    {
+      "K": 28,
+      "cycleMinimum": 14,
+      "localUpper": 15,
+      "rank": 4,
+      "image": [
+        8,
+        9,
+        20,
+        22
+      ],
+      "permutation": [
+        9,
+        20,
+        22,
+        8
+      ]
+    },
+    {
+      "K": 29,
+      "cycleMinimum": 15,
+      "localUpper": 15,
+      "rank": 4,
+      "image": [
+        8,
+        9,
+        21,
+        22
+      ],
+      "permutation": [
+        9,
+        21,
+        22,
+        8
+      ]
+    },
+    {
+      "K": 30,
+      "cycleMinimum": 15,
+      "localUpper": 16,
+      "rank": 4,
+      "image": [
+        9,
+        10,
+        22,
+        23
+      ],
+      "permutation": [
+        10,
+        22,
+        23,
+        9
+      ]
+    },
+    {
+      "K": 31,
+      "cycleMinimum": 16,
+      "localUpper": 17,
+      "rank": 4,
+      "image": [
+        6,
+        7,
+        12,
+        24
+      ],
+      "permutation": [
+        7,
+        12,
+        24,
+        6
+      ]
+    },
+    {
+      "K": 32,
+      "cycleMinimum": 16,
+      "localUpper": 17,
+      "rank": 4,
+      "image": [
+        9,
+        10,
+        23,
+        25
+      ],
+      "permutation": [
+        10,
+        23,
+        25,
+        9
+      ]
+    },
+    {
+      "K": 33,
+      "cycleMinimum": 17,
+      "localUpper": 17,
+      "rank": 4,
+      "image": [
+        9,
+        10,
+        24,
+        25
+      ],
+      "permutation": [
+        10,
+        24,
+        25,
+        9
+      ]
+    },
+    {
+      "K": 34,
+      "cycleMinimum": 17,
+      "localUpper": 18,
+      "rank": 4,
+      "image": [
+        10,
+        11,
+        25,
+        26
+      ],
+      "permutation": [
+        11,
+        25,
+        26,
+        10
+      ]
+    },
+    {
+      "K": 35,
+      "cycleMinimum": 18,
+      "localUpper": 19,
+      "rank": 4,
+      "image": [
+        7,
+        8,
+        13,
+        27
+      ],
+      "permutation": [
+        8,
+        13,
+        27,
+        7
+      ]
+    },
+    {
+      "K": 36,
+      "cycleMinimum": 18,
+      "localUpper": 19,
+      "rank": 4,
+      "image": [
+        10,
+        11,
+        26,
+        28
+      ],
+      "permutation": [
+        11,
+        26,
+        28,
+        10
+      ]
+    },
+    {
+      "K": 37,
+      "cycleMinimum": 19,
+      "localUpper": 19,
+      "rank": 4,
+      "image": [
+        10,
+        11,
+        27,
+        28
+      ],
+      "permutation": [
+        11,
+        27,
+        28,
+        10
+      ]
+    },
+    {
+      "K": 38,
+      "cycleMinimum": 19,
+      "localUpper": 20,
+      "rank": 4,
+      "image": [
+        11,
+        12,
+        28,
+        29
+      ],
+      "permutation": [
+        12,
+        28,
+        29,
+        11
+      ]
+    },
+    {
+      "K": 39,
+      "cycleMinimum": 20,
+      "localUpper": 21,
+      "rank": 4,
+      "image": [
+        8,
+        9,
+        14,
+        30
+      ],
+      "permutation": [
+        9,
+        14,
+        30,
+        8
+      ]
+    },
+    {
+      "K": 40,
+      "cycleMinimum": 20,
+      "localUpper": 21,
+      "rank": 4,
+      "image": [
+        11,
+        12,
+        29,
+        31
+      ],
+      "permutation": [
+        12,
+        29,
+        31,
+        11
+      ]
+    },
+    {
+      "K": 41,
+      "cycleMinimum": 21,
+      "localUpper": 21,
+      "rank": 4,
+      "image": [
+        11,
+        12,
+        30,
+        31
+      ],
+      "permutation": [
+        12,
+        30,
+        31,
+        11
+      ]
+    },
+    {
+      "K": 42,
+      "cycleMinimum": 21,
+      "localUpper": 22,
+      "rank": 4,
+      "image": [
+        12,
+        13,
+        31,
+        32
+      ],
+      "permutation": [
+        13,
+        31,
+        32,
+        12
+      ]
+    },
+    {
+      "K": 43,
+      "cycleMinimum": 22,
+      "localUpper": 23,
+      "rank": 4,
+      "image": [
+        9,
+        10,
+        15,
+        33
+      ],
+      "permutation": [
+        10,
+        15,
+        33,
+        9
+      ]
+    },
+    {
+      "K": 44,
+      "cycleMinimum": 22,
+      "localUpper": 23,
+      "rank": 4,
+      "image": [
+        12,
+        13,
+        32,
+        34
+      ],
+      "permutation": [
+        13,
+        32,
+        34,
+        12
+      ]
+    },
+    {
+      "K": 45,
+      "cycleMinimum": 23,
+      "localUpper": 23,
+      "rank": 4,
+      "image": [
+        12,
+        13,
+        33,
+        34
+      ],
+      "permutation": [
+        13,
+        33,
+        34,
+        12
+      ]
+    },
+    {
+      "K": 46,
+      "cycleMinimum": 23,
+      "localUpper": 24,
+      "rank": 4,
+      "image": [
+        13,
+        14,
+        34,
+        35
+      ],
+      "permutation": [
+        14,
+        34,
+        35,
+        13
+      ]
+    },
+    {
+      "K": 47,
+      "cycleMinimum": 24,
+      "localUpper": 25,
+      "rank": 4,
+      "image": [
+        10,
+        11,
+        16,
+        36
+      ],
+      "permutation": [
+        11,
+        16,
+        36,
+        10
+      ]
+    },
+    {
+      "K": 48,
+      "cycleMinimum": 24,
+      "localUpper": 25,
+      "rank": 4,
+      "image": [
+        13,
+        14,
+        35,
+        37
+      ],
+      "permutation": [
+        14,
+        35,
+        37,
+        13
+      ]
+    },
+    {
+      "K": 49,
+      "cycleMinimum": 25,
+      "localUpper": 25,
+      "rank": 4,
+      "image": [
+        13,
+        14,
+        36,
+        37
+      ],
+      "permutation": [
+        14,
+        36,
+        37,
+        13
+      ]
+    },
+    {
+      "K": 50,
+      "cycleMinimum": 25,
+      "localUpper": 26,
+      "rank": 4,
+      "image": [
+        14,
+        15,
+        37,
+        38
+      ],
+      "permutation": [
+        15,
+        37,
+        38,
+        14
+      ]
+    },
+    {
+      "K": 51,
+      "cycleMinimum": 26,
+      "localUpper": 27,
+      "rank": 4,
+      "image": [
+        11,
+        12,
+        17,
+        39
+      ],
+      "permutation": [
+        12,
+        17,
+        39,
+        11
+      ]
+    },
+    {
+      "K": 52,
+      "cycleMinimum": 26,
+      "localUpper": 27,
+      "rank": 4,
+      "image": [
+        14,
+        15,
+        38,
+        40
+      ],
+      "permutation": [
+        15,
+        38,
+        40,
+        14
+      ]
+    },
+    {
+      "K": 53,
+      "cycleMinimum": 27,
+      "localUpper": 27,
+      "rank": 4,
+      "image": [
+        14,
+        15,
+        39,
+        40
+      ],
+      "permutation": [
+        15,
+        39,
+        40,
+        14
+      ]
+    },
+    {
+      "K": 54,
+      "cycleMinimum": 27,
+      "localUpper": 28,
+      "rank": 4,
+      "image": [
+        15,
+        16,
+        40,
+        41
+      ],
+      "permutation": [
+        16,
+        40,
+        41,
+        15
+      ]
+    },
+    {
+      "K": 55,
+      "cycleMinimum": 28,
+      "localUpper": 29,
+      "rank": 4,
+      "image": [
+        12,
+        13,
+        18,
+        42
+      ],
+      "permutation": [
+        13,
+        18,
+        42,
+        12
+      ]
+    },
+    {
+      "K": 56,
+      "cycleMinimum": 28,
+      "localUpper": 29,
+      "rank": 4,
+      "image": [
+        15,
+        16,
+        41,
+        43
+      ],
+      "permutation": [
+        16,
+        41,
+        43,
+        15
+      ]
+    },
+    {
+      "K": 57,
+      "cycleMinimum": 29,
+      "localUpper": 29,
+      "rank": 4,
+      "image": [
+        15,
+        16,
+        42,
+        43
+      ],
+      "permutation": [
+        16,
+        42,
+        43,
+        15
+      ]
+    },
+    {
+      "K": 58,
+      "cycleMinimum": 29,
+      "localUpper": 30,
+      "rank": 4,
+      "image": [
+        16,
+        17,
+        43,
+        44
+      ],
+      "permutation": [
+        17,
+        43,
+        44,
+        16
+      ]
+    },
+    {
+      "K": 59,
+      "cycleMinimum": 30,
+      "localUpper": 31,
+      "rank": 4,
+      "image": [
+        13,
+        14,
+        19,
+        45
+      ],
+      "permutation": [
+        14,
+        19,
+        45,
+        13
+      ]
+    },
+    {
+      "K": 60,
+      "cycleMinimum": 30,
+      "localUpper": 31,
+      "rank": 4,
+      "image": [
+        16,
+        17,
+        44,
+        46
+      ],
+      "permutation": [
+        17,
+        44,
+        46,
+        16
+      ]
+    },
+    {
+      "K": 61,
+      "cycleMinimum": 31,
+      "localUpper": 31,
+      "rank": 4,
+      "image": [
+        16,
+        17,
+        45,
+        46
+      ],
+      "permutation": [
+        17,
+        45,
+        46,
+        16
+      ]
+    },
+    {
+      "K": 62,
+      "cycleMinimum": 31,
+      "localUpper": 32,
+      "rank": 4,
+      "image": [
+        17,
+        18,
+        46,
+        47
+      ],
+      "permutation": [
+        18,
+        46,
+        47,
+        17
+      ]
+    },
+    {
+      "K": 63,
+      "cycleMinimum": 32,
+      "localUpper": 33,
+      "rank": 4,
+      "image": [
+        14,
+        15,
+        20,
+        48
+      ],
+      "permutation": [
+        15,
+        20,
+        48,
+        14
+      ]
+    },
+    {
+      "K": 64,
+      "cycleMinimum": 32,
+      "localUpper": 33,
+      "rank": 4,
+      "image": [
+        17,
+        18,
+        47,
+        49
+      ],
+      "permutation": [
+        18,
+        47,
+        49,
+        17
+      ]
+    },
+    {
+      "K": 65,
+      "cycleMinimum": 33,
+      "localUpper": 33,
+      "rank": 4,
+      "image": [
+        17,
+        18,
+        48,
+        49
+      ],
+      "permutation": [
+        18,
+        48,
+        49,
+        17
+      ]
+    },
+    {
+      "K": 66,
+      "cycleMinimum": 33,
+      "localUpper": 34,
+      "rank": 4,
+      "image": [
+        18,
+        19,
+        49,
+        50
+      ],
+      "permutation": [
+        19,
+        49,
+        50,
+        18
+      ]
+    },
+    {
+      "K": 67,
+      "cycleMinimum": 34,
+      "localUpper": 35,
+      "rank": 4,
+      "image": [
+        15,
+        16,
+        21,
+        51
+      ],
+      "permutation": [
+        16,
+        21,
+        51,
+        15
+      ]
+    },
+    {
+      "K": 68,
+      "cycleMinimum": 34,
+      "localUpper": 35,
+      "rank": 4,
+      "image": [
+        18,
+        19,
+        50,
+        52
+      ],
+      "permutation": [
+        19,
+        50,
+        52,
+        18
+      ]
+    },
+    {
+      "K": 69,
+      "cycleMinimum": 35,
+      "localUpper": 35,
+      "rank": 4,
+      "image": [
+        18,
+        19,
+        51,
+        52
+      ],
+      "permutation": [
+        19,
+        51,
+        52,
+        18
+      ]
+    },
+    {
+      "K": 70,
+      "cycleMinimum": 35,
+      "localUpper": 36,
+      "rank": 4,
+      "image": [
+        19,
+        20,
+        52,
+        53
+      ],
+      "permutation": [
+        20,
+        52,
+        53,
+        19
+      ]
+    },
+    {
+      "K": 71,
+      "cycleMinimum": 36,
+      "localUpper": 37,
+      "rank": 4,
+      "image": [
+        16,
+        17,
+        22,
+        54
+      ],
+      "permutation": [
+        17,
+        22,
+        54,
+        16
+      ]
+    },
+    {
+      "K": 72,
+      "cycleMinimum": 36,
+      "localUpper": 37,
+      "rank": 4,
+      "image": [
+        19,
+        20,
+        53,
+        55
+      ],
+      "permutation": [
+        20,
+        53,
+        55,
+        19
+      ]
+    },
+    {
+      "K": 73,
+      "cycleMinimum": 37,
+      "localUpper": 37,
+      "rank": 4,
+      "image": [
+        19,
+        20,
+        54,
+        55
+      ],
+      "permutation": [
+        20,
+        54,
+        55,
+        19
+      ]
+    },
+    {
+      "K": 74,
+      "cycleMinimum": 37,
+      "localUpper": 38,
+      "rank": 4,
+      "image": [
+        20,
+        21,
+        55,
+        56
+      ],
+      "permutation": [
+        21,
+        55,
+        56,
+        20
+      ]
+    },
+    {
+      "K": 75,
+      "cycleMinimum": 38,
+      "localUpper": 39,
+      "rank": 4,
+      "image": [
+        17,
+        18,
+        23,
+        57
+      ],
+      "permutation": [
+        18,
+        23,
+        57,
+        17
+      ]
+    },
+    {
+      "K": 76,
+      "cycleMinimum": 38,
+      "localUpper": 39,
+      "rank": 4,
+      "image": [
+        20,
+        21,
+        56,
+        58
+      ],
+      "permutation": [
+        21,
+        56,
+        58,
+        20
+      ]
+    },
+    {
+      "K": 77,
+      "cycleMinimum": 39,
+      "localUpper": 39,
+      "rank": 4,
+      "image": [
+        20,
+        21,
+        57,
+        58
+      ],
+      "permutation": [
+        21,
+        57,
+        58,
+        20
+      ]
+    },
+    {
+      "K": 78,
+      "cycleMinimum": 39,
+      "localUpper": 40,
+      "rank": 4,
+      "image": [
+        21,
+        22,
+        58,
+        59
+      ],
+      "permutation": [
+        22,
+        58,
+        59,
+        21
+      ]
+    },
+    {
+      "K": 79,
+      "cycleMinimum": 40,
+      "localUpper": 41,
+      "rank": 4,
+      "image": [
+        18,
+        19,
+        24,
+        60
+      ],
+      "permutation": [
+        19,
+        24,
+        60,
+        18
+      ]
+    },
+    {
+      "K": 80,
+      "cycleMinimum": 40,
+      "localUpper": 41,
+      "rank": 4,
+      "image": [
+        21,
+        22,
+        59,
+        61
+      ],
+      "permutation": [
+        22,
+        59,
+        61,
+        21
+      ]
+    },
+    {
+      "K": 81,
+      "cycleMinimum": 41,
+      "localUpper": 41,
+      "rank": 4,
+      "image": [
+        21,
+        22,
+        60,
+        61
+      ],
+      "permutation": [
+        22,
+        60,
+        61,
+        21
+      ]
+    },
+    {
+      "K": 82,
+      "cycleMinimum": 41,
+      "localUpper": 42,
+      "rank": 4,
+      "image": [
+        22,
+        23,
+        61,
+        62
+      ],
+      "permutation": [
+        23,
+        61,
+        62,
+        22
+      ]
+    },
+    {
+      "K": 83,
+      "cycleMinimum": 42,
+      "localUpper": 43,
+      "rank": 4,
+      "image": [
+        19,
+        20,
+        25,
+        63
+      ],
+      "permutation": [
+        20,
+        25,
+        63,
+        19
+      ]
+    },
+    {
+      "K": 84,
+      "cycleMinimum": 42,
+      "localUpper": 43,
+      "rank": 4,
+      "image": [
+        22,
+        23,
+        62,
+        64
+      ],
+      "permutation": [
+        23,
+        62,
+        64,
+        22
+      ]
+    },
+    {
+      "K": 85,
+      "cycleMinimum": 43,
+      "localUpper": 43,
+      "rank": 4,
+      "image": [
+        22,
+        23,
+        63,
+        64
+      ],
+      "permutation": [
+        23,
+        63,
+        64,
+        22
+      ]
+    },
+    {
+      "K": 86,
+      "cycleMinimum": 43,
+      "localUpper": 44,
+      "rank": 4,
+      "image": [
+        23,
+        24,
+        64,
+        65
+      ],
+      "permutation": [
+        24,
+        64,
+        65,
+        23
+      ]
+    },
+    {
+      "K": 87,
+      "cycleMinimum": 44,
+      "localUpper": 45,
+      "rank": 4,
+      "image": [
+        20,
+        21,
+        26,
+        66
+      ],
+      "permutation": [
+        21,
+        26,
+        66,
+        20
+      ]
+    },
+    {
+      "K": 88,
+      "cycleMinimum": 44,
+      "localUpper": 45,
+      "rank": 4,
+      "image": [
+        23,
+        24,
+        65,
+        67
+      ],
+      "permutation": [
+        24,
+        65,
+        67,
+        23
+      ]
+    },
+    {
+      "K": 89,
+      "cycleMinimum": 45,
+      "localUpper": 45,
+      "rank": 4,
+      "image": [
+        23,
+        24,
+        66,
+        67
+      ],
+      "permutation": [
+        24,
+        66,
+        67,
+        23
+      ]
+    },
+    {
+      "K": 90,
+      "cycleMinimum": 45,
+      "localUpper": 46,
+      "rank": 4,
+      "image": [
+        24,
+        25,
+        67,
+        68
+      ],
+      "permutation": [
+        25,
+        67,
+        68,
+        24
+      ]
+    },
+    {
+      "K": 91,
+      "cycleMinimum": 46,
+      "localUpper": 47,
+      "rank": 4,
+      "image": [
+        21,
+        22,
+        27,
+        69
+      ],
+      "permutation": [
+        22,
+        27,
+        69,
+        21
+      ]
+    },
+    {
+      "K": 92,
+      "cycleMinimum": 46,
+      "localUpper": 47,
+      "rank": 4,
+      "image": [
+        24,
+        25,
+        68,
+        70
+      ],
+      "permutation": [
+        25,
+        68,
+        70,
+        24
+      ]
+    },
+    {
+      "K": 93,
+      "cycleMinimum": 47,
+      "localUpper": 47,
+      "rank": 4,
+      "image": [
+        24,
+        25,
+        69,
+        70
+      ],
+      "permutation": [
+        25,
+        69,
+        70,
+        24
+      ]
+    },
+    {
+      "K": 94,
+      "cycleMinimum": 47,
+      "localUpper": 48,
+      "rank": 4,
+      "image": [
+        25,
+        26,
+        70,
+        71
+      ],
+      "permutation": [
+        26,
+        70,
+        71,
+        25
+      ]
+    },
+    {
+      "K": 95,
+      "cycleMinimum": 48,
+      "localUpper": 49,
+      "rank": 4,
+      "image": [
+        22,
+        23,
+        28,
+        72
+      ],
+      "permutation": [
+        23,
+        28,
+        72,
+        22
+      ]
+    },
+    {
+      "K": 96,
+      "cycleMinimum": 48,
+      "localUpper": 49,
+      "rank": 4,
+      "image": [
+        25,
+        26,
+        71,
+        73
+      ],
+      "permutation": [
+        26,
+        71,
+        73,
+        25
+      ]
+    },
+    {
+      "K": 97,
+      "cycleMinimum": 49,
+      "localUpper": 49,
+      "rank": 4,
+      "image": [
+        25,
+        26,
+        72,
+        73
+      ],
+      "permutation": [
+        26,
+        72,
+        73,
+        25
+      ]
+    },
+    {
+      "K": 98,
+      "cycleMinimum": 49,
+      "localUpper": 50,
+      "rank": 4,
+      "image": [
+        26,
+        27,
+        73,
+        74
+      ],
+      "permutation": [
+        27,
+        73,
+        74,
+        26
+      ]
+    },
+    {
+      "K": 99,
+      "cycleMinimum": 50,
+      "localUpper": 51,
+      "rank": 4,
+      "image": [
+        23,
+        24,
+        29,
+        75
+      ],
+      "permutation": [
+        24,
+        29,
+        75,
+        23
+      ]
+    },
+    {
+      "K": 100,
+      "cycleMinimum": 50,
+      "localUpper": 51,
+      "rank": 4,
+      "image": [
+        26,
+        27,
+        74,
+        76
+      ],
+      "permutation": [
+        27,
+        74,
+        76,
+        26
+      ]
+    },
+    {
+      "K": 101,
+      "cycleMinimum": 51,
+      "localUpper": 51,
+      "rank": 4,
+      "image": [
+        26,
+        27,
+        75,
+        76
+      ],
+      "permutation": [
+        27,
+        75,
+        76,
+        26
+      ]
+    },
+    {
+      "K": 102,
+      "cycleMinimum": 51,
+      "localUpper": 52,
+      "rank": 4,
+      "image": [
+        27,
+        28,
+        76,
+        77
+      ],
+      "permutation": [
+        28,
+        76,
+        77,
+        27
+      ]
+    },
+    {
+      "K": 103,
+      "cycleMinimum": 52,
+      "localUpper": 53,
+      "rank": 4,
+      "image": [
+        24,
+        25,
+        30,
+        78
+      ],
+      "permutation": [
+        25,
+        30,
+        78,
+        24
+      ]
+    },
+    {
+      "K": 104,
+      "cycleMinimum": 52,
+      "localUpper": 53,
+      "rank": 4,
+      "image": [
+        27,
+        28,
+        77,
+        79
+      ],
+      "permutation": [
+        28,
+        77,
+        79,
+        27
+      ]
+    },
+    {
+      "K": 105,
+      "cycleMinimum": 53,
+      "localUpper": 53,
+      "rank": 4,
+      "image": [
+        27,
+        28,
+        78,
+        79
+      ],
+      "permutation": [
+        28,
+        78,
+        79,
+        27
+      ]
+    },
+    {
+      "K": 106,
+      "cycleMinimum": 53,
+      "localUpper": 54,
+      "rank": 4,
+      "image": [
+        28,
+        29,
+        79,
+        80
+      ],
+      "permutation": [
+        29,
+        79,
+        80,
+        28
+      ]
+    },
+    {
+      "K": 107,
+      "cycleMinimum": 54,
+      "localUpper": 55,
+      "rank": 4,
+      "image": [
+        25,
+        26,
+        31,
+        81
+      ],
+      "permutation": [
+        26,
+        31,
+        81,
+        25
+      ]
+    },
+    {
+      "K": 108,
+      "cycleMinimum": 54,
+      "localUpper": 55,
+      "rank": 4,
+      "image": [
+        28,
+        29,
+        80,
+        82
+      ],
+      "permutation": [
+        29,
+        80,
+        82,
+        28
+      ]
+    },
+    {
+      "K": 109,
+      "cycleMinimum": 55,
+      "localUpper": 55,
+      "rank": 4,
+      "image": [
+        28,
+        29,
+        81,
+        82
+      ],
+      "permutation": [
+        29,
+        81,
+        82,
+        28
+      ]
+    },
+    {
+      "K": 110,
+      "cycleMinimum": 55,
+      "localUpper": 56,
+      "rank": 4,
+      "image": [
+        29,
+        30,
+        82,
+        83
+      ],
+      "permutation": [
+        30,
+        82,
+        83,
+        29
+      ]
+    },
+    {
+      "K": 111,
+      "cycleMinimum": 56,
+      "localUpper": 57,
+      "rank": 4,
+      "image": [
+        26,
+        27,
+        32,
+        84
+      ],
+      "permutation": [
+        27,
+        32,
+        84,
+        26
+      ]
+    },
+    {
+      "K": 112,
+      "cycleMinimum": 56,
+      "localUpper": 57,
+      "rank": 4,
+      "image": [
+        29,
+        30,
+        83,
+        85
+      ],
+      "permutation": [
+        30,
+        83,
+        85,
+        29
+      ]
+    },
+    {
+      "K": 113,
+      "cycleMinimum": 57,
+      "localUpper": 57,
+      "rank": 4,
+      "image": [
+        29,
+        30,
+        84,
+        85
+      ],
+      "permutation": [
+        30,
+        84,
+        85,
+        29
+      ]
+    },
+    {
+      "K": 114,
+      "cycleMinimum": 57,
+      "localUpper": 58,
+      "rank": 4,
+      "image": [
+        30,
+        31,
+        85,
+        86
+      ],
+      "permutation": [
+        31,
+        85,
+        86,
+        30
+      ]
+    },
+    {
+      "K": 115,
+      "cycleMinimum": 58,
+      "localUpper": 59,
+      "rank": 4,
+      "image": [
+        27,
+        28,
+        33,
+        87
+      ],
+      "permutation": [
+        28,
+        33,
+        87,
+        27
+      ]
+    },
+    {
+      "K": 116,
+      "cycleMinimum": 58,
+      "localUpper": 59,
+      "rank": 4,
+      "image": [
+        30,
+        31,
+        86,
+        88
+      ],
+      "permutation": [
+        31,
+        86,
+        88,
+        30
+      ]
+    },
+    {
+      "K": 117,
+      "cycleMinimum": 59,
+      "localUpper": 59,
+      "rank": 4,
+      "image": [
+        30,
+        31,
+        87,
+        88
+      ],
+      "permutation": [
+        31,
+        87,
+        88,
+        30
+      ]
+    },
+    {
+      "K": 118,
+      "cycleMinimum": 59,
+      "localUpper": 60,
+      "rank": 4,
+      "image": [
+        31,
+        32,
+        88,
+        89
+      ],
+      "permutation": [
+        32,
+        88,
+        89,
+        31
+      ]
+    },
+    {
+      "K": 119,
+      "cycleMinimum": 60,
+      "localUpper": 61,
+      "rank": 4,
+      "image": [
+        28,
+        29,
+        34,
+        90
+      ],
+      "permutation": [
+        29,
+        34,
+        90,
+        28
+      ]
+    },
+    {
+      "K": 120,
+      "cycleMinimum": 60,
+      "localUpper": 61,
+      "rank": 4,
+      "image": [
+        31,
+        32,
+        89,
+        91
+      ],
+      "permutation": [
+        32,
+        89,
+        91,
+        31
+      ]
+    },
+    {
+      "K": 121,
+      "cycleMinimum": 61,
+      "localUpper": 61,
+      "rank": 4,
+      "image": [
+        31,
+        32,
+        90,
+        91
+      ],
+      "permutation": [
+        32,
+        90,
+        91,
+        31
+      ]
+    },
+    {
+      "K": 122,
+      "cycleMinimum": 61,
+      "localUpper": 62,
+      "rank": 4,
+      "image": [
+        32,
+        33,
+        91,
+        92
+      ],
+      "permutation": [
+        33,
+        91,
+        92,
+        32
+      ]
+    },
+    {
+      "K": 123,
+      "cycleMinimum": 62,
+      "localUpper": 63,
+      "rank": 4,
+      "image": [
+        29,
+        30,
+        35,
+        93
+      ],
+      "permutation": [
+        30,
+        35,
+        93,
+        29
+      ]
+    },
+    {
+      "K": 124,
+      "cycleMinimum": 62,
+      "localUpper": 63,
+      "rank": 4,
+      "image": [
+        32,
+        33,
+        92,
+        94
+      ],
+      "permutation": [
+        33,
+        92,
+        94,
+        32
+      ]
+    },
+    {
+      "K": 125,
+      "cycleMinimum": 63,
+      "localUpper": 63,
+      "rank": 4,
+      "image": [
+        32,
+        33,
+        93,
+        94
+      ],
+      "permutation": [
+        33,
+        93,
+        94,
+        32
+      ]
+    },
+    {
+      "K": 126,
+      "cycleMinimum": 63,
+      "localUpper": 64,
+      "rank": 4,
+      "image": [
+        33,
+        34,
+        94,
+        95
+      ],
+      "permutation": [
+        34,
+        94,
+        95,
+        33
+      ]
+    },
+    {
+      "K": 127,
+      "cycleMinimum": 64,
+      "localUpper": 65,
+      "rank": 4,
+      "image": [
+        30,
+        31,
+        36,
+        96
+      ],
+      "permutation": [
+        31,
+        36,
+        96,
+        30
+      ]
+    },
+    {
+      "K": 128,
+      "cycleMinimum": 64,
+      "localUpper": 65,
+      "rank": 4,
+      "image": [
+        33,
+        34,
+        95,
+        97
+      ],
+      "permutation": [
+        34,
+        95,
+        97,
+        33
+      ]
+    },
+    {
+      "K": 129,
+      "cycleMinimum": 65,
+      "localUpper": 65,
+      "rank": 4,
+      "image": [
+        33,
+        34,
+        96,
+        97
+      ],
+      "permutation": [
+        34,
+        96,
+        97,
+        33
+      ]
+    },
+    {
+      "K": 130,
+      "cycleMinimum": 65,
+      "localUpper": 66,
+      "rank": 4,
+      "image": [
+        34,
+        35,
+        97,
+        98
+      ],
+      "permutation": [
+        35,
+        97,
+        98,
+        34
+      ]
+    },
+    {
+      "K": 131,
+      "cycleMinimum": 66,
+      "localUpper": 67,
+      "rank": 4,
+      "image": [
+        31,
+        32,
+        37,
+        99
+      ],
+      "permutation": [
+        32,
+        37,
+        99,
+        31
+      ]
+    },
+    {
+      "K": 132,
+      "cycleMinimum": 66,
+      "localUpper": 67,
+      "rank": 4,
+      "image": [
+        34,
+        35,
+        98,
+        100
+      ],
+      "permutation": [
+        35,
+        98,
+        100,
+        34
+      ]
+    },
+    {
+      "K": 133,
+      "cycleMinimum": 67,
+      "localUpper": 67,
+      "rank": 4,
+      "image": [
+        34,
+        35,
+        99,
+        100
+      ],
+      "permutation": [
+        35,
+        99,
+        100,
+        34
+      ]
+    },
+    {
+      "K": 134,
+      "cycleMinimum": 67,
+      "localUpper": 68,
+      "rank": 4,
+      "image": [
+        35,
+        36,
+        100,
+        101
+      ],
+      "permutation": [
+        36,
+        100,
+        101,
+        35
+      ]
+    },
+    {
+      "K": 135,
+      "cycleMinimum": 68,
+      "localUpper": 69,
+      "rank": 4,
+      "image": [
+        32,
+        33,
+        38,
+        102
+      ],
+      "permutation": [
+        33,
+        38,
+        102,
+        32
+      ]
+    },
+    {
+      "K": 136,
+      "cycleMinimum": 68,
+      "localUpper": 69,
+      "rank": 4,
+      "image": [
+        35,
+        36,
+        101,
+        103
+      ],
+      "permutation": [
+        36,
+        101,
+        103,
+        35
+      ]
+    },
+    {
+      "K": 137,
+      "cycleMinimum": 69,
+      "localUpper": 69,
+      "rank": 4,
+      "image": [
+        35,
+        36,
+        102,
+        103
+      ],
+      "permutation": [
+        36,
+        102,
+        103,
+        35
+      ]
+    },
+    {
+      "K": 138,
+      "cycleMinimum": 69,
+      "localUpper": 70,
+      "rank": 4,
+      "image": [
+        36,
+        37,
+        103,
+        104
+      ],
+      "permutation": [
+        37,
+        103,
+        104,
+        36
+      ]
+    },
+    {
+      "K": 139,
+      "cycleMinimum": 70,
+      "localUpper": 71,
+      "rank": 4,
+      "image": [
+        33,
+        34,
+        39,
+        105
+      ],
+      "permutation": [
+        34,
+        39,
+        105,
+        33
+      ]
+    },
+    {
+      "K": 140,
+      "cycleMinimum": 70,
+      "localUpper": 71,
+      "rank": 4,
+      "image": [
+        36,
+        37,
+        104,
+        106
+      ],
+      "permutation": [
+        37,
+        104,
+        106,
+        36
+      ]
+    },
+    {
+      "K": 141,
+      "cycleMinimum": 71,
+      "localUpper": 71,
+      "rank": 4,
+      "image": [
+        36,
+        37,
+        105,
+        106
+      ],
+      "permutation": [
+        37,
+        105,
+        106,
+        36
+      ]
+    },
+    {
+      "K": 142,
+      "cycleMinimum": 71,
+      "localUpper": 72,
+      "rank": 4,
+      "image": [
+        37,
+        38,
+        106,
+        107
+      ],
+      "permutation": [
+        38,
+        106,
+        107,
+        37
+      ]
+    },
+    {
+      "K": 143,
+      "cycleMinimum": 72,
+      "localUpper": 73,
+      "rank": 4,
+      "image": [
+        34,
+        35,
+        40,
+        108
+      ],
+      "permutation": [
+        35,
+        40,
+        108,
+        34
+      ]
+    },
+    {
+      "K": 144,
+      "cycleMinimum": 72,
+      "localUpper": 73,
+      "rank": 4,
+      "image": [
+        37,
+        38,
+        107,
+        109
+      ],
+      "permutation": [
+        38,
+        107,
+        109,
+        37
+      ]
+    },
+    {
+      "K": 145,
+      "cycleMinimum": 73,
+      "localUpper": 73,
+      "rank": 4,
+      "image": [
+        37,
+        38,
+        108,
+        109
+      ],
+      "permutation": [
+        38,
+        108,
+        109,
+        37
+      ]
+    },
+    {
+      "K": 146,
+      "cycleMinimum": 73,
+      "localUpper": 74,
+      "rank": 4,
+      "image": [
+        38,
+        39,
+        109,
+        110
+      ],
+      "permutation": [
+        39,
+        109,
+        110,
+        38
+      ]
+    },
+    {
+      "K": 147,
+      "cycleMinimum": 74,
+      "localUpper": 75,
+      "rank": 4,
+      "image": [
+        35,
+        36,
+        41,
+        111
+      ],
+      "permutation": [
+        36,
+        41,
+        111,
+        35
+      ]
+    },
+    {
+      "K": 148,
+      "cycleMinimum": 74,
+      "localUpper": 75,
+      "rank": 4,
+      "image": [
+        38,
+        39,
+        110,
+        112
+      ],
+      "permutation": [
+        39,
+        110,
+        112,
+        38
+      ]
+    },
+    {
+      "K": 149,
+      "cycleMinimum": 75,
+      "localUpper": 75,
+      "rank": 4,
+      "image": [
+        38,
+        39,
+        111,
+        112
+      ],
+      "permutation": [
+        39,
+        111,
+        112,
+        38
+      ]
+    },
+    {
+      "K": 150,
+      "cycleMinimum": 75,
+      "localUpper": 76,
+      "rank": 4,
+      "image": [
+        39,
+        40,
+        112,
+        113
+      ],
+      "permutation": [
+        40,
+        112,
+        113,
+        39
+      ]
+    },
+    {
+      "K": 151,
+      "cycleMinimum": 76,
+      "localUpper": 77,
+      "rank": 4,
+      "image": [
+        36,
+        37,
+        42,
+        114
+      ],
+      "permutation": [
+        37,
+        42,
+        114,
+        36
+      ]
+    },
+    {
+      "K": 152,
+      "cycleMinimum": 76,
+      "localUpper": 77,
+      "rank": 4,
+      "image": [
+        39,
+        40,
+        113,
+        115
+      ],
+      "permutation": [
+        40,
+        113,
+        115,
+        39
+      ]
+    },
+    {
+      "K": 153,
+      "cycleMinimum": 77,
+      "localUpper": 77,
+      "rank": 4,
+      "image": [
+        39,
+        40,
+        114,
+        115
+      ],
+      "permutation": [
+        40,
+        114,
+        115,
+        39
+      ]
+    },
+    {
+      "K": 154,
+      "cycleMinimum": 77,
+      "localUpper": 78,
+      "rank": 4,
+      "image": [
+        40,
+        41,
+        115,
+        116
+      ],
+      "permutation": [
+        41,
+        115,
+        116,
+        40
+      ]
+    },
+    {
+      "K": 155,
+      "cycleMinimum": 78,
+      "localUpper": 79,
+      "rank": 4,
+      "image": [
+        37,
+        38,
+        43,
+        117
+      ],
+      "permutation": [
+        38,
+        43,
+        117,
+        37
+      ]
+    },
+    {
+      "K": 156,
+      "cycleMinimum": 78,
+      "localUpper": 79,
+      "rank": 4,
+      "image": [
+        40,
+        41,
+        116,
+        118
+      ],
+      "permutation": [
+        41,
+        116,
+        118,
+        40
+      ]
+    },
+    {
+      "K": 157,
+      "cycleMinimum": 79,
+      "localUpper": 79,
+      "rank": 4,
+      "image": [
+        40,
+        41,
+        117,
+        118
+      ],
+      "permutation": [
+        41,
+        117,
+        118,
+        40
+      ]
+    },
+    {
+      "K": 158,
+      "cycleMinimum": 79,
+      "localUpper": 80,
+      "rank": 4,
+      "image": [
+        41,
+        42,
+        118,
+        119
+      ],
+      "permutation": [
+        42,
+        118,
+        119,
+        41
+      ]
+    },
+    {
+      "K": 159,
+      "cycleMinimum": 80,
+      "localUpper": 81,
+      "rank": 4,
+      "image": [
+        38,
+        39,
+        44,
+        120
+      ],
+      "permutation": [
+        39,
+        44,
+        120,
+        38
+      ]
+    },
+    {
+      "K": 160,
+      "cycleMinimum": 80,
+      "localUpper": 81,
+      "rank": 4,
+      "image": [
+        41,
+        42,
+        119,
+        121
+      ],
+      "permutation": [
+        42,
+        119,
+        121,
+        41
+      ]
+    },
+    {
+      "K": 161,
+      "cycleMinimum": 81,
+      "localUpper": 81,
+      "rank": 4,
+      "image": [
+        41,
+        42,
+        120,
+        121
+      ],
+      "permutation": [
+        42,
+        120,
+        121,
+        41
+      ]
+    },
+    {
+      "K": 162,
+      "cycleMinimum": 81,
+      "localUpper": 82,
+      "rank": 4,
+      "image": [
+        42,
+        43,
+        121,
+        122
+      ],
+      "permutation": [
+        43,
+        121,
+        122,
+        42
+      ]
+    },
+    {
+      "K": 163,
+      "cycleMinimum": 82,
+      "localUpper": 83,
+      "rank": 4,
+      "image": [
+        39,
+        40,
+        45,
+        123
+      ],
+      "permutation": [
+        40,
+        45,
+        123,
+        39
+      ]
+    },
+    {
+      "K": 164,
+      "cycleMinimum": 82,
+      "localUpper": 83,
+      "rank": 4,
+      "image": [
+        42,
+        43,
+        122,
+        124
+      ],
+      "permutation": [
+        43,
+        122,
+        124,
+        42
+      ]
+    },
+    {
+      "K": 165,
+      "cycleMinimum": 83,
+      "localUpper": 83,
+      "rank": 4,
+      "image": [
+        42,
+        43,
+        123,
+        124
+      ],
+      "permutation": [
+        43,
+        123,
+        124,
+        42
+      ]
+    },
+    {
+      "K": 166,
+      "cycleMinimum": 83,
+      "localUpper": 84,
+      "rank": 4,
+      "image": [
+        43,
+        44,
+        124,
+        125
+      ],
+      "permutation": [
+        44,
+        124,
+        125,
+        43
+      ]
+    },
+    {
+      "K": 167,
+      "cycleMinimum": 84,
+      "localUpper": 85,
+      "rank": 4,
+      "image": [
+        40,
+        41,
+        46,
+        126
+      ],
+      "permutation": [
+        41,
+        46,
+        126,
+        40
+      ]
+    },
+    {
+      "K": 168,
+      "cycleMinimum": 84,
+      "localUpper": 85,
+      "rank": 4,
+      "image": [
+        43,
+        44,
+        125,
+        127
+      ],
+      "permutation": [
+        44,
+        125,
+        127,
+        43
+      ]
+    },
+    {
+      "K": 169,
+      "cycleMinimum": 85,
+      "localUpper": 85,
+      "rank": 4,
+      "image": [
+        43,
+        44,
+        126,
+        127
+      ],
+      "permutation": [
+        44,
+        126,
+        127,
+        43
+      ]
+    },
+    {
+      "K": 170,
+      "cycleMinimum": 85,
+      "localUpper": 86,
+      "rank": 4,
+      "image": [
+        44,
+        45,
+        127,
+        128
+      ],
+      "permutation": [
+        45,
+        127,
+        128,
+        44
+      ]
+    },
+    {
+      "K": 171,
+      "cycleMinimum": 86,
+      "localUpper": 87,
+      "rank": 4,
+      "image": [
+        41,
+        42,
+        47,
+        129
+      ],
+      "permutation": [
+        42,
+        47,
+        129,
+        41
+      ]
+    },
+    {
+      "K": 172,
+      "cycleMinimum": 86,
+      "localUpper": 87,
+      "rank": 4,
+      "image": [
+        44,
+        45,
+        128,
+        130
+      ],
+      "permutation": [
+        45,
+        128,
+        130,
+        44
+      ]
+    },
+    {
+      "K": 173,
+      "cycleMinimum": 87,
+      "localUpper": 87,
+      "rank": 4,
+      "image": [
+        44,
+        45,
+        129,
+        130
+      ],
+      "permutation": [
+        45,
+        129,
+        130,
+        44
+      ]
+    },
+    {
+      "K": 174,
+      "cycleMinimum": 87,
+      "localUpper": 88,
+      "rank": 4,
+      "image": [
+        45,
+        46,
+        130,
+        131
+      ],
+      "permutation": [
+        46,
+        130,
+        131,
+        45
+      ]
+    },
+    {
+      "K": 175,
+      "cycleMinimum": 88,
+      "localUpper": 89,
+      "rank": 4,
+      "image": [
+        42,
+        43,
+        48,
+        132
+      ],
+      "permutation": [
+        43,
+        48,
+        132,
+        42
+      ]
+    },
+    {
+      "K": 176,
+      "cycleMinimum": 88,
+      "localUpper": 89,
+      "rank": 4,
+      "image": [
+        45,
+        46,
+        131,
+        133
+      ],
+      "permutation": [
+        46,
+        131,
+        133,
+        45
+      ]
+    },
+    {
+      "K": 177,
+      "cycleMinimum": 89,
+      "localUpper": 89,
+      "rank": 4,
+      "image": [
+        45,
+        46,
+        132,
+        133
+      ],
+      "permutation": [
+        46,
+        132,
+        133,
+        45
+      ]
+    },
+    {
+      "K": 178,
+      "cycleMinimum": 89,
+      "localUpper": 90,
+      "rank": 4,
+      "image": [
+        46,
+        47,
+        133,
+        134
+      ],
+      "permutation": [
+        47,
+        133,
+        134,
+        46
+      ]
+    },
+    {
+      "K": 179,
+      "cycleMinimum": 90,
+      "localUpper": 91,
+      "rank": 4,
+      "image": [
+        43,
+        44,
+        49,
+        135
+      ],
+      "permutation": [
+        44,
+        49,
+        135,
+        43
+      ]
+    },
+    {
+      "K": 180,
+      "cycleMinimum": 90,
+      "localUpper": 91,
+      "rank": 4,
+      "image": [
+        46,
+        47,
+        134,
+        136
+      ],
+      "permutation": [
+        47,
+        134,
+        136,
+        46
+      ]
+    },
+    {
+      "K": 181,
+      "cycleMinimum": 91,
+      "localUpper": 91,
+      "rank": 4,
+      "image": [
+        46,
+        47,
+        135,
+        136
+      ],
+      "permutation": [
+        47,
+        135,
+        136,
+        46
+      ]
+    },
+    {
+      "K": 182,
+      "cycleMinimum": 91,
+      "localUpper": 92,
+      "rank": 4,
+      "image": [
+        47,
+        48,
+        136,
+        137
+      ],
+      "permutation": [
+        48,
+        136,
+        137,
+        47
+      ]
+    },
+    {
+      "K": 183,
+      "cycleMinimum": 92,
+      "localUpper": 93,
+      "rank": 4,
+      "image": [
+        44,
+        45,
+        50,
+        138
+      ],
+      "permutation": [
+        45,
+        50,
+        138,
+        44
+      ]
+    },
+    {
+      "K": 184,
+      "cycleMinimum": 92,
+      "localUpper": 93,
+      "rank": 4,
+      "image": [
+        47,
+        48,
+        137,
+        139
+      ],
+      "permutation": [
+        48,
+        137,
+        139,
+        47
+      ]
+    },
+    {
+      "K": 185,
+      "cycleMinimum": 93,
+      "localUpper": 93,
+      "rank": 4,
+      "image": [
+        47,
+        48,
+        138,
+        139
+      ],
+      "permutation": [
+        48,
+        138,
+        139,
+        47
+      ]
+    },
+    {
+      "K": 186,
+      "cycleMinimum": 93,
+      "localUpper": 94,
+      "rank": 4,
+      "image": [
+        48,
+        49,
+        139,
+        140
+      ],
+      "permutation": [
+        49,
+        139,
+        140,
+        48
+      ]
+    },
+    {
+      "K": 187,
+      "cycleMinimum": 94,
+      "localUpper": 95,
+      "rank": 4,
+      "image": [
+        45,
+        46,
+        51,
+        141
+      ],
+      "permutation": [
+        46,
+        51,
+        141,
+        45
+      ]
+    },
+    {
+      "K": 188,
+      "cycleMinimum": 94,
+      "localUpper": 95,
+      "rank": 4,
+      "image": [
+        48,
+        49,
+        140,
+        142
+      ],
+      "permutation": [
+        49,
+        140,
+        142,
+        48
+      ]
+    },
+    {
+      "K": 189,
+      "cycleMinimum": 95,
+      "localUpper": 95,
+      "rank": 4,
+      "image": [
+        48,
+        49,
+        141,
+        142
+      ],
+      "permutation": [
+        49,
+        141,
+        142,
+        48
+      ]
+    },
+    {
+      "K": 190,
+      "cycleMinimum": 95,
+      "localUpper": 96,
+      "rank": 4,
+      "image": [
+        49,
+        50,
+        142,
+        143
+      ],
+      "permutation": [
+        50,
+        142,
+        143,
+        49
+      ]
+    },
+    {
+      "K": 191,
+      "cycleMinimum": 96,
+      "localUpper": 97,
+      "rank": 4,
+      "image": [
+        46,
+        47,
+        52,
+        144
+      ],
+      "permutation": [
+        47,
+        52,
+        144,
+        46
+      ]
+    },
+    {
+      "K": 192,
+      "cycleMinimum": 96,
+      "localUpper": 97,
+      "rank": 4,
+      "image": [
+        49,
+        50,
+        143,
+        145
+      ],
+      "permutation": [
+        50,
+        143,
+        145,
+        49
+      ]
+    },
+    {
+      "K": 193,
+      "cycleMinimum": 97,
+      "localUpper": 97,
+      "rank": 4,
+      "image": [
+        49,
+        50,
+        144,
+        145
+      ],
+      "permutation": [
+        50,
+        144,
+        145,
+        49
+      ]
+    },
+    {
+      "K": 194,
+      "cycleMinimum": 97,
+      "localUpper": 98,
+      "rank": 4,
+      "image": [
+        50,
+        51,
+        145,
+        146
+      ],
+      "permutation": [
+        51,
+        145,
+        146,
+        50
+      ]
+    },
+    {
+      "K": 195,
+      "cycleMinimum": 98,
+      "localUpper": 99,
+      "rank": 4,
+      "image": [
+        47,
+        48,
+        53,
+        147
+      ],
+      "permutation": [
+        48,
+        53,
+        147,
+        47
+      ]
+    },
+    {
+      "K": 196,
+      "cycleMinimum": 98,
+      "localUpper": 99,
+      "rank": 4,
+      "image": [
+        50,
+        51,
+        146,
+        148
+      ],
+      "permutation": [
+        51,
+        146,
+        148,
+        50
+      ]
+    },
+    {
+      "K": 197,
+      "cycleMinimum": 99,
+      "localUpper": 99,
+      "rank": 4,
+      "image": [
+        50,
+        51,
+        147,
+        148
+      ],
+      "permutation": [
+        51,
+        147,
+        148,
+        50
+      ]
+    },
+    {
+      "K": 198,
+      "cycleMinimum": 99,
+      "localUpper": 100,
+      "rank": 4,
+      "image": [
+        51,
+        52,
+        148,
+        149
+      ],
+      "permutation": [
+        52,
+        148,
+        149,
+        51
+      ]
+    },
+    {
+      "K": 199,
+      "cycleMinimum": 100,
+      "localUpper": 101,
+      "rank": 4,
+      "image": [
+        48,
+        49,
+        54,
+        150
+      ],
+      "permutation": [
+        49,
+        54,
+        150,
+        48
+      ]
+    },
+    {
+      "K": 200,
+      "cycleMinimum": 100,
+      "localUpper": 101,
+      "rank": 4,
+      "image": [
+        51,
+        52,
+        149,
+        151
+      ],
+      "permutation": [
+        52,
+        149,
+        151,
+        51
+      ]
+    },
+    {
+      "K": 201,
+      "cycleMinimum": 101,
+      "localUpper": 101,
+      "rank": 4,
+      "image": [
+        51,
+        52,
+        150,
+        151
+      ],
+      "permutation": [
+        52,
+        150,
+        151,
+        51
+      ]
+    },
+    {
+      "K": 202,
+      "cycleMinimum": 101,
+      "localUpper": 102,
+      "rank": 4,
+      "image": [
+        52,
+        53,
+        151,
+        152
+      ],
+      "permutation": [
+        53,
+        151,
+        152,
+        52
+      ]
+    },
+    {
+      "K": 203,
+      "cycleMinimum": 102,
+      "localUpper": 103,
+      "rank": 4,
+      "image": [
+        49,
+        50,
+        55,
+        153
+      ],
+      "permutation": [
+        50,
+        55,
+        153,
+        49
+      ]
+    },
+    {
+      "K": 204,
+      "cycleMinimum": 102,
+      "localUpper": 103,
+      "rank": 4,
+      "image": [
+        52,
+        53,
+        152,
+        154
+      ],
+      "permutation": [
+        53,
+        152,
+        154,
+        52
+      ]
+    },
+    {
+      "K": 205,
+      "cycleMinimum": 103,
+      "localUpper": 103,
+      "rank": 4,
+      "image": [
+        52,
+        53,
+        153,
+        154
+      ],
+      "permutation": [
+        53,
+        153,
+        154,
+        52
+      ]
+    },
+    {
+      "K": 206,
+      "cycleMinimum": 103,
+      "localUpper": 104,
+      "rank": 4,
+      "image": [
+        53,
+        54,
+        154,
+        155
+      ],
+      "permutation": [
+        54,
+        154,
+        155,
+        53
+      ]
+    },
+    {
+      "K": 207,
+      "cycleMinimum": 104,
+      "localUpper": 105,
+      "rank": 4,
+      "image": [
+        50,
+        51,
+        56,
+        156
+      ],
+      "permutation": [
+        51,
+        56,
+        156,
+        50
+      ]
+    },
+    {
+      "K": 208,
+      "cycleMinimum": 104,
+      "localUpper": 105,
+      "rank": 4,
+      "image": [
+        53,
+        54,
+        155,
+        157
+      ],
+      "permutation": [
+        54,
+        155,
+        157,
+        53
+      ]
+    },
+    {
+      "K": 209,
+      "cycleMinimum": 105,
+      "localUpper": 105,
+      "rank": 4,
+      "image": [
+        53,
+        54,
+        156,
+        157
+      ],
+      "permutation": [
+        54,
+        156,
+        157,
+        53
+      ]
+    },
+    {
+      "K": 210,
+      "cycleMinimum": 105,
+      "localUpper": 106,
+      "rank": 4,
+      "image": [
+        54,
+        55,
+        157,
+        158
+      ],
+      "permutation": [
+        55,
+        157,
+        158,
+        54
+      ]
+    },
+    {
+      "K": 211,
+      "cycleMinimum": 106,
+      "localUpper": 107,
+      "rank": 4,
+      "image": [
+        51,
+        52,
+        57,
+        159
+      ],
+      "permutation": [
+        52,
+        57,
+        159,
+        51
+      ]
+    },
+    {
+      "K": 212,
+      "cycleMinimum": 106,
+      "localUpper": 107,
+      "rank": 4,
+      "image": [
+        54,
+        55,
+        158,
+        160
+      ],
+      "permutation": [
+        55,
+        158,
+        160,
+        54
+      ]
+    },
+    {
+      "K": 213,
+      "cycleMinimum": 107,
+      "localUpper": 107,
+      "rank": 4,
+      "image": [
+        54,
+        55,
+        159,
+        160
+      ],
+      "permutation": [
+        55,
+        159,
+        160,
+        54
+      ]
+    },
+    {
+      "K": 214,
+      "cycleMinimum": 107,
+      "localUpper": 108,
+      "rank": 4,
+      "image": [
+        55,
+        56,
+        160,
+        161
+      ],
+      "permutation": [
+        56,
+        160,
+        161,
+        55
+      ]
+    },
+    {
+      "K": 215,
+      "cycleMinimum": 108,
+      "localUpper": 109,
+      "rank": 4,
+      "image": [
+        52,
+        53,
+        58,
+        162
+      ],
+      "permutation": [
+        53,
+        58,
+        162,
+        52
+      ]
+    },
+    {
+      "K": 216,
+      "cycleMinimum": 108,
+      "localUpper": 109,
+      "rank": 4,
+      "image": [
+        55,
+        56,
+        161,
+        163
+      ],
+      "permutation": [
+        56,
+        161,
+        163,
+        55
+      ]
+    },
+    {
+      "K": 217,
+      "cycleMinimum": 109,
+      "localUpper": 109,
+      "rank": 4,
+      "image": [
+        55,
+        56,
+        162,
+        163
+      ],
+      "permutation": [
+        56,
+        162,
+        163,
+        55
+      ]
+    },
+    {
+      "K": 218,
+      "cycleMinimum": 109,
+      "localUpper": 110,
+      "rank": 4,
+      "image": [
+        56,
+        57,
+        163,
+        164
+      ],
+      "permutation": [
+        57,
+        163,
+        164,
+        56
+      ]
+    },
+    {
+      "K": 219,
+      "cycleMinimum": 110,
+      "localUpper": 111,
+      "rank": 4,
+      "image": [
+        53,
+        54,
+        59,
+        165
+      ],
+      "permutation": [
+        54,
+        59,
+        165,
+        53
+      ]
+    },
+    {
+      "K": 220,
+      "cycleMinimum": 110,
+      "localUpper": 111,
+      "rank": 4,
+      "image": [
+        56,
+        57,
+        164,
+        166
+      ],
+      "permutation": [
+        57,
+        164,
+        166,
+        56
+      ]
+    },
+    {
+      "K": 221,
+      "cycleMinimum": 111,
+      "localUpper": 111,
+      "rank": 4,
+      "image": [
+        56,
+        57,
+        165,
+        166
+      ],
+      "permutation": [
+        57,
+        165,
+        166,
+        56
+      ]
+    },
+    {
+      "K": 222,
+      "cycleMinimum": 111,
+      "localUpper": 112,
+      "rank": 4,
+      "image": [
+        57,
+        58,
+        166,
+        167
+      ],
+      "permutation": [
+        58,
+        166,
+        167,
+        57
+      ]
+    },
+    {
+      "K": 223,
+      "cycleMinimum": 112,
+      "localUpper": 113,
+      "rank": 4,
+      "image": [
+        54,
+        55,
+        60,
+        168
+      ],
+      "permutation": [
+        55,
+        60,
+        168,
+        54
+      ]
+    },
+    {
+      "K": 224,
+      "cycleMinimum": 112,
+      "localUpper": 113,
+      "rank": 4,
+      "image": [
+        57,
+        58,
+        167,
+        169
+      ],
+      "permutation": [
+        58,
+        167,
+        169,
+        57
+      ]
+    },
+    {
+      "K": 225,
+      "cycleMinimum": 113,
+      "localUpper": 113,
+      "rank": 4,
+      "image": [
+        57,
+        58,
+        168,
+        169
+      ],
+      "permutation": [
+        58,
+        168,
+        169,
+        57
+      ]
+    },
+    {
+      "K": 226,
+      "cycleMinimum": 113,
+      "localUpper": 114,
+      "rank": 4,
+      "image": [
+        58,
+        59,
+        169,
+        170
+      ],
+      "permutation": [
+        59,
+        169,
+        170,
+        58
+      ]
+    },
+    {
+      "K": 227,
+      "cycleMinimum": 114,
+      "localUpper": 115,
+      "rank": 4,
+      "image": [
+        55,
+        56,
+        61,
+        171
+      ],
+      "permutation": [
+        56,
+        61,
+        171,
+        55
+      ]
+    },
+    {
+      "K": 228,
+      "cycleMinimum": 114,
+      "localUpper": 115,
+      "rank": 4,
+      "image": [
+        58,
+        59,
+        170,
+        172
+      ],
+      "permutation": [
+        59,
+        170,
+        172,
+        58
+      ]
+    },
+    {
+      "K": 229,
+      "cycleMinimum": 115,
+      "localUpper": 115,
+      "rank": 4,
+      "image": [
+        58,
+        59,
+        171,
+        172
+      ],
+      "permutation": [
+        59,
+        171,
+        172,
+        58
+      ]
+    },
+    {
+      "K": 230,
+      "cycleMinimum": 115,
+      "localUpper": 116,
+      "rank": 4,
+      "image": [
+        59,
+        60,
+        172,
+        173
+      ],
+      "permutation": [
+        60,
+        172,
+        173,
+        59
+      ]
+    },
+    {
+      "K": 231,
+      "cycleMinimum": 116,
+      "localUpper": 117,
+      "rank": 4,
+      "image": [
+        56,
+        57,
+        62,
+        174
+      ],
+      "permutation": [
+        57,
+        62,
+        174,
+        56
+      ]
+    },
+    {
+      "K": 232,
+      "cycleMinimum": 116,
+      "localUpper": 117,
+      "rank": 4,
+      "image": [
+        59,
+        60,
+        173,
+        175
+      ],
+      "permutation": [
+        60,
+        173,
+        175,
+        59
+      ]
+    },
+    {
+      "K": 233,
+      "cycleMinimum": 117,
+      "localUpper": 117,
+      "rank": 4,
+      "image": [
+        59,
+        60,
+        174,
+        175
+      ],
+      "permutation": [
+        60,
+        174,
+        175,
+        59
+      ]
+    },
+    {
+      "K": 234,
+      "cycleMinimum": 117,
+      "localUpper": 118,
+      "rank": 4,
+      "image": [
+        60,
+        61,
+        175,
+        176
+      ],
+      "permutation": [
+        61,
+        175,
+        176,
+        60
+      ]
+    },
+    {
+      "K": 235,
+      "cycleMinimum": 118,
+      "localUpper": 119,
+      "rank": 4,
+      "image": [
+        57,
+        58,
+        63,
+        177
+      ],
+      "permutation": [
+        58,
+        63,
+        177,
+        57
+      ]
+    },
+    {
+      "K": 236,
+      "cycleMinimum": 118,
+      "localUpper": 119,
+      "rank": 4,
+      "image": [
+        60,
+        61,
+        176,
+        178
+      ],
+      "permutation": [
+        61,
+        176,
+        178,
+        60
+      ]
+    },
+    {
+      "K": 237,
+      "cycleMinimum": 119,
+      "localUpper": 119,
+      "rank": 4,
+      "image": [
+        60,
+        61,
+        177,
+        178
+      ],
+      "permutation": [
+        61,
+        177,
+        178,
+        60
+      ]
+    },
+    {
+      "K": 238,
+      "cycleMinimum": 119,
+      "localUpper": 120,
+      "rank": 4,
+      "image": [
+        61,
+        62,
+        178,
+        179
+      ],
+      "permutation": [
+        62,
+        178,
+        179,
+        61
+      ]
+    },
+    {
+      "K": 239,
+      "cycleMinimum": 120,
+      "localUpper": 121,
+      "rank": 4,
+      "image": [
+        58,
+        59,
+        64,
+        180
+      ],
+      "permutation": [
+        59,
+        64,
+        180,
+        58
+      ]
+    },
+    {
+      "K": 240,
+      "cycleMinimum": 120,
+      "localUpper": 121,
+      "rank": 4,
+      "image": [
+        61,
+        62,
+        179,
+        181
+      ],
+      "permutation": [
+        62,
+        179,
+        181,
+        61
+      ]
+    },
+    {
+      "K": 241,
+      "cycleMinimum": 121,
+      "localUpper": 121,
+      "rank": 4,
+      "image": [
+        61,
+        62,
+        180,
+        181
+      ],
+      "permutation": [
+        62,
+        180,
+        181,
+        61
+      ]
+    },
+    {
+      "K": 242,
+      "cycleMinimum": 121,
+      "localUpper": 122,
+      "rank": 4,
+      "image": [
+        62,
+        63,
+        181,
+        182
+      ],
+      "permutation": [
+        63,
+        181,
+        182,
+        62
+      ]
+    },
+    {
+      "K": 243,
+      "cycleMinimum": 122,
+      "localUpper": 123,
+      "rank": 4,
+      "image": [
+        59,
+        60,
+        65,
+        183
+      ],
+      "permutation": [
+        60,
+        65,
+        183,
+        59
+      ]
+    },
+    {
+      "K": 244,
+      "cycleMinimum": 122,
+      "localUpper": 123,
+      "rank": 4,
+      "image": [
+        62,
+        63,
+        182,
+        184
+      ],
+      "permutation": [
+        63,
+        182,
+        184,
+        62
+      ]
+    },
+    {
+      "K": 245,
+      "cycleMinimum": 123,
+      "localUpper": 123,
+      "rank": 4,
+      "image": [
+        62,
+        63,
+        183,
+        184
+      ],
+      "permutation": [
+        63,
+        183,
+        184,
+        62
+      ]
+    },
+    {
+      "K": 246,
+      "cycleMinimum": 123,
+      "localUpper": 124,
+      "rank": 4,
+      "image": [
+        63,
+        64,
+        184,
+        185
+      ],
+      "permutation": [
+        64,
+        184,
+        185,
+        63
+      ]
+    },
+    {
+      "K": 247,
+      "cycleMinimum": 124,
+      "localUpper": 125,
+      "rank": 4,
+      "image": [
+        60,
+        61,
+        66,
+        186
+      ],
+      "permutation": [
+        61,
+        66,
+        186,
+        60
+      ]
+    },
+    {
+      "K": 248,
+      "cycleMinimum": 124,
+      "localUpper": 125,
+      "rank": 4,
+      "image": [
+        63,
+        64,
+        185,
+        187
+      ],
+      "permutation": [
+        64,
+        185,
+        187,
+        63
+      ]
+    },
+    {
+      "K": 249,
+      "cycleMinimum": 125,
+      "localUpper": 125,
+      "rank": 4,
+      "image": [
+        63,
+        64,
+        186,
+        187
+      ],
+      "permutation": [
+        64,
+        186,
+        187,
+        63
+      ]
+    },
+    {
+      "K": 250,
+      "cycleMinimum": 125,
+      "localUpper": 126,
+      "rank": 4,
+      "image": [
+        64,
+        65,
+        187,
+        188
+      ],
+      "permutation": [
+        65,
+        187,
+        188,
+        64
+      ]
+    },
+    {
+      "K": 251,
+      "cycleMinimum": 126,
+      "localUpper": 127,
+      "rank": 4,
+      "image": [
+        61,
+        62,
+        67,
+        189
+      ],
+      "permutation": [
+        62,
+        67,
+        189,
+        61
+      ]
+    },
+    {
+      "K": 252,
+      "cycleMinimum": 126,
+      "localUpper": 127,
+      "rank": 4,
+      "image": [
+        64,
+        65,
+        188,
+        190
+      ],
+      "permutation": [
+        65,
+        188,
+        190,
+        64
+      ]
+    },
+    {
+      "K": 253,
+      "cycleMinimum": 127,
+      "localUpper": 127,
+      "rank": 4,
+      "image": [
+        64,
+        65,
+        189,
+        190
+      ],
+      "permutation": [
+        65,
+        189,
+        190,
+        64
+      ]
+    },
+    {
+      "K": 254,
+      "cycleMinimum": 127,
+      "localUpper": 128,
+      "rank": 4,
+      "image": [
+        65,
+        66,
+        190,
+        191
+      ],
+      "permutation": [
+        66,
+        190,
+        191,
+        65
+      ]
+    },
+    {
+      "K": 255,
+      "cycleMinimum": 128,
+      "localUpper": 129,
+      "rank": 4,
+      "image": [
+        62,
+        63,
+        68,
+        192
+      ],
+      "permutation": [
+        63,
+        68,
+        192,
+        62
+      ]
+    },
+    {
+      "K": 256,
+      "cycleMinimum": 128,
+      "localUpper": 129,
+      "rank": 4,
+      "image": [
+        65,
+        66,
+        191,
+        193
+      ],
+      "permutation": [
+        66,
+        191,
+        193,
+        65
+      ]
+    },
+    {
+      "K": 257,
+      "cycleMinimum": 129,
+      "localUpper": 129,
+      "rank": 4,
+      "image": [
+        65,
+        66,
+        192,
+        193
+      ],
+      "permutation": [
+        66,
+        192,
+        193,
+        65
+      ]
+    },
+    {
+      "K": 258,
+      "cycleMinimum": 129,
+      "localUpper": 130,
+      "rank": 4,
+      "image": [
+        66,
+        67,
+        193,
+        194
+      ],
+      "permutation": [
+        67,
+        193,
+        194,
+        66
+      ]
+    },
+    {
+      "K": 259,
+      "cycleMinimum": 130,
+      "localUpper": 131,
+      "rank": 4,
+      "image": [
+        63,
+        64,
+        69,
+        195
+      ],
+      "permutation": [
+        64,
+        69,
+        195,
+        63
+      ]
+    },
+    {
+      "K": 260,
+      "cycleMinimum": 130,
+      "localUpper": 131,
+      "rank": 4,
+      "image": [
+        66,
+        67,
+        194,
+        196
+      ],
+      "permutation": [
+        67,
+        194,
+        196,
+        66
+      ]
+    },
+    {
+      "K": 261,
+      "cycleMinimum": 131,
+      "localUpper": 131,
+      "rank": 4,
+      "image": [
+        66,
+        67,
+        195,
+        196
+      ],
+      "permutation": [
+        67,
+        195,
+        196,
+        66
+      ]
+    },
+    {
+      "K": 262,
+      "cycleMinimum": 131,
+      "localUpper": 132,
+      "rank": 4,
+      "image": [
+        67,
+        68,
+        196,
+        197
+      ],
+      "permutation": [
+        68,
+        196,
+        197,
+        67
+      ]
+    },
+    {
+      "K": 263,
+      "cycleMinimum": 132,
+      "localUpper": 133,
+      "rank": 4,
+      "image": [
+        64,
+        65,
+        70,
+        198
+      ],
+      "permutation": [
+        65,
+        70,
+        198,
+        64
+      ]
+    },
+    {
+      "K": 264,
+      "cycleMinimum": 132,
+      "localUpper": 133,
+      "rank": 4,
+      "image": [
+        67,
+        68,
+        197,
+        199
+      ],
+      "permutation": [
+        68,
+        197,
+        199,
+        67
+      ]
+    },
+    {
+      "K": 265,
+      "cycleMinimum": 133,
+      "localUpper": 133,
+      "rank": 4,
+      "image": [
+        67,
+        68,
+        198,
+        199
+      ],
+      "permutation": [
+        68,
+        198,
+        199,
+        67
+      ]
+    },
+    {
+      "K": 266,
+      "cycleMinimum": 133,
+      "localUpper": 134,
+      "rank": 4,
+      "image": [
+        68,
+        69,
+        199,
+        200
+      ],
+      "permutation": [
+        69,
+        199,
+        200,
+        68
+      ]
+    },
+    {
+      "K": 267,
+      "cycleMinimum": 134,
+      "localUpper": 135,
+      "rank": 4,
+      "image": [
+        65,
+        66,
+        71,
+        201
+      ],
+      "permutation": [
+        66,
+        71,
+        201,
+        65
+      ]
+    },
+    {
+      "K": 268,
+      "cycleMinimum": 134,
+      "localUpper": 135,
+      "rank": 4,
+      "image": [
+        68,
+        69,
+        200,
+        202
+      ],
+      "permutation": [
+        69,
+        200,
+        202,
+        68
+      ]
+    },
+    {
+      "K": 269,
+      "cycleMinimum": 135,
+      "localUpper": 135,
+      "rank": 4,
+      "image": [
+        68,
+        69,
+        201,
+        202
+      ],
+      "permutation": [
+        69,
+        201,
+        202,
+        68
+      ]
+    },
+    {
+      "K": 270,
+      "cycleMinimum": 135,
+      "localUpper": 136,
+      "rank": 4,
+      "image": [
+        69,
+        70,
+        202,
+        203
+      ],
+      "permutation": [
+        70,
+        202,
+        203,
+        69
+      ]
+    },
+    {
+      "K": 271,
+      "cycleMinimum": 136,
+      "localUpper": 137,
+      "rank": 4,
+      "image": [
+        66,
+        67,
+        72,
+        204
+      ],
+      "permutation": [
+        67,
+        72,
+        204,
+        66
+      ]
+    },
+    {
+      "K": 272,
+      "cycleMinimum": 136,
+      "localUpper": 137,
+      "rank": 4,
+      "image": [
+        69,
+        70,
+        203,
+        205
+      ],
+      "permutation": [
+        70,
+        203,
+        205,
+        69
+      ]
+    },
+    {
+      "K": 273,
+      "cycleMinimum": 137,
+      "localUpper": 137,
+      "rank": 4,
+      "image": [
+        69,
+        70,
+        204,
+        205
+      ],
+      "permutation": [
+        70,
+        204,
+        205,
+        69
+      ]
+    },
+    {
+      "K": 274,
+      "cycleMinimum": 137,
+      "localUpper": 138,
+      "rank": 4,
+      "image": [
+        70,
+        71,
+        205,
+        206
+      ],
+      "permutation": [
+        71,
+        205,
+        206,
+        70
+      ]
+    },
+    {
+      "K": 275,
+      "cycleMinimum": 138,
+      "localUpper": 139,
+      "rank": 4,
+      "image": [
+        67,
+        68,
+        73,
+        207
+      ],
+      "permutation": [
+        68,
+        73,
+        207,
+        67
+      ]
+    },
+    {
+      "K": 276,
+      "cycleMinimum": 138,
+      "localUpper": 139,
+      "rank": 4,
+      "image": [
+        70,
+        71,
+        206,
+        208
+      ],
+      "permutation": [
+        71,
+        206,
+        208,
+        70
+      ]
+    },
+    {
+      "K": 277,
+      "cycleMinimum": 139,
+      "localUpper": 139,
+      "rank": 4,
+      "image": [
+        70,
+        71,
+        207,
+        208
+      ],
+      "permutation": [
+        71,
+        207,
+        208,
+        70
+      ]
+    },
+    {
+      "K": 278,
+      "cycleMinimum": 139,
+      "localUpper": 140,
+      "rank": 4,
+      "image": [
+        71,
+        72,
+        208,
+        209
+      ],
+      "permutation": [
+        72,
+        208,
+        209,
+        71
+      ]
+    },
+    {
+      "K": 279,
+      "cycleMinimum": 140,
+      "localUpper": 141,
+      "rank": 4,
+      "image": [
+        68,
+        69,
+        74,
+        210
+      ],
+      "permutation": [
+        69,
+        74,
+        210,
+        68
+      ]
+    },
+    {
+      "K": 280,
+      "cycleMinimum": 140,
+      "localUpper": 141,
+      "rank": 4,
+      "image": [
+        71,
+        72,
+        209,
+        211
+      ],
+      "permutation": [
+        72,
+        209,
+        211,
+        71
+      ]
+    },
+    {
+      "K": 281,
+      "cycleMinimum": 141,
+      "localUpper": 141,
+      "rank": 4,
+      "image": [
+        71,
+        72,
+        210,
+        211
+      ],
+      "permutation": [
+        72,
+        210,
+        211,
+        71
+      ]
+    },
+    {
+      "K": 282,
+      "cycleMinimum": 141,
+      "localUpper": 142,
+      "rank": 4,
+      "image": [
+        72,
+        73,
+        211,
+        212
+      ],
+      "permutation": [
+        73,
+        211,
+        212,
+        72
+      ]
+    },
+    {
+      "K": 283,
+      "cycleMinimum": 142,
+      "localUpper": 143,
+      "rank": 4,
+      "image": [
+        69,
+        70,
+        75,
+        213
+      ],
+      "permutation": [
+        70,
+        75,
+        213,
+        69
+      ]
+    },
+    {
+      "K": 284,
+      "cycleMinimum": 142,
+      "localUpper": 143,
+      "rank": 4,
+      "image": [
+        72,
+        73,
+        212,
+        214
+      ],
+      "permutation": [
+        73,
+        212,
+        214,
+        72
+      ]
+    },
+    {
+      "K": 285,
+      "cycleMinimum": 143,
+      "localUpper": 143,
+      "rank": 4,
+      "image": [
+        72,
+        73,
+        213,
+        214
+      ],
+      "permutation": [
+        73,
+        213,
+        214,
+        72
+      ]
+    },
+    {
+      "K": 286,
+      "cycleMinimum": 143,
+      "localUpper": 144,
+      "rank": 4,
+      "image": [
+        73,
+        74,
+        214,
+        215
+      ],
+      "permutation": [
+        74,
+        214,
+        215,
+        73
+      ]
+    },
+    {
+      "K": 287,
+      "cycleMinimum": 144,
+      "localUpper": 145,
+      "rank": 4,
+      "image": [
+        70,
+        71,
+        76,
+        216
+      ],
+      "permutation": [
+        71,
+        76,
+        216,
+        70
+      ]
+    },
+    {
+      "K": 288,
+      "cycleMinimum": 144,
+      "localUpper": 145,
+      "rank": 4,
+      "image": [
+        73,
+        74,
+        215,
+        217
+      ],
+      "permutation": [
+        74,
+        215,
+        217,
+        73
+      ]
+    },
+    {
+      "K": 289,
+      "cycleMinimum": 145,
+      "localUpper": 145,
+      "rank": 4,
+      "image": [
+        73,
+        74,
+        216,
+        217
+      ],
+      "permutation": [
+        74,
+        216,
+        217,
+        73
+      ]
+    },
+    {
+      "K": 290,
+      "cycleMinimum": 145,
+      "localUpper": 146,
+      "rank": 4,
+      "image": [
+        74,
+        75,
+        217,
+        218
+      ],
+      "permutation": [
+        75,
+        217,
+        218,
+        74
+      ]
+    },
+    {
+      "K": 291,
+      "cycleMinimum": 146,
+      "localUpper": 147,
+      "rank": 4,
+      "image": [
+        71,
+        72,
+        77,
+        219
+      ],
+      "permutation": [
+        72,
+        77,
+        219,
+        71
+      ]
+    },
+    {
+      "K": 292,
+      "cycleMinimum": 146,
+      "localUpper": 147,
+      "rank": 4,
+      "image": [
+        74,
+        75,
+        218,
+        220
+      ],
+      "permutation": [
+        75,
+        218,
+        220,
+        74
+      ]
+    },
+    {
+      "K": 293,
+      "cycleMinimum": 147,
+      "localUpper": 147,
+      "rank": 4,
+      "image": [
+        74,
+        75,
+        219,
+        220
+      ],
+      "permutation": [
+        75,
+        219,
+        220,
+        74
+      ]
+    },
+    {
+      "K": 294,
+      "cycleMinimum": 147,
+      "localUpper": 148,
+      "rank": 4,
+      "image": [
+        75,
+        76,
+        220,
+        221
+      ],
+      "permutation": [
+        76,
+        220,
+        221,
+        75
+      ]
+    },
+    {
+      "K": 295,
+      "cycleMinimum": 148,
+      "localUpper": 149,
+      "rank": 4,
+      "image": [
+        72,
+        73,
+        78,
+        222
+      ],
+      "permutation": [
+        73,
+        78,
+        222,
+        72
+      ]
+    },
+    {
+      "K": 296,
+      "cycleMinimum": 148,
+      "localUpper": 149,
+      "rank": 4,
+      "image": [
+        75,
+        76,
+        221,
+        223
+      ],
+      "permutation": [
+        76,
+        221,
+        223,
+        75
+      ]
+    },
+    {
+      "K": 297,
+      "cycleMinimum": 149,
+      "localUpper": 149,
+      "rank": 4,
+      "image": [
+        75,
+        76,
+        222,
+        223
+      ],
+      "permutation": [
+        76,
+        222,
+        223,
+        75
+      ]
+    },
+    {
+      "K": 298,
+      "cycleMinimum": 149,
+      "localUpper": 150,
+      "rank": 4,
+      "image": [
+        76,
+        77,
+        223,
+        224
+      ],
+      "permutation": [
+        77,
+        223,
+        224,
+        76
+      ]
+    },
+    {
+      "K": 299,
+      "cycleMinimum": 150,
+      "localUpper": 151,
+      "rank": 4,
+      "image": [
+        73,
+        74,
+        79,
+        225
+      ],
+      "permutation": [
+        74,
+        79,
+        225,
+        73
+      ]
+    },
+    {
+      "K": 300,
+      "cycleMinimum": 150,
+      "localUpper": 151,
+      "rank": 4,
+      "image": [
+        76,
+        77,
+        224,
+        226
+      ],
+      "permutation": [
+        77,
+        224,
+        226,
+        76
+      ]
+    },
+    {
+      "K": 301,
+      "cycleMinimum": 151,
+      "localUpper": 151,
+      "rank": 4,
+      "image": [
+        76,
+        77,
+        225,
+        226
+      ],
+      "permutation": [
+        77,
+        225,
+        226,
+        76
+      ]
+    }
+  ]
+}
