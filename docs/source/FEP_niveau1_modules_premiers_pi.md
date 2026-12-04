@@ -789,6 +789,104 @@ Rejeu : node verification/prime_pi/verify_prime_pi_multi_error_obstruction.js. R
 
 Limites : le cas R=4 pour k=3,4 n'est pas couvert par le théorème ; les explorations préliminaires de l'automate montrent que cette relaxation ne s'éteint pas uniformément assez tôt dans ces cas. Cela ne constitue pas un contre-exemple à l'optimum 1/2 pour les transformations FEP. Les budgets supérieurs, les petites valeurs de k et l'horizon non borné demandent de nouvelles contraintes, éventuellement sur les points intérieurs des chaînes. La relecture scientifique indépendante et l'antériorité bibliographique restent non établies. Référentiel normatif inchangé.
 
+## 4 septdecies. Capacité de croisement des trajectoires et horizon superlinéaire (D+V)
+
+L'automate des quatre extrémités ne suffit pas à lui seul pour couvrir des budgets d'erreurs arbitraires. On utilise maintenant tous les représentants des deux chaînes majoritaires réfléchies, par un invariant combinatoire indépendant de l'automate.
+
+Conserver alpha irrationnel dans (0,1/12), k=floor(1/(4alpha)), d entier>=k+2, H=1/2, s=2alpha, r=H-ks et w=min(r,s-r). Pour une longueur L=d+2R, R entier>=0, définir, aux profondeurs i=0,...,L-1 :
+
+    e_min(i)=max(0,i-d-R),
+    e_max(i)=min(i,R),
+    Delta(i)=e_max(i)-e_min(i),
+    h(i)=min(i-2e_min(i)+2, 2k+1-i+2e_max(i)),
+    c_i=max(0,min(k+1, ceil((k+Delta(i)+1)/(2k)), ceil(h(i)/(2k)))).
+
+Définir le nombre de croisements nécessaires C et la capacité totale S_R :
+
+    C(d,k)=sum_(j=0)^k max(0,min(k,d-1-j)+1),
+    S_R(d,k)=sum_(i=0)^(L-1) c_i.
+
+**Théorème de capacité.** Si un mot de longueur L=d+2R réalise une densité d'erreur strictement inférieure à 1/2, alors nécessairement C(d,k)<=S_R(d,k). Lorsque S_R<C, tous les mots de longueur L sont exclus, y compris avec des phases de cibles continues. La capacité S_R est non décroissante en R. Par conséquent, une seule exclusion à R exclut aussi toutes les longueurs jusqu'à d+2R (les longueurs inférieures à d ou de parité opposée sont automatiquement exclues). Le mot mobile entier de longueur d atteint 1/2 : dans l'horizon ainsi exclu, le minimum est donc exactement 1/2.
+
+### Preuve
+
+Comme au §4 quindecies, une réussite totale de mesure strictement supérieure à H nécessite que, pour un ensemble de mesure positive de rho∈(0,w), les deux chaînes majoritaires réfléchies réussissent intégralement. En effet, chaque chaîne a au plus son effectif majoritaire de réussites ; les chaînes à majorité stricte ne peuvent atteindre cet effectif sans réussir sur tous leurs représentants majoritaires. Si chaque paire réfléchie perdait au moins un représentant, la mesure totale de réussite serait au plus H+w-w=H.
+
+Fixer un tel rho, en évitant les frontières de décision du mot. Dans les coordonnées physiques divisées par alpha, poser u=rho/alpha∈(0,1), v=r/alpha-u>0 et Q=2k+u+v=H/alpha. Le cercle de phases physiques a période 2Q>4k. Les positions initiales relevées des deux chaînes sont
+
+    x_j=-u-2j, y_l=u+2l, 0<=j,l<=k.
+
+Leurs positions finales prescrites sont x_j+d et y_l-d. On a initialement x_j<y_l. À la fin, l'ordre est inversé exactement lorsque j+l<=d-1, car 0<u<1. Chaque telle paire doit donc subir au moins un croisement dirigé, défini par x<y avant une lettre, x'>y' après. Il n'y a pas d'égalité entre les deux chaînes : après i lettres, leurs déplacements entiers ont la même parité i, et leur différence de position a la forme 2u+2n, n entier. Le nombre de paires à inverser est précisément C(d,k). Si d<=2k et d>=k+2, le comptage donne
+
+    C(d,k)=(k+1)^2-(2k-d+1)(2k-d+2)/2.
+
+Si d>=2k+1, C(d,k)=(k+1)^2.
+
+Chaque trajectoire réussie a exactement R erreurs directionnelles à la fin. Après i lettres, son compteur e vérifie e_min(i)<=e<=e_max(i), puisqu'il lui reste L-i lettres pour compléter R. Les positions sont alors de la forme x_j(i)=-u-2j+i-2e_j et y_l(i)=u+2l-i+2e'_l. Les membres d'une même chaîne restent ordonnés et espacés d'au moins deux unités ; sinon ils auraient fusionné, alors que leurs sorties prescrites sont distinctes.
+
+Un croisement dirigé sous une lettre de cible physique b nécessite 0<y-x<2 et les déplacements +1 pour x, -1 pour y. La fonction de direction passe de +1 à -1 au centre attractif b modulo 2Q, tandis que son antipode est une transition de -1 à +1. Comme y-x<2<Q, le croisement nécessite un unique centre attractif b+2nQ strictement compris entre x et y. Un centre attractif ne peut servir à deux croisements dirigés lors de la même lettre : les partenaires de gauche sont dans l'intervalle ouvert de longueur 2 précédant le centre et ceux de droite dans celui qui le suit, chacun ne contenant au plus qu'un membre de sa chaîne par l'espacement. Cela donne déjà une capacité de k+1 par lettre.
+
+La chaîne gauche a une étendue au plus 2k+2Delta(i). Tous les centres servant à des croisements dirigés sont dans l'intervalle allant de sa position minimale à sa position maximale plus 2. Sa longueur est au plus 2(k+Delta(i)+1). Les centres étant espacés de 2Q>4k, leur nombre est au plus ceil((k+Delta(i)+1)/(2k)). En effet, q+1 centres distincts occuperaient une étendue d'au moins q fois 2Q ; cette étendue est strictement supérieure à la longueur maximale de l'intervalle pour q=ceil((k+Delta(i)+1)/(2k)).
+
+On obtient une seconde borne en croisant les enveloppes des deux chaînes. Les positions gauches sont comprises entre A=-2k-u+i-2e_max(i) et B=-u+i-2e_min(i), celles de droite entre -B et -A. Un centre servant à un croisement doit être dans (A,B+2) et (-B-2,-A), donc dans (-h*,h*) avec h*=min(-A,B+2). Si h*<=0 il n'y a aucun centre. Sinon h*<=h(i), car 0<u<1. La longueur de l'intervalle est au plus 2h(i), d'où au plus ceil(h(i)/(2k)) centres. En combinant les trois majorations, on obtient c_i.
+
+Le nombre total de croisements dirigés ne peut dépasser S_R. Les C paires à inverser exigent chacune au moins un tel événement, même si d'autres croisements ou des retours en arrière interviennent. On a donc C<=S_R si les deux chaînes réussissent. Si S_R<C, aucune paire majoritaire ne peut réussir intégralement hors frontières ; l'intégration donne E>=H comme précédemment. Pour R croissant à i fixé, e_min(i)=max(0,i-d-R) décroît et e_max(i)=min(i,R) croît : Delta et h ne peuvent décroître. Donc c_i ne décroît pas ; les termes supplémentaires de la somme sont non négatifs. Ceci prouve la monotonie en R et le résultat d'horizon. □
+
+### Borne fermée et croissance asymptotique
+
+L'inégalité de capacité implique aussi une borne indépendante de la somme détaillée. Pour tout i,
+
+    c_i <= (3k+Delta(i))/(2k),
+
+par majoration de l'arrondi supérieur de (k+Delta+1)/(2k), dont le numérateur est entier. Or Delta(i)=min(i,R,L-i) et
+
+    sum_(i=0)^(L-1) Delta(i)=R(R+d)=(L^2-d^2)/4.
+
+Toute amélioration stricte impose donc
+
+    C(d,k) <= 3L/2+(L^2-d^2)/(8k),
+
+soit
+
+    L >= sqrt(36k^2+d^2+8k C(d,k))-6k.
+
+Pour les modules mπ avec d=m>=5, on a k=floor(mπ/4), m>=k+2 et m<=2k. Poser
+
+    gamma = π²/16 - (π/2-1)²/2 > 0.
+
+Alors k/m tend vers π/4 et C(m,k)/m² tend vers gamma. En notant ell_m la longueur minimale d'une éventuelle amélioration stricte, avec ell_m=+∞ si elle n'existe pas, la borne fermée donne
+
+    liminf_(m→∞) ell_m/m^(3/2) >= sqrt(2π gamma).
+
+Le même énoncé vaut le long des nombres premiers. Cette minoration asymptotique est superlinéaire ; elle n'est pas une équivalence asymptotique et ne prouve pas l'existence de mots améliorants. Aucun résultat de distribution des parties fractionnaires de pπ n'est nécessaire.
+
+### Certificat et horizons numériques (V)
+
+Le certificat calcule C, c_i et S_R en arithmétique entière exacte sur le domaine borné du banc, avec k certifié par les bornes Machin de 1/π. Les seuils de R sont déterminés par doublement puis dichotomie, grâce à la monotonie démontrée. La colonne « première longueur non exclue » ci-dessous concerne uniquement le nouveau critère de capacité ; elle n'est pas une longueur réalisable connue et, pour 5π, elle est améliorée par le §4 sexdecies.
+
+| m | k | C | Dernière longueur exclue par la capacité | S à cette longueur | Première longueur non exclue par la capacité |
+|---:|---:|---:|---:|---:|---:|
+| 5 | 3 | 13 | 9 | 9 | 11 |
+| 7 | 5 | 26 | 19 | 23 | 21 |
+| 11 | 8 | 60 | 41 | 57 | 43 |
+| 13 | 10 | 85 | 57 | 83 | 59 |
+| 17 | 13 | 141 | 89 | 137 | 91 |
+| 19 | 14 | 170 | 105 | 169 | 107 |
+| 23 | 18 | 256 | 147 | 255 | 149 |
+| 29 | 22 | 393 | 207 | 391 | 209 |
+| 31 | 24 | 454 | 233 | 449 | 235 |
+| 53 | 41 | 1299 | 547 | 1297 | 549 |
+| 61 | 47 | 1709 | 681 | 1701 | 683 |
+| 101 | 79 | 4689 | 1521 | 4681 | 1523 |
+| 251 | 197 | 28764 | 6219 | 28763 | 6221 |
+| 1009 | 792 | 462673 | 52015 | 462639 | 52017 |
+
+Pour contrôler indépendamment la majoration locale, le banc construit 1 872 configurations rationnelles déterministes de deux chaînes ordonnées, avec compteurs non décroissants vers l'extérieur dans [e_min,e_max], k=3..8 et R=0..12. Pour chacune, il examine tous les arcs ouverts de cible découpés par les positions et leurs antipodes. Il compte directement chaque paire dont l'ordre s'inverse, retrouve son centre attractif et vérifie l'unicité de ce centre ainsi que la capacité c_i. Ce test local fini ne se substitue pas à la preuve universelle.
+
+Résultat exécuté : 214 évaluations de capacité et contrôles de la borne fermée, 61 890 comparaisons locales de monotonie aux seuils, 1 872 configurations, 49 881 arcs, 8 223 croisements dirigés observés, maximum local 2, zéro assertion échouée. Les calculs de seuils utilisent des entiers JavaScript dans leur domaine exact (bien inférieur à 2^53) ; les bornes de π sont calculées en BigInt. Rejeu : node verification/prime_pi/verify_prime_pi_crossing_capacity.js. Résultat : results/prime_pi/prime_pi_crossing_capacity.json. Certificat enregistré au manifeste.
+
+La nouvelle borne ne dépend d'aucune fenêtre d'indices de cibles. Elle s'étend aux modules irrationnels à pas unité satisfaisant les hypothèses initiales. L'optimum sans horizon reste ouvert ; les capacités utilisées sont des majorants, non des capacités simultanément réalisables. Le cas 5π reste mieux couvert par l'automate multi-erreurs. Suite : exploiter les croisements inverses, les contraintes temporelles sur les centres et les pertes dans les chaînes non majoritaires pour renforcer la borne. Référentiel normatif inchangé ; relecture scientifique indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
