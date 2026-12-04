@@ -1,0 +1,123 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 18,
+    "recurrenceCases": 3226,
+    "recurrenceSteps": 24857,
+    "extinctionCases": 2745,
+    "persistentCases": 481,
+    "addressChecks": 902016,
+    "selectiveSurvival": 851904
+  },
+  "rows": [
+    {
+      "S": 1,
+      "tau": 1,
+      "c": 1,
+      "maxPulse": 0
+    },
+    {
+      "S": 2,
+      "tau": 1,
+      "c": 1,
+      "maxPulse": 1
+    },
+    {
+      "S": 3,
+      "tau": 1,
+      "c": 1,
+      "maxPulse": 2
+    },
+    {
+      "S": 4,
+      "tau": 1,
+      "c": 1,
+      "maxPulse": 3
+    },
+    {
+      "S": 5,
+      "tau": 2,
+      "c": 1,
+      "maxPulse": 3
+    },
+    {
+      "S": 6,
+      "tau": 2,
+      "c": 1,
+      "maxPulse": 4
+    },
+    {
+      "S": 7,
+      "tau": 2,
+      "c": 1,
+      "maxPulse": 5
+    },
+    {
+      "S": 8,
+      "tau": 2,
+      "c": 1,
+      "maxPulse": 6
+    },
+    {
+      "S": 9,
+      "tau": 3,
+      "c": 1,
+      "maxPulse": 6
+    },
+    {
+      "S": 16,
+      "tau": 4,
+      "c": 1,
+      "maxPulse": 12
+    },
+    {
+      "S": 17,
+      "tau": 5,
+      "c": 2,
+      "maxPulse": 6
+    },
+    {
+      "S": 31,
+      "tau": 8,
+      "c": 2,
+      "maxPulse": 12
+    },
+    {
+      "S": 32,
+      "tau": 8,
+      "c": 2,
+      "maxPulse": 12
+    },
+    {
+      "S": 63,
+      "tau": 16,
+      "c": 4,
+      "maxPulse": 12
+    },
+    {
+      "S": 64,
+      "tau": 16,
+      "c": 4,
+      "maxPulse": 12
+    },
+    {
+      "S": 127,
+      "tau": 32,
+      "c": 8,
+      "maxPulse": 12
+    },
+    {
+      "S": 128,
+      "tau": 32,
+      "c": 8,
+      "maxPulse": 12
+    },
+    {
+      "S": 1000,
+      "tau": 250,
+      "c": 63,
+      "maxPulse": 12
+    }
+  ],
+  "scope": "independent scalar recurrence and cyclic-distance arithmetic; bounded S and K; tests formulas not full motif kernel"
+}
