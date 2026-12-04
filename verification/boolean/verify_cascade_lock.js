@@ -1,7 +1,7 @@
 'use strict';
 function verifyCascade(){
  const assert=(v,m)=>{if(!v)throw Error(m)};
- const totals={profiles:0,graphs:0,sourceMasks:0,lockStates:0,residualCases:0,residualSteps:0,rankConfigurations:0,rankBoundChecks:0,globalLowerChecks:0,officialSingleSeeds:0},rows=[];
+ const totals={profiles:0,graphs:0,sourceMasks:0,lockStates:0,residualCases:0,residualSteps:0,rankConfigurations:0,rankBoundChecks:0,globalLowerChecks:0,officialSingleSeeds:0,nonSufficientRankSteps:0},rows=[];
  function solve(L,S,d,theta,w){
   const g=S-Math.floor(S/(2*L)),c=Math.ceil(g/4),H=S-d,D=H-theta+1,N=S+1,Q=Math.ceil(D/d),rank=h=>h<theta?0:1+Math.floor((h-theta)/d);
   const F=(h,b)=>Math.max(0,(b?(h?Math.min(S,h+c):g):h)-d);
@@ -86,7 +86,15 @@ function verifyCascade(){
     single.push({w,targetCount,sourceCount,other,minSeed});
    }
   }
-  official.push({d,theta,D,Q,rankLower:min,attaining,symmetricUpper:3*D,degreeMargin:-deficit,single});
+  let insufficientWitness=null;
+  if(d===1){
+   let h=[H,H,H,0,theta-1,0],x=h.slice(),seen=new Map(),n=0;
+   assert(h.reduce((s,v,i)=>s+Math.abs(v-(i%2?0:H)),0)===min,"rank minimum endpoint");
+   while(!seen.has(x.join())){seen.set(x.join(),n++);x=x.map((v,i)=>Math.max(0,((x[(i+5)%6]<theta&&x[(i+1)%6]<theta)?v?Math.min(S,v+c):g:v)-d));totals.nonSufficientRankSteps++;}
+   assert(n-seen.get(x.join())===230,"rank constraints not sufficient");
+   insufficientWitness={h,entry:x,transient:seen.get(x.join()),period:n-seen.get(x.join())};
+  }
+  official.push({d,theta,D,Q,rankLower:min,attaining,symmetricUpper:3*D,degreeMargin:-deficit,single,insufficientWitness});
  }
  return {status:"PASS_EXACT",totals,rows,official,scope:"rank-lock and deletion residual graph checks; exact finite lower-bound minimization (not full six-dimensional basin enumeration); single-seed exhaustive force scan on C4/C6"};
 }
