@@ -200,6 +200,10 @@
     {
       "script": "verification/boolean/verify_dyadic_adaptive_arithmetic.js",
       "expected": "results/boolean/dyadic_adaptive_arithmetic.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_composition.js",
+      "expected": "results/boolean/dyadic_composition.json"
     }
   ],
   "python": [
