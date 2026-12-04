@@ -1,0 +1,88 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "scales": 15,
+    "recurrenceCases": 7920,
+    "recurrenceTicks": 273663,
+    "periodicCases": 1069,
+    "extinctionCases": 6851
+  },
+  "rows": [
+    {
+      "S": 1,
+      "tau": 1,
+      "c": 1
+    },
+    {
+      "S": 2,
+      "tau": 1,
+      "c": 1
+    },
+    {
+      "S": 3,
+      "tau": 1,
+      "c": 1
+    },
+    {
+      "S": 4,
+      "tau": 1,
+      "c": 1
+    },
+    {
+      "S": 5,
+      "tau": 2,
+      "c": 1
+    },
+    {
+      "S": 8,
+      "tau": 2,
+      "c": 1
+    },
+    {
+      "S": 16,
+      "tau": 4,
+      "c": 1
+    },
+    {
+      "S": 17,
+      "tau": 5,
+      "c": 2
+    },
+    {
+      "S": 31,
+      "tau": 8,
+      "c": 2
+    },
+    {
+      "S": 32,
+      "tau": 8,
+      "c": 2
+    },
+    {
+      "S": 63,
+      "tau": 16,
+      "c": 4
+    },
+    {
+      "S": 64,
+      "tau": 16,
+      "c": 4
+    },
+    {
+      "S": 127,
+      "tau": 32,
+      "c": 8
+    },
+    {
+      "S": 128,
+      "tau": 32,
+      "c": 8
+    },
+    {
+      "S": 1000,
+      "tau": 250,
+      "c": 63
+    }
+  ],
+  "scope": "independent integer recurrence oracle; exact first-extinction microstep; finite S and q domains, no full motif evaluator"
+}
