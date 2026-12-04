@@ -142,6 +142,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_coupled_tie_chain.js",
       "expected": "results/prime_pi/prime_pi_coupled_tie_chain.json"
+    },
+    {
+      "script": "verification/boolean/verify_phase_modular_spectrum.js",
+      "expected": "results/boolean/phase_modular_spectrum.json"
     }
   ],
   "python": [
