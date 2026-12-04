@@ -1,0 +1,40 @@
+{
+  "status": "PASS_EXACT",
+  "patterns": 1500,
+  "ordinary": 1499,
+  "special": 1,
+  "scalarTrials": 80218,
+  "predicateChecks": 457308,
+  "replacementChecks": 455524,
+  "valuationChecks": 62842,
+  "fullPurifications": 240,
+  "steps": 647,
+  "projectionChecks": 1784,
+  "rankChecks": 6,
+  "detBounds": [
+    {
+      "n": 1,
+      "strictUpper": "2"
+    },
+    {
+      "n": 2,
+      "strictUpper": "2"
+    },
+    {
+      "n": 3,
+      "strictUpper": "3"
+    },
+    {
+      "n": 4,
+      "strictUpper": "4"
+    },
+    {
+      "n": 5,
+      "strictUpper": "7"
+    },
+    {
+      "n": 6,
+      "strictUpper": "15"
+    }
+  ]
+}
