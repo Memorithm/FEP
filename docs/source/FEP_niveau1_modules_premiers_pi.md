@@ -59,6 +59,48 @@ Attention : F_m^[d] n'est pas la restriction de F_m (pas unité) lorsque d>1 ; F
 
 Dans la famille de décimations dont d divise m, les possibilités sont en bijection avec les diviseurs positifs de m. Si m=p est premier, les seuls pas sont d=1 et d=p, correspondant à pπ et π. Si m est composé, il existe au moins une échelle intermédiaire d, 1<d<m, donnant un module (m/d)π. Ainsi la propriété « aucune décimation entière intermédiaire dans la famille des multiples entiers de π » équivaut exactement à la primalité de m>=2. Cette distinction découle de la divisibilité et de la définition de la famille ; elle ne prouve pas une signature intrinsèque de la primalité dans le monoïde original.
 
+## 4 bis. Obstruction de simulation de la décimation par mots à pas unité (D)
+
+Soit m>=2, d|m et d>=2, alpha=1/(mπ). On fixe une cible c∈dZ. La translation à pas d recherchée est G_c(x)=x+d u_m(c-x). On souhaite la réaliser sur dZ par un mot fini W de translations ordinaires T_b à pas unité, avec des cibles b∈Z arbitraires, indépendantes de l'état initial. Noter E_W la densité naturelle, dans x=dk, k=0,...,N-1, des indices tels que W(x)!=G_c(x).
+
+**Théorème.** Pour tout tel mot W, y compris le mot vide,
+
+    E_W >= 2/(mπ) > 0.
+
+Aucun mot fini ne réalise donc exactement G_c sur dZ, même si les cibles peuvent être choisies hors de dZ et si la longueur du mot n'est pas bornée a priori.
+
+Preuve. Chaque déplacement W(x)-x est une fonction constante par morceaux de t=frac(x alpha), à frontières finies : après L lettres, l'indice est x+s avec |s|<=L et chaque décision dépend de frac((b-s)alpha-t). Le même fait vaut pour G_c(x)-x. La mesure de Lebesgue normalisée de leur ensemble de désaccords E sur le cercle est exactement E_W par équidistribution de kd alpha, qui est irrationnel. Les valeurs aux frontières, en nombre fini, ne changent pas la densité.
+
+Si W est vide, E_W=1. Sinon noter b sa première cible. Sur l'arc ouvert A=(b alpha-2 alpha,b alpha) modulo 1, les points de phases t et t+2 alpha reçoivent respectivement les déplacements +1 et -1 de T_b. En termes d'indices relevés x et x+2, les deux sorties coïncident (x+1). Cette égalité persiste sous tout suffixe du mot. Par contraste, hors des frontières de G_c, ses deux déplacements sont dans {-d,+d}. La différence de ses deux sorties appartient à {2-2d,2,2+2d}, dont aucun élément n'est nul pour d>=2. Ces affirmations portent sur les déplacements relevés ; elles ne supposent pas que les deux phases initiales appartiennent simultanément à dZ. Pour chaque t de A hors frontières, il y a donc un désaccord à t ou à t+2 alpha. Comme m>=2, 4 alpha<1 ; les arcs A et A+2 alpha sont disjoints. En intégrant les deux indicatrices de désaccord sur A, on obtient
+
+    measure(E)>=measure(E∩A)+measure(E∩(A+2 alpha))>=2 alpha.
+
+L'équidistribution transforme cette mesure en densité sur le seul sous-registre dZ. Cela prouve l'obstruction, même pour d>2 lorsque les deux indices fusionnés par la première lettre ne sont pas tous deux multiples de d. □
+
+**Défaut exact de la répétition naïve.** Pour W=T_c^d, on a
+
+    E_(T_c^d)=2(d-1)/(mπ).
+
+En effet, pour une phase générique à distance physique r de c, si r>=d la direction ne change pas avant le d-ième déplacement. Si d-1<r<d, elle ne change pas non plus avant le dernier déplacement, qui traverse la cible. Dans ces deux cas, W=G_c. Si 0<r<d-1, la direction s'inverse avant le dernier déplacement ; la trajectoire oscille alors à distance inférieure à une unité. Le déplacement total ne peut être +d ou -d dans la direction initiale. Les cas limites de distance entière et les points fixes sont de mesure nulle. Puisque d<=m et mπ/2>d-1, l'arc de distances r<d-1 a longueur 2(d-1). L'équidistribution donne la formule. □
+
+Il s'ensuit, pour le meilleur défaut accessible e*(m,d,c)=inf_W E_W,
+
+    2/(mπ) <= e*(m,d,c) <= 2(d-1)/(mπ).
+
+Pour d=2 ces bornes coïncident : deux répétitions de T_c sont optimales parmi tous les mots finis, sans restriction de longueur. Pour un module premier m=p, la décimation propre vers π impose d=p, et
+
+    2/(pπ) <= e*(p,p,c) <= (2/π)(1-1/p).
+
+Le défaut de la répétition naïve tend donc vers 2/π lorsque p tend vers l'infini. La valeur de l'infimum optimal, et son comportement asymptotique lorsque d=p>2, restent ouverts. Le même théorème vaut pour les composés : ce n'est pas une signature intrinsèque propre aux nombres premiers. Il exclut uniquement les mots fixes de translations, non les politiques adaptatives qui choisissent la cible selon l'état initial ou intermédiaire.
+
+### Contrôle exact indépendant (V)
+
+Pour m=2..48 et chaque diviseur d>=2, construire la partition du cercle induite par toutes les frontières possibles du mot et de G_0. Calculer le déplacement exact dans chaque cellule et additionner la longueur des cellules de désaccord. L'encadrement Machin est certifié à nouveau ; les quotients de réduction et l'ordre des frontières sont identiques aux deux bornes. Les longueurs des cellules sont affines en alpha, ce qui permet de vérifier les inégalités à ces deux bornes, pas seulement au représentant médian. Les frontières individuelles ont mesure nulle et n'interviennent pas dans la densité.
+
+Banc exécuté : 150 couples (m,d), 150 mots de répétition, 1950 autres mots (dont les mots vides et 12 mots pseudo-aléatoires déterministes par couple), 339734 cellules et contrôles d'ordre, 24 cas de doublement optimal, zéro échec. La borne universelle provient de la preuve et non de la seule recherche finie.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_decimation_obstruction.js. Résultat exact dans results/prime_pi/prime_pi_decimation_obstruction.json ; inscrit au manifeste CI.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
