@@ -154,6 +154,10 @@
     {
       "script": "verification/boolean/verify_maximal_local_word_length.js",
       "expected": "results/boolean/maximal_local_word_length.json"
+    },
+    {
+      "script": "verification/boolean/verify_marked_subset_word_metrics.js",
+      "expected": "results/boolean/marked_subset_word_metrics.json"
     }
   ],
   "python": [
