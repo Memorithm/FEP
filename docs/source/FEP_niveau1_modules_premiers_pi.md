@@ -225,6 +225,48 @@ Le nouveau vérificateur reconstruit les partitions de phase de l'enveloppe, mes
 
 Rejeu : node verification/prime_pi/verify_prime_pi_order_relaxation.js. Résultat exact : results/prime_pi/prime_pi_order_relaxation.json ; les exemples sont codés sous forme E=coefficient/(mπ)+halfConstant/2. Le manifeste CI contient le nouveau certificat. La réalisation par mots FEP, l'optimalité globale dans le monoïde et une signature intrinsèque de la primalité restent ouvertes. Aucun changement du référentiel normatif.
 
+## 4 sexies. Obstruction de factorisation du témoin relaxé (D)
+
+Conventions du §4 quinquies : alpha=1/(mπ), s=2alpha, H=1/2, d|m et d>=2. On se place dans le régime (d-1)s>H. Poser k=floor(H/s), r=H-ks, w=min(r,s-r). L'irrationalité de π donne 0<w<s/2. Soit f_* l'enveloppe monotone explicite du §4 quinquies, avec choix de N en cas d'égalité des effectifs. Son erreur vis-à-vis du déplacement recherché est B=H-w.
+
+**Invariant du premier générateur.** Tout mot non vide W de translations ordinaires à pas unité possède un arc A de longueur s tel que son déplacement f_W vérifie
+
+    2+f_W(t+s)-f_W(t)=0
+
+pour presque tout t∈A. En effet, si b est la première cible, prendre A=(b alpha-s,b alpha) modulo 1. Pour t dans A, les trajectoires initiales relevées séparées de deux indices reçoivent respectivement les déplacements +1,-1. Elles fusionnent dès la première lettre et restent fusionnées sous tout suffixe. Les frontières individuelles sont négligeables. L'arc A et A+s sont disjoints puisque 2s<1. Cette condition est plus forte que la simple inégalité d'ordre de R_d.
+
+**Théorème.** Le témoin f_* n'est réalisable ni par un mot fini de translations FEP, ni comme limite en mesure de tels déplacements. Plus précisément, pour tout mot fini W,
+
+    dist(f_W,f_*) = measure{t : f_W(t)!=f_*(t)} >= s-2w > 0.
+
+La même distance est la densité naturelle de désaccord des déplacements sur dZ.
+
+Preuve. Dans la construction de f_*, le demi-cercle P=(-H,0) est conservé seulement quand son nombre de représentants du résidu rho modulo s excède strictement celui de N=(0,H). D'après le comptage du §4 quinquies, cela équivaut, hors frontières, à rho>max(r,s-r)=s-w. Les graines positives C_P sont donc contenues dans l'intervalle de résidus J=(s-w,s), de largeur w, à l'intérieur de (-H,0).
+
+L'enveloppe du §4 quinquies vaut -d sauf aux phases issues d'une graine positive déplacée de js, 0<=j<d. En effet, les graines négatives de déplacement -d ne peuvent augmenter le maximum avec le terme constant -d. Sur la droite des phases relevées, le support de f_*>-d est donc contenu dans les translatés entiers de
+
+    U = union_{0<=j<d}(C_P+js).
+
+L'ensemble U est contenu dans (-H,(d-1)s) et tous ses éléments ont leur résidu modulo s dans J. Un intervalle réel I de longueur s ne peut rencontrer plus de deux translatés U+n : trois translatés exigeraient de rencontrer deux enveloppes séparées d'au moins deux unités dans leurs indices de translation, ce qui imposerait H+ds>=2. Or H+ds<=1/2+2/π<2. Dans I, la mesure de chacun des deux ensembles de résidus possibles est au plus w, puisque I a exactement une période s. On obtient, pour tout arc A de longueur s,
+
+    measure{t∈A : f_*(t)=-d} >= s-2w.
+
+Pour t de cet ensemble, 2+f_*(t+s)-f_*(t)>=2 car f_*>=-d. La condition de collision du premier générateur impose alors que f_W diffère de f_* en t ou en t+s. En intégrant sur A et en utilisant la disjonction de A et A+s, on obtient dist(f_W,f_*)>=s-2w. Le mot vide est également séparé puisque son déplacement est zéro et f_* vaut -d sur un ensemble de mesure au moins s-2w. Enfin, la rotation irrationnelle d alpha et les partitions finies des deux fonctions donnent la même densité sur le sous-registre dZ. □
+
+Pour une décimation totale de pπ avec p>=5, la séparation certifiée s'écrit
+
+    dist(f_W,f_*) >= (2/(pπ)) [1-2||pπ/4||] > 0.
+
+Elle porte sur la différence entre les déplacements du mot et ceux du témoin relaxé, non sur leur différence d'erreurs vis-à-vis de G_0. En particulier, cette preuve n'interdit pas à un autre optimum relaxé d'être réalisable par un mot FEP. Elle ne démontre ni E_W>=1/2, ni une borne strictement supérieure à B pour l'erreur FEP. L'égalité de l'optimum relaxé et de l'infimum FEP reste donc ouverte. Le résultat exclut une stratégie particulière de factorisation directe ou d'approximation en mesure du témoin explicite.
+
+### Contrôle indépendant (V)
+
+Un nouveau vérificateur BigInt reconstruit uniquement les graines positives du témoin, puis sa fonction de déplacement par maximum de contributions. Il partitionne le cercle par les frontières des graines décalées, y compris les décalages nécessaires à f_*(t+s). Il vérifie l'inégalité d'ordre et calcule les intervalles sur lesquels la collision est réalisée. La masse de l'ensemble f_*=-d dans une fenêtre glissante de longueur s est affine par morceaux en son origine ; ses minima sont atteints à une frontière ou à une frontière décalée de -s. Le banc examine exhaustivement ces origines pour les représentants considérés.
+
+Domaine m=2..64, d|m et (d-1)s>1/2 : 60 couples, trois représentants rationnels par couple (bornes Machin et milieu), 180 profils, 22 344 cellules, 21 759 origines critiques de fenêtres et 12 420 segments maximaux de collision comptés sur deux tours. Pour chaque représentant, le minimum de la masse f_*=-d dans une fenêtre de longueur s est au moins s-2w ; aucun arc de collision n'atteint s. Toutes assertions réussies. Les trois représentants sont des contrôles finis exacts ; la propriété universelle repose sur la démonstration.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_factorization_obstruction.js. Résultat exact : results/prime_pi/prime_pi_factorization_obstruction.json ; inscrit au manifeste CI. Suite : classifier les autres optima relaxés satisfaisant l'invariant du premier générateur, puis étudier les collisions imposées par les préfixes successifs. Le référentiel normatif est inchangé.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
