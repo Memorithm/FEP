@@ -340,6 +340,14 @@ pip install python-sat && python3 verification/FEP_6.0_niveau1_information/nu_ex
 
 [Contre-exemple exact et classification](docs/source/FEP_niveau1_collisions_premier_ordre.md) : deux caractères primitifs pairs modulo 34081, avec p=30, ont la même signature normalisée à r=1 (−24), mais diffèrent à r=3. La conjecture de séparation universelle au premier ordre de PR78 est réfutée ; les théorèmes de reconstruction restent valides. Pour les restrictions locales réelles, un seul ordre suffit sur au plus deux premiers unitaires ; pour trois premiers a<b<c, la collision de module équivaut à (b^r−a^r)(c^r−a^r)=a^(2r)−1 et l'égalité signée impose une condition de parité. [Planche vectorielle](docs/figures/FEP_collision_premier_ordre.svg). 62 sommes de diviseurs, 31 différences, 2 300 triplets, 24 400 évaluations de signes. Onze collisions abstraites détectées, dont le triplet (2,3,5) réalisé par un certificat primitif pair. Relecture indépendante et rejeu distant requis.
 
+## Fusions : synchronisation, noyau de l'écho, enroulement, échelle booléenne (D/DA/V)
+
+[Théorèmes et preuves](docs/source/FEP_niveau1_fusions_premiers_resultats.md) : le plus court mot de réinitialisation de M_K vaut exactement ⌊K/2⌋ (borne de Černý (K−1)²) ; le facteur de phase de l'écho est le noyau SimHash / arc-cosinus d'ordre 0, de spectre exact, défini positif pour K impair et de rang K/2+1 pour K pair ; l'automate cellulaire x_i ← f_K(x_i, voisin) conserve l'enroulement pour K impair ; le problème du mot de M_K est dans AC⁰ pour K≤4, dans ACC⁰ mais hors de tout AC⁰[p^k] pour K≥5 (K impair, K pair ≤22 ; cas pair général partiel). Lois inchangées.
+
+```sh
+python3 verification/fusions/verify_fusions.py   # environ 3 s
+```
+
 ## Consolidation éditoriale du manuel unique
 
 **Partie IV intégrée (4 décembre 2026).** Le [manuel cumulatif](docs/FEP_Release_1.0_Niveau_1_manuel.pdf) passe de 32 à 44 pages. Les pages 1 à 32 sont inchangées ; les pages 33 à 44 forment la partie IV, « L’algèbre complète » ([source](docs/source/FEP_niveau1_partie4.src.html)) : chapitre 19, dynamique et information à entrée fixe (PR #51 à #59) ; chapitre 20, le monoïde de l’état complet n’est pas résoluble (PR #81) ; chapitre 21, calcul booléen natif, piste close (PR #82). Chaque énoncé porte son origine (hérité / propre à FEP) et son statut (preuve analytique, preuve assistée, vérification finie, conjecture). La relecture indépendante est dans [verification/relecture_independante/](verification/relecture_independante/) : noyau Python réécrit depuis le manuel 6.0, identique au noyau du laboratoire sur 8 045 976 couples, puis contrôle exhaustif des énoncés. Les chapitres 17 et 18 restent réservés aux monoïdes de $f_K$. L’édition à 32 pages est conservée dans `docs/archive/` pour les constructeurs candidats ci-dessous ; la synthèse candidate A est remplacée par la partie IV.
