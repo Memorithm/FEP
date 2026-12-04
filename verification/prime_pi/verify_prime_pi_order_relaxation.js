@@ -63,7 +63,14 @@ function verify(){
   check(left.cuts===mid.cuts&&mid.cuts===right.cuts,"stable partitions count");
   check(left.error+right.error===2n*mid.error,"affine mass");
   if(mid.mode===0)small++;else {large++;if(mid.error<H)strictRelaxation++}
-  if(m===d&&[2,3,5,7,11,13,17,19,23,31,53,61].includes(m))examples.push({p:m,mode:mid.mode,k:mid.k,coefficient:mid.mode===0?2*(d-1):(mid.k*2*Number(a)<Number(D)/2&& (D/2n-BigInt(mid.k)*2n*a)<(BigInt(mid.k+1)*2n*a-D/2n)?2*mid.k:-2*(mid.k+1)),halfConstant:mid.mode===0?0:((D/2n-BigInt(mid.k)*2n*a)<(BigInt(mid.k+1)*2n*a-D/2n)?0:2)});
+  if(m===d&&[2,3,5,7,11,13,17,19,23,31,53,61].includes(m)){
+   const lower=BigInt(mid.k)*2n*a,upper=BigInt(mid.k+1)*2n*a;
+   const useLower=H-lower<upper-H;
+   const coefficient=mid.mode===0?2*(d-1):useLower?2*mid.k:-2*(mid.k+1);
+   const halfConstant=mid.mode===0||useLower?0:2;
+   check(BigInt(coefficient)*a+BigInt(halfConstant)*H===mid.error,"exact example");
+   examples.push({p:m,mode:mid.mode,k:mid.k,coefficient,halfConstant});
+  }
  }
  return {status:"PASS_EXACT",profiles,small,large,strictRelaxation,cells,monotoneChecks,correctChecks,examples};
 }
