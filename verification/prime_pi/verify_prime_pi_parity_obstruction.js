@@ -7,7 +7,7 @@ function verify(){
  const [l5,h5]=atan(5n),[l239,h239]=atan(239n),lo=16n*l5-4n*h239,hi=16n*h5-4n*l239;
  check(hi*A<Q*S&&lo*B>Q*S,"Machin bounds");
  const mod=(a,b)=>(a%b+b)%b, a=2n*(A+B);
- let profiles=0,words=0,cells=0,proper=0,optimalRepeat=0,parityMismatch=0;
+ let profiles=0,words=0,cells=0,proper=0,optimalRepeat=0,parityMismatch=0,moving=0,movingHalf=0;
  let seed=341721;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n};
  const bestBound=(m,d)=>{
    const D=4n*BigInt(m)*Q;let jBest=0,bl=0n,bh=0n;
@@ -46,6 +46,10 @@ function verify(){
    check(r.coef===2n*BigInt(d-1)&&r.constant===0n,"repeat");
    if(r.massLo===r.bl&&r.massHi===r.bh)optimalRepeat++;
    if(d<m){proper++;check(r.massLo===r.bl&&r.massHi===r.bh,"proper divisor optimal")}
+   const move=certify(m,d,Array.from({length:d},(_,i)=>i));
+   const D=4n*BigInt(m)*Q,repLo=8n*BigInt(d-1)*A,repHi=8n*BigInt(d-1)*B;
+   check(move.massLo===(repLo<D/2n?repLo:D/2n)&&move.massHi===(repHi<D/2n?repHi:D/2n),"moving-target exact defect");
+   moving++;if(move.massLo===D/2n&&move.massHi===D/2n)movingHalf++;
    certify(m,d,[]);
    for(let i=0;i<12;i++)certify(m,d,Array.from({length:1+rnd(2*d+5)},()=>rnd(81)-40));
  }
@@ -56,6 +60,6 @@ function verify(){
    if(m===7)check(r.massLo<repLo&&r.massHi<repHi,"strict improvement");
    examples.push({m,word:w,lowerJ:r.jBest,coefficient:Number(r.coef),halfConstant:Number(r.constant),cells:r.cells,strictImprovement:r.massLo<repLo&&r.massHi<repHi});
  }
- return {status:"PASS_EXACT",profiles,words,cells,proper,optimalRepeat,parityMismatch,examples};
+ return {status:"PASS_EXACT",profiles,words,cells,proper,optimalRepeat,parityMismatch,moving,movingHalf,examples};
 }
 console.log(JSON.stringify(verify()));
