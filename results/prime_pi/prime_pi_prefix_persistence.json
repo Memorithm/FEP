@@ -1,0 +1,126 @@
+{
+  "status": "PASS_EXACT",
+  "pairsTotal": 249,
+  "triplesTested": 16185,
+  "triplesAllowed": 3787,
+  "repeatSurvivors": 214,
+  "repeatTests": 1533,
+  "prefixes": 19825,
+  "residueCells": 294703,
+  "statesChecked": 3530557,
+  "idempotentModules": 60,
+  "globalCells": 7516,
+  "realizedPoints": 3758,
+  "relaxedOptimal": 60,
+  "summaries": [
+    {
+      "m": 5,
+      "pairs": 155,
+      "triplesTested": 10075,
+      "triplesAllowed": 2763,
+      "repeatSurvivors": 134
+    },
+    {
+      "m": 7,
+      "pairs": 46,
+      "triplesTested": 2990,
+      "triplesAllowed": 636,
+      "repeatSurvivors": 41
+    },
+    {
+      "m": 11,
+      "pairs": 15,
+      "triplesTested": 975,
+      "triplesAllowed": 135,
+      "repeatSurvivors": 12
+    },
+    {
+      "m": 13,
+      "pairs": 4,
+      "triplesTested": 260,
+      "triplesAllowed": 20,
+      "repeatSurvivors": 4
+    },
+    {
+      "m": 17,
+      "pairs": 9,
+      "triplesTested": 585,
+      "triplesAllowed": 63,
+      "repeatSurvivors": 9
+    },
+    {
+      "m": 19,
+      "pairs": 20,
+      "triplesTested": 1300,
+      "triplesAllowed": 170,
+      "repeatSurvivors": 14
+    },
+    {
+      "m": 23,
+      "pairs": 0,
+      "triplesTested": 0,
+      "triplesAllowed": 0,
+      "repeatSurvivors": 0
+    },
+    {
+      "m": 29,
+      "pairs": 0,
+      "triplesTested": 0,
+      "triplesAllowed": 0,
+      "repeatSurvivors": 0
+    },
+    {
+      "m": 31,
+      "pairs": 0,
+      "triplesTested": 0,
+      "triplesAllowed": 0,
+      "repeatSurvivors": 0
+    }
+  ],
+  "witnesses": [
+    {
+      "m": 5,
+      "b": 7
+    },
+    {
+      "m": 7,
+      "b": 10
+    },
+    {
+      "m": 11,
+      "b": 17
+    },
+    {
+      "m": 13,
+      "b": 20
+    },
+    {
+      "m": 17,
+      "b": 26
+    },
+    {
+      "m": 19,
+      "b": 29
+    },
+    {
+      "m": 23,
+      "b": 36
+    },
+    {
+      "m": 29,
+      "b": 45
+    },
+    {
+      "m": 31,
+      "b": 48
+    },
+    {
+      "m": 53,
+      "b": 83
+    },
+    {
+      "m": 61,
+      "b": 95
+    }
+  ]
+}
