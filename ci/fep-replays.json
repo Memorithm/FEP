@@ -204,6 +204,10 @@
     {
       "script": "verification/boolean/verify_dyadic_composition.js",
       "expected": "results/boolean/dyadic_composition.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_boolean_weights.js",
+      "expected": "results/boolean/dyadic_boolean_weights.json"
     }
   ],
   "python": [
