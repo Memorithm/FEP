@@ -667,7 +667,7 @@ Utiliser des coordonnées physiques de phase en divisant par alpha. Écrire
 
     u=rho/alpha, v=r/alpha-u, Q=H/alpha=2k+u+v.
 
-Le cercle physique a longueur 2Q. Les conditions sur rho donnent exactement le domaine ouvert
+Le cercle physique a longueur 2Q. Pour un module fixé, u+v=r/alpha est constant ; les conditions sur rho placent (u,v) dans le domaine ouvert
 
     u>0, v>0, 2u+v<2.
 
