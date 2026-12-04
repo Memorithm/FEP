@@ -1,0 +1,26 @@
+{
+  "status": "PASS_EXACT",
+  "totals": {
+    "profiles": 39,
+    "negativeMaps": 969,
+    "negativeInitialStates": 67872,
+    "negativeCycles": 2191,
+    "negativeOrbitSteps": 7820613,
+    "positiveMaps": 228,
+    "positiveInitialStates": 35157,
+    "mutualMaps": 11,
+    "mutualInitialStates": 2108
+  },
+  "official": {
+    "g": 917,
+    "c": 230,
+    "d": 7,
+    "theta": 500,
+    "lo": 493,
+    "hi": 722,
+    "q": 230,
+    "cycleCount": 1,
+    "basinSize": 1001
+  },
+  "scope": "independent scalar maps; exhaustive initial strengths for selected thresholds/delays; all negative-feedback cycles and positive basins; mutual exclusive basins for small scales"
+}
