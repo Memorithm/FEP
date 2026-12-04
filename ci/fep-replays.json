@@ -194,6 +194,10 @@
     {
       "script": "verification/boolean/verify_order_four_sector_rank.js",
       "expected": "results/boolean/order_four_sector_rank.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_sector_metrics.js",
+      "expected": "results/boolean/order_five_sector_metrics.json"
     }
   ],
   "python": [
