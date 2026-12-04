@@ -1,0 +1,628 @@
+{
+  "status": "PASS_EXACT",
+  "affineChecks": 705480,
+  "candidateChecks": 883,
+  "occupationChecks": 377,
+  "directOracleChecks": 1709,
+  "dominanceChecks": 264559,
+  "monotoneChecks": 264559,
+  "evaluations": 453,
+  "partialChecks": 13,
+  "rows": [
+    {
+      "m": 5,
+      "k": 3,
+      "q": 6,
+      "M": 47,
+      "C": 13,
+      "Dmax": 7,
+      "candidates": 1,
+      "occupationThresholds": [
+        0
+      ],
+      "oldExcludedLength": 11,
+      "excludedLength": 11,
+      "capacityAtExcluded": 11,
+      "firstUnexcludedLength": 13,
+      "capacityAtNext": 13,
+      "partialAtNext": null
+    },
+    {
+      "m": 7,
+      "k": 5,
+      "q": 1,
+      "M": 11,
+      "C": 26,
+      "Dmax": 15,
+      "candidates": 2,
+      "occupationThresholds": [
+        0,
+        11
+      ],
+      "oldExcludedLength": 21,
+      "excludedLength": 21,
+      "capacityAtExcluded": 24,
+      "firstUnexcludedLength": 23,
+      "capacityAtNext": 28,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "28174960433954",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "28174960433932",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 11,
+      "k": 8,
+      "q": 1,
+      "M": 17,
+      "C": 60,
+      "Dmax": 33,
+      "candidates": 2,
+      "occupationThresholds": [
+        0,
+        17
+      ],
+      "oldExcludedLength": 43,
+      "excludedLength": 43,
+      "capacityAtExcluded": 58,
+      "firstUnexcludedLength": 45,
+      "capacityAtNext": 62,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "1774638697511162",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "1774638697511196",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 13,
+      "k": 10,
+      "q": 2,
+      "M": 41,
+      "C": 85,
+      "Dmax": 46,
+      "candidates": 2,
+      "occupationThresholds": [
+        0,
+        41
+      ],
+      "oldExcludedLength": 79,
+      "excludedLength": 79,
+      "capacityAtExcluded": 84,
+      "firstUnexcludedLength": 81,
+      "capacityAtNext": 88,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "1014106670708374",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "1014106670708292",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 17,
+      "k": 13,
+      "q": 1,
+      "M": 27,
+      "C": 141,
+      "Dmax": 75,
+      "candidates": 4,
+      "occupationThresholds": [
+        0,
+        27,
+        54
+      ],
+      "oldExcludedLength": 91,
+      "excludedLength": 91,
+      "capacityAtExcluded": 138,
+      "firstUnexcludedLength": 93,
+      "capacityAtNext": 142,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "1887338539246978",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "1887338539246924",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 19,
+      "k": 14,
+      "q": 6,
+      "M": 179,
+      "C": 170,
+      "Dmax": 90,
+      "candidates": 1,
+      "occupationThresholds": [
+        0
+      ],
+      "oldExcludedLength": 169,
+      "excludedLength": 169,
+      "capacityAtExcluded": 169,
+      "firstUnexcludedLength": 171,
+      "capacityAtNext": 171,
+      "partialAtNext": null
+    },
+    {
+      "m": 23,
+      "k": 18,
+      "q": 7,
+      "M": 253,
+      "C": 256,
+      "Dmax": 135,
+      "candidates": 1,
+      "occupationThresholds": [
+        0
+      ],
+      "oldExcludedLength": 255,
+      "excludedLength": 255,
+      "capacityAtExcluded": 255,
+      "firstUnexcludedLength": 257,
+      "capacityAtNext": 257,
+      "partialAtNext": null
+    },
+    {
+      "m": 29,
+      "k": 22,
+      "q": 2,
+      "M": 91,
+      "C": 393,
+      "Dmax": 204,
+      "candidates": 4,
+      "occupationThresholds": [
+        0,
+        91,
+        182
+      ],
+      "oldExcludedLength": 279,
+      "excludedLength": 279,
+      "capacityAtExcluded": 392,
+      "firstUnexcludedLength": 281,
+      "capacityAtNext": 396,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "676007145500926",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "676007145501108",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 31,
+      "k": 24,
+      "q": 1,
+      "M": 49,
+      "C": 454,
+      "Dmax": 236,
+      "candidates": 6,
+      "occupationThresholds": [
+        0,
+        49,
+        98,
+        195
+      ],
+      "oldExcludedLength": 237,
+      "excludedLength": 237,
+      "capacityAtExcluded": 453,
+      "firstUnexcludedLength": 239,
+      "capacityAtNext": 459,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "1943688460114886",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "1943688460114788",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 53,
+      "k": 41,
+      "q": 1,
+      "M": 83,
+      "C": 1299,
+      "Dmax": 664,
+      "candidates": 11,
+      "occupationThresholds": [
+        0,
+        83,
+        166,
+        333,
+        416,
+        499
+      ],
+      "oldExcludedLength": 551,
+      "excludedLength": 577,
+      "capacityAtExcluded": 1293,
+      "firstUnexcludedLength": 579,
+      "capacityAtNext": 1299,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "1549430918953500",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "1549430918953000",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 61,
+      "k": 47,
+      "q": 5,
+      "M": 479,
+      "C": 1709,
+      "Dmax": 871,
+      "candidates": 3,
+      "occupationThresholds": [
+        0,
+        479
+      ],
+      "oldExcludedLength": 1315,
+      "excludedLength": 1315,
+      "capacityAtExcluded": 1706,
+      "firstUnexcludedLength": 1317,
+      "capacityAtNext": 1710,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "563691113593050",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "563691113591900",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 101,
+      "k": 79,
+      "q": 1,
+      "M": 159,
+      "C": 4689,
+      "Dmax": 2373,
+      "candidates": 19,
+      "occupationThresholds": [
+        0,
+        159,
+        476,
+        635,
+        952,
+        1111,
+        1428,
+        1587,
+        1904,
+        2063
+      ],
+      "oldExcludedLength": 1527,
+      "excludedLength": 1763,
+      "capacityAtExcluded": 4686,
+      "firstUnexcludedLength": 1765,
+      "capacityAtNext": 4694,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "310116469687464",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "310116469686512",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 223,
+      "k": 175,
+      "q": 3,
+      "M": 1051,
+      "C": 22720,
+      "Dmax": 11424,
+      "candidates": 19,
+      "occupationThresholds": [
+        0,
+        1051,
+        2102,
+        3503,
+        4554,
+        5955,
+        7006,
+        8407,
+        9458,
+        10859
+      ],
+      "oldExcludedLength": 8645,
+      "excludedLength": 8911,
+      "capacityAtExcluded": 22716,
+      "firstUnexcludedLength": 8913,
+      "capacityAtNext": 22724,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "83181546904072",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "83181546908976",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 233,
+      "k": 182,
+      "q": 224,
+      "M": 81983,
+      "C": 24711,
+      "Dmax": 12421,
+      "candidates": 1,
+      "occupationThresholds": [
+        0
+      ],
+      "oldExcludedLength": 24709,
+      "excludedLength": 24709,
+      "capacityAtExcluded": 24709,
+      "firstUnexcludedLength": 24711,
+      "capacityAtNext": 24711,
+      "partialAtNext": null
+    },
+    {
+      "m": 251,
+      "k": 197,
+      "q": 3,
+      "M": 1183,
+      "C": 28764,
+      "Dmax": 14454,
+      "candidates": 19,
+      "occupationThresholds": [
+        0,
+        1183,
+        2760,
+        4337,
+        5520,
+        7097,
+        8674,
+        9857,
+        11434,
+        13011
+      ],
+      "oldExcludedLength": 10369,
+      "excludedLength": 11157,
+      "capacityAtExcluded": 28761,
+      "firstUnexcludedLength": 11159,
+      "capacityAtNext": 28771,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "199527582005318",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "199527581996644",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 997,
+      "k": 783,
+      "q": 11,
+      "M": 17227,
+      "C": 451921,
+      "Dmax": 226245,
+      "candidates": 25,
+      "occupationThresholds": [
+        0,
+        17227,
+        36020,
+        54813,
+        73606,
+        92399,
+        111192,
+        129985,
+        148778,
+        167571,
+        186364,
+        205157,
+        222384
+      ],
+      "oldExcludedLength": 158835,
+      "excludedLength": 162593,
+      "capacityAtExcluded": 451913,
+      "firstUnexcludedLength": 162595,
+      "capacityAtNext": 451923,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "46178960427498",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "46178960465084",
+          "denominator": "6366197723675812"
+        }
+      }
+    },
+    {
+      "m": 1009,
+      "k": 792,
+      "q": 1,
+      "M": 1585,
+      "C": 462673,
+      "Dmax": 231624,
+      "candidates": 274,
+      "occupationThresholds": [
+        0,
+        1585,
+        3170,
+        4755,
+        6340,
+        7925,
+        9510,
+        11095,
+        12680,
+        14265,
+        15850,
+        17435,
+        19020,
+        20605,
+        22190,
+        25359,
+        26944,
+        28529,
+        30114,
+        31699,
+        33284,
+        34869,
+        36454,
+        38039,
+        39624,
+        41209,
+        42794,
+        44379,
+        45964,
+        49133,
+        50718,
+        52303,
+        53888,
+        55473,
+        57058,
+        58643,
+        60228,
+        61813,
+        63398,
+        64983,
+        66568,
+        68153,
+        69738,
+        72907,
+        74492,
+        76077,
+        77662,
+        79247,
+        80832,
+        82417,
+        84002,
+        85587,
+        87172,
+        88757,
+        90342,
+        91927,
+        93512,
+        96681,
+        98266,
+        99851,
+        101436,
+        103021,
+        104606,
+        106191,
+        107776,
+        109361,
+        110946,
+        112531,
+        114116,
+        115701,
+        117286,
+        120455,
+        122040,
+        123625,
+        125210,
+        126795,
+        128380,
+        129965,
+        131550,
+        133135,
+        134720,
+        136305,
+        137890,
+        139475,
+        141060,
+        144229,
+        145814,
+        147399,
+        148984,
+        150569,
+        152154,
+        153739,
+        155324,
+        156909,
+        158494,
+        160079,
+        161664,
+        163249,
+        164834,
+        168003,
+        169588,
+        171173,
+        172758,
+        174343,
+        175928,
+        177513,
+        179098,
+        180683,
+        182268,
+        183853,
+        185438,
+        187023,
+        188608,
+        191777,
+        193362,
+        194947,
+        196532,
+        198117,
+        199702,
+        201287,
+        202872,
+        204457,
+        206042,
+        207627,
+        209212,
+        210797,
+        212382,
+        215551,
+        217136,
+        218721,
+        220306,
+        221891,
+        223476,
+        225061,
+        226646,
+        228231,
+        229816,
+        231401
+      ],
+      "oldExcludedLength": 52033,
+      "excludedLength": 52349,
+      "capacityAtExcluded": 462656,
+      "firstUnexcludedLength": 52351,
+      "capacityAtNext": 462688,
+      "partialAtNext": {
+        "widthAtQLower": {
+          "numerator": "15317331197964",
+          "denominator": "6366197723675814"
+        },
+        "widthAtQUpper": {
+          "numerator": "15317331245512",
+          "denominator": "6366197723675812"
+        }
+      }
+    }
+  ]
+}
