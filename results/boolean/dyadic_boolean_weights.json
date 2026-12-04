@@ -13,6 +13,10 @@
   "refinementChecks": 166592,
   "nonDyadic": 2628,
   "fullAdderChecks": 8,
+  "mobiusChecks": 1680,
+  "walshChecks": 1680,
+  "partitionChecks": 1088,
+  "partitionObstructions": 340,
   "layers": [
     {
       "p": 0,
