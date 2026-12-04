@@ -73,6 +73,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_factorization_obstruction.js",
       "expected": "results/prime_pi/prime_pi_factorization_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_prefix_hierarchy.js",
+      "expected": "results/prime_pi/prime_pi_prefix_hierarchy.json"
     }
   ],
   "python": [
