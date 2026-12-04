@@ -8,7 +8,8 @@
     "boolean",
     "transition_monoid",
     "real_phase_local_groups",
-    "prime_pi"
+    "prime_pi",
+    "reconstruction"
   ],
   "json_replays": [
     {
@@ -149,7 +150,8 @@
     }
   ],
   "python": [
-    "verification/boolean/countercheck_minimal_profile.py"
+    "verification/boolean/countercheck_minimal_profile.py",
+    "verification/reconstruction/verify_root_split.py"
   ],
   "rust": [
     {
