@@ -143,6 +143,42 @@ Une exploration heuristique C++ séparée (MT19937 graine 173181, 384 phases éc
 
 Rejeu : node verification/prime_pi/verify_prime_pi_parity_obstruction.js. Résultat exact : results/prime_pi/prime_pi_parity_obstruction.json. Le manifeste CI contient le nouveau certificat. Les politiques adaptatives, les valeurs optimales exactes pour les décimations totales m>=5, et un invariant propre à la primalité restent ouverts.
 
+## 4 quater. Longueur minimale : optimum exact et séparation des réussites directionnelles (D)
+
+Conventions des §4 bis et 4 ter : alpha=1/(mπ), d|m, d>=2, cible c=0. L'erreur E_W est une densité naturelle, égale à la mesure normalisée de désaccord des déplacements sur le cercle.
+
+**Théorème.** Pour les mots de longueur au plus d, le minimum est atteint par un mot de longueur d et vaut exactement
+
+    e*_{<=d}(m,d) = min(2(d-1)/(mπ),1/2).
+
+En outre, tout mot de longueur d ayant une mesure de réussite strictement positive dans chacun des deux demi-cercles a nécessairement
+
+    E_W >= 2(d-1)/(mπ).
+
+Preuve. Hors des frontières, une translation déplace d'une unité dans l'un des deux sens. Aucun mot de longueur L<d ne peut donc réaliser le déplacement requis ±d ; son erreur est 1. Pour L=d, la réussite dans le demi-cercle positif exige que toutes les lettres déplacent de +1, et la réussite dans le demi-cercle négatif exige que toutes déplacent de -1. Noter P l'ensemble des phases correctes dans le premier demi-cercle et N celui des phases correctes dans le second, en négligeant les frontières de mesure nulle.
+
+Pour chaque lettre j (0<=j<d), la condition de déplacement positif pour une phase initiale t se calcule à la phase t+j alpha ; la condition négative pour une phase initiale s se calcule à s-j alpha. Chacune est un demi-cercle ouvert translaté. L'intersection de ce demi-cercle avec le demi-cercle initial correspondant est un intervalle (éventuellement vide) dans ses coordonnées relevées. En intersectant toutes les conditions, P et N sont donc chacun un intervalle dans les relèvements respectifs (-1/2,0) et (0,1/2).
+
+Si l'un est de mesure nulle, la mesure totale de réussite est au plus 1/2. Si les deux ont une mesure positive, l'ensemble N-P={s-t : s∈N,t∈P} est un intervalle ouvert inclus dans (0,1), de longueur measure(P)+measure(N). Il ne peut contenir aucun des points 2j alpha, j=0,...,d-1 : si s-t=2j alpha, les phases au moment de la lettre j seraient identiques alors que les deux trajectoires exigeraient des directions opposées vers la même cible. Contradiction. Ce raisonnement sur les phases génériques ne suppose pas que les deux phases initiales appartiennent simultanément au registre dZ ; la mesure est transférée à sa densité par équidistribution.
+
+L'intervalle N-P est donc contenu dans un des intervalles ouverts entre les points successifs
+
+    0, 2 alpha, 4 alpha, ..., 2(d-1) alpha, 1.
+
+Leur plus grande longueur est 1-2(d-1)alpha, car 2d alpha<=2/π<1. Il vient measure(P)+measure(N)<=1-2(d-1)alpha. D'où la seconde assertion. En combinant les cas unilatéral et bilatéral, le succès total est au plus max(1/2,1-2(d-1)alpha), soit l'erreur au moins min(1/2,2(d-1)alpha). La construction à cible mobile du §4 ter atteint exactement cette valeur avec d lettres. □
+
+Pour p premier>=5 et m=d=p, la borne optimale à longueur p vaut 1/2, et une réussite bilatérale de mesure positive est même strictement moins bonne. En effet 2(p-1)/(pπ)>1/2 pour p>=5. Tout éventuel mot meilleur que 50% doit avoir au moins p+2 lettres : L<p est impossible, L=p est résolu, et L=p+1 a une parité incorrecte (erreur 1 par §4 ter). Une amélioration n'est pas exclue pour L>=p+2 de même parité. Il n'est pas affirmé que ce seuil de longueur suffise.
+
+### Contrôle exact (V)
+
+Le vérificateur de longueur minimale reconstruit les partitions de phase et mesure séparément les réussites dans les deux demi-cercles. Les mesures sont certifiées aux deux extrémités de l'encadrement Machin. Il vérifie la connexité des cellules de réussite directionnelle, la borne bilatérale et l'optimalité de la construction mobile. Domaine m=2..48, d|m, d>=2 : 150 couples, 2700 mots (répétition, cible mobile et 16 mots déterministes pseudo-aléatoires par couple), 425212 cellules, 252 mots unilatéraux, 929 bilatéraux, 1519 de réussite nulle, 256 témoins optimaux parmi les 300 constructions fixe et mobile, 44 couples pour lesquels une amélioration exige au moins d+2 lettres. Toutes assertions réussies.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_minimal_length.js. Résultat exact dans results/prime_pi/prime_pi_minimal_length.json, inscrit dans ci/fep-replays.json.
+
+### Exploration des mots plus longs (O)
+
+Une recherche heuristique C++ effectivement exécutée sur p=5,7,11, longueurs p+2,p+4,...,p+14, 384 phases médianes uniformément espacées, MT19937 graine 481223, 16 redémarrages et 500 mutations par longueur (168000 mutations au total), n'a trouvé aucun score supérieur à 192/384. Les cibles étaient choisies dans une fenêtre bornée ; le calcul utilisait des flottants pour le filtrage. Ce résultat négatif ne démontre ni l'optimalité globale à 1/2 ni l'absence de mots améliorants dans ces longueurs. Le témoin mobile exact reste la meilleure construction certifiée dans ce travail. La recherche d'ordres locaux et d'un invariant propre à la primalité demeure ouverte.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
