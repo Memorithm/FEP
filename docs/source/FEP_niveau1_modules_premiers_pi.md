@@ -584,6 +584,59 @@ Les deux parcours ordinaires ont évalué 25 095 prolongements ; les deux parcou
 
 Rejeu : node verification/prime_pi/verify_prime_pi_bounded_search.js. Résultat : results/prime_pi/prime_pi_bounded_search.json. Certificat enregistré au manifeste. La congruence asymptotique est valable pour tout module de phase irrationnel à pas unité ; les partitions de résidus et le filtre concret de cette section concernent les décimations totales mπ étudiées ici. Suite : ajouter la faisabilité par parité, élargir les alphabets, et rechercher un argument qui couvre les cibles arbitraires sans horizon fixé. La conjecture des 50% reste ouverte hors des domaines bornés certifiés. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
 
+## 4 quaterdecies. Réduction finie des cibles arbitraires et optimum global à longueur bornée (D)
+
+Conventions précédentes : m=d>=5 entier, alpha=1/(mπ), H=1/2, s=2alpha. La densité d'erreur est la mesure de désaccord des déplacements, les frontières ponctuelles étant de mesure nulle.
+
+**Théorème de réduction symbolique.** Fixer la longueur L>=1. Autoriser provisoirement chaque lettre i=0,...,L-1 à viser une phase beta_i quelconque du cercle, indépendamment de l'état. Poser B=L(L-1)/2. Le minimum de la densité d'erreur sur ces phases continues est atteint parmi les phases symboliques
+
+    beta_i = frac((i+2n_i)alpha+h_i H),
+    -B<=n_i<=B entier, h_i∈{0,1}.
+
+Ce minimum est exactement l'infimum sur les mots de longueur L à cibles entières arbitraires. Il n'est pas affirmé que chaque phase symbolique soit réalisée par un entier, ni que l'infimum sur les cibles entières soit atteint.
+
+Preuve. Hors des frontières, après i lettres le déplacement v satisfait |v|<=i, v≡i mod2. Introduire theta_i=beta_i-i alpha modulo 1 et choisir ses coordonnées dans [0,1]. Les frontières possibles de la décision i sont
+
+    frac(theta_i+2q alpha+hH), q=0,...,i, h∈{0,1},
+
+car i-v=2q. Ajouter les deux frontières fixes 0,H de la cible finale. Sur le cube des theta_i, construire l'arrangement fini des hyperplans de coïncidence modulo 1 entre ces frontières, entre une frontière mobile et une frontière fixe, et les faces du cube. Sur chaque cellule ouverte de dimension maximale de cet arrangement, l'ordre cyclique des frontières, leurs réductions modulo 1 et les déplacements entiers sur les intervalles ouverts sont constants au sens combinatoire. Les déplacements le sont par induction sur les lettres : chaque frontière possible de la prochaine décision figure dans la partition. La longueur de chaque intervalle est affine dans les theta_i ; l'erreur est donc affine dans cette cellule.
+
+La fonction d'erreur est continue sur le cube, avec identification des phases 0 et 1. Pour toute suite de paramètres convergeant vers un paramètre fixé, à l'exception des frontières finies du mot limite, toutes les décisions du mot sont stables à partir d'un certain rang, par induction. Le déplacement converge ponctuellement hors de cet ensemble ; la convergence dominée des indicatrices de désaccord donne la continuité de leur intégrale. Ainsi l'affinité s'étend à la fermeture de chaque cellule de dimension maximale. Un minimum sur le cube compact existe et l'un des sommets de l'arrangement l'atteint.
+
+À un sommet, les contraintes actives entre variables sont des égalités
+
+    theta_i-theta_j = 2(q_j-q_i)alpha + hH, h entier,
+
+avec 0<=q_i<=i, 0<=q_j<=j. Les contraintes actives d'ancrage (frontières fixes et faces du cube) sont de la forme theta_i=-2q_i alpha+hH, avec 0<=q_i<=i (q_i=0 pour les faces du cube). Construire le graphe des contraintes, en ajoutant un sommet racine pour la constante zéro. Chaque composante doit être reliée à la racine : sinon une translation infinitésimale commune des variables de cette composante préserve toutes les contraintes actives, et les contraintes inactives restent strictes pour un déplacement suffisamment petit, ce qui contredit l'extrémalité du sommet. Pour chaque variable i, choisir un chemin simple de la racine à i. En additionnant les contraintes du chemin, la contribution d'un sommet interne j au coefficient de 2alpha est la différence de deux entiers de [0,j], donc de magnitude au plus j. Le sommet final contribue au plus i, et la racine zéro. La somme a donc une magnitude au plus 0+1+...+(L-1)=B. Il en résulte theta_i=2n_i alpha+h_i H modulo 1, |n_i|<=B. En revenant à beta_i, on obtient la famille annoncée.
+
+Enfin, alpha irrationnel entraîne la densité des phases b alpha, b entier. Leur produit cartésien est dense dans le tore des L cibles. La continuité de l'erreur donne l'égalité entre le minimum continu et l'infimum sur les cibles entières. En particulier, une amélioration stricte sous 1/2 dans le problème symbolique impliquerait l'existence d'un mot entier améliorant 1/2 ; inversement une exclusion sur toute la famille symbolique exclut toutes les cibles entières. □
+
+**Corollaire algorithmique.** À chaque profondeur i, il suffit d'explorer 2(2B+1) phases symboliques, avec le même B associé à la longueur totale L. L'alphabet dépend de i ; la déduplication par clé générique est donc effectuée séparément à chaque profondeur, et non globalement entre profondeurs. Le filtre L_(L-i) du §4 terdecies s'applique également aux cibles de phase continue : hors frontières toutes les lettres déplacent de ±1, conservent l'ordre sur une classe de parité et préservent les collisions. Ses preuves de monotonie et d'exclusion à horizon fini ne demandent pas que les phases soient réalisées par des indices entiers. La congruence générique du §4 terdecies s'applique aussi, puisque les frontières sont finies et les déplacements bornés. On peut ainsi élaguer un préfixe lorsque sa borne atteint H, sans exclure une amélioration stricte. La réduction rend le problème à longueur donnée décidable par une exploration finie et un oracle exact de comparaison des phases. Elle ne rend pas fini le problème sans borne de longueur.
+
+### Résultat global pour 5π et 7π (D+V)
+
+Appliquer le théorème à L=m+2 pour m=5,7. Le certificat ci-dessous exclut tous les mots symboliques d'erreur strictement inférieure à 1/2 à cette longueur. Pour les mots de longueur inférieure à m, la magnitude du déplacement empêche toute réussite générique. À longueur m, le §4 quater donne l'optimum 1/2, atteint par les cibles entières successives 0,1,...,m-1. À longueur m+1, la parité est incorrecte et l'erreur vaut 1. On obtient donc
+
+    min_(|W|<=7) E_(5π)(W) = 1/2,
+    min_(|W|<=9) E_(7π)(W) = 1/2.
+
+Ces minima portent sur toutes les cibles entières, sans borne sur leurs indices. Toute amélioration stricte éventuelle exige au moins 9 lettres pour 5π et 11 pour 7π, par parité. Il n'est pas affirmé qu'une telle amélioration existe à ces longueurs.
+
+### Certificat exact de recherche symbolique (V)
+
+Le nouveau vérificateur BigInt étend la composition canonique générique aux cibles (j,h), correspondant à frac(j alpha+hH). Pour L fixé et B=L(L-1)/2, les seules frontières possibles des déplacements génériques ont un indice pair j compris entre -2B et 2B+2(L-1), avec h=0,1. Le vérificateur certifie au préalable les quotients de réduction et l'ordre strict de **toutes** ces frontières aux deux extrémités de l'encadrement Machin. Cela garantit également la stabilité des décisions d'inclusion ou non dans les raffinements incrémentaux. Les partitions de résidus, calculées sur les frontières canoniques, sont certifiées par leurs quotients et leur ordre aux mêmes deux extrémités. Les coûts d'élagage sont des sommes affines ; chaque comparaison à 1/2 est certifiée aux deux bornes. Aucun échantillonnage uniforme ni quotient rationnel du registre n'est utilisé.
+
+Le parcours par profondeur évalue tous les prolongements symboliques des clés génériques non exclues à la profondeur précédente. Il calcule la borne à horizon fini et vérifie sa monotonie pour chaque prolongement. Il ne supprime que les branches dont la borne atteint 1/2 et les clés égales à profondeur égale. La frontière devient vide à la profondeur quatre pour les deux modules. Le certificat vérifie également, avec les cibles entières 0,...,m-1, l'erreur exacte 1/2 et son égalité à la borne d'horizon zéro.
+
+| m | L | B | Phases par lettre | Prolongements évalués | Clés non exclues aux profondeurs 1,2,3,4 |
+|---:|---:|---:|---:|---:|---|
+| 5 | 7 | 21 | 86 | 19 952 | 20,30,181,0 |
+| 7 | 9 | 36 | 146 | 110 376 | 22,214,519,0 |
+
+Total : 130 328 prolongements, 130 342 normalisations (y compris les racines et les constructions témoins), 863 403 cellules ouvertes, 260 frontières dans les univers globaux certifiés, 130 328 contrôles de monotonie et deux contrôles terminaux sur les constructions entières. Zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_global_horizon.js. Résultat : results/prime_pi/prime_pi_global_horizon.json. Certificat enregistré au manifeste. La réduction symbolique est générale pour les modules irrationnels à pas unité et une cible décimée à frontières fixes 0,H ; le banc concret couvre seulement m=5,7 et les longueurs indiquées. La conjecture sans horizon de longueur demeure ouverte, ainsi que l'extension du résultat exhaustif aux autres premiers. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
