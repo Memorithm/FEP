@@ -110,6 +110,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_global_horizon.js",
       "expected": "results/prime_pi/prime_pi_global_horizon.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_four_endpoint_obstruction.js",
+      "expected": "results/prime_pi/prime_pi_four_endpoint_obstruction.json"
     }
   ],
   "python": [
