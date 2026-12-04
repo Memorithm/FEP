@@ -311,6 +311,54 @@ Domaine m=d=5..64 : 60 modules, 180 représentants, 53 976 cellules de phase, 1 
 
 Rejeu : node verification/prime_pi/verify_prime_pi_prefix_hierarchy.js. Résultat exact : results/prime_pi/prime_pi_prefix_hierarchy.json ; septième certificat inscrit au manifeste CI. Suite : classifier les préfixes de longueur deux à cibles distinctes et examiner les contraintes sur les suffixes factorisables. Aucun changement du référentiel normatif ; antériorité bibliographique et relecture indépendante non établies.
 
+## 4 octies. Classification des deuxièmes cibles après T_0 (D)
+
+Conventions des §4 quinquies à 4 septies : m=d>=5 entier (premier ou composé), alpha=1/(mπ), s=2alpha, H=1/2, k=floor(H/s), r=H-ks, w=min(r,s-r). Cible finale ramenée à zéro. Poser C=(2k-1)alpha=H-r-alpha. On a k>=3, k+1<=m-1, 0<w<alpha, et alpha<C<C+w<H.
+
+Soit W un mot commençant par T_0 puis T_b, avec suffixe arbitraire. Noter beta=||b alpha||∈[0,H], distance circulaire normalisée de la deuxième cible à la première. Par conjugaison x↦-x, on peut supposer que la phase de b est beta, et non -beta. Les déplacements et l'erreur se réfléchissent simultanément, ce qui ne modifie pas la mesure.
+
+**Théorème.** Pour tout tel W,
+
+    E_W >= L_m(beta) = H-w + clip_w(alpha-beta) + clip_w(C+w-beta),
+
+où clip_w(x)=max(0,min(w,x)). Cette valeur est exactement la borne obtenue en maximisant, indépendamment dans chaque chaîne de résidus, le nombre de représentants dont les sorties finales prescrites respectent l'ordre et les collisions du préfixe. Elle n'est pas revendiquée comme l'optimum sur les suffixes FEP, ni même comme l'optimum d'un suffixe global relaxé.
+
+En particulier, les cinq régimes sont :
+
+| Distance beta | Borne L_m(beta) |
+|---|---|
+| 0<=beta<=alpha-w | H+w |
+| alpha-w<=beta<=alpha | H+alpha-beta |
+| alpha<=beta<=C | H |
+| C<=beta<=C+w | H+C-beta |
+| C+w<=beta<=H | H-w |
+
+Aux extrémités communes, les expressions coïncident. Tout mot commençant par T_0 qui améliore strictement l'erreur 1/2 doit donc avoir une deuxième cible de distance circulaire physique strictement supérieure à 2k-1 unités. La fraction des phases de deuxième cible qui restent admissibles à cette amélioration est exactement 2(H-C)=2(r+alpha), strictement comprise entre 2alpha et 6alpha. Par équidistribution de b alpha pour b entier, cette fraction est aussi la densité naturelle des indices de cibles non exclus par cette seule borne. Il ne s'agit pas de la densité des mots qui réussissent effectivement à améliorer 1/2.
+
+### Preuve
+
+Sur une chaîne de résidu rho∈(0,s), les phases initiales sont t_j=js+rho dans (-H,H). Écarter les frontières, négligeables pour la mesure. Poser a=k+[rho>s-r] pour le nombre de représentants dans P=(-H,0), et n=k+[rho<r] pour ceux de N=(0,H). Les indices de P sont -a,...,-1 ; ceux de N sont 0,...,n-1. Après T_0, les phases relevées sont q_j=t_j+alpha dans P et q_j=t_j-alpha dans N, toutes dans (-H+alpha,H-alpha). Sur chaque côté, elles sont espacées de s ; les deux chaînes de sorties se rejoignent en q_{-1}=q_0=rho-alpha. Leurs indices de sortie sont donc ordonnés et de même parité.
+
+Lors de la deuxième translation, deux sorties adjacentes q et q+s fusionnent précisément si q appartient à (beta-s,beta) modulo 1. Ceci résulte des déplacements +1,-1 vers beta. Comme beta∈[0,H] et q∈(-H+alpha,H-alpha), seul l'arc relevé (beta-s,beta) peut intervenir : ses translatés de ±1 sont hors de la plage de q. Toutes les valeurs q_j partagent un même résidu modulo s, et l'arc a exactement longueur s. Il peut donc contenir au plus une valeur distincte q_j. En particulier, il ne peut y avoir simultanément une collision interne à P et une collision interne à N : les intervalles de paires adjacentes de ces deux chaînes se rejoignent au plus au point q_0. Une collision interne supprime exactement une possibilité de réussite dans le côté correspondant, puisqu'une lettre de déplacement ±1 ne peut fusionner deux sorties séparées de plus de deux indices. Les collisions entre côtés sont traitées par la contrainte d'ordre suivante.
+
+Comme au §4 septies, toute sélection mixte de réussites dans P et N doit avoir ses indices les plus proches du centre -i et j vérifiant i+j>=m. Sa cardinalité est au plus a+n+1-m, au plus max(a,n), et strictement inférieure à max(a,n) lorsque a!=n, puisque min(a,n)=k<=m-2. Une sélection pure peut conserver tous les représentants de son côté sauf un par collision interne : elle est compatible avec l'ordre des sorties du préfixe et les sorties finales requises, qui sont strictement croissantes sur ce côté. Il s'ensuit que le maximum de réussites dans la chaîne, au sens des seules contraintes du préfixe et d'ordre final, est max(a,n), sauf lorsque le côté strictement majoritaire subit une collision interne ; il vaut alors max(a,n)-1. En cas d'égalité des effectifs, au moins un côté est intact, ce qui atteint max(a,n). Dans le cas de majorité stricte avec collision, l'autre côté est intact et compte exactement max(a,n)-1 représentants. Ainsi cette majoration de cardinalité est exacte pour la relaxation chaîne par chaîne.
+
+Il reste à mesurer les résidus de majorité stricte ayant une collision interne. N est majoritaire sur rho∈(0,w). Les intervalles entre sorties adjacentes de N couvrent (rho-alpha,rho-alpha+ks) hors des points de jonction, qui sont négligeables en rho pour beta fixé. Comme rho<alpha et beta>=0, la condition de collision interne est beta<C+rho. Sa mesure dans (0,w) vaut clip_w(C+w-beta). P est majoritaire sur rho∈(s-w,s). Les intervalles entre sorties adjacentes de P ont pour extrémité supérieure rho-alpha, et pour extrémité inférieure rho+alpha-(k+1)s<0. La condition de collision interne est donc beta<rho-alpha, de mesure clip_w(alpha-beta). Les autres résidus n'imposent aucune pénalité supplémentaire.
+
+En intégrant la cardinalité maximale sur rho∈(0,s), la réussite est au plus H+w moins la somme de ces deux mesures. La densité naturelle sur dZ est égale à la mesure normalisée sur le cercle par équidistribution. Cela donne la formule. □
+
+**Exemples.** Pour 5π, k=3 : une amélioration sous 50% exige une deuxième cible de distance physique supérieure à 5. Pour 7π, k=5 : elle exige une distance supérieure à 9, dans un cercle de demi-circonférence 7π/2. Pour 11π, k=8 : distance supérieure à 15. Ces résultats ne prouvent pas qu'une cible admissible permette effectivement une amélioration.
+
+### Certificat indépendant (V)
+
+Le vérificateur construit les cellules de résidus pour chaque phase beta. Les frontières fixes sont 0,s,r,s-r ; les frontières mobiles ont la forme beta+nH±alpha modulo s, avec -2<=n<=2 suffisant pour couvrir les deux décisions sur la plage de phases relevées. Pour chaque représentant rationnel, l'intégrale du coût minimal par chaînes est affine en beta entre les coïncidences des frontières mobiles avec les frontières fixes, y compris les passages par 0 modulo s. Les frontières mobiles ont toutes la même pente ; leurs coïncidences mutuelles ne changent donc pas à l'intérieur d'une cellule. L'évaluation aux extrémités et au milieu de chaque cellule vérifie exhaustivement la formule pour ce représentant.
+
+Le calcul indépendant ne suppose pas la classification analytique des collisions. Il forme pour chaque chaîne les sorties de préfixe z_j et les sorties finales prescrites y_j. Un algorithme de plus longue sous-suite non décroissante pondérée, implémenté par arbre de Fenwick de maxima, regroupe les z_j égaux et n'autorise dans un même groupe que les y_j égaux. Les groupes de z_j strictement croissants peuvent se succéder si leurs y_j sont non décroissants. Les mises à jour sont différées jusqu'à la fin de chaque groupe. Cela calcule exactement le maximum compatible avec l'ordre et les collisions, sans supposer la réalisabilité d'un suffixe.
+
+Banc BigInt exécuté pour m=5..64, aux deux bornes de Machin et à leur milieu : 60 modules, 180 représentants, 34 326 cellules de phase de deuxième cible, 68 832 évaluations de cible (frontières et milieux), 477 489 cellules de résidus, 32 326 437 états et requêtes de maxima. Aucune assertion échouée. Les représentants sont des contrôles rationnels exacts ; la preuve analytique établit le résultat pour le registre irrationnel et pour toutes les cibles.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_two_target_prefix.js. Résultat exact : results/prime_pi/prime_pi_two_target_prefix.json. Certificat inscrit au manifeste CI. Suite : étendre aux premières cibles arbitraires, puis classifier les préfixes de longueur trois et rechercher un suffixe global compatible. La conjecture des 50% reste ouverte. Aucune propriété exclusive des nombres premiers ni priorité bibliographique n'est revendiquée ; relecture indépendante requise. Noyau normatif inchangé.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
