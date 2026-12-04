@@ -1,0 +1,96 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": 216,
+  "small": 156,
+  "large": 60,
+  "strictRelaxation": 60,
+  "cells": 61560,
+  "monotoneChecks": 61560,
+  "correctChecks": 19080,
+  "examples": [
+    {
+      "p": 2,
+      "mode": 0,
+      "k": 1,
+      "coefficient": 2,
+      "halfConstant": 0
+    },
+    {
+      "p": 3,
+      "mode": 0,
+      "k": 2,
+      "coefficient": 4,
+      "halfConstant": 0
+    },
+    {
+      "p": 5,
+      "mode": 1,
+      "k": 3,
+      "coefficient": -8,
+      "halfConstant": 2
+    },
+    {
+      "p": 7,
+      "mode": 1,
+      "k": 5,
+      "coefficient": 10,
+      "halfConstant": 0
+    },
+    {
+      "p": 11,
+      "mode": 1,
+      "k": 8,
+      "coefficient": -18,
+      "halfConstant": 2
+    },
+    {
+      "p": 13,
+      "mode": 1,
+      "k": 10,
+      "coefficient": 20,
+      "halfConstant": 0
+    },
+    {
+      "p": 17,
+      "mode": 1,
+      "k": 13,
+      "coefficient": 26,
+      "halfConstant": 0
+    },
+    {
+      "p": 19,
+      "mode": 1,
+      "k": 14,
+      "coefficient": -30,
+      "halfConstant": 2
+    },
+    {
+      "p": 23,
+      "mode": 1,
+      "k": 18,
+      "coefficient": 36,
+      "halfConstant": 0
+    },
+    {
+      "p": 31,
+      "mode": 1,
+      "k": 24,
+      "coefficient": 48,
+      "halfConstant": 0
+    },
+    {
+      "p": 53,
+      "mode": 1,
+      "k": 41,
+      "coefficient": -84,
+      "halfConstant": 2
+    },
+    {
+      "p": 61,
+      "mode": 1,
+      "k": 47,
+      "coefficient": -96,
+      "halfConstant": 2
+    }
+  ]
+}
