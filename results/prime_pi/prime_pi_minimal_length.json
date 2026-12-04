@@ -1,0 +1,11 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": 150,
+  "words": 2700,
+  "cells": 425212,
+  "oneSided": 252,
+  "twoSided": 929,
+  "noSuccess": 1519,
+  "attained": 256,
+  "strictLongerNecessary": 44
+}
