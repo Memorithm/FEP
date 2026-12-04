@@ -1,0 +1,2529 @@
+{
+  "status": "PASS_EXACT",
+  "graphs": 91,
+  "vertices": 130770,
+  "arcs": 981412,
+  "rotationChecks": 981412,
+  "components": 6912,
+  "potentialChecks": 963656,
+  "rootsChecked": 8114,
+  "markedStates": 66168926,
+  "markedEdges": 355487704,
+  "wordChecks": 14428,
+  "alternativePaths": 1374,
+  "reverseStates": 4942816,
+  "smallChecks": 21,
+  "spectrumChecks": 15,
+  "localGapChecks": 9,
+  "extraPaths": 31,
+  "cases": [
+    {
+      "K": 2,
+      "rows": []
+    },
+    {
+      "K": 3,
+      "rows": []
+    },
+    {
+      "K": 4,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 5,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 4,
+          "word": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "rootSet": 3,
+          "localLower": 4,
+          "localMinimum": 4,
+          "localWitness": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 5,
+          "word": [
+            3,
+            0,
+            2,
+            4,
+            1
+          ],
+          "rootSet": 7,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            3,
+            0,
+            2,
+            4,
+            1
+          ],
+          "localRank": 3,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 6,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 5,
+          "word": [
+            2,
+            3,
+            5,
+            0,
+            1
+          ],
+          "rootSet": 3,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            2,
+            3,
+            5,
+            0,
+            1
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 4,
+          "word": [
+            3,
+            4,
+            0,
+            1
+          ],
+          "rootSet": 7,
+          "localLower": 4,
+          "localMinimum": 4,
+          "localWitness": [
+            3,
+            4,
+            0,
+            1
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 7,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 5,
+          "word": [
+            3,
+            4,
+            0,
+            1,
+            2
+          ],
+          "rootSet": 5,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            3,
+            4,
+            0,
+            1,
+            2
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 5,
+          "word": [
+            3,
+            4,
+            0,
+            0,
+            2
+          ],
+          "rootSet": 7,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            3,
+            4,
+            0,
+            0,
+            2
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 6,
+          "word": [
+            4,
+            6,
+            1,
+            3,
+            6,
+            2
+          ],
+          "rootSet": 15,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            4,
+            6,
+            1,
+            3,
+            6,
+            2
+          ],
+          "localRank": 4,
+          "localSearches": []
+        },
+        {
+          "r": 5,
+          "minimum": 7,
+          "word": [
+            5,
+            1,
+            4,
+            0,
+            3,
+            6,
+            2
+          ],
+          "rootSet": 31,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            5,
+            1,
+            4,
+            0,
+            3,
+            6,
+            2
+          ],
+          "localRank": 5,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 8,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 6,
+          "word": [
+            3,
+            4,
+            5,
+            0,
+            0,
+            2
+          ],
+          "rootSet": 5,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            6,
+            4,
+            4,
+            1,
+            0,
+            7
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 6,
+          "word": [
+            3,
+            4,
+            5,
+            0,
+            1,
+            1
+          ],
+          "rootSet": 7,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            3,
+            4,
+            5,
+            0,
+            1,
+            1
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 5,
+          "word": [
+            4,
+            5,
+            0,
+            0,
+            2
+          ],
+          "rootSet": 15,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            4,
+            5,
+            0,
+            0,
+            2
+          ],
+          "localRank": 4,
+          "localSearches": []
+        },
+        {
+          "r": 5,
+          "minimum": 4,
+          "word": [
+            7,
+            5,
+            3,
+            1
+          ],
+          "rootSet": 47,
+          "localLower": 4,
+          "localMinimum": 4,
+          "localWitness": [
+            7,
+            5,
+            3,
+            1
+          ],
+          "localRank": 5,
+          "localSearches": []
+        },
+        {
+          "r": 6,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 9,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 6,
+          "word": [
+            4,
+            5,
+            0,
+            1,
+            2,
+            3
+          ],
+          "rootSet": 9,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            3,
+            4,
+            5,
+            0,
+            1,
+            2
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 6,
+          "word": [
+            4,
+            5,
+            6,
+            8,
+            1,
+            1
+          ],
+          "rootSet": 11,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            8,
+            1,
+            1,
+            4,
+            5,
+            6
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 5,
+          "word": [
+            7,
+            5,
+            4,
+            2,
+            1
+          ],
+          "rootSet": 23,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            4,
+            2,
+            1,
+            7,
+            5
+          ],
+          "localRank": 4,
+          "localSearches": []
+        },
+        {
+          "r": 5,
+          "minimum": 5,
+          "word": [
+            5,
+            6,
+            8,
+            2,
+            2
+          ],
+          "rootSet": 31,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            5,
+            6,
+            8,
+            2,
+            2
+          ],
+          "localRank": 5,
+          "localSearches": []
+        },
+        {
+          "r": 6,
+          "minimum": 9,
+          "word": [
+            6,
+            1,
+            5,
+            0,
+            4,
+            7,
+            2,
+            8,
+            3
+          ],
+          "rootSet": 63,
+          "localLower": 9,
+          "localMinimum": 9,
+          "localWitness": [
+            6,
+            1,
+            5,
+            0,
+            4,
+            7,
+            2,
+            8,
+            3
+          ],
+          "localRank": 6,
+          "localSearches": []
+        },
+        {
+          "r": 7,
+          "minimum": 9,
+          "word": [
+            7,
+            2,
+            6,
+            1,
+            5,
+            0,
+            4,
+            8,
+            3
+          ],
+          "rootSet": 127,
+          "localLower": 9,
+          "localMinimum": 9,
+          "localWitness": [
+            7,
+            2,
+            6,
+            1,
+            5,
+            0,
+            4,
+            8,
+            3
+          ],
+          "localRank": 7,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 10,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 7,
+          "word": [
+            4,
+            5,
+            6,
+            0,
+            0,
+            2,
+            3
+          ],
+          "rootSet": 9,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            9,
+            9,
+            0,
+            4,
+            5,
+            6,
+            7
+          ],
+          "localRank": 2,
+          "localSearches": [
+            {
+              "length": 7,
+              "attempts": 24,
+              "checkedRoots": 1,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 3,
+          "minimum": 7,
+          "word": [
+            4,
+            5,
+            6,
+            0,
+            8,
+            0,
+            3
+          ],
+          "rootSet": 11,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            6,
+            0,
+            8,
+            0,
+            3,
+            4,
+            5
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 6,
+          "word": [
+            5,
+            6,
+            7,
+            0,
+            0,
+            2
+          ],
+          "rootSet": 23,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            0,
+            0,
+            2,
+            5,
+            6,
+            7
+          ],
+          "localRank": 4,
+          "localSearches": []
+        },
+        {
+          "r": 5,
+          "minimum": 6,
+          "word": [
+            5,
+            7,
+            0,
+            8,
+            2,
+            3
+          ],
+          "rootSet": 31,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            5,
+            7,
+            0,
+            8,
+            2,
+            3
+          ],
+          "localRank": 5,
+          "localSearches": []
+        },
+        {
+          "r": 6,
+          "minimum": 5,
+          "word": [
+            0,
+            8,
+            6,
+            4,
+            2
+          ],
+          "rootSet": 189,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            0,
+            8,
+            6,
+            4,
+            2
+          ],
+          "localRank": 6,
+          "localSearches": []
+        },
+        {
+          "r": 7,
+          "minimum": 10,
+          "word": [
+            6,
+            9,
+            2,
+            5,
+            8,
+            1,
+            4,
+            7,
+            0,
+            3
+          ],
+          "rootSet": 351,
+          "localLower": 10,
+          "localMinimum": 10,
+          "localWitness": [
+            6,
+            9,
+            2,
+            5,
+            8,
+            1,
+            4,
+            7,
+            0,
+            3
+          ],
+          "localRank": 7,
+          "localSearches": []
+        },
+        {
+          "r": 8,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 11,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 7,
+          "word": [
+            5,
+            6,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rootSet": 17,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            3,
+            4,
+            5,
+            6,
+            0,
+            1,
+            2
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 7,
+          "word": [
+            5,
+            6,
+            7,
+            8,
+            10,
+            1,
+            0
+          ],
+          "rootSet": 19,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            8,
+            10,
+            1,
+            0,
+            5,
+            6,
+            7
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 6,
+          "word": [
+            6,
+            7,
+            9,
+            0,
+            2,
+            3
+          ],
+          "rootSet": 43,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            7,
+            10,
+            10,
+            3,
+            3,
+            6
+          ],
+          "localRank": 4,
+          "localSearches": [
+            {
+              "length": 6,
+              "attempts": 11,
+              "checkedRoots": 1,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 5,
+          "minimum": 6,
+          "word": [
+            6,
+            8,
+            9,
+            0,
+            2,
+            3
+          ],
+          "rootSet": 47,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            0,
+            2,
+            3,
+            6,
+            8,
+            9
+          ],
+          "localRank": 5,
+          "localSearches": []
+        },
+        {
+          "r": 6,
+          "minimum": 5,
+          "word": [
+            10,
+            7,
+            6,
+            3,
+            2
+          ],
+          "rootSet": 95,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            6,
+            3,
+            2,
+            10,
+            7
+          ],
+          "localRank": 6,
+          "localSearches": []
+        },
+        {
+          "r": 7,
+          "minimum": 5,
+          "word": [
+            7,
+            9,
+            0,
+            3,
+            4
+          ],
+          "rootSet": 127,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            7,
+            9,
+            0,
+            3,
+            4
+          ],
+          "localRank": 7,
+          "localSearches": []
+        },
+        {
+          "r": 8,
+          "minimum": 11,
+          "word": [
+            8,
+            2,
+            7,
+            1,
+            6,
+            0,
+            5,
+            9,
+            3,
+            10,
+            4
+          ],
+          "rootSet": 255,
+          "localLower": 11,
+          "localMinimum": 11,
+          "localWitness": [
+            8,
+            2,
+            7,
+            1,
+            6,
+            0,
+            5,
+            9,
+            3,
+            10,
+            4
+          ],
+          "localRank": 8,
+          "localSearches": []
+        },
+        {
+          "r": 9,
+          "minimum": 11,
+          "word": [
+            9,
+            3,
+            8,
+            2,
+            7,
+            1,
+            6,
+            0,
+            5,
+            10,
+            4
+          ],
+          "rootSet": 511,
+          "localLower": 11,
+          "localMinimum": 11,
+          "localWitness": [
+            9,
+            3,
+            8,
+            2,
+            7,
+            1,
+            6,
+            0,
+            5,
+            10,
+            4
+          ],
+          "localRank": 9,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 12,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 8,
+          "word": [
+            5,
+            6,
+            7,
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "rootSet": 17,
+          "localLower": 8,
+          "localMinimum": 8,
+          "localWitness": [
+            9,
+            8,
+            6,
+            6,
+            1,
+            0,
+            11,
+            10
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 8,
+          "word": [
+            5,
+            6,
+            7,
+            8,
+            10,
+            0,
+            1,
+            0
+          ],
+          "rootSet": 19,
+          "localLower": 8,
+          "localMinimum": 8,
+          "localWitness": [
+            10,
+            0,
+            1,
+            0,
+            5,
+            6,
+            7,
+            8
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 6,
+          "word": [
+            7,
+            8,
+            11,
+            0,
+            3,
+            4
+          ],
+          "rootSet": 85,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            10,
+            0,
+            0,
+            2,
+            6,
+            7,
+            8
+          ],
+          "localRank": 4,
+          "localSearches": [
+            {
+              "length": 6,
+              "attempts": 4,
+              "checkedRoots": 2,
+              "exhausted": true
+            },
+            {
+              "length": 7,
+              "attempts": 1,
+              "checkedRoots": 5,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 5,
+          "minimum": 6,
+          "word": [
+            7,
+            8,
+            10,
+            0,
+            3,
+            4
+          ],
+          "rootSet": 87,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            8,
+            10,
+            0,
+            3,
+            4,
+            7
+          ],
+          "localRank": 5,
+          "localSearches": []
+        },
+        {
+          "r": 6,
+          "minimum": 6,
+          "word": [
+            7,
+            8,
+            10,
+            0,
+            3,
+            3
+          ],
+          "rootSet": 95,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            10,
+            0,
+            3,
+            3,
+            7,
+            8
+          ],
+          "localRank": 6,
+          "localSearches": []
+        },
+        {
+          "r": 7,
+          "minimum": 6,
+          "word": [
+            10,
+            9,
+            7,
+            4,
+            3,
+            1
+          ],
+          "rootSet": 191,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            10,
+            9,
+            7,
+            4,
+            3,
+            1
+          ],
+          "localRank": 7,
+          "localSearches": []
+        },
+        {
+          "r": 8,
+          "minimum": 7,
+          "word": [
+            11,
+            8,
+            6,
+            3,
+            1,
+            9,
+            3
+          ],
+          "rootSet": 703,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            11,
+            8,
+            6,
+            3,
+            1,
+            9,
+            3
+          ],
+          "localRank": 8,
+          "localSearches": []
+        },
+        {
+          "r": 9,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        },
+        {
+          "r": 10,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 13,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 8,
+          "word": [
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "rootSet": 33,
+          "localLower": 8,
+          "localMinimum": 8,
+          "localWitness": [
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 8,
+          "word": [
+            6,
+            7,
+            8,
+            9,
+            11,
+            11,
+            1,
+            1
+          ],
+          "rootSet": 35,
+          "localLower": 8,
+          "localMinimum": 8,
+          "localWitness": [
+            11,
+            11,
+            1,
+            1,
+            6,
+            7,
+            8,
+            9
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 7,
+          "word": [
+            9,
+            7,
+            6,
+            5,
+            3,
+            2,
+            1
+          ],
+          "rootSet": 71,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            5,
+            3,
+            2,
+            1,
+            9,
+            7,
+            6
+          ],
+          "localRank": 4,
+          "localSearches": []
+        },
+        {
+          "r": 5,
+          "minimum": 6,
+          "word": [
+            8,
+            10,
+            0,
+            1,
+            4,
+            5
+          ],
+          "rootSet": 173,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            11,
+            0,
+            2,
+            2,
+            7,
+            8,
+            9
+          ],
+          "localRank": 5,
+          "localSearches": [
+            {
+              "length": 6,
+              "attempts": 48,
+              "checkedRoots": 10,
+              "exhausted": true
+            },
+            {
+              "length": 7,
+              "attempts": 1,
+              "checkedRoots": 6,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 6,
+          "minimum": 6,
+          "word": [
+            8,
+            10,
+            12,
+            1,
+            3,
+            5
+          ],
+          "rootSet": 189,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            5,
+            3,
+            2,
+            1,
+            8,
+            10,
+            8
+          ],
+          "localRank": 6,
+          "localSearches": [
+            {
+              "length": 6,
+              "attempts": 12,
+              "checkedRoots": 11,
+              "exhausted": true
+            },
+            {
+              "length": 7,
+              "attempts": 1,
+              "checkedRoots": 2,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 7,
+          "minimum": 7,
+          "word": [
+            7,
+            8,
+            1,
+            10,
+            0,
+            2,
+            5
+          ],
+          "rootSet": 127,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            7,
+            8,
+            1,
+            10,
+            0,
+            2,
+            5
+          ],
+          "localRank": 7,
+          "localSearches": []
+        },
+        {
+          "r": 8,
+          "minimum": 7,
+          "word": [
+            8,
+            9,
+            2,
+            10,
+            0,
+            3,
+            5
+          ],
+          "rootSet": 255,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            8,
+            9,
+            2,
+            10,
+            0,
+            3,
+            5
+          ],
+          "localRank": 8,
+          "localSearches": []
+        },
+        {
+          "r": 9,
+          "minimum": 5,
+          "word": [
+            8,
+            10,
+            0,
+            3,
+            5
+          ],
+          "rootSet": 1279,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            8,
+            10,
+            0,
+            3,
+            5
+          ],
+          "localRank": 9,
+          "localSearches": []
+        },
+        {
+          "r": 10,
+          "minimum": 13,
+          "word": [
+            10,
+            3,
+            9,
+            2,
+            8,
+            1,
+            7,
+            0,
+            6,
+            11,
+            4,
+            12,
+            5
+          ],
+          "rootSet": 1023,
+          "localLower": 13,
+          "localMinimum": 13,
+          "localWitness": [
+            10,
+            3,
+            9,
+            2,
+            8,
+            1,
+            7,
+            0,
+            6,
+            11,
+            4,
+            12,
+            5
+          ],
+          "localRank": 10,
+          "localSearches": []
+        },
+        {
+          "r": 11,
+          "minimum": 13,
+          "word": [
+            11,
+            4,
+            10,
+            3,
+            9,
+            2,
+            8,
+            1,
+            7,
+            0,
+            6,
+            12,
+            5
+          ],
+          "rootSet": 2047,
+          "localLower": 13,
+          "localMinimum": 13,
+          "localWitness": [
+            11,
+            4,
+            10,
+            3,
+            9,
+            2,
+            8,
+            1,
+            7,
+            0,
+            6,
+            12,
+            5
+          ],
+          "localRank": 11,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 14,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 9,
+          "word": [
+            6,
+            7,
+            8,
+            0,
+            0,
+            2,
+            3,
+            4,
+            5
+          ],
+          "rootSet": 33,
+          "localLower": 10,
+          "localMinimum": 10,
+          "localWitness": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            0,
+            2,
+            3,
+            4
+          ],
+          "localRank": 2,
+          "localSearches": [
+            {
+              "length": 9,
+              "attempts": 690,
+              "checkedRoots": 3,
+              "exhausted": true
+            },
+            {
+              "length": 10,
+              "attempts": 23,
+              "checkedRoots": 4,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 3,
+          "minimum": 9,
+          "word": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            13,
+            12,
+            1,
+            0
+          ],
+          "rootSet": 35,
+          "localLower": 9,
+          "localMinimum": 9,
+          "localWitness": [
+            13,
+            12,
+            1,
+            0,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 8,
+          "word": [
+            7,
+            8,
+            9,
+            10,
+            12,
+            0,
+            0,
+            1
+          ],
+          "rootSet": 71,
+          "localLower": 8,
+          "localMinimum": 8,
+          "localWitness": [
+            12,
+            0,
+            0,
+            1,
+            7,
+            8,
+            9,
+            10
+          ],
+          "localRank": 4,
+          "localSearches": []
+        },
+        {
+          "r": 5,
+          "minimum": 7,
+          "word": [
+            8,
+            9,
+            10,
+            13,
+            0,
+            3,
+            4
+          ],
+          "rootSet": 151,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            7,
+            9,
+            10,
+            0,
+            0,
+            4,
+            5
+          ],
+          "localRank": 5,
+          "localSearches": []
+        },
+        {
+          "r": 6,
+          "minimum": 6,
+          "word": [
+            9,
+            10,
+            13,
+            1,
+            4,
+            5
+          ],
+          "rootSet": 365,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            13,
+            1,
+            1,
+            4,
+            8,
+            9,
+            10
+          ],
+          "localRank": 6,
+          "localSearches": [
+            {
+              "length": 6,
+              "attempts": 12,
+              "checkedRoots": 8,
+              "exhausted": true
+            },
+            {
+              "length": 7,
+              "attempts": 1,
+              "checkedRoots": 7,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 7,
+          "minimum": 6,
+          "word": [
+            9,
+            11,
+            13,
+            1,
+            4,
+            5
+          ],
+          "rootSet": 381,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            1,
+            4,
+            5,
+            9,
+            11,
+            13
+          ],
+          "localRank": 7,
+          "localSearches": []
+        },
+        {
+          "r": 8,
+          "minimum": 6,
+          "word": [
+            10,
+            12,
+            0,
+            2,
+            5,
+            7
+          ],
+          "rootSet": 765,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            12,
+            0,
+            2,
+            5,
+            7,
+            10
+          ],
+          "localRank": 8,
+          "localSearches": []
+        },
+        {
+          "r": 9,
+          "minimum": 6,
+          "word": [
+            8,
+            11,
+            12,
+            1,
+            4,
+            5
+          ],
+          "rootSet": 1407,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            8,
+            11,
+            12,
+            1,
+            4,
+            5
+          ],
+          "localRank": 9,
+          "localSearches": []
+        },
+        {
+          "r": 10,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        },
+        {
+          "r": 11,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        },
+        {
+          "r": 12,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 15,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 9,
+          "word": [
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "rootSet": 65,
+          "localLower": 9,
+          "localMinimum": 9,
+          "localWitness": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 9,
+          "word": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            13,
+            1,
+            0
+          ],
+          "rootSet": 67,
+          "localLower": 9,
+          "localMinimum": 9,
+          "localWitness": [
+            11,
+            13,
+            13,
+            1,
+            0,
+            7,
+            8,
+            9,
+            10
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 8,
+          "word": [
+            8,
+            9,
+            10,
+            12,
+            13,
+            0,
+            2,
+            3
+          ],
+          "rootSet": 139,
+          "localLower": 8,
+          "localMinimum": 8,
+          "localWitness": [
+            7,
+            6,
+            4,
+            2,
+            1,
+            12,
+            11,
+            9
+          ],
+          "localRank": 8,
+          "localSearches": [
+            {
+              "length": 8,
+              "attempts": 309,
+              "checkedRoots": 3,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 5,
+          "minimum": 7,
+          "word": [
+            9,
+            10,
+            11,
+            0,
+            0,
+            4,
+            5
+          ],
+          "rootSet": 295,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            11,
+            0,
+            0,
+            4,
+            6,
+            9,
+            10
+          ],
+          "localRank": 5,
+          "localSearches": [
+            {
+              "length": 7,
+              "attempts": 2,
+              "checkedRoots": 1,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 6,
+          "minimum": 7,
+          "word": [
+            12,
+            9,
+            8,
+            7,
+            4,
+            3,
+            2
+          ],
+          "rootSet": 287,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            7,
+            4,
+            3,
+            2,
+            12,
+            9,
+            8
+          ],
+          "localRank": 6,
+          "localSearches": []
+        },
+        {
+          "r": 7,
+          "minimum": 6,
+          "word": [
+            10,
+            11,
+            0,
+            1,
+            5,
+            6
+          ],
+          "rootSet": 1389,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            11,
+            14,
+            1,
+            5,
+            2,
+            9,
+            10
+          ],
+          "localRank": 7,
+          "localSearches": [
+            {
+              "length": 6,
+              "attempts": 8,
+              "checkedRoots": 8,
+              "exhausted": true
+            },
+            {
+              "length": 7,
+              "attempts": 1,
+              "checkedRoots": 8,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 8,
+          "minimum": 7,
+          "word": [
+            10,
+            13,
+            10,
+            7,
+            4,
+            3,
+            2
+          ],
+          "rootSet": 383,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            7,
+            4,
+            3,
+            2,
+            10,
+            13,
+            10
+          ],
+          "localRank": 8,
+          "localSearches": []
+        },
+        {
+          "r": 9,
+          "minimum": 7,
+          "word": [
+            9,
+            10,
+            2,
+            12,
+            0,
+            3,
+            6
+          ],
+          "rootSet": 511,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            9,
+            10,
+            2,
+            12,
+            0,
+            3,
+            6
+          ],
+          "localRank": 9,
+          "localSearches": []
+        },
+        {
+          "r": 10,
+          "minimum": 7,
+          "word": [
+            14,
+            11,
+            8,
+            5,
+            2,
+            11,
+            4
+          ],
+          "rootSet": 1535,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            14,
+            11,
+            8,
+            5,
+            2,
+            11,
+            4
+          ],
+          "localRank": 10,
+          "localSearches": []
+        },
+        {
+          "r": 11,
+          "minimum": 5,
+          "word": [
+            9,
+            12,
+            0,
+            3,
+            6
+          ],
+          "rootSet": 6655,
+          "localLower": 5,
+          "localMinimum": 5,
+          "localWitness": [
+            9,
+            12,
+            0,
+            3,
+            6
+          ],
+          "localRank": 11,
+          "localSearches": []
+        },
+        {
+          "r": 12,
+          "minimum": 15,
+          "word": [
+            12,
+            4,
+            11,
+            3,
+            10,
+            2,
+            9,
+            1,
+            8,
+            0,
+            7,
+            13,
+            5,
+            14,
+            6
+          ],
+          "rootSet": 4095,
+          "localLower": 15,
+          "localMinimum": 15,
+          "localWitness": [
+            12,
+            4,
+            11,
+            3,
+            10,
+            2,
+            9,
+            1,
+            8,
+            0,
+            7,
+            13,
+            5,
+            14,
+            6
+          ],
+          "localRank": 12,
+          "localSearches": []
+        },
+        {
+          "r": 13,
+          "minimum": 15,
+          "word": [
+            13,
+            5,
+            12,
+            4,
+            11,
+            3,
+            10,
+            2,
+            9,
+            1,
+            8,
+            0,
+            7,
+            14,
+            6
+          ],
+          "rootSet": 8191,
+          "localLower": 15,
+          "localMinimum": 15,
+          "localWitness": [
+            13,
+            5,
+            12,
+            4,
+            11,
+            3,
+            10,
+            2,
+            9,
+            1,
+            8,
+            0,
+            7,
+            14,
+            6
+          ],
+          "localRank": 13,
+          "localSearches": []
+        }
+      ]
+    },
+    {
+      "K": 16,
+      "rows": [
+        {
+          "r": 2,
+          "minimum": 10,
+          "word": [
+            7,
+            8,
+            9,
+            0,
+            0,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "rootSet": 65,
+          "localLower": 10,
+          "localMinimum": 10,
+          "localWitness": [
+            12,
+            11,
+            10,
+            8,
+            8,
+            1,
+            0,
+            15,
+            14,
+            13
+          ],
+          "localRank": 2,
+          "localSearches": []
+        },
+        {
+          "r": 3,
+          "minimum": 10,
+          "word": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            13,
+            14,
+            0,
+            1,
+            0
+          ],
+          "rootSet": 67,
+          "localLower": 10,
+          "localMinimum": 10,
+          "localWitness": [
+            13,
+            14,
+            0,
+            1,
+            0,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "localRank": 3,
+          "localSearches": []
+        },
+        {
+          "r": 4,
+          "minimum": 8,
+          "word": [
+            9,
+            10,
+            11,
+            14,
+            15,
+            0,
+            3,
+            4
+          ],
+          "rootSet": 277,
+          "localLower": 9,
+          "localMinimum": 9,
+          "localWitness": [
+            13,
+            14,
+            0,
+            0,
+            2,
+            8,
+            9,
+            10,
+            11
+          ],
+          "localRank": 4,
+          "localSearches": [
+            {
+              "length": 8,
+              "attempts": 144,
+              "checkedRoots": 7,
+              "exhausted": true
+            },
+            {
+              "length": 9,
+              "attempts": 1,
+              "checkedRoots": 21,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 5,
+          "minimum": 8,
+          "word": [
+            9,
+            10,
+            11,
+            13,
+            15,
+            0,
+            3,
+            4
+          ],
+          "rootSet": 279,
+          "localLower": 8,
+          "localMinimum": 8,
+          "localWitness": [
+            15,
+            0,
+            5,
+            3,
+            9,
+            10,
+            11,
+            14
+          ],
+          "localRank": 5,
+          "localSearches": []
+        },
+        {
+          "r": 6,
+          "minimum": 7,
+          "word": [
+            10,
+            11,
+            12,
+            0,
+            1,
+            5,
+            6
+          ],
+          "rootSet": 591,
+          "localLower": 8,
+          "localMinimum": 8,
+          "localWitness": [
+            15,
+            0,
+            3,
+            3,
+            9,
+            10,
+            11,
+            13
+          ],
+          "localRank": 6,
+          "localSearches": [
+            {
+              "length": 7,
+              "attempts": 98,
+              "checkedRoots": 40,
+              "exhausted": true
+            },
+            {
+              "length": 8,
+              "attempts": 1,
+              "checkedRoots": 22,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 7,
+          "minimum": 7,
+          "word": [
+            10,
+            12,
+            12,
+            0,
+            1,
+            5,
+            6
+          ],
+          "rootSet": 607,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            9,
+            6,
+            4,
+            3,
+            14,
+            14,
+            10
+          ],
+          "localRank": 7,
+          "localSearches": []
+        },
+        {
+          "r": 8,
+          "minimum": 6,
+          "word": [
+            15,
+            14,
+            10,
+            8,
+            5,
+            3
+          ],
+          "rootSet": 2781,
+          "localLower": 7,
+          "localMinimum": 7,
+          "localWitness": [
+            0,
+            2,
+            2,
+            6,
+            10,
+            11,
+            12
+          ],
+          "localRank": 8,
+          "localSearches": [
+            {
+              "length": 6,
+              "attempts": 12,
+              "checkedRoots": 12,
+              "exhausted": true
+            },
+            {
+              "length": 7,
+              "attempts": 1,
+              "checkedRoots": 9,
+              "exhausted": false
+            }
+          ]
+        },
+        {
+          "r": 9,
+          "minimum": 6,
+          "word": [
+            15,
+            13,
+            10,
+            8,
+            5,
+            3
+          ],
+          "rootSet": 2813,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            8,
+            5,
+            3,
+            15,
+            13,
+            10
+          ],
+          "localRank": 9,
+          "localSearches": []
+        },
+        {
+          "r": 10,
+          "minimum": 6,
+          "word": [
+            9,
+            12,
+            14,
+            1,
+            3,
+            6
+          ],
+          "rootSet": 5375,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            14,
+            1,
+            3,
+            6,
+            9,
+            12
+          ],
+          "localRank": 10,
+          "localSearches": []
+        },
+        {
+          "r": 11,
+          "minimum": 6,
+          "word": [
+            14,
+            12,
+            9,
+            6,
+            4,
+            1
+          ],
+          "rootSet": 11007,
+          "localLower": 6,
+          "localMinimum": 6,
+          "localWitness": [
+            14,
+            12,
+            9,
+            6,
+            4,
+            1
+          ],
+          "localRank": 11,
+          "localSearches": []
+        },
+        {
+          "r": 12,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        },
+        {
+          "r": 13,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        },
+        {
+          "r": 14,
+          "minimum": null,
+          "word": null,
+          "rootSet": null,
+          "localLower": null,
+          "localMinimum": null,
+          "localWitness": null,
+          "localRank": null,
+          "localSearches": []
+        }
+      ]
+    }
+  ]
+}
