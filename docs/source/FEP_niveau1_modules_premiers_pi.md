@@ -179,6 +179,52 @@ Rejeu : node verification/prime_pi/verify_prime_pi_minimal_length.js. Résultat 
 
 Une recherche heuristique C++ effectivement exécutée sur p=5,7,11, longueurs p+2,p+4,...,p+14, 384 phases médianes uniformément espacées, MT19937 graine 481223, 16 redémarrages et 500 mutations par longueur (168000 mutations au total), n'a trouvé aucun score supérieur à 192/384. Les cibles étaient choisies dans une fenêtre bornée ; le calcul utilisait des flottants pour le filtrage. Ce résultat négatif ne démontre ni l'optimalité globale à 1/2 ni l'absence de mots améliorants dans ces longueurs. Le témoin mobile exact reste la meilleure construction certifiée dans ce travail. La recherche d'ordres locaux et d'un invariant propre à la primalité demeure ouverte.
 
+## 4 quinquies. Optimum exact de la relaxation ordre-parité (D)
+
+Conventions des §4 bis à 4 quater. Écrire alpha=1/(mπ), s=2alpha, H=1/2, d|m et d>=2. Une transformation de déplacement est décrite par f(t), entier borné, constant par morceaux sur le cercle des phases, t=frac(x alpha). On considère la classe relaxée R_d des fonctions f telles que, presque partout,
+
+    f(t) ≡ d (mod 2),   2+f(t+s)-f(t)>=0,
+
+où les arguments sont réduits modulo 1. La seconde condition exprime la conservation de l'ordre des indices de même parité. Les mots FEP de longueur congrue à d modulo 2 satisfont ces contraintes presque partout, par le raisonnement du §4 ter. Les mots de parité opposée ont déjà une erreur de densité 1. La classe R_d ne suppose pas la réalisabilité par une composition FEP. Le déplacement à approcher est g(t)=+d sur le demi-cercle P=(-H,0), -d sur N=(0,H), en coordonnées relevées, avec frontières négligées pour la mesure.
+
+**Théorème.** Le minimum de la densité d'erreur sur R_d est exactement
+
+    B(m,d)=max_{1<=j<d} min(js,1-js).
+
+Il est atteint par une fonction à déplacement de magnitude au plus d. En particulier, pour m=d=p premier>=5,
+
+    min_R E = 1/2 - (2/(pπ)) ||pπ/4||,
+
+où ||z|| est la distance à l'entier le plus proche. Cette valeur est strictement inférieure à 1/2, car π est irrationnel. Ce n'est pas une nouvelle borne supérieure pour les mots FEP.
+
+Preuve de la borne. Par itération de l'inégalité de R_d sur un ensemble de mesure pleine, 2j+f(t+js)-f(t)>=0 pour chaque j=1,...,d-1. Si les deux phases ont respectivement les déplacements requis +d,-d, la quantité vaut 2j-2d<0, contradiction. Comme dans le §4 ter, l'intersection des demi-cercles correspondants a mesure min(js,1-js) et les deux ensembles de phases sont disjoints. D'où E>=B.
+
+Construction atteignant la borne. Si (d-1)s<=H, la répétition de d translations vers la cible fixe atteint B par le §4 ter et a déplacement borné par d. Il reste (d-1)s>H. Poser k=floor(H/s), r=H-ks, avec 0<r<s ; les égalités rationnelles sont exclues par l'irrationalité de π. Dans chaque demi-cercle relevé, grouper les phases selon leur résidu rho modulo s, 0<rho<s, en excluant les frontières rho=0,r,s-r. Le nombre de représentants de rho dans N est k+[rho<r], et dans P il est k+[rho>s-r]. Conserver, pour chaque rho, tous les points du demi-cercle ayant le plus de représentants ; en cas d'égalité, conserver N. Appeler C cet ensemble de phases correctes prescrites. Il s'agit d'une union finie d'intervalles, et jamais deux phases de C dans des demi-cercles opposés n'ont une différence positive js avec 1<=j<d : elles auraient le même résidu rho. Le choix de coordonnées relevées est essentiel ici, puisque 0<js<1.
+
+Par intégration du maximum des deux effectifs sur rho∈(0,s), on obtient
+
+    measure(C)=ks+min(2r,s)=H+min(r,s-r).
+
+La seconde égalité suit de H=ks+r. Dans le régime considéré, les deux indices k,k+1 sont admissibles dans le maximum définissant B (k>=1 puisque s<H, et k+1<=d-1). Ainsi B=H-min(r,s-r) et measure(C)=1-B.
+
+Construire maintenant l'enveloppe monotone à déplacement borné
+
+    f(t)=max( {-d} ∪ { g(t-js)-2j : 0<=j<d, t-js mod 1∈C } ).
+
+Tous les termes sont congrus à d modulo 2, entre -d et d après prise du maximum avec -d ; la fonction est constante par morceaux. Pour vérifier l'inégalité d'ordre, chaque terme de l'enveloppe à t d'indice j<=d-2 réapparaît à t+s avec indice j+1 et une diminution de 2. Le terme éventuel d'indice d-1 est <=-d+2 et sa diminution de 2 est couverte par le terme constant -d. Le terme constant lui-même satisfait également l'inégalité. Par conséquent f appartient à R_d.
+
+Pour t∈C, le terme j=0 impose f(t)>=g(t). Si g(t)=+d, l'égalité suit de la borne supérieure d. Si g(t)=-d, aucun terme positif provenant d'une phase antérieure de C dans P ne peut dépasser -d : pour 0<=j<d, cela nécessiterait deux phases conservées de demi-cercles opposés de différence js modulo 1. Pour P=(-H,0) et N=(0,H), leur différence relevée appartient à (0,1), donc serait exactement js, ce que le choix par résidus interdit. Ainsi f=g sur C, donnant E<=B. La borne universelle donne E=B. □
+
+Pour p>=5, (p-1)s>H et k=floor(pπ/4). On obtient la formule en distance à l'entier en écrivant min(r,s-r)=s||H/s||. La même formule vaut pour les décimations totales composées m>=5. Elle isole exactement la fluctuation arithmétique que laisse l'obstruction ordre-parité, sans établir de propriété spécifique aux nombres premiers.
+
+**Conséquence méthodologique.** Pour démontrer E_W>=1/2 dans le monoïde FEP, une preuve reposant seulement sur la parité, la conservation de l'ordre de chaque classe de parité et l'existence d'un déplacement borné ne peut suffire : la relaxation possède des témoins strictement meilleurs. Il reste à étudier les contraintes supplémentaires dues à la factorisation en translations, ou à produire une telle factorisation. L'infimum effectif des mots FEP demeure encadré par B et 1/2.
+
+### Contrôle indépendant (V)
+
+Le nouveau vérificateur reconstruit les partitions de phase de l'enveloppe, mesure les erreurs et vérifie l'ordre, la parité, la borne de déplacement et les valeurs prescrites sur C. Il teste les deux bornes rationnelles certifiées par Machin et leur milieu (les trois représentants ne sont pas assimilés au registre irrationnel). Les vérifications finies complètent la preuve analytique ; elles ne certifient pas à elles seules la stabilité de toute la combinatoire sur l'intervalle. Domaine m=2..64 et d|m, d>=2 : 216 couples, 156 dans le régime de répétition et 60 dans le régime d'enveloppe ; 61 560 cellules et vérifications d'ordre, 19 080 vérifications sur les ensembles prescrits, 60 optima relaxés strictement inférieurs à 1/2 dans le régime d'enveloppe. Zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_order_relaxation.js. Résultat exact : results/prime_pi/prime_pi_order_relaxation.json ; les exemples sont codés sous forme E=coefficient/(mπ)+halfConstant/2. Le manifeste CI contient le nouveau certificat. La réalisation par mots FEP, l'optimalité globale dans le monoïde et une signature intrinsèque de la primalité restent ouvertes. Aucun changement du référentiel normatif.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
