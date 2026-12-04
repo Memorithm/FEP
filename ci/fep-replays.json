@@ -146,6 +146,10 @@
     {
       "script": "verification/boolean/verify_phase_modular_spectrum.js",
       "expected": "results/boolean/phase_modular_spectrum.json"
+    },
+    {
+      "script": "verification/boolean/verify_modular_word_length.js",
+      "expected": "results/boolean/modular_word_length.json"
     }
   ],
   "python": [
