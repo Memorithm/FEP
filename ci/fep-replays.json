@@ -94,6 +94,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_general_prefix.js",
       "expected": "results/prime_pi/prime_pi_general_prefix.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_prefix_persistence.js",
+      "expected": "results/prime_pi/prime_pi_prefix_persistence.json"
     }
   ],
   "python": [
