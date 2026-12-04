@@ -158,6 +158,10 @@
     {
       "script": "verification/boolean/verify_marked_subset_word_metrics.js",
       "expected": "results/boolean/marked_subset_word_metrics.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_two_locality.js",
+      "expected": "results/boolean/order_two_locality.json"
     }
   ],
   "python": [
