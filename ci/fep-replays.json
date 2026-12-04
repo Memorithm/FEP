@@ -138,6 +138,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_full_chain_dynamics.js",
       "expected": "results/prime_pi/prime_pi_full_chain_dynamics.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_coupled_tie_chain.js",
+      "expected": "results/prime_pi/prime_pi_coupled_tie_chain.json"
     }
   ],
   "python": [
