@@ -106,6 +106,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_bounded_search.js",
       "expected": "results/prime_pi/prime_pi_bounded_search.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_global_horizon.js",
+      "expected": "results/prime_pi/prime_pi_global_horizon.json"
     }
   ],
   "python": [
