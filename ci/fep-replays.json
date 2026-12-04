@@ -192,6 +192,10 @@
     {
       "script": "verification/boolean/verify_order_four_periodic_filter.js",
       "expected": "results/boolean/order_four_periodic_filter.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_number_unification.js",
+      "expected": "results/boolean/dyadic_number_unification.json"
     }
   ],
   "python": [
