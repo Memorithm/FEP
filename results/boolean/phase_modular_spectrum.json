@@ -1,0 +1,338 @@
+{
+  "status": "PASS_PHASE_MODULAR_SPECTRUM",
+  "cases": [
+    {
+      "K": 2,
+      "arcs": 0,
+      "components": 0,
+      "group_orders": [
+        1
+      ],
+      "prime_orders": []
+    },
+    {
+      "K": 3,
+      "arcs": 0,
+      "components": 3,
+      "group_orders": [
+        1
+      ],
+      "prime_orders": []
+    },
+    {
+      "K": 4,
+      "arcs": 12,
+      "components": 10,
+      "group_orders": [
+        1
+      ],
+      "prime_orders": []
+    },
+    {
+      "K": 5,
+      "arcs": 50,
+      "components": 12,
+      "group_orders": [
+        1,
+        2,
+        3
+      ],
+      "prime_orders": [
+        2,
+        3
+      ]
+    },
+    {
+      "K": 6,
+      "arcs": 150,
+      "components": 20,
+      "group_orders": [
+        1,
+        2,
+        3
+      ],
+      "prime_orders": [
+        2,
+        3
+      ]
+    },
+    {
+      "K": 7,
+      "arcs": 392,
+      "components": 32,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "K": 8,
+      "arcs": 952,
+      "components": 68,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "K": 9,
+      "arcs": 2214,
+      "components": 81,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "K": 10,
+      "arcs": 5010,
+      "components": 186,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "K": 11,
+      "arcs": 11132,
+      "components": 206,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "K": 12,
+      "arcs": 24420,
+      "components": 421,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "K": 13,
+      "arcs": 53066,
+      "components": 530,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    },
+    {
+      "K": 14,
+      "arcs": 114478,
+      "components": 1055,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "K": 15,
+      "arcs": 245520,
+      "components": 1375,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ]
+    },
+    {
+      "K": 16,
+      "arcs": 524016,
+      "components": 3046,
+      "group_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ]
+    }
+  ],
+  "crosscheck": [
+    {
+      "K": 2,
+      "transformations": 1,
+      "prime_orders": []
+    },
+    {
+      "K": 3,
+      "transformations": 4,
+      "prime_orders": []
+    },
+    {
+      "K": 4,
+      "transformations": 9,
+      "prime_orders": []
+    },
+    {
+      "K": 5,
+      "transformations": 281,
+      "prime_orders": [
+        2,
+        3
+      ]
+    },
+    {
+      "K": 6,
+      "transformations": 1549,
+      "prime_orders": [
+        2,
+        3
+      ]
+    },
+    {
+      "K": 7,
+      "transformations": 7946,
+      "prime_orders": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "K": 8,
+      "transformations": 31577,
+      "prime_orders": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "K": 9,
+      "transformations": 173782,
+      "prime_orders": [
+        2,
+        3,
+        5,
+        7
+      ]
+    }
+  ]
+}
