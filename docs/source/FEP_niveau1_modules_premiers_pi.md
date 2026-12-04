@@ -637,6 +637,92 @@ Total : 130 328 prolongements, 130 342 normalisations (y compris les racines et 
 
 Rejeu : node verification/prime_pi/verify_prime_pi_global_horizon.js. Résultat : results/prime_pi/prime_pi_global_horizon.json. Certificat enregistré au manifeste. La réduction symbolique est générale pour les modules irrationnels à pas unité et une cible décimée à frontières fixes 0,H ; le banc concret couvre seulement m=5,7 et les longueurs indiquées. La conjecture sans horizon de longueur demeure ouverte, ainsi que l'extension du résultat exhaustif aux autres premiers. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
 
+## 4 quindecies. Théorème universel de l'horizon m+2 par obstruction à quatre extrémités (D+V)
+
+Le résultat exhaustif du §4 quaterdecies pour 5π et 7π se généralise sans explorer les mots symboliques de chaque module. On démontre d'abord un énoncé plus large.
+
+**Théorème.** Soit alpha irrationnel, 0<alpha<1/12, et soit k=floor(1/(4alpha)). Pour tout entier d>=k+2, considérer la cible de déplacement +d sur P=(-1/2,0), -d sur N=(0,1/2), avec les phases relevées modulo 1. Alors l'optimum sur toutes les compositions de translations FEP à pas unité de longueur au plus d+2, à cibles entières arbitraires, est exactement 1/2. Le même résultat vaut en autorisant des phases de cibles continues. En particulier, pour tout entier m>=5, alpha=1/(mπ) et d=m satisfont les hypothèses, puisque floor(mπ/4)<=m-2. Ainsi
+
+    min_(|W|<=m+2) E_(mπ)(W) = 1/2.
+
+Toute amélioration stricte éventuelle doit utiliser au moins m+4 lettres, par parité. Il n'est pas affirmé qu'une telle amélioration existe.
+
+### 1. Réduction à deux chaînes majoritaires réfléchies
+
+Poser H=1/2, s=2alpha, r=H-ks, w=min(r,s-r). Irrationalité : 0<r<s et 0<w<alpha. Sur un résidu rho∈(0,s), les effectifs a,n des représentants dans P,N valent
+
+    a=k+[rho>s-r], n=k+[rho<r].
+
+Comme dans les §4 quinquies à 4 nonies, les trajectoires initialement séparées d'un nombre pair d'indices conservent leur ordre générique, et une collision reste irréversible. Toute sélection de réussites mixtes, dont les représentants les plus proches du centre sont -i et j, doit vérifier i+j>=d. Son effectif est au plus a+n+1-d, donc au plus max(a,n), puisque min(a,n)<=k+1<=d-1. Si a!=n, min(a,n)=k<=d-2 et cette borne est strictement inférieure à max(a,n). Par conséquent, une réussite maximale sur une chaîne à majorité stricte impose la réussite de tous les représentants de son côté majoritaire.
+
+La mesure intégrée des majorités vaut
+
+    integral_(0,s) max(a,n) d rho = H+w.
+
+Pour rho∈(0,w), la chaîne de résidu rho a pour majorité N les k+1 phases rho+js, j=0,...,k. La chaîne réfléchie, de résidu s-rho, a pour majorité P les k+1 phases -rho-js, j=0,...,k. Si ces deux chaînes atteignaient simultanément leur maximum, tous les points des deux majorités réussiraient. On démontre ci-après que ceci est impossible pour un mot de longueur d ou d+2.
+
+### 2. Automate nécessaire à quatre extrémités
+
+Utiliser des coordonnées physiques de phase en divisant par alpha. Écrire
+
+    u=rho/alpha, v=r/alpha-u, Q=H/alpha=2k+u+v.
+
+Le cercle physique a longueur 2Q. Les conditions sur rho donnent exactement le domaine ouvert
+
+    u>0, v>0, 2u+v<2.
+
+Les deux chaînes majoritaires ont pour extrémités respectives
+
+    -u, -Q+v ; u, Q-v.
+
+Le déplacement final recherché est +d pour les deux premières, -d pour les deux dernières. Un mot de longueur d+2 ne peut réussir génériquement qu'avec exactement une erreur directionnelle (une lettre allant dans le sens opposé) ; à longueur d, il ne peut en tolérer aucune. Dans les deux cas, chaque trajectoire réussie a donc au plus une erreur à chaque préfixe.
+
+Si tous les points d'une chaîne majoritaire réussissent, ils ne peuvent fusionner, leurs sorties prescrites étant distinctes. Pour chaque paire de voisins d'une même chaîne, le compteur d'erreurs du point le plus éloigné du centre doit être supérieur ou égal à celui du point le plus proche. En effet, après i lettres, les déplacements sont i-2e sur la chaîne gauche et -i+2e sur la chaîne droite. La différence ordonnée entre deux voisins est 2+2(e_lointain-e_proche), qui serait nulle si e_lointain=0 et e_proche=1. Par transitivité, la contrainte vaut pour les extrémités.
+
+Noter l'état (c_L,f_L,c_R,f_R)∈{0,1}^4, compteurs des erreurs des extrémités proche et lointaine à gauche et à droite. Les états admissibles vérifient c_L<=f_L et c_R<=f_R. L'état initial est 0000. Après i lettres, les positions relevées des quatre extrémités sont
+
+    q1 = -u+i-2c_L,
+    q2 = -Q+v+i-2f_L,
+    q3 = u-i+2c_R,
+    q4 = Q-v-i+2f_R.
+
+Pour une phase physique de cible b modulo 2Q, la direction est +1 exactement lorsque (b-q_j) mod 2Q∈(0,Q), et -1 dans (Q,2Q). Le compteur augmente de 1 si cette direction diffère de la direction prescrite (+,+,-,-). On conserve uniquement les états admissibles. Les transitions se calculent en partitionnant le cercle des cibles aux huit frontières q_j et q_j+Q modulo 2Q. Sur chaque arc ouvert de cette partition, les quatre décisions sont constantes. Une cible à une frontière peut être écartée pour le problème de densité : pour chaque mot fixé, seules un nombre fini de valeurs de rho rendent l'une des décisions dégénérée.
+
+### 3. Classification exacte des régions de paramètres
+
+Pour i=0,1,2,3 et tout état admissible, écrire les positions sous la forme
+
+    (a1, a2-Q, a3, a4+Q),
+    (a1,a2,a3,a4)=(-u+i-2c_L, v+i-2f_L, u-i+2c_R, -v-i+2f_R).
+
+Les quatre a_j appartiennent à (-5,5) dans le domaine ouvert, et Q>6. Leurs frontières de demi-tour modulo 2Q ne peuvent changer d'ordre que si a_j=0 ou a_j-a_l∈{-Q,0,Q}. Il suffit donc d'étudier les signes de ces formes affines. Pour k=3,4,5, le certificat BigInt énumère toutes les formes pour les états admissibles et les quatre valeurs de i. Les seuls hyperplans non identiquement nuls qui coupent l'intérieur du triangle u>0, v>0, 2u+v<2 sont u=v et v=1. Pour k>=5, Q>10 ; les comparaisons a_j-a_l±Q ont un signe fixe (|a_j-a_l|<10), et l'ordre des frontières ne dépend plus de k. La vérification à k=5 couvre donc tous les k>=5. Les droites u=v et v=1 ne concernent chacune qu'au plus une valeur de rho pour un module fixé ; on peut les négliger dans l'intégrale.
+
+Les trois régions ouvertes sont u>v, u<v<1 et v>1 (dans la troisième, nécessairement u<v). Sur chacune, le graphe des transitions est constant. La table exacte des états atteignables est la suivante ; les chaînes de quatre bits désignent les compteurs dans l'ordre (c_L,f_L,c_R,f_R).
+
+| Région | i=0 | i=1 | i=2 | i=3 | i=4 |
+|---|---|---|---|---|---|
+| u>v | 0000 | 0000,0100,0001,1111 | 1100,0101,1101,0011,0111 | 1111 | aucun |
+| u<v<1 | 0000 | 0000,1101,0111,1111 | 0101,1101,0111 | 1111 | aucun |
+| v>1 | 0000 | 0000,1101,0111,1111 | 0101,1101,0111,1111 | 1111 | aucun |
+
+Cette table est obtenue par énumération exacte des arcs de cible, en mettant à jour simultanément les quatre compteurs. Elle est vérifiée indépendamment en intersectant les quatre demi-cercles ouverts des directions requises pour chaque état successeur possible. Les représentants rationnels (u,v)=(1/2,1/4),(1/4,1/2),(1/8,5/4) se trouvent dans les trois régions et suffisent, car l'arrangement des frontières est constant sur chacune. À la quatrième lettre, il ne reste aucun état admissible.
+
+### 4. Intégration de l'obstruction
+
+Pour presque tout rho∈(0,w), les deux chaînes majoritaires réfléchies ne peuvent donc pas être toutes deux entièrement réussies : une telle réussite exigerait un état admissible après les quatre premières lettres. Au moins une des deux chaînes perd au moins un représentant par rapport à son maximum k+1. En intégrant cette perte sur (0,w) et son reflet (s-w,s), la réussite totale est au plus (H+w)-w=H. L'erreur est donc au moins 1/2 pour les longueurs d et d+2. À longueur inférieure à d, le déplacement de magnitude d est impossible ; à longueur d+1, la parité est incorrecte hors des frontières. Ceci exclut toute erreur strictement inférieure à 1/2 jusqu'à longueur d+2.
+
+L'égalité est atteinte par le mot entier de longueur d à cibles successives 0,1,...,d-1. Dans P, toutes les lettres donnent +1, puisque la cible et la trajectoire avancent d'une unité à chaque étape. Dans N, la réussite exigerait d déplacements -1 et donc que frac(-t+2i alpha) appartienne à (H,1) pour tous les i=0,...,d-1. Comme s=2alpha<H et (d-1)s>= (k+1)s>H, il est impossible de rester dans ce demi-cercle pendant toutes ces étapes : un premier franchissement de 1 aboutit dans (0,s) hors de ce demi-cercle. Ainsi la réussite est exactement H, et l'erreur exactement 1/2. L'équidistribution transfère les mesures à la densité naturelle sur tout sous-registre dZ pour les cibles entières ; les phases continues sont traitées directement en mesure. □
+
+Pour les modules mπ, m>=5, ce théorème s'applique puisque alpha=1/(mπ)<1/12 et d=m>=floor(mπ/4)+2. Il complète les résultats globaux des petites décimations du §4 ter et généralise les exclusions du §4 quaterdecies. Il ne démontre ni la conjecture sans horizon de longueur ni un phénomène propre aux nombres premiers.
+
+### Certificat symbolique indépendant (V)
+
+Le vérificateur de l'obstruction à quatre extrémités utilise uniquement des formes affines entières et des calculs BigInt exacts ; aucune approximation de π ni aucun échantillonnage du registre n'intervient. Pour déterminer les hyperplans qui coupent l'intérieur du triangle, une forme linéaire non constante doit prendre des signes strictement opposés aux trois sommets (0,0),(1,0),(0,2). Les formes sont normalisées par leur PGCD. Le certificat vérifie en outre les bornes des a_j et la stabilité des comparaisons pour k>=5. Il compare le calcul par partition des cibles à un oracle indépendant d'intersection des demi-cercles.
+
+Résultat exécuté : 1 848 contrôles de formes affines, 9 cellules (trois régions pour k=3,4,5), 810 arcs de cible examinés, 174 transitions admissibles comptées avec multiplicité, 333 confrontations à l'oracle d'intersection, 90 états atteignables examinés et 448 contrôles de stabilité pour k>=5. Zéro assertion échouée. Les régions et la table complète des états sont enregistrées dans la sortie JSON. La preuve couvre les paramètres irrationnels indiqués, et non seulement des modules entiers ou des valeurs testées.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_four_endpoint_obstruction.js. Résultat : results/prime_pi/prime_pi_four_endpoint_obstruction.json. Certificat enregistré au manifeste. Suite : étudier l'horizon d+4 (deux erreurs directionnelles permises), où l'automate doit être étendu et l'obstruction à quatre extrémités réévaluée. La propriété de congruence et la construction du graphe sont réutilisables pour les autres modules de phase irrationnels. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
