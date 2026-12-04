@@ -1,0 +1,46 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      2,
+      16
+    ],
+    [
+      3,
+      63
+    ],
+    [
+      6,
+      1000
+    ],
+    [
+      8,
+      3
+    ]
+  ],
+  "widths": [
+    3,
+    5,
+    7,
+    16,
+    31,
+    32,
+    63,
+    64
+  ],
+  "totals": {
+    "canalizingChecks": 16320,
+    "circuitCases": 1872,
+    "outputStates": 52962,
+    "mul64Cases": 78
+  },
+  "scope": "same optimized DAG generator, independently evaluated uniform-state algebra; arbitrary-mask gate exhaustively checked through five bits; 64-bit multiplication actually evaluated"
+}
