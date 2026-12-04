@@ -190,6 +190,10 @@
     {
       "script": "verification/boolean/verify_order_four_periodic_filter.js",
       "expected": "results/boolean/order_four_periodic_filter.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_sector_rank.js",
+      "expected": "results/boolean/order_four_sector_rank.json"
     }
   ],
   "python": [
