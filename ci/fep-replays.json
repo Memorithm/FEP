@@ -186,6 +186,10 @@
     {
       "script": "verification/boolean/verify_order_four_even_exclusion.js",
       "expected": "results/boolean/order_four_even_exclusion.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_periodic_filter.js",
+      "expected": "results/boolean/order_four_periodic_filter.json"
     }
   ],
   "python": [
