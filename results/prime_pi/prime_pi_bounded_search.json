@@ -1,0 +1,302 @@
+{
+  "status": "PASS_EXACT",
+  "rows": [
+    {
+      "m": 5,
+      "alphabet": [
+        -8,
+        -7,
+        -1,
+        0,
+        1,
+        7,
+        8
+      ],
+      "limit": 7,
+      "finiteHorizon": false,
+      "depths": [
+        {
+          "L": 1,
+          "tested": 7,
+          "pruned": 2,
+          "horizonPruned": 0,
+          "duplicates": 0,
+          "newStates": 5,
+          "improving": 0
+        },
+        {
+          "L": 2,
+          "tested": 35,
+          "pruned": 19,
+          "horizonPruned": 0,
+          "duplicates": 0,
+          "newStates": 16,
+          "improving": 0
+        },
+        {
+          "L": 3,
+          "tested": 112,
+          "pruned": 20,
+          "horizonPruned": 0,
+          "duplicates": 18,
+          "newStates": 74,
+          "improving": 0
+        },
+        {
+          "L": 4,
+          "tested": 518,
+          "pruned": 274,
+          "horizonPruned": 0,
+          "duplicates": 86,
+          "newStates": 158,
+          "improving": 0
+        },
+        {
+          "L": 5,
+          "tested": 1106,
+          "pruned": 86,
+          "horizonPruned": 0,
+          "duplicates": 458,
+          "newStates": 562,
+          "improving": 0
+        },
+        {
+          "L": 6,
+          "tested": 3934,
+          "pruned": 2030,
+          "horizonPruned": 0,
+          "duplicates": 870,
+          "newStates": 1034,
+          "improving": 0
+        },
+        {
+          "L": 7,
+          "tested": 7238,
+          "pruned": 202,
+          "horizonPruned": 0,
+          "duplicates": 5028,
+          "newStates": 2008,
+          "improving": 0
+        }
+      ],
+      "seen": 3858,
+      "bestError": "certified above 1/2",
+      "bestWord": [
+        0,
+        -7,
+        -1,
+        7,
+        1,
+        -8,
+        -8
+      ]
+    },
+    {
+      "m": 5,
+      "alphabet": [
+        -8,
+        -7,
+        -1,
+        0,
+        1,
+        7,
+        8
+      ],
+      "limit": 7,
+      "finiteHorizon": true,
+      "depths": [
+        {
+          "L": 1,
+          "tested": 7,
+          "pruned": 2,
+          "horizonPruned": 0,
+          "duplicates": 0,
+          "newStates": 5,
+          "improving": 0
+        },
+        {
+          "L": 2,
+          "tested": 35,
+          "pruned": 19,
+          "horizonPruned": 12,
+          "duplicates": 0,
+          "newStates": 4,
+          "improving": 0
+        },
+        {
+          "L": 3,
+          "tested": 28,
+          "pruned": 0,
+          "horizonPruned": 20,
+          "duplicates": 6,
+          "newStates": 2,
+          "improving": 0
+        },
+        {
+          "L": 4,
+          "tested": 14,
+          "pruned": 6,
+          "horizonPruned": 8,
+          "duplicates": 0,
+          "newStates": 0,
+          "improving": 0
+        }
+      ],
+      "seen": 12,
+      "bestError": "1",
+      "bestWord": []
+    },
+    {
+      "m": 7,
+      "alphabet": [
+        -11,
+        -10,
+        -1,
+        0,
+        1,
+        10,
+        11
+      ],
+      "limit": 9,
+      "finiteHorizon": false,
+      "depths": [
+        {
+          "L": 1,
+          "tested": 7,
+          "pruned": 4,
+          "horizonPruned": 0,
+          "duplicates": 0,
+          "newStates": 3,
+          "improving": 0
+        },
+        {
+          "L": 2,
+          "tested": 21,
+          "pruned": 11,
+          "horizonPruned": 0,
+          "duplicates": 0,
+          "newStates": 10,
+          "improving": 0
+        },
+        {
+          "L": 3,
+          "tested": 70,
+          "pruned": 24,
+          "horizonPruned": 0,
+          "duplicates": 12,
+          "newStates": 34,
+          "improving": 0
+        },
+        {
+          "L": 4,
+          "tested": 238,
+          "pruned": 124,
+          "horizonPruned": 0,
+          "duplicates": 44,
+          "newStates": 70,
+          "improving": 0
+        },
+        {
+          "L": 5,
+          "tested": 490,
+          "pruned": 130,
+          "horizonPruned": 0,
+          "duplicates": 180,
+          "newStates": 180,
+          "improving": 0
+        },
+        {
+          "L": 6,
+          "tested": 1260,
+          "pruned": 640,
+          "horizonPruned": 0,
+          "duplicates": 304,
+          "newStates": 316,
+          "improving": 0
+        },
+        {
+          "L": 7,
+          "tested": 2212,
+          "pruned": 490,
+          "horizonPruned": 0,
+          "duplicates": 1247,
+          "newStates": 475,
+          "improving": 0
+        },
+        {
+          "L": 8,
+          "tested": 3325,
+          "pruned": 1632,
+          "horizonPruned": 0,
+          "duplicates": 1047,
+          "newStates": 646,
+          "improving": 0
+        },
+        {
+          "L": 9,
+          "tested": 4522,
+          "pruned": 832,
+          "horizonPruned": 0,
+          "duplicates": 3151,
+          "newStates": 539,
+          "improving": 0
+        }
+      ],
+      "seen": 2274,
+      "bestError": "1",
+      "bestWord": []
+    },
+    {
+      "m": 7,
+      "alphabet": [
+        -11,
+        -10,
+        -1,
+        0,
+        1,
+        10,
+        11
+      ],
+      "limit": 9,
+      "finiteHorizon": true,
+      "depths": [
+        {
+          "L": 1,
+          "tested": 7,
+          "pruned": 4,
+          "horizonPruned": 0,
+          "duplicates": 0,
+          "newStates": 3,
+          "improving": 0
+        },
+        {
+          "L": 2,
+          "tested": 21,
+          "pruned": 11,
+          "horizonPruned": 6,
+          "duplicates": 0,
+          "newStates": 4,
+          "improving": 0
+        },
+        {
+          "L": 3,
+          "tested": 28,
+          "pruned": 8,
+          "horizonPruned": 16,
+          "duplicates": 4,
+          "newStates": 0,
+          "improving": 0
+        }
+      ],
+      "seen": 8,
+      "bestError": "1",
+      "bestWord": []
+    }
+  ],
+  "normalizations": 26133,
+  "openCells": 242761,
+  "pointChecks": 115028,
+  "equivalenceChecks": 448,
+  "horizonChecks": 90,
+  "finiteDifferencePairs": 3056
+}
