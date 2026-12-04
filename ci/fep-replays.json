@@ -102,6 +102,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_canonical_transformations.js",
       "expected": "results/prime_pi/prime_pi_canonical_transformations.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_bounded_search.js",
+      "expected": "results/prime_pi/prime_pi_bounded_search.json"
     }
   ],
   "python": [
