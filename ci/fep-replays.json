@@ -69,6 +69,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_order_relaxation.js",
       "expected": "results/prime_pi/prime_pi_order_relaxation.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_factorization_obstruction.js",
+      "expected": "results/prime_pi/prime_pi_factorization_obstruction.json"
     }
   ],
   "python": [
