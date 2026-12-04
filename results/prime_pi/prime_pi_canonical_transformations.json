@@ -1,0 +1,166 @@
+{
+  "status": "PASS_EXACT",
+  "normalizations": 30618,
+  "appendChecks": 3787,
+  "openCells": 207888,
+  "pointChecks": 105806,
+  "distinctIdempotents": 956,
+  "coincidentSuffixes": 1935,
+  "summaries": [
+    {
+      "m": 5,
+      "pairs": 155,
+      "distinctPairs": 155,
+      "triplesTested": 10075,
+      "triples": 2763,
+      "distinctTriples": 2275
+    },
+    {
+      "m": 7,
+      "pairs": 46,
+      "distinctPairs": 46,
+      "triplesTested": 2990,
+      "triples": 636,
+      "distinctTriples": 511
+    },
+    {
+      "m": 11,
+      "pairs": 15,
+      "distinctPairs": 15,
+      "triplesTested": 975,
+      "triples": 135,
+      "distinctTriples": 126
+    },
+    {
+      "m": 13,
+      "pairs": 4,
+      "distinctPairs": 4,
+      "triplesTested": 260,
+      "triples": 20,
+      "distinctTriples": 15
+    },
+    {
+      "m": 17,
+      "pairs": 9,
+      "distinctPairs": 9,
+      "triplesTested": 585,
+      "triples": 63,
+      "distinctTriples": 56
+    },
+    {
+      "m": 19,
+      "pairs": 20,
+      "distinctPairs": 20,
+      "triplesTested": 1300,
+      "triples": 170,
+      "distinctTriples": 159
+    },
+    {
+      "m": 23,
+      "pairs": 0,
+      "distinctPairs": 0,
+      "triplesTested": 0,
+      "triples": 0,
+      "distinctTriples": 0
+    },
+    {
+      "m": 29,
+      "pairs": 0,
+      "distinctPairs": 0,
+      "triplesTested": 0,
+      "triples": 0,
+      "distinctTriples": 0
+    },
+    {
+      "m": 31,
+      "pairs": 0,
+      "distinctPairs": 0,
+      "triplesTested": 0,
+      "triples": 0,
+      "distinctTriples": 0
+    }
+  ],
+  "idempotents": [
+    {
+      "m": 5,
+      "count": 261,
+      "witnesses": [
+        7,
+        23,
+        39
+      ]
+    },
+    {
+      "m": 7,
+      "count": 186,
+      "witnesses": [
+        10,
+        32,
+        54
+      ]
+    },
+    {
+      "m": 11,
+      "count": 119,
+      "witnesses": [
+        17,
+        51,
+        86
+      ]
+    },
+    {
+      "m": 13,
+      "count": 100,
+      "witnesses": [
+        20,
+        61,
+        102
+      ]
+    },
+    {
+      "m": 17,
+      "count": 77,
+      "witnesses": [
+        26,
+        80,
+        133
+      ]
+    },
+    {
+      "m": 19,
+      "count": 69,
+      "witnesses": [
+        29,
+        89,
+        149
+      ]
+    },
+    {
+      "m": 23,
+      "count": 57,
+      "witnesses": [
+        36,
+        108,
+        180
+      ]
+    },
+    {
+      "m": 29,
+      "count": 45,
+      "witnesses": [
+        45,
+        136,
+        227
+      ]
+    },
+    {
+      "m": 31,
+      "count": 42,
+      "witnesses": [
+        48,
+        146,
+        243
+      ]
+    }
+  ]
+}
