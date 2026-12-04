@@ -1,0 +1,9 @@
+{
+  "status": "PASS_EXACT",
+  "profiles": 150,
+  "repeatWords": 150,
+  "otherWords": 1950,
+  "cells": 339734,
+  "orderingChecks": 339734,
+  "optimalDouble": 24
+}
