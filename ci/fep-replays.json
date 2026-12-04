@@ -57,6 +57,10 @@
     {
       "script": "verification/prime_pi/verify_prime_pi_decimation_obstruction.js",
       "expected": "results/prime_pi/prime_pi_decimation_obstruction.json"
+    },
+    {
+      "script": "verification/prime_pi/verify_prime_pi_parity_obstruction.js",
+      "expected": "results/prime_pi/prime_pi_parity_obstruction.json"
     }
   ],
   "python": [
