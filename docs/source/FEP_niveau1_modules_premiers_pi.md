@@ -723,6 +723,72 @@ Résultat exécuté : 1 848 contrôles de formes affines, 9 cellules (trois rég
 
 Rejeu : node verification/prime_pi/verify_prime_pi_four_endpoint_obstruction.js. Résultat : results/prime_pi/prime_pi_four_endpoint_obstruction.json. Certificat enregistré au manifeste. Suite : étudier l'horizon d+4 (deux erreurs directionnelles permises), où l'automate doit être étendu et l'obstruction à quatre extrémités réévaluée. La propriété de congruence et la construction du graphe sont réutilisables pour les autres modules de phase irrationnels. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
 
+## 4 sexdecies. Extension de l'obstruction à plusieurs erreurs directionnelles (D+V)
+
+Le §4 quindecies traite une erreur directionnelle autorisée par trajectoire. On conserve ici les mêmes hypothèses : alpha irrationnel, 0<alpha<1/12, k=floor(1/(4alpha)), d entier>=k+2. On étend le nombre maximal R d'erreurs directionnelles à 2,3,4.
+
+**Théorème.** Les minima suivants sont exactement égaux à 1/2, sans restriction des indices des cibles :
+
+    min_(|W|<=d+6) E(W) = 1/2, pour tout k>=3 et d>=k+2 ;
+    min_(|W|<=d+8) E(W) = 1/2, pour tout k>=5 et d>=k+2.
+
+Ces assertions valent aussi dans la relaxation aux phases de cibles continues. En particulier, pour alpha=1/(mπ), d=m :
+
+    min_(|W|<=m+6) E_(mπ)(W) = 1/2, pour tout entier m>=5 ;
+    min_(|W|<=m+8) E_(mπ)(W) = 1/2, pour tout entier m>=7.
+
+Une amélioration stricte éventuelle exige donc au moins 13 lettres pour 5π, et au moins p+10 lettres pour tout premier p>=7. Il ne s'agit pas d'une preuve de l'existence d'une amélioration à ces longueurs.
+
+### 1. Automate des compteurs bornés
+
+Reprendre l'appariement des deux chaînes majoritaires réfléchies du §4 quindecies. Si les deux chaînes atteignent simultanément leur effectif maximal de réussites, tous leurs points majoritaires réussissent. Pour un mot de longueur d+2R, chacun de ces points doit subir exactement R erreurs directionnelles, hors frontières. À tout préfixe, ses compteurs sont donc dans [0,R]. Deux points adjacents d'une même chaîne ne peuvent fusionner, leurs sorties prescrites étant distinctes. Leur distance ordonnée après i lettres vaut 2+2(e_lointain-e_proche) ; elle doit être strictement positive puisque l'ordre est conservé. Pour des compteurs entiers, cela impose e_proche<=e_lointain, quel que soit R. Par transitivité, la contrainte vaut pour les extrémités.
+
+L'état nécessaire est f=(c_L,f_L,c_R,f_R) dans {0,...,R}^4, avec c_L<=f_L, c_R<=f_R et chaque compteur <=i après i lettres. L'état initial est (0,0,0,0). Les positions et les règles de transition restent exactement celles du §4 quindecies. Le graphe peut autoriser des transitions impossibles pour les points intérieurs des chaînes : il s'agit d'une relaxation nécessaire, et seule son extinction est utilisée.
+
+Pour R=2,3,4, le certificat établit respectivement les extinctions suivantes :
+
+| R | Nombre maximal d'états (avant contraintes) | Profondeur T d'extinction | Domaine |
+|---:|---:|---:|---|
+| 2 | 81 | 7 | k>=3 |
+| 3 | 256 | 11 | k>=3 |
+| 4 | 625 | 15 | k>=5 |
+
+Le nombre d'états satisfaisant les deux inégalités est [ (R+1)(R+2)/2 ]². Les valeurs 22,65,149 sont les maxima observés de cardinalité atteignable dans les chambres certifiées, et non le nombre total d'états admissibles.
+
+### 2. Couverture exacte des paramètres
+
+Le domaine géométrique est le même triangle ouvert u>0, v>0, 2u+v<2, avec demi-circonférence Q=2k+u+v. Les positions des extrémités sont (a1,a2-Q,a3,a4+Q), les a_j étant les quatre formes affines du §4 quindecies.
+
+Pour une profondeur d'extinction fixée T, on énumère tous les états admissibles, toutes les profondeurs 0<=i<T, et les formes a_j+nQ, a_j-a_l+nQ pour |n|<=T. Cette famille contient les comparaisons nécessaires à l'ordre des frontières des demi-cercles modulo 2Q, ainsi qu'à leur ordre par rapport à zéro. En effet, |i-2e|<=i pour 0<=e<=i ; donc |a_j|<T+1, |a_j-a_l|<2(T+1). Avec Q>6 et T>=7, aucune comparaison de signe supplémentaire n'apparaît pour |n|>T.
+
+Pour chaque k entre le seuil k_min indiqué et k_max=T+2 inclus, la famille finie de droites non nulles qui traversent l'intérieur du triangle est construite exactement. Une forme affine traverse l'intérieur si et seulement si elle prend des signes strictement opposés sur les trois sommets. Les formes sont normalisées par leur PGCD. Le triangle est ensuite subdivisé par ces droites en polygones convexes rationnels ; chaque découpe conserve les deux demi-polygones lorsque la droite traverse leur intérieur. Les intersections sont calculées en coordonnées homogènes entières. Dans chaque polygone de dimension deux, la somme normalisée des coordonnées homogènes de ses sommets donne un point intérieur rationnel. Le certificat vérifie strictement son appartenance au triangle et son absence sur les droites de l'arrangement.
+
+Pour k>=k_max, toutes les comparaisons avec n non nul ont le signe de n : Q>2(T+2)>2(T+1). Le certificat vérifie également ce signe aux sommets du triangle pour k=k_max. Les comparaisons n=0 sont indépendantes de k. Ainsi, l'ordre des frontières et la relation de transition de l'automate dans chaque chambre sont identiques pour tous les k>=k_max ; une vérification à cette valeur suffit pour la queue infinie des k.
+
+Les frontières des chambres peuvent être écartées dans l'intégrale sur rho. Pour un module irrationnel fixé, u+v=r/alpha=1/(2alpha)-2k est irrationnel. Toute droite de l'arrangement a des coefficients entiers. Si elle contenait toute la droite u+v=r/alpha, elle imposerait une valeur rationnelle à u+v, contradiction. Toute droite non nulle coupe donc cette tranche en au plus un point. Pour un mot de phases fixé, les égalités de décision aux extrémités concernent également seulement un ensemble fini de rho : les positions sont affines de pente non nulle en rho sur chaque préfixe de directions. Ces exclusions ne modifient aucune mesure.
+
+### 3. Certificat d'extinction et conclusion
+
+Dans chaque chambre, le certificat calcule les états atteignables en énumérant les arcs ouverts du cercle de cibles délimités par les positions et leurs antipodes. Pour chaque état atteignable, un oracle indépendant construit également tous ses successeurs admissibles en intersectant les quatre demi-cercles ouverts des directions nécessaires. Les deux ensembles de successeurs doivent coïncider.
+
+Pour R=2,3,4 dans les domaines annoncés, toutes les chambres ont un ensemble vide d'états atteignables à profondeur T=7,11,15 respectivement. Or d+2R>=T : pour R=2 et 3, d>=k+2>=5, et pour R=4, d>=7. Il est donc impossible que les deux chaînes majoritaires réfléchies réussissent intégralement pour un mot de longueur d+2R, hors d'un ensemble nul de rho.
+
+La même intégration qu'au §4 quindecies impose la perte d'au moins une réussite pour chaque paire de chaînes majoritaires : la mesure de réussite est au plus (1/2+w)-w=1/2. Les horizons inférieurs sont couverts par le théorème précédent pour R=0,1, puis successivement par les extinctions R=2,3,4 ; les autres longueurs ont une magnitude insuffisante ou une parité incorrecte presque partout. Le mot mobile entier de longueur d atteint toujours exactement 1/2 dans ce domaine, comme démontré au §4 quindecies. Les minima annoncés sont donc atteints. □
+
+### 4. Vérification reproductible (V)
+
+| Budget R | k explicitement vérifiés | Chambres | Plus grand effectif atteignable |
+|---:|---|---:|---:|
+| 2 | 3..9, puis stabilité | 30 | 22 |
+| 3 | 3..13, puis stabilité | 57 | 65 |
+| 4 | 5..17, puis stabilité | 73 | 149 |
+
+Total exécuté : 160 chambres, 12 902 510 contrôles de formes affines, 999 020 contrôles de stabilité pour les grands k, 581 562 arcs de cible, 243 490 transitions admissibles comptées avec multiplicité et 486 256 comparaisons à l'oracle des intersections. Zéro assertion échouée. Tous les calculs géométriques utilisent des entiers BigInt exacts ; aucune approximation de π n'est nécessaire. Les traces d'effectifs par profondeur et par chambre sont enregistrées dans la sortie JSON.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_multi_error_obstruction.js. Résultat : results/prime_pi/prime_pi_multi_error_obstruction.json. Certificat enregistré au manifeste. Cette extension est uniforme en k dans les domaines précisés, et n'est pas une simple extrapolation de valeurs numériques de p.
+
+Limites : le cas R=4 pour k=3,4 n'est pas couvert par le théorème ; les explorations préliminaires de l'automate montrent que cette relaxation ne s'éteint pas uniformément assez tôt dans ces cas. Cela ne constitue pas un contre-exemple à l'optimum 1/2 pour les transformations FEP. Les budgets supérieurs, les petites valeurs de k et l'horizon non borné demandent de nouvelles contraintes, éventuellement sur les points intérieurs des chaînes. La relecture scientifique indépendante et l'antériorité bibliographique restent non établies. Référentiel normatif inchangé.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
