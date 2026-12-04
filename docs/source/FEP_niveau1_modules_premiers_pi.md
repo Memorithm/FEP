@@ -452,6 +452,48 @@ Au total : 19 305 couples, 24 219 préfixes évalués, 295 300 cellules de rési
 
 Rejeu : node verification/prime_pi/verify_prime_pi_general_prefix.js. Résultat : results/prime_pi/prime_pi_general_prefix.json. Les deux certificats sont enregistrés dans ci/fep-replays.json. Le référentiel normatif est inchangé ; relecture indépendante, antériorité bibliographique et qualification CI distante restent à confirmer.
 
+## 4 undecies. Persistance du filtre et idempotents quasi-antipodaux (D)
+
+Conventions précédentes, m=d>=5 entier, alpha=1/(mπ), s=2alpha, H=1/2, k=floor(H/s), r=H-ks, w=min(r,s-r). Cible finale ramenée à zéro. Poser b=floor(mπ/2) et beta=b alpha=H-epsilon, avec 0<epsilon<alpha (irrationalité de π). Les mots sont appliqués dans l'ordre des lettres ; U désigne T_0 suivi de T_b.
+
+**Théorème.** Plus généralement, pour toute cible entière b dont la phase beta appartient à (H-alpha,H), la transformation U est idempotente et non triviale sur le registre minimal entier. Elle a L(U)=H-w, et tous les préfixes finis non vides du mot infini (0,b,0,b,...) ont cette même borne. La réflexion donne le résultat pour les cibles de phase opposée.
+
+Preuve. Relever la phase initiale t dans (-H,H). Hors des frontières, T_0 donne un déplacement +1 si t<0 et -1 si t>0. La deuxième translation donne +1 exactement lorsque la phase intermédiaire q=t+alpha (t<0) ou t-alpha (t>0) se trouve dans (beta-H,beta), et -1 sinon. Puisque beta=H-epsilon et 0<epsilon<alpha, le déplacement entier total est
+
+    f_U(t) = +2 si -alpha-epsilon<t<0,
+             -2 si 0<t<alpha-epsilon,
+              0 ailleurs hors frontières.
+
+Pour t dans la première bande, t+s appartient à (alpha-epsilon,2alpha) ; pour t dans la seconde, t-s appartient à (-2alpha,-alpha-epsilon). Ces deux intervalles sont hors des bandes mobiles, et contenus dans (-H,H) puisque 2alpha<H. Une seconde application de U ne change donc plus l'indice. Les frontières -alpha-epsilon=(b-1)alpha-H et alpha-epsilon=(b+1)alpha-H ne peuvent être atteintes par une phase du registre entier, car H n'est pas un multiple entier de alpha modulo 1. La phase t=0 est réalisée uniquement par l'indice 0 ; T_0 y est fixe et T_b envoie 0 vers 1. La phase alpha de l'indice 1 est hors des bandes mobiles, donc U(1)=1. La loi est ainsi idempotente sur tout Z, y compris les points de décision admissibles, et U(0)=1 prouve qu'elle n'est pas l'identité.
+
+La phase de la deuxième cible vérifie beta>H-alpha>=C+w, avec C=H-r-alpha du §4 octies et w<=r. Ce théorème donne L(U)=H-w. Comme U^n=U pour n>=1, L(U^n)=L(U). La monotonie du §4 decies encadre chaque préfixe impair entre deux préfixes pairs, et L(T_0)=H-w ; d'où la persistance à toute profondeur. □
+
+**Limite de ce résultat.** Pour m>=5, le déplacement de U^n est borné par 2 et celui de U^n suivi de T_0 par 3. La cible décimée exige ±m hors frontières. Tous ces préfixes ont donc une densité d'erreur réelle égale à 1 malgré leur borne relaxée strictement inférieure à 1/2. Ils ne constituent pas des candidats effectifs sous 50%. En revanche, tout suffixe V donne exactement la même transformation après U^n qu'après U : on peut supprimer les répétitions de cet idempotent avant toute recherche de suffixe. L'existence de branches admissibles infinies démontre que la monotonie seule ne peut garantir la terminaison d'une exploration en profondeur ; il faut détecter les égalités de transformations (sur tout le registre et non seulement sur un échantillon) ou utiliser des invariants supplémentaires. Ce résultat ne démontre pas qu'un quotient fini de toutes les branches admissibles existe.
+
+### Prolongements du banc borné (V)
+
+Reprise des 249 couples non exclus du §4 decies. Pour chacun, tester exhaustivement les 65 troisièmes cibles entières -32..32. Puis tester les répétitions du couple jusqu'à huit répétitions (longueur 16), arrêt au premier préfixe exclu. Les compteurs de persistance finie ne constituent pas des preuves d'idempotence de ces couples.
+
+| p | couples non exclus | triplets évalués | triplets non exclus | couples survivant jusqu'à longueur 16 |
+|---:|---:|---:|---:|---:|
+| 5 | 155 | 10075 | 2763 | 134 |
+| 7 | 46 | 2990 | 636 | 41 |
+| 11 | 15 | 975 | 135 | 12 |
+| 13 | 4 | 260 | 20 | 4 |
+| 17 | 9 | 585 | 63 | 9 |
+| 19 | 20 | 1300 | 170 | 14 |
+| 23 | 0 | 0 | 0 | 0 |
+| 29 | 0 | 0 | 0 | 0 |
+| 31 | 0 | 0 | 0 | 0 |
+
+Total : 16 185 triplets, 3 787 non exclus, 214 couples dont les répétitions restent non exclues jusqu'à longueur 16. Les trois modules sans survivants n'ont aucun couple dans la fenêtre étudiée ; l'idempotent explicite a une deuxième cible b=36,45,48 respectivement, hors de la fenêtre. La densité d'erreur réelle des mots de longueur trois est 1 pour m>=5 par la borne de déplacement.
+
+En complément, certifier U^2=U sur le registre entier pour les 60 modules m=5..64, avec b=floor(mπ/2). On vérifie les quotients et l'ordre des frontières j alpha+h/2 aux deux extrémités de l'encadrement Machin, pour j=-4..b+4 et h=0,1. Ces frontières couvrent toutes les décisions d'un mot de quatre lettres et les deux lettres de U ; le déplacement relevé est constant sur les cellules ouvertes. On évalue les milieux et les points réalisés h=0 (les points h=1 sont inaccessibles sur Z). Le calcul vérifie l'identité globale, la formule explicite des déplacements et l'exception exacte en 0. Le filtre certifie également L(U)=L(vide) aux deux extrémités. Aucun quotient rationnel fini n'est assimilé au registre irrationnel.
+
+Banc exécuté : 19 825 préfixes évalués au total (reconstruction de la cohorte, prolongements, répétitions et témoins explicites), 294 703 cellules de résidus, 3 530 557 états de chaînes, 1 533 tests de répétitions, 7 516 cellules globales et 3 758 points-frontières réalisés pour les idempotents. 60 modules certifiés et zéro assertion échouée.
+
+Rejeu : node verification/prime_pi/verify_prime_pi_prefix_persistence.js. Résultat : results/prime_pi/prime_pi_prefix_persistence.json. Le certificat est enregistré au manifeste. Suite : construire une normalisation exacte des transformations par leurs partitions de déplacement, réduire les préfixes équivalents, puis étudier les suffixes des représentants distincts. La conjecture des 50% et les invariants propres à la primalité restent ouverts. Référentiel normatif inchangé ; relecture indépendante et antériorité bibliographique non établies.
+
 ## 5. Premiers exemples (V)
 
 | p | Module | H_p |
