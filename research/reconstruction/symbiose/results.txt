@@ -1,0 +1,8 @@
+n=4 arm=0 total=12 worst=3 labelled=4 regret=0 extra_edge_checks=0
+n=4 arm=1 total=12 worst=3 labelled=4 regret=0 extra_edge_checks=73
+n=5 arm=0 total=54 worst=4 labelled=13 regret=0 extra_edge_checks=0
+n=5 arm=1 total=54 worst=4 labelled=13 regret=0 extra_edge_checks=393
+n=6 arm=0 total=230 worst=6 labelled=41 regret=0 extra_edge_checks=0
+n=6 arm=1 total=230 worst=6 labelled=41 regret=0 extra_edge_checks=2087
+n=7 arm=0 total=933 worst=8 labelled=131 regret=1 extra_edge_checks=0
+n=7 arm=1 total=935 worst=8 labelled=131 regret=2 extra_edge_checks=21271
