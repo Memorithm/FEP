@@ -1,5 +1,8 @@
 {
   "status": "PASS_EXACT",
+  "syntheticCanonical": 36828,
+  "syntheticThree": 5750,
+  "syntheticTerms": 8000,
   "queries": 810944,
   "outside": 25445,
   "hits": 771605,
