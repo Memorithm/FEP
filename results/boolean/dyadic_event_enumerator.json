@@ -1,5 +1,7 @@
 {
   "status": "PASS_EXACT",
+  "exactCountChecks": 382,
+  "exactCountTotal": 208376,
   "eventPairs": 37470,
   "eventCoreRejects": 1376,
   "eventNonzero": 65472,
