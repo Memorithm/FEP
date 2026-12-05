@@ -308,6 +308,18 @@
         "localFusionChecks",
         "localProductChecks"
       ]
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_native_event_constructor.rs",
+      "reference": "results/boolean/dyadic_native_event_reference.json",
+      "fields": [
+        "cases",
+        "profiles",
+        "choices",
+        "finalChoices",
+        "greedySteps",
+        "conditionalChecks"
+      ]
     }
   ]
 }
