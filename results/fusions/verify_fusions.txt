@@ -1,0 +1,5 @@
+R1 synchronisation : BFS exacte K=3..16, témoins K=3..200 : longueur floor(K/2)
+R2 spectre de l'écho : formule exacte K=3..80 ; défini positif (K impair), rang K/2+1 (K pair)
+R3 enroulement : conservé sur 160428 pas (K impair) ; ruptures K pair (sur 200) : {6: 187, 8: 168, 12: 166}
+R4 échelle booléenne : M_K apériodique pour K<=4 ; Z/2 et Z/3 présents K=5..8 (énumération) et K pair 6..16 (témoins)
+PASS_FEP_FUSIONS_R1_R4

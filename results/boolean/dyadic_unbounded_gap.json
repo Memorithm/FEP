@@ -1,0 +1,76 @@
+{
+  "status": "PASS_EXACT",
+  "localProfiles": 43,
+  "basisChecks": 128,
+  "formChecks": 1905,
+  "rigidityChecks": 8,
+  "potentialChecks": 1048575,
+  "terminalChecks": 1024,
+  "profileChecks": 3948,
+  "distinctChecks": 1892,
+  "bitChecks": 3948,
+  "rankChecks": 238,
+  "sharedChecks": 1849,
+  "cases": [
+    {
+      "blocks": 1,
+      "realDimension": 7,
+      "spectrumCardinality": "43",
+      "gapLower": 1,
+      "gapUpper": 1,
+      "baseDigits": 6,
+      "profilesChecked": 43,
+      "exhaustive": true
+    },
+    {
+      "blocks": 2,
+      "realDimension": 14,
+      "spectrumCardinality": "1849",
+      "gapLower": 1,
+      "gapUpper": 2,
+      "baseDigits": 15,
+      "profilesChecked": 1849,
+      "exhaustive": true
+    },
+    {
+      "blocks": 3,
+      "realDimension": 21,
+      "spectrumCardinality": "79507",
+      "gapLower": 1,
+      "gapUpper": 2,
+      "baseDigits": 24,
+      "profilesChecked": 514,
+      "exhaustive": false
+    },
+    {
+      "blocks": 4,
+      "realDimension": 28,
+      "spectrumCardinality": "3418801",
+      "gapLower": 2,
+      "gapUpper": 3,
+      "baseDigits": 36,
+      "profilesChecked": 514,
+      "exhaustive": false
+    },
+    {
+      "blocks": 8,
+      "realDimension": 56,
+      "spectrumCardinality": "11688200277601",
+      "gapLower": 3,
+      "gapUpper": 4,
+      "baseDigits": 84,
+      "profilesChecked": 514,
+      "exhaustive": false
+    },
+    {
+      "blocks": 16,
+      "realDimension": 112,
+      "spectrumCardinality": "136614025729312093462315201",
+      "gapLower": 4,
+      "gapUpper": 5,
+      "baseDigits": 195,
+      "profilesChecked": 514,
+      "exhaustive": false
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "status": "PASS_EXACT",
+  "trees": 875,
+  "intervalNodes": 41770,
+  "quantizedNodes": 37000,
+  "nestingChecks": 36860,
+  "nativeChecks": 41770,
+  "pointChecks": 3000,
+  "referenceChecks": 7000,
+  "sharpChecks": 40,
+  "projectionCounterexample": {
+    "S": 2,
+    "coarse": "1",
+    "fineResolution": 4,
+    "fine": "3",
+    "outerCeil": "2"
+  },
+  "sharp": [
+    {
+      "S": 2,
+      "h": 0,
+      "refinedResolution": "131072",
+      "lower": "32768",
+      "upper": "32768",
+      "native": "32768"
+    },
+    {
+      "S": 2,
+      "h": 1,
+      "refinedResolution": "131072",
+      "lower": "65536",
+      "upper": "65536",
+      "native": "65536"
+    },
+    {
+      "S": 2,
+      "h": 2,
+      "refinedResolution": "131072",
+      "lower": "92681",
+      "upper": "92682",
+      "native": "92681"
+    },
+    {
+      "S": 2,
+      "h": 3,
+      "refinedResolution": "131072",
+      "lower": "110217",
+      "upper": "110219",
+      "native": "110217"
+    },
+    {
+      "S": 2,
+      "h": 4,
+      "refinedResolution": "131072",
+      "lower": "120193",
+      "upper": "120195",
+      "native": "120193"
+    },
+    {
+      "S": 4,
+      "h": 0,
+      "refinedResolution": "262144",
+      "lower": "32768",
+      "upper": "32768",
+      "native": "32768"
+    },
+    {
+      "S": 4,
+      "h": 1,
+      "refinedResolution": "262144",
+      "lower": "92681",
+      "upper": "92682",
+      "native": "92681"
+    },
+    {
+      "S": 4,
+      "h": 2,
+      "refinedResolution": "262144",
+      "lower": "155870",
+      "upper": "155872",
+      "native": "155870"
+    },
+    {
+      "S": 4,
+      "h": 3,
+      "refinedResolution": "262144",
+      "lower": "202139",
+      "upper": "202141",
+      "native": "202139"
+    },
+    {
+      "S": 4,
+      "h": 4,
+      "refinedResolution": "262144",
+      "lower": "230194",
+      "upper": "230196",
+      "native": "230194"
+    },
+    {
+      "S": 16,
+      "h": 0,
+      "refinedResolution": "1048576",
+      "lower": "32768",
+      "upper": "32768",
+      "native": "32768"
+    },
+    {
+      "S": 16,
+      "h": 1,
+      "refinedResolution": "1048576",
+      "lower": "185363",
+      "upper": "185364",
+      "native": "185363"
+    },
+    {
+      "S": 16,
+      "h": 2,
+      "refinedResolution": "1048576",
+      "lower": "440870",
+      "upper": "440873",
+      "native": "440870"
+    },
+    {
+      "S": 16,
+      "h": 3,
+      "refinedResolution": "1048576",
+      "lower": "679915",
+      "upper": "679919",
+      "native": "679915"
+    },
+    {
+      "S": 16,
+      "h": 4,
+      "refinedResolution": "1048576",
+      "lower": "844359",
+      "upper": "844362",
+      "native": "844359"
+    },
+    {
+      "S": 64,
+      "h": 0,
+      "refinedResolution": "4194304",
+      "lower": "32768",
+      "upper": "32768",
+      "native": "32768"
+    },
+    {
+      "S": 64,
+      "h": 1,
+      "refinedResolution": "4194304",
+      "lower": "370727",
+      "upper": "370728",
+      "native": "370727"
+    },
+    {
+      "S": 64,
+      "h": 2,
+      "refinedResolution": "4194304",
+      "lower": "1246973",
+      "upper": "1246975",
+      "native": "1246973"
+    },
+    {
+      "S": 64,
+      "h": 3,
+      "refinedResolution": "4194304",
+      "lower": "2286959",
+      "upper": "2286962",
+      "native": "2286959"
+    },
+    {
+      "S": 64,
+      "h": 4,
+      "refinedResolution": "4194304",
+      "lower": "3097127",
+      "upper": "3097130",
+      "native": "3097127"
+    },
+    {
+      "S": 256,
+      "h": 0,
+      "refinedResolution": "16777216",
+      "lower": "32768",
+      "upper": "32768",
+      "native": "32768"
+    },
+    {
+      "S": 256,
+      "h": 1,
+      "refinedResolution": "16777216",
+      "lower": "741455",
+      "upper": "741456",
+      "native": "741455"
+    },
+    {
+      "S": 256,
+      "h": 2,
+      "refinedResolution": "16777216",
+      "lower": "3526974",
+      "upper": "3526978",
+      "native": "3526974"
+    },
+    {
+      "S": 256,
+      "h": 3,
+      "refinedResolution": "16777216",
+      "lower": "7692386",
+      "upper": "7692391",
+      "native": "7692386"
+    },
+    {
+      "S": 256,
+      "h": 4,
+      "refinedResolution": "16777216",
+      "lower": "11360317",
+      "upper": "11360322",
+      "native": "11360317"
+    },
+    {
+      "S": 1024,
+      "h": 0,
+      "refinedResolution": "67108864",
+      "lower": "32768",
+      "upper": "32768",
+      "native": "32768"
+    },
+    {
+      "S": 1024,
+      "h": 1,
+      "refinedResolution": "67108864",
+      "lower": "1482910",
+      "upper": "1482911",
+      "native": "1482910"
+    },
+    {
+      "S": 1024,
+      "h": 2,
+      "refinedResolution": "67108864",
+      "lower": "9975790",
+      "upper": "9975795",
+      "native": "9975790"
+    },
+    {
+      "S": 1024,
+      "h": 3,
+      "refinedResolution": "67108864",
+      "lower": "25874001",
+      "upper": "25874008",
+      "native": "25874001"
+    },
+    {
+      "S": 1024,
+      "h": 4,
+      "refinedResolution": "67108864",
+      "lower": "41669830",
+      "upper": "41669837",
+      "native": "41669830"
+    },
+    {
+      "S": 4096,
+      "h": 0,
+      "refinedResolution": "268435456",
+      "lower": "32768",
+      "upper": "32768",
+      "native": "32768"
+    },
+    {
+      "S": 4096,
+      "h": 1,
+      "refinedResolution": "268435456",
+      "lower": "2965820",
+      "upper": "2965821",
+      "native": "2965820"
+    },
+    {
+      "S": 4096,
+      "h": 2,
+      "refinedResolution": "268435456",
+      "lower": "28215797",
+      "upper": "28215803",
+      "native": "28215797"
+    },
+    {
+      "S": 4096,
+      "h": 3,
+      "refinedResolution": "268435456",
+      "lower": "87029422",
+      "upper": "87029432",
+      "native": "87029422"
+    },
+    {
+      "S": 4096,
+      "h": 4,
+      "refinedResolution": "268435456",
+      "lower": "152845616",
+      "upper": "152845626",
+      "native": "152845616"
+    },
+    {
+      "S": 65536,
+      "h": 0,
+      "refinedResolution": "4294967296",
+      "lower": "32768",
+      "upper": "32768",
+      "native": "32768"
+    },
+    {
+      "S": 65536,
+      "h": 1,
+      "refinedResolution": "4294967296",
+      "lower": "11863283",
+      "upper": "11863284",
+      "native": "11863283"
+    },
+    {
+      "S": 65536,
+      "h": 2,
+      "refinedResolution": "4294967296",
+      "lower": "225726410",
+      "upper": "225726421",
+      "native": "225726410"
+    },
+    {
+      "S": 65536,
+      "h": 3,
+      "refinedResolution": "4294967296",
+      "lower": "984625588",
+      "upper": "984625613",
+      "native": "984625588"
+    },
+    {
+      "S": 65536,
+      "h": 4,
+      "refinedResolution": "4294967296",
+      "lower": "2056437380",
+      "upper": "2056437407",
+      "native": "2056437380"
+    }
+  ]
+}
