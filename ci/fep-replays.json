@@ -264,6 +264,10 @@
     {
       "script": "verification/boolean/verify_dyadic_rolling_counts.js",
       "expected": "results/boolean/dyadic_rolling_counts.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_cycle_histogram.js",
+      "expected": "results/boolean/dyadic_cycle_histogram.json"
     }
   ],
   "python": [
