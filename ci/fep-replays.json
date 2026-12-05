@@ -308,6 +308,10 @@
     {
       "script": "verification/boolean/verify_shortened_dilation.js",
       "expected": "results/boolean/shortened_dilation.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_event_enumerator.js",
+      "expected": "results/boolean/dyadic_event_enumerator.json"
     }
   ],
   "python": [
@@ -327,6 +331,18 @@
         "projectionChecks",
         "localFusionChecks",
         "localProductChecks"
+      ]
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_native_event_constructor.rs",
+      "reference": "results/boolean/dyadic_native_event_reference.json",
+      "fields": [
+        "cases",
+        "profiles",
+        "choices",
+        "finalChoices",
+        "greedySteps",
+        "conditionalChecks"
       ]
     }
   ]
