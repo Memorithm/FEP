@@ -219,8 +219,8 @@ function verify(){
     if(x)caseMaxRuns=Math.max(caseMaxRuns,x.runs.length);
     if(free.every(i=>w[i]===0||w[i]===q)&&free.filter(i=>w[i]===q).length<=1)return;
     for(let j=0;j<rows.length;j++){
-     const a=rows[j].reduce((s,i)=>s+w[i],0);
-     if(!oracle){const v=score(x,rowPrefixes[j]);ok(v===a,"interval row score parity");prefixChecks++;oldRowTerms+=rows[j].length;newRowTerms+=x.runs.length}
+     const a=oracle?rows[j].reduce((s,i)=>s+w[i],0):score(x,rowPrefixes[j]);
+     if(!oracle){ok(a===rows[j].reduce((s,i)=>s+w[i],0),"interval row score parity");prefixChecks++;oldRowTerms+=rows[j].length;newRowTerms+=x.runs.length}
      if(a!==0&&a!==q)return
     }
     if(!oracle&&width===2)threeLevelCandidates++;
