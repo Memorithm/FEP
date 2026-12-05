@@ -298,7 +298,8 @@
     "verification/boolean/countercheck_minimal_profile.py",
     "verification/reconstruction/verify_root_split.py",
     "verification/reconstruction/verify_ternary_hybrid.py",
-    "verification/fusions/verify_fusions.py"
+    "verification/fusions/verify_fusions.py",
+    "verification/boolean/verify_dyadic_native_benchmark.py"
   ],
   "rust": [
     {
