@@ -236,6 +236,10 @@
     {
       "script": "verification/boolean/verify_dyadic_sharp_state_bound.js",
       "expected": "results/boolean/dyadic_sharp_state_bound.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_ambiguity_density.js",
+      "expected": "results/boolean/dyadic_ambiguity_density.json"
     }
   ],
   "python": [
