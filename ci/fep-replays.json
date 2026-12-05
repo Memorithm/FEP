@@ -328,6 +328,10 @@
     {
       "script": "verification/boolean/verify_order_five_contraction_capacity.js",
       "expected": "results/boolean/order_five_contraction_capacity.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_a18_bounded_search.js",
+      "expected": "results/boolean/order_five_a18_bounded_search.json"
     }
   ],
   "python": [

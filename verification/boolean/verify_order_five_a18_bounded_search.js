@@ -124,7 +124,8 @@ function parity(budgetMs){
 }
 if(require.main===module){
  const [first,second,third,fourth]=process.argv.slice(2);
- if(first==="parity")console.log(JSON.stringify(parity(Number(second||30000)),null,2));
+ // CI invokes each registered verifier without arguments. Keep explicit CLI modes.
+ if(first===undefined||first==="parity")console.log(JSON.stringify(parity(first===undefined?60000:Number(second||30000)),null,2));
  else console.log(JSON.stringify(search(Number(first),Number(second),"local",{compact:third!=="reference",budgetMs:Number(fourth||20000)}),null,2));
 }
 module.exports={search,packedKey,parity,checkWitness};
