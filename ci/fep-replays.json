@@ -288,6 +288,10 @@
     {
       "script": "verification/boolean/verify_dyadic_event_enumerator.js",
       "expected": "results/boolean/dyadic_event_enumerator.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_native_width_audit.js",
+      "expected": "results/boolean/dyadic_native_width_audit.json"
     }
   ],
   "python": [
