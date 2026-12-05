@@ -324,6 +324,10 @@
     {
       "script": "verification/boolean/verify_order_five_rank_floor.js",
       "expected": "results/boolean/order_five_rank_floor.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_contraction_capacity.js",
+      "expected": "results/boolean/order_five_contraction_capacity.json"
     }
   ],
   "python": [
