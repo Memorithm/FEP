@@ -38,7 +38,7 @@ impl Candidate {
     fn trivial(&self, q: i32) -> bool {
         let mut ones = 0;
         for r in &self.runs[..self.len] {
-            let count = r.r-r.l-i32::from(r.l <= self.f && self.f < r.r);
+            let count = r.r-r.l-((r.l <= self.f && self.f < r.r) as i32);
             if count == 0 { continue; }
             if r.z == q { ones += count; } else if r.z != 0 { return false; }
         }
@@ -49,7 +49,7 @@ impl Candidate {
         for r in &self.runs[..self.len] {
             let d = r.z-self.beta;
             assert!(d >= 0 && d <= 2*q && d%q == 0);
-            m[(d/q) as usize] += r.r-r.l-i32::from(r.l <= self.f && self.f < r.r);
+            m[(d/q) as usize] += r.r-r.l-((r.l <= self.f && self.f < r.r) as i32);
         }
         assert!(m.iter().all(|&x| x>=0));
         assert!(m.iter().any(|&x| x==0) || m[0].min(m[2])==1);
@@ -158,7 +158,7 @@ fn enumerate(q:i32,c:i32,s:&[u64])->(Vec<Candidate>,usize){
                 if x<0&&y<0{for k in 0..c{if k!=extra_hole{emit(k,k);}}}
             }
         }
-        assert_eq!(count,domain_count(q,c-i32::from(extra_hole>=0),i32::from(h<0)));
+        assert_eq!(count,domain_count(q,c-((extra_hole>=0) as i32),((h<0) as i32)));
         total+=count;
     }
     (pending,total)
@@ -199,7 +199,7 @@ fn cover(q:i32,c:i32,s:&mut Vec<u64>){
         assert_eq!(omit.count_ones(),c as u32);
         insert(s,all^omit);
     }}
-    for i in 0..n{for j in i+1..n{assert!(s.iter().any(|m|m.count_ones()==2*q as u32 && m&(bit(i)|bit(j))==0));}}
+    for i in 0..n{for j in i+1..n{assert!(s.iter().any(|m|m.count_ones()==2*q as u32 && (*m)&(bit(i)|bit(j))==0));}}
 }
 struct Bin { t:[[u128;MAX+1];MAX+1] }
 impl Bin{
@@ -217,7 +217,7 @@ impl Bin{
         let mut active=[0usize;3];let mut len=0;
         for i in 0..3{if m[i]>0{active[len]=i;len+=1;}}
         match len{
-            0=>u128::from(k==0&&s==0),
+            0=>((k==0&&s==0) as u128),
             1=>if s==active[0] as i32*k{self.get(n,k)}else{0},
             2=>{
                 let i=active[0];let j=active[1];let d=s-i as i32*k;let gap=(j-i) as i32;
@@ -254,7 +254,7 @@ fn correction(q:i32,n:i32,pending:&[Candidate],bin:&Bin)->(u64,u128){
         let calc=|inc:bool|->u128{
             t.iter().filter(|x|x.alive&&(!inc||i!=x.x.f)).map(|x|{
                 let p=x.sum+if inc{x.x.level(i,q) as i32}else{0};
-                x.bad(bin,q-k-i32::from(inc),p)
+                x.bad(bin,q-k-(inc as i32),p)
             }).sum()
         };
         let a0=if d0>0{calc(false)}else{0};let a1=if d1>0{calc(true)}else{0};
