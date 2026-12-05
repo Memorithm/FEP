@@ -248,6 +248,10 @@
     {
       "script": "verification/boolean/verify_dyadic_localization_profile.js",
       "expected": "results/boolean/dyadic_localization_profile.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_sparse_rigid_blocks.js",
+      "expected": "results/boolean/dyadic_sparse_rigid_blocks.json"
     }
   ],
   "python": [
