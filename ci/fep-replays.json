@@ -320,6 +320,10 @@
     {
       "script": "verification/boolean/verify_dyadic_boundary_parity.js",
       "expected": "results/boolean/dyadic_boundary_parity.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_rank_floor.js",
+      "expected": "results/boolean/order_five_rank_floor.json"
     }
   ],
   "python": [
