@@ -252,6 +252,10 @@
     {
       "script": "verification/boolean/verify_dyadic_sparse_rigid_blocks.js",
       "expected": "results/boolean/dyadic_sparse_rigid_blocks.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_cardinality_width_tradeoff.js",
+      "expected": "results/boolean/dyadic_cardinality_width_tradeoff.json"
     }
   ],
   "python": [
