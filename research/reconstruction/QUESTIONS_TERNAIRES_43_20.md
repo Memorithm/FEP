@@ -4,11 +4,13 @@
 
 ## Résultat
 
+L’objet de l’article est le coût d’identification d’un parenthésage fixe. Pour K≥5, la dissociativité est héritée de l’opération 33 de Csákány et Waldhauser, à renommage et opposition près. La cible asymptotique est $2n+o(n)$. [Tables vérifiées, travaux connexes et obstacle au transfert de la pile](ANTERIORITE_ET_LECTURE.md)
+
 Pour un arbre binaire fixe à n feuilles ordonnées et la loi ternaire $L(a,b)=a+\operatorname{sgn}(b-a)$, soit q(n) le coût optimal en interrogations adaptatives dans le pire cas. Une interrogation fixe les n phases et observe seulement la racine. Le modèle couvre la restriction FEP à {0,1,2} et K entier ≥ 5.
 
 * Pour $1\le n\le11$, $q(n)=\lceil\log_2 C_{n-1}\rceil$, où $C_i$ est le nombre de Catalan.
 * Pour tout $n\ge2$, $q(n)\le\lfloor43n/20\rfloor$. Dès $n\ge1280$, $q(n)\le\lfloor43n/20-2\log_2 n-4\rfloor$.
-* À douze feuilles, ces arguments donnent $16\le q(12)\le17$.
+* Le [certificat Rust du 5 décembre](TAMARI_LECTURE_DOUZE.md) établit $q(12)=16$. Les seuls arguments de cette note donnaient $16\le q(12)\le17$.
 
 Le premier écart avec la stratégie de coupure de la racine apparaît à n=5. Les seules nouvelles stratégies terminales nécessaires à la preuve globale portent sur cinq et huit feuilles.
 

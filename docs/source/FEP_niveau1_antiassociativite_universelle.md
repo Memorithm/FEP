@@ -2,7 +2,10 @@
 
 Référentiel : ZEKRITI TAREK, FEP 6.0, release 1.0, niveau 1. Recherche indépendante dans le prolongement du chapitre 16 et de la PR #6. Aucun changement de loi. D = démonstration analytique ; V = contrôle fini.
 
-## 1. Théorème : résolution de la conjecture 10.3 (D)
+## 1. Spectre fonctionnel et antériorité
+
+Pour K≥5 entier, le résultat de spectre est un corollaire de Csákány et Waldhauser (2000, §§2.4, 2.5, 5.2). Après l’échange de 0 et 1, la loi restreinte aux trois phases contiguës a la table transposée de leur opération 33. Pour K=4, la restriction est une autre loi. La preuve interne ci-dessous sert aussi à la construction des requêtes. [Comparaison des neuf cases, sources et corollaire géodésique](../../research/reconstruction/ANTERIORITE_ET_LECTURE.md)
+
 
 Pour tout entier K≥4 et n≥2, le spectre associatif fonctionnel est maximal :
 
@@ -105,6 +108,6 @@ Le vérificateur utilise la loi modulaire originale, sans réutiliser la table t
 
 Reproduction : `python3 verification/FEP_6.0_niveau1_voies/verify_antiassoc_universal.py` (sans -O). Sortie : `results/FEP_6.0_niveau1_voies/verify_antiassoc_universal.txt`.
 
-Positionnement bibliographique : Milton S. Braitt, David Hobby et Donald Silberger, *Completely dissociative groupoids*, Mathematica Bohemica 137(1), 79–97 (2012), https://arxiv.org/abs/1111.4665 et https://dml.cz/handle/10338.dmlcz/142789. Le concept et l'héritage par sous-magma sont classiques. Leur théorème 3.2 donne notamment des conditions suffisantes de dissociativité complète ; le présent argument utilise la décomposition de la branche droite et les tests groupés de frontières. Le mot « antiassociativité » est conservé dans son sens historique du manuel FEP, mais « dissociativité complète » évite la confusion avec la notion plus forte de séparation pour chaque entrée. La nouveauté bibliographique des deux tables et des résultats de reconstruction reste à établir.
+Positionnement bibliographique : Milton S. Braitt, David Hobby et Donald Silberger, *Completely dissociative groupoids*, Mathematica Bohemica 137(1), 79–97 (2012), https://arxiv.org/abs/1111.4665 et https://dml.cz/handle/10338.dmlcz/142789. Le concept et l'héritage par sous-magma sont classiques. Leur théorème 3.2 donne notamment des conditions suffisantes de dissociativité complète ; le présent argument utilise la décomposition de la branche droite et les tests groupés de frontières. Le mot « antiassociativité » est conservé dans son sens historique du manuel FEP, mais « dissociativité complète » évite la confusion avec la notion plus forte de séparation pour chaque entrée. L’antériorité du cas K≥5 est établie ci-dessus. La priorité des coûts de reconstruction et le positionnement du cas K=4 restent à examiner.
 
 Les résultats portent sur l'identification active d'un arbre fixe à travers des expériences répétées, et non sur la récupération certaine d'une histoire depuis une seule sortie, ni sur un avantage d'apprentissage automatique. Le problème des rangs pairs inférieurs (P), l'optimum de séparation et l'étude de la consolidation hors secteur saturé restent ouverts. Le PDF cumulatif n'est pas modifié dans cette PR ; cette source est destinée à son intégration au manuel unique.

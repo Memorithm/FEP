@@ -1,0 +1,14 @@
+{
+  "totals": {
+    "rank_roundtrips": 82500,
+    "classes5": 357,
+    "convex5": 293,
+    "intervals5": 221,
+    "grafts12": 11088,
+    "depth15": 6750,
+    "depth16": 52036,
+    "edges": 1728
+  },
+  "policy_sha256": "a59e4227801bce31db78c6321d97a9ecb50ccdda416af80c7cc1dc063b2e8d8e",
+  "rank_order": "leaves-left, rank-left, rank-right; zero based"
+}
