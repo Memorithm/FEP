@@ -1,0 +1,828 @@
+{
+  "status": "PASS_EXACT",
+  "intervalChecks": 85899,
+  "subsetChecks": 10302,
+  "witnessSteps": 155,
+  "rankChecks": 16,
+  "counts": {
+    "roots": 15617,
+    "rootPruned": 3310,
+    "states": 1544991,
+    "liveRoots": 359,
+    "visits": 5093,
+    "pruned": 4290,
+    "edges": 4734,
+    "duplicates": 0,
+    "markedChecks": 5093
+  },
+  "rows": [
+    {
+      "K": 17,
+      "c": 8,
+      "g": 9,
+      "cycle": {
+        "rank": 8,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          3,
+          5,
+          11,
+          12,
+          15,
+          16
+        ]
+      },
+      "local": {
+        "rank": 5,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          2,
+          7,
+          8
+        ]
+      },
+      "cycleWord": [
+        9,
+        11,
+        12,
+        14,
+        0,
+        1,
+        2,
+        5
+      ],
+      "localWord": [
+        9,
+        11,
+        11,
+        12,
+        3,
+        15,
+        5,
+        6,
+        7
+      ],
+      "exclusions": [
+        {
+          "K": 17,
+          "L": 6,
+          "local": false,
+          "roots": 215,
+          "rootPruned": 0,
+          "states": 260,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 17,
+          "L": 7,
+          "local": false,
+          "roots": 345,
+          "rootPruned": 0,
+          "states": 4414,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 17,
+          "L": 8,
+          "local": true,
+          "roots": 441,
+          "rootPruned": 233,
+          "states": 36371,
+          "liveRoots": 51,
+          "visits": 526,
+          "pruned": 413,
+          "edges": 475,
+          "duplicates": 0,
+          "markedChecks": 526
+        }
+      ]
+    },
+    {
+      "K": 18,
+      "c": 9,
+      "g": 9,
+      "cycle": {
+        "rank": 9,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          2,
+          4,
+          9,
+          11,
+          15,
+          16,
+          17
+        ]
+      },
+      "local": {
+        "rank": 10,
+        "periodic": 10,
+        "image": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          11,
+          16
+        ]
+      },
+      "cycleWord": [
+        10,
+        11,
+        12,
+        13,
+        16,
+        17,
+        0,
+        3,
+        4
+      ],
+      "localWord": [
+        9,
+        11,
+        12,
+        14,
+        16,
+        3,
+        1,
+        5,
+        7
+      ],
+      "exclusions": [
+        {
+          "K": 18,
+          "L": 6,
+          "local": false,
+          "roots": 209,
+          "rootPruned": 0,
+          "states": 209,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 18,
+          "L": 7,
+          "local": false,
+          "roots": 369,
+          "rootPruned": 0,
+          "states": 2484,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 18,
+          "L": 8,
+          "local": false,
+          "roots": 505,
+          "rootPruned": 0,
+          "states": 38317,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        }
+      ]
+    },
+    {
+      "K": 19,
+      "c": 9,
+      "g": 9,
+      "cycle": {
+        "rank": 9,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          2,
+          5,
+          10,
+          11,
+          16,
+          17,
+          18
+        ]
+      },
+      "local": {
+        "rank": 5,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          4,
+          9,
+          12
+        ]
+      },
+      "cycleWord": [
+        11,
+        12,
+        13,
+        14,
+        17,
+        0,
+        0,
+        4,
+        5
+      ],
+      "localWord": [
+        13,
+        14,
+        15,
+        2,
+        0,
+        7,
+        7,
+        8,
+        12
+      ],
+      "exclusions": [
+        {
+          "K": 19,
+          "L": 7,
+          "local": false,
+          "roots": 381,
+          "rootPruned": 0,
+          "states": 1177,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 19,
+          "L": 8,
+          "local": false,
+          "roots": 559,
+          "rootPruned": 0,
+          "states": 16726,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        }
+      ]
+    },
+    {
+      "K": 20,
+      "c": 9,
+      "g": 10,
+      "cycle": {
+        "rank": 10,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          8,
+          10,
+          11,
+          12,
+          14
+        ]
+      },
+      "local": {
+        "rank": 10,
+        "periodic": 10,
+        "image": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          9,
+          10,
+          12
+        ]
+      },
+      "cycleWord": [
+        12,
+        13,
+        14,
+        17,
+        0,
+        1,
+        6,
+        7,
+        8
+      ],
+      "localWord": [
+        12,
+        13,
+        15,
+        15,
+        0,
+        0,
+        5,
+        6,
+        7,
+        8
+      ],
+      "exclusions": [
+        {
+          "K": 20,
+          "L": 7,
+          "local": false,
+          "roots": 379,
+          "rootPruned": 0,
+          "states": 539,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 20,
+          "L": 8,
+          "local": false,
+          "roots": 599,
+          "rootPruned": 0,
+          "states": 10538,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 20,
+          "L": 9,
+          "local": true,
+          "roots": 783,
+          "rootPruned": 498,
+          "states": 89680,
+          "liveRoots": 51,
+          "visits": 144,
+          "pruned": 123,
+          "edges": 93,
+          "duplicates": 0,
+          "markedChecks": 144
+        }
+      ]
+    },
+    {
+      "K": 21,
+      "c": 9,
+      "g": 10,
+      "cycle": {
+        "rank": 11,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          12,
+          13,
+          14
+        ]
+      },
+      "local": {
+        "rank": 10,
+        "periodic": 10,
+        "image": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          8,
+          9,
+          10,
+          11,
+          16
+        ]
+      },
+      "cycleWord": [
+        13,
+        14,
+        0,
+        16,
+        0,
+        3,
+        7,
+        8,
+        9
+      ],
+      "localWord": [
+        12,
+        13,
+        15,
+        16,
+        19,
+        1,
+        5,
+        6,
+        8,
+        9
+      ],
+      "exclusions": [
+        {
+          "K": 21,
+          "L": 7,
+          "local": false,
+          "roots": 361,
+          "rootPruned": 0,
+          "states": 401,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 21,
+          "L": 8,
+          "local": false,
+          "roots": 623,
+          "rootPruned": 0,
+          "states": 4236,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 21,
+          "L": 9,
+          "local": true,
+          "roots": 861,
+          "rootPruned": 604,
+          "states": 34825,
+          "liveRoots": 20,
+          "visits": 234,
+          "pruned": 188,
+          "edges": 214,
+          "duplicates": 0,
+          "markedChecks": 234
+        }
+      ]
+    },
+    {
+      "K": 22,
+      "c": 10,
+      "g": 10,
+      "cycle": {
+        "rank": 11,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          12,
+          13,
+          15,
+          21
+        ]
+      },
+      "local": {
+        "rank": 10,
+        "periodic": 10,
+        "image": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          9,
+          12,
+          13,
+          16,
+          17
+        ]
+      },
+      "cycleWord": [
+        13,
+        14,
+        15,
+        16,
+        0,
+        0,
+        1,
+        6,
+        7,
+        8
+      ],
+      "localWord": [
+        18,
+        19,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        16,
+        17
+      ],
+      "exclusions": [
+        {
+          "K": 22,
+          "L": 8,
+          "local": false,
+          "roots": 629,
+          "rootPruned": 0,
+          "states": 2208,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 22,
+          "L": 9,
+          "local": false,
+          "roots": 921,
+          "rootPruned": 0,
+          "states": 41144,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        }
+      ]
+    },
+    {
+      "K": 23,
+      "c": 10,
+      "g": 11,
+      "cycle": {
+        "rank": 13,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          13,
+          14,
+          15,
+          22
+        ]
+      },
+      "local": {
+        "rank": 5,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          4,
+          11,
+          14
+        ]
+      },
+      "cycleWord": [
+        14,
+        15,
+        16,
+        20,
+        0,
+        0,
+        3,
+        7,
+        8,
+        9
+      ],
+      "localWord": [
+        15,
+        16,
+        17,
+        18,
+        3,
+        22,
+        8,
+        8,
+        9,
+        10,
+        14
+      ],
+      "exclusions": [
+        {
+          "K": 23,
+          "L": 8,
+          "local": false,
+          "roots": 615,
+          "rootPruned": 0,
+          "states": 901,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 23,
+          "L": 9,
+          "local": false,
+          "roots": 961,
+          "rootPruned": 0,
+          "states": 17350,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 23,
+          "L": 10,
+          "local": true,
+          "roots": 1271,
+          "rootPruned": 896,
+          "states": 125821,
+          "liveRoots": 33,
+          "visits": 33,
+          "pruned": 33,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 33
+        }
+      ]
+    },
+    {
+      "K": 24,
+      "c": 11,
+      "g": 12,
+      "cycle": {
+        "rank": 11,
+        "periodic": 5,
+        "image": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          8,
+          13,
+          14,
+          16,
+          22,
+          23
+        ]
+      },
+      "local": {
+        "rank": 10,
+        "periodic": 10,
+        "image": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          11,
+          12,
+          14
+        ]
+      },
+      "cycleWord": [
+        14,
+        15,
+        16,
+        17,
+        20,
+        0,
+        0,
+        1,
+        6,
+        7,
+        8
+      ],
+      "localWord": [
+        14,
+        15,
+        16,
+        17,
+        0,
+        0,
+        20,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "exclusions": [
+        {
+          "K": 24,
+          "L": 8,
+          "local": false,
+          "roots": 585,
+          "rootPruned": 0,
+          "states": 634,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 24,
+          "L": 9,
+          "local": false,
+          "roots": 979,
+          "rootPruned": 0,
+          "states": 9714,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 24,
+          "L": 10,
+          "local": false,
+          "roots": 1355,
+          "rootPruned": 0,
+          "states": 151551,
+          "liveRoots": 0,
+          "visits": 0,
+          "pruned": 0,
+          "edges": 0,
+          "duplicates": 0,
+          "markedChecks": 0
+        },
+        {
+          "K": 24,
+          "L": 11,
+          "local": true,
+          "roots": 1671,
+          "rootPruned": 1079,
+          "states": 955491,
+          "liveRoots": 204,
+          "visits": 4156,
+          "pruned": 3533,
+          "edges": 3952,
+          "duplicates": 0,
+          "markedChecks": 4156
+        }
+      ]
+    }
+  ]
+}
