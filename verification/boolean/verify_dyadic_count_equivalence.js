@@ -29,6 +29,7 @@ function verify(){
  }
  // DYAD-20: exact canonical equivalence of counting queries.
  let queries=0,outside=0,hits=0,misses=0,canonicalTerms=0,zeroSupport=0,singleLevel=0,twoLevels=0,threeLevels=0;
+ let syntheticCanonical=0,syntheticThree=0,syntheticTerms=0;
  let scopes=0,rawUnique=0,canonicalUnique=0,peakCache=0,queryParity=0,symmetryChecks=0;
  function canonical(m,k,s){
   const [a,b,c]=m,N=a+b+c,W=b+2*c;
@@ -99,6 +100,13 @@ function verify(){
       ok(z===v,"symmetry oracle");symmetryChecks++;
       ok(canonical(mm,kk,ss).join(",")===canonical(m,k,s).join(","),"canonical orbit");
      }
+     // Audit the optimized canonical kernel, including genuine
+     // three-level distributions not seen in the ten constructors.
+     const previous=[zeroSupport,singleLevel,twoLevels,threeLevels,canonicalTerms];
+     const actual=directCanonical(...canonical(m,k,s),comb);
+     ok(actual===v,"optimized synthetic histogram oracle");
+     syntheticCanonical++;syntheticThree+=threeLevels-previous[3];syntheticTerms+=canonicalTerms-previous[4];
+     [zeroSupport,singleLevel,twoLevels,threeLevels,canonicalTerms]=previous;
      mass+=v
     }
     ok(mass===comb(n,k),"histogram binomial mass");histOracleMassChecks++
@@ -270,7 +278,7 @@ function verify(){
  }
  auditHistograms();
  const cases=[];for(const [q,c] of [[2,2],[3,2],[3,3],[4,2],[4,4],[5,4],[6,3],[8,4],[12,4],[16,4]])cases.push(build(q,c));
- return {status:"PASS_EXACT",queries,outside,hits,misses,canonicalTerms,zeroSupport,singleLevel,twoLevels,threeLevels,scopes,rawUnique,canonicalUnique,peakCache,queryParity,symmetryChecks,corePairs,coreInconsistent,forcedInconsistent,coreLevelChecks,optionalBranches,levelChecks,levelWidths,legacyChoices,legacyFinalChoices,legacyOracleChoices,candidateSetChecks,candidateSetItems,normalizations,histograms,removals,histogramChecks,directQueries,directTerms,histOracleQueries,histOracleTerms,histOracleProfiles,histOracleCases,histOracleMassChecks,graphs,choices,consistent,seedChecks,coverChecks,conditionalChecks,rejectionChecks,greedySteps,finalChoices,oracleForms,oracleBad,witnesses,cases}
+ return {status:"PASS_EXACT",syntheticCanonical,syntheticThree,syntheticTerms,queries,outside,hits,misses,canonicalTerms,zeroSupport,singleLevel,twoLevels,threeLevels,scopes,rawUnique,canonicalUnique,peakCache,queryParity,symmetryChecks,corePairs,coreInconsistent,forcedInconsistent,coreLevelChecks,optionalBranches,levelChecks,levelWidths,legacyChoices,legacyFinalChoices,legacyOracleChoices,candidateSetChecks,candidateSetItems,normalizations,histograms,removals,histogramChecks,directQueries,directTerms,histOracleQueries,histOracleTerms,histOracleProfiles,histOracleCases,histOracleMassChecks,graphs,choices,consistent,seedChecks,coverChecks,conditionalChecks,rejectionChecks,greedySteps,finalChoices,oracleForms,oracleBad,witnesses,cases}
 }
 function compare(result,baseline){
  const ok=(b,m)=>{if(!b)throw Error(m)};
@@ -293,5 +301,6 @@ function compare(result,baseline){
  return {caseFields,profileParity,counterParity}
 }
 const result=verify();
+if(result.syntheticThree<=0||result.syntheticTerms<=0)throw Error("missing three-level synthetic coverage");
 result.parity=compare(result,require("../../results/boolean/dyadic_cycle_histogram.json"));
 console.log(JSON.stringify(result,null,2));
