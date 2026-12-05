@@ -1,0 +1,63 @@
+{
+  "status": "PASS_EXACT",
+  "parameters": 169,
+  "domains": 5838,
+  "pairs": 1426650,
+  "incoherent": 35376,
+  "coherent": 1391274,
+  "forced": 805182,
+  "optional": 586092,
+  "configurations": 8367330,
+  "domainChecks": 5838,
+  "maxConfigurations": 178160,
+  "boundary": [
+    {
+      "q": 16,
+      "c": 16,
+      "n": 48,
+      "configurations": 50210
+    },
+    {
+      "q": 17,
+      "c": 14,
+      "n": 48,
+      "configurations": 61840
+    },
+    {
+      "q": 18,
+      "c": 12,
+      "n": 48,
+      "configurations": 90530
+    },
+    {
+      "q": 19,
+      "c": 10,
+      "n": 48,
+      "configurations": 126200
+    },
+    {
+      "q": 20,
+      "c": 8,
+      "n": 48,
+      "configurations": 158770
+    },
+    {
+      "q": 21,
+      "c": 6,
+      "n": 48,
+      "configurations": 178160
+    },
+    {
+      "q": 22,
+      "c": 4,
+      "n": 48,
+      "configurations": 174290
+    },
+    {
+      "q": 23,
+      "c": 2,
+      "n": 48,
+      "configurations": 137080
+    }
+  ]
+}

@@ -228,13 +228,106 @@
     {
       "script": "verification/boolean/verify_dyadic_universal_overhead.js",
       "expected": "results/boolean/dyadic_universal_overhead.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_unbounded_gap.js",
+      "expected": "results/boolean/dyadic_unbounded_gap.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_sharp_state_bound.js",
+      "expected": "results/boolean/dyadic_sharp_state_bound.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_ambiguity_density.js",
+      "expected": "results/boolean/dyadic_ambiguity_density.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_eight_coordinate_exact.js",
+      "expected": "results/boolean/dyadic_eight_coordinate_exact.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_localization_profile.js",
+      "expected": "results/boolean/dyadic_localization_profile.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_sparse_rigid_blocks.js",
+      "expected": "results/boolean/dyadic_sparse_rigid_blocks.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_cardinality_width_tradeoff.js",
+      "expected": "results/boolean/dyadic_cardinality_width_tradeoff.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_polynomial_rigid_construction.js",
+      "expected": "results/boolean/dyadic_polynomial_rigid_construction.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_rolling_counts.js",
+      "expected": "results/boolean/dyadic_rolling_counts.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_cycle_histogram.js",
+      "expected": "results/boolean/dyadic_cycle_histogram.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_count_equivalence.js",
+      "expected": "results/boolean/dyadic_count_equivalence.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_singleton_extreme.js",
+      "expected": "results/boolean/dyadic_singleton_extreme.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_interval_candidates.js",
+      "expected": "results/boolean/dyadic_interval_candidates.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_direct_intervals.js",
+      "expected": "results/boolean/dyadic_direct_intervals.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_sector_rank.js",
+      "expected": "results/boolean/order_four_sector_rank.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_sector_metrics.js",
+      "expected": "results/boolean/order_five_sector_metrics.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_locality_counterexamples.js",
+      "expected": "results/boolean/order_five_locality_counterexamples.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_metrics_29_30.js",
+      "expected": "results/boolean/order_five_metrics_29_30.json"
+    },
+    {
+      "script": "verification/boolean/verify_modular_dilation.js",
+      "expected": "results/boolean/modular_dilation.json"
+    },
+    {
+      "script": "verification/boolean/verify_shortened_dilation.js",
+      "expected": "results/boolean/shortened_dilation.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_event_enumerator.js",
+      "expected": "results/boolean/dyadic_event_enumerator.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_native_width_audit.js",
+      "expected": "results/boolean/dyadic_native_width_audit.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_boundary_parity.js",
+      "expected": "results/boolean/dyadic_boundary_parity.json"
     }
   ],
   "python": [
     "verification/boolean/countercheck_minimal_profile.py",
     "verification/reconstruction/verify_root_split.py",
     "verification/reconstruction/verify_ternary_hybrid.py",
-    "verification/fusions/verify_fusions.py"
+    "verification/fusions/verify_fusions.py",
+    "verification/boolean/verify_dyadic_native_benchmark.py"
   ],
   "rust": [
     {
@@ -247,6 +340,18 @@
         "projectionChecks",
         "localFusionChecks",
         "localProductChecks"
+      ]
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_native_event_constructor.rs",
+      "reference": "results/boolean/dyadic_native_event_reference.json",
+      "fields": [
+        "cases",
+        "profiles",
+        "choices",
+        "finalChoices",
+        "greedySteps",
+        "conditionalChecks"
       ]
     },
     {

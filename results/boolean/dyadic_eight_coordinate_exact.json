@@ -1,0 +1,78 @@
+{
+  "status": "PASS_EXACT",
+  "forms": 384,
+  "formChecks": 6145,
+  "rigidityChecks": 17,
+  "sliceChecks": 344,
+  "basisChecks": 384,
+  "budgetChecks": 2096127,
+  "denseChecks": 2098173,
+  "profileChecks": 7960,
+  "distinctChecks": 7310,
+  "rankChecks": 528,
+  "cases": [
+    {
+      "blocks": 1,
+      "realDimension": 8,
+      "dyadicDimension": 9,
+      "gap": 1,
+      "cardinality": "85",
+      "profilesChecked": 85,
+      "exhaustive": true
+    },
+    {
+      "blocks": 2,
+      "realDimension": 16,
+      "dyadicDimension": 18,
+      "gap": 2,
+      "cardinality": "7225",
+      "profilesChecked": 7225,
+      "exhaustive": true
+    },
+    {
+      "blocks": 3,
+      "realDimension": 24,
+      "dyadicDimension": 26,
+      "gap": 2,
+      "cardinality": "614125",
+      "profilesChecked": 130,
+      "exhaustive": false
+    },
+    {
+      "blocks": 4,
+      "realDimension": 32,
+      "dyadicDimension": 35,
+      "gap": 3,
+      "cardinality": "52200625",
+      "profilesChecked": 130,
+      "exhaustive": false
+    },
+    {
+      "blocks": 8,
+      "realDimension": 64,
+      "dyadicDimension": 68,
+      "gap": 4,
+      "cardinality": "2724905250390625",
+      "profilesChecked": 130,
+      "exhaustive": false
+    },
+    {
+      "blocks": 16,
+      "realDimension": 128,
+      "dyadicDimension": 133,
+      "gap": 5,
+      "cardinality": "7425108623606394726715087890625",
+      "profilesChecked": 130,
+      "exhaustive": false
+    },
+    {
+      "blocks": 32,
+      "realDimension": 256,
+      "dyadicDimension": 262,
+      "gap": 6,
+      "cardinality": "55132238072354049557915569686353002846264280378818511962890625",
+      "profilesChecked": 130,
+      "exhaustive": false
+    }
+  ]
+}
