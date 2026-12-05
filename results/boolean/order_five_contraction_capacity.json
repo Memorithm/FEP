@@ -1,0 +1,621 @@
+{
+  "status": "PASS_EXACT",
+  "intervals": 347417,
+  "halfBoundaryExceptions": 124,
+  "oracleHorizons": 24,
+  "oracleMaps": 225109,
+  "oracleLocal": 0,
+  "positiveOracle": [
+    {
+      "K": 15,
+      "L": 6,
+      "local": false,
+      "leaves": 759375,
+      "witness": null
+    },
+    {
+      "K": 15,
+      "L": 6,
+      "local": true,
+      "leaves": 759375,
+      "witness": null
+    },
+    {
+      "K": 15,
+      "L": 7,
+      "local": false,
+      "leaves": 220871,
+      "witness": [
+        0,
+        0,
+        4,
+        5,
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "K": 15,
+      "L": 7,
+      "local": true,
+      "leaves": 984540,
+      "witness": [
+        0,
+        1,
+        4,
+        6,
+        10,
+        10,
+        14
+      ]
+    }
+  ],
+  "familyCases": 76,
+  "familyMinSlack": 6,
+  "familySamples": [
+    {
+      "n": 1,
+      "a": 1,
+      "minGap": 4,
+      "paid": [
+        6,
+        4,
+        5,
+        1,
+        6
+      ],
+      "rank": 11,
+      "periodic": 5,
+      "defect": 6,
+      "defectLower": 0,
+      "local": false
+    },
+    {
+      "n": 2,
+      "a": 2,
+      "minGap": 8,
+      "paid": [
+        12,
+        8,
+        10,
+        2,
+        12
+      ],
+      "rank": 22,
+      "periodic": 5,
+      "defect": 17,
+      "defectLower": 0,
+      "local": false
+    },
+    {
+      "n": 3,
+      "a": 2,
+      "minGap": 12,
+      "paid": [
+        16,
+        12,
+        16,
+        1,
+        19
+      ],
+      "rank": 33,
+      "periodic": 5,
+      "defect": 28,
+      "defectLower": 1,
+      "local": false
+    },
+    {
+      "n": 3,
+      "a": 3,
+      "minGap": 12,
+      "paid": [
+        18,
+        12,
+        15,
+        3,
+        18
+      ],
+      "rank": 31,
+      "periodic": 5,
+      "defect": 26,
+      "defectLower": 0,
+      "local": false
+    },
+    {
+      "n": 4,
+      "a": 3,
+      "minGap": 16,
+      "paid": [
+        22,
+        16,
+        21,
+        2,
+        25
+      ],
+      "rank": 44,
+      "periodic": 5,
+      "defect": 39,
+      "defectLower": 1,
+      "local": false
+    },
+    {
+      "n": 4,
+      "a": 4,
+      "minGap": 16,
+      "paid": [
+        24,
+        16,
+        20,
+        4,
+        24
+      ],
+      "rank": 42,
+      "periodic": 5,
+      "defect": 37,
+      "defectLower": 0,
+      "local": false
+    },
+    {
+      "n": 8,
+      "a": 5,
+      "minGap": 32,
+      "paid": [
+        42,
+        32,
+        43,
+        2,
+        51
+      ],
+      "rank": 86,
+      "periodic": 5,
+      "defect": 81,
+      "defectLower": 3,
+      "local": false
+    },
+    {
+      "n": 8,
+      "a": 8,
+      "minGap": 32,
+      "paid": [
+        48,
+        32,
+        40,
+        8,
+        48
+      ],
+      "rank": 82,
+      "periodic": 5,
+      "defect": 77,
+      "defectLower": 0,
+      "local": false
+    },
+    {
+      "n": 16,
+      "a": 9,
+      "minGap": 64,
+      "paid": [
+        82,
+        64,
+        87,
+        2,
+        103
+      ],
+      "rank": 170,
+      "periodic": 5,
+      "defect": 165,
+      "defectLower": 7,
+      "local": false
+    },
+    {
+      "n": 16,
+      "a": 16,
+      "minGap": 64,
+      "paid": [
+        96,
+        64,
+        80,
+        16,
+        96
+      ],
+      "rank": 162,
+      "periodic": 5,
+      "defect": 157,
+      "defectLower": 0,
+      "local": false
+    },
+    {
+      "n": 32,
+      "a": 17,
+      "minGap": 128,
+      "paid": [
+        162,
+        128,
+        175,
+        2,
+        207
+      ],
+      "rank": 338,
+      "periodic": 5,
+      "defect": 333,
+      "defectLower": 15,
+      "local": false
+    },
+    {
+      "n": 32,
+      "a": 32,
+      "minGap": 128,
+      "paid": [
+        192,
+        128,
+        160,
+        32,
+        192
+      ],
+      "rank": 322,
+      "periodic": 5,
+      "defect": 317,
+      "defectLower": 0,
+      "local": false
+    },
+    {
+      "n": 64,
+      "a": 33,
+      "minGap": 256,
+      "paid": [
+        322,
+        256,
+        351,
+        2,
+        415
+      ],
+      "rank": 674,
+      "periodic": 5,
+      "defect": 669,
+      "defectLower": 31,
+      "local": false
+    },
+    {
+      "n": 64,
+      "a": 64,
+      "minGap": 256,
+      "paid": [
+        384,
+        256,
+        320,
+        64,
+        384
+      ],
+      "rank": 642,
+      "periodic": 5,
+      "defect": 637,
+      "defectLower": 0,
+      "local": false
+    }
+  ],
+  "rows": [
+    {
+      "K": 27,
+      "L": 11,
+      "mode": "relax",
+      "roots": 1563,
+      "rootRejected": 1333,
+      "states": 25456,
+      "liveRoots": 1,
+      "capacityRejected": 0,
+      "visits": 12,
+      "prefixRejected": 0,
+      "duplicates": 0,
+      "edges": 11,
+      "witness": {
+        "gaps": [
+          4,
+          4,
+          4,
+          5,
+          10
+        ],
+        "word": [
+          17,
+          18,
+          19,
+          24,
+          25,
+          0,
+          4,
+          5,
+          10,
+          11,
+          12
+        ],
+        "h": 4,
+        "upper": 4
+      },
+      "excluded": false,
+      "replay": {
+        "minGap": 4,
+        "paid": [
+          6,
+          4,
+          5,
+          1,
+          6
+        ],
+        "rank": 11,
+        "periodic": 5,
+        "defect": 6,
+        "defectLower": 0,
+        "local": false
+      }
+    },
+    {
+      "K": 33,
+      "L": 12,
+      "mode": "cycle",
+      "roots": 2487,
+      "rootRejected": 0,
+      "states": 31300,
+      "liveRoots": 0,
+      "capacityRejected": 0,
+      "visits": 0,
+      "prefixRejected": 0,
+      "duplicates": 0,
+      "edges": 0,
+      "witness": null,
+      "excluded": true,
+      "replay": null
+    },
+    {
+      "K": 33,
+      "L": 13,
+      "mode": "cycle",
+      "roots": 3248,
+      "rootRejected": 0,
+      "states": 391932,
+      "liveRoots": 1,
+      "capacityRejected": 0,
+      "visits": 0,
+      "prefixRejected": 0,
+      "duplicates": 0,
+      "edges": 0,
+      "witness": {
+        "gaps": [
+          5,
+          5,
+          5,
+          5,
+          13
+        ],
+        "word": [
+          21,
+          22,
+          23,
+          24,
+          30,
+          0,
+          0,
+          0,
+          6,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "excluded": false,
+      "replay": {
+        "minGap": 5,
+        "paid": [
+          8,
+          2,
+          8,
+          0,
+          8
+        ],
+        "rank": 17,
+        "periodic": 5,
+        "defect": 12,
+        "defectLower": 0,
+        "local": false
+      }
+    },
+    {
+      "K": 33,
+      "L": 13,
+      "mode": "local",
+      "roots": 3346,
+      "rootRejected": 2890,
+      "states": 90993,
+      "liveRoots": 7,
+      "capacityRejected": 0,
+      "visits": 7,
+      "prefixRejected": 7,
+      "duplicates": 0,
+      "edges": 0,
+      "witness": null,
+      "excluded": true,
+      "replay": null
+    },
+    {
+      "K": 33,
+      "L": 14,
+      "mode": "local",
+      "roots": 4134,
+      "rootRejected": 3319,
+      "states": 1504564,
+      "liveRoots": 173,
+      "capacityRejected": 94,
+      "visits": 741,
+      "prefixRejected": 675,
+      "duplicates": 0,
+      "edges": 662,
+      "witness": null,
+      "excluded": true,
+      "replay": null
+    },
+    {
+      "K": 33,
+      "L": 15,
+      "mode": "local",
+      "roots": 3758,
+      "rootRejected": 3243,
+      "states": 1721133,
+      "liveRoots": 27,
+      "capacityRejected": 11,
+      "visits": 7887,
+      "prefixRejected": 6425,
+      "duplicates": 222,
+      "edges": 7871,
+      "witness": {
+        "gaps": [
+          3,
+          5,
+          7,
+          5,
+          13
+        ],
+        "word": [
+          17,
+          22,
+          23,
+          24,
+          26,
+          26,
+          0,
+          1,
+          4,
+          3,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "h": 3,
+        "upper": 3
+      },
+      "excluded": false,
+      "replay": {
+        "minGap": 3,
+        "paid": [
+          0,
+          8,
+          10,
+          2,
+          10
+        ],
+        "rank": 15,
+        "periodic": 15,
+        "defect": 0,
+        "defectLower": 0,
+        "local": true
+      }
+    },
+    {
+      "K": 34,
+      "L": 12,
+      "mode": "cycle",
+      "roots": 2451,
+      "rootRejected": 0,
+      "states": 15872,
+      "liveRoots": 0,
+      "capacityRejected": 0,
+      "visits": 0,
+      "prefixRejected": 0,
+      "duplicates": 0,
+      "edges": 0,
+      "witness": null,
+      "excluded": true,
+      "replay": null
+    },
+    {
+      "K": 34,
+      "L": 13,
+      "mode": "cycle",
+      "roots": 3409,
+      "rootRejected": 0,
+      "states": 297936,
+      "liveRoots": 0,
+      "capacityRejected": 0,
+      "visits": 0,
+      "prefixRejected": 0,
+      "duplicates": 0,
+      "edges": 0,
+      "witness": null,
+      "excluded": true,
+      "replay": null
+    },
+    {
+      "K": 34,
+      "L": 14,
+      "mode": "cycle",
+      "roots": 4176,
+      "rootRejected": 0,
+      "states": 2788843,
+      "liveRoots": 1,
+      "capacityRejected": 0,
+      "visits": 0,
+      "prefixRejected": 0,
+      "duplicates": 0,
+      "edges": 0,
+      "witness": {
+        "gaps": [
+          5,
+          5,
+          5,
+          5,
+          14
+        ],
+        "word": [
+          21,
+          22,
+          23,
+          24,
+          30,
+          31,
+          0,
+          0,
+          5,
+          7,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "excluded": false,
+      "replay": {
+        "minGap": 5,
+        "paid": [
+          8,
+          4,
+          7,
+          0,
+          9
+        ],
+        "rank": 17,
+        "periodic": 5,
+        "defect": 12,
+        "defectLower": 0,
+        "local": false
+      }
+    },
+    {
+      "K": 34,
+      "L": 14,
+      "mode": "local",
+      "roots": 4318,
+      "rootRejected": 3580,
+      "states": 850445,
+      "liveRoots": 22,
+      "capacityRejected": 0,
+      "visits": 22,
+      "prefixRejected": 22,
+      "duplicates": 0,
+      "edges": 0,
+      "witness": null,
+      "excluded": true,
+      "replay": null
+    }
+  ]
+}
