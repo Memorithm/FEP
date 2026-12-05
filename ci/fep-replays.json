@@ -284,6 +284,30 @@
     {
       "script": "verification/boolean/verify_dyadic_direct_intervals.js",
       "expected": "results/boolean/dyadic_direct_intervals.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_four_sector_rank.js",
+      "expected": "results/boolean/order_four_sector_rank.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_sector_metrics.js",
+      "expected": "results/boolean/order_five_sector_metrics.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_locality_counterexamples.js",
+      "expected": "results/boolean/order_five_locality_counterexamples.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_metrics_29_30.js",
+      "expected": "results/boolean/order_five_metrics_29_30.json"
+    },
+    {
+      "script": "verification/boolean/verify_modular_dilation.js",
+      "expected": "results/boolean/modular_dilation.json"
+    },
+    {
+      "script": "verification/boolean/verify_shortened_dilation.js",
+      "expected": "results/boolean/shortened_dilation.json"
     }
   ],
   "python": [
