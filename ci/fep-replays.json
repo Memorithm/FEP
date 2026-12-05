@@ -357,6 +357,20 @@
         "greedySteps",
         "conditionalChecks"
       ]
+    },
+    {
+      "script": "verification/reconstruction/verify_tamari.rs",
+      "reference": "results/reconstruction/tamari_12.json",
+      "fields": [
+        "rank_roundtrips",
+        "classes5",
+        "convex5",
+        "intervals5",
+        "grafts12",
+        "depth15",
+        "depth16",
+        "edges"
+      ]
     }
   ]
 }
