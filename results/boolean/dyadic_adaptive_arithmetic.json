@@ -1,0 +1,18 @@
+{
+  "status": "PASS_EXACT",
+  "sums": 327680,
+  "equal": 109240,
+  "unequal": 218440,
+  "minChecks": 566010,
+  "obsChecks": 180224,
+  "distinguish": 8128,
+  "carryChecks": 109240,
+  "highCarryChecks": 12,
+  "maxT": 7,
+  "quotientChecks": 33024,
+  "sqrtChecks": 8200,
+  "frictionChecks": 18000,
+  "echoChecks": 2880,
+  "coherenceChecks": 26088,
+  "entangleChecks": 480
+}

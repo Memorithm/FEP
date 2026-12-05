@@ -1,0 +1,95 @@
+{
+  "status": "PASS_EXACT",
+  "polarities": 4096,
+  "numberChecks": 20224,
+  "multiplyChecks": 202240,
+  "divideChecks": 10112,
+  "addChecks": 123240,
+  "obstructions": 79,
+  "minModChecks": 8757,
+  "crtChecks": 20224,
+  "coherenceChecks": 2108,
+  "signatureWords": 1525,
+  "signatureScales": 12200,
+  "signaturePoints": 369864,
+  "minimalScaleChecks": 99,
+  "scaleExamples": [
+    {
+      "K": 3,
+      "ell": 1,
+      "equalScale": 2,
+      "distinctScale": 4,
+      "input": 5,
+      "outputs": [
+        1,
+        0
+      ]
+    },
+    {
+      "K": 4,
+      "ell": 1,
+      "equalScale": 1,
+      "distinctScale": 2,
+      "input": 3,
+      "outputs": [
+        1,
+        0
+      ]
+    },
+    {
+      "K": 5,
+      "ell": 2,
+      "equalScale": 2,
+      "distinctScale": 4,
+      "input": 9,
+      "outputs": [
+        1,
+        0
+      ]
+    },
+    {
+      "K": 6,
+      "ell": 2,
+      "equalScale": 1,
+      "distinctScale": 2,
+      "input": 5,
+      "outputs": [
+        1,
+        0
+      ]
+    },
+    {
+      "K": 7,
+      "ell": 3,
+      "equalScale": 2,
+      "distinctScale": 4,
+      "input": 13,
+      "outputs": [
+        1,
+        0
+      ]
+    },
+    {
+      "K": 8,
+      "ell": 3,
+      "equalScale": 1,
+      "distinctScale": 2,
+      "input": 7,
+      "outputs": [
+        1,
+        0
+      ]
+    },
+    {
+      "K": 9,
+      "ell": 4,
+      "equalScale": 2,
+      "distinctScale": 4,
+      "input": 17,
+      "outputs": [
+        1,
+        0
+      ]
+    }
+  ]
+}

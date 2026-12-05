@@ -194,6 +194,22 @@
       "expected": "results/boolean/order_four_periodic_filter.json"
     },
     {
+      "script": "verification/boolean/verify_dyadic_number_unification.js",
+      "expected": "results/boolean/dyadic_number_unification.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_adaptive_arithmetic.js",
+      "expected": "results/boolean/dyadic_adaptive_arithmetic.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_composition.js",
+      "expected": "results/boolean/dyadic_composition.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_boolean_weights.js",
+      "expected": "results/boolean/dyadic_boolean_weights.json"
+    },
+    {
       "script": "verification/boolean/verify_dyadic_minimal_weighted_functions.js",
       "expected": "results/boolean/dyadic_minimal_weighted_functions.json"
     },
@@ -204,6 +220,10 @@
     {
       "script": "verification/boolean/verify_dyadic_weight_purification.js",
       "expected": "results/boolean/dyadic_weight_purification.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_dimension_separation.js",
+      "expected": "results/boolean/dyadic_dimension_separation.json"
     }
   ],
   "python": [
