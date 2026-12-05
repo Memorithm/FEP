@@ -1,0 +1,579 @@
+{
+  "status": "PASS_EXACT",
+  "localProfiles": 6678,
+  "forms": 32640,
+  "formChecks": 960984,
+  "rigidityChecks": 92,
+  "basisChecks": 84,
+  "faceChecks": 31612,
+  "amplitudeChecks": 32634,
+  "profiles": 7736,
+  "distinctChecks": 7566,
+  "radixChecks": 456,
+  "weightChecks": 4330,
+  "witnessChecks": 33254,
+  "upperCountChecks": 116,
+  "lockingChecks": 8,
+  "local": [
+    {
+      "q": 3,
+      "n": 7,
+      "profiles": 43,
+      "rigidForms": 8
+    },
+    {
+      "q": 3,
+      "n": 8,
+      "profiles": 85,
+      "rigidForms": 9
+    },
+    {
+      "q": 4,
+      "n": 9,
+      "profiles": 136,
+      "rigidForms": 10
+    },
+    {
+      "q": 4,
+      "n": 10,
+      "profiles": 256,
+      "rigidForms": 11
+    },
+    {
+      "q": 5,
+      "n": 11,
+      "profiles": 474,
+      "rigidForms": 12
+    },
+    {
+      "q": 5,
+      "n": 12,
+      "profiles": 859,
+      "rigidForms": 13
+    },
+    {
+      "q": 6,
+      "n": 13,
+      "profiles": 1730,
+      "rigidForms": 14
+    },
+    {
+      "q": 6,
+      "n": 14,
+      "profiles": 3095,
+      "rigidForms": 15
+    }
+  ],
+  "cases": [
+    {
+      "moduli": [
+        3
+      ],
+      "realDimension": 8,
+      "cardinality": "85",
+      "lockingBaseDigits": 8,
+      "profilesChecked": 85,
+      "exhaustive": true,
+      "radixClasses": [
+        {
+          "radices": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            35
+          ],
+          "activeBlocks": 1,
+          "dimension": 9
+        },
+        {
+          "radices": [
+            3,
+            6,
+            9,
+            12,
+            15,
+            21,
+            30,
+            42,
+            60,
+            105,
+            210
+          ],
+          "activeBlocks": 0,
+          "dimension": 8
+        }
+      ]
+    },
+    {
+      "moduli": [
+        4
+      ],
+      "realDimension": 10,
+      "cardinality": "256",
+      "lockingBaseDigits": 10,
+      "profilesChecked": 256,
+      "exhaustive": true,
+      "radixClasses": [
+        {
+          "radices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            15,
+            21,
+            35,
+            105
+          ],
+          "activeBlocks": 1,
+          "dimension": 11
+        },
+        {
+          "radices": [
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            30,
+            42,
+            60,
+            210
+          ],
+          "activeBlocks": 0,
+          "dimension": 10
+        }
+      ]
+    },
+    {
+      "moduli": [
+        3,
+        3
+      ],
+      "realDimension": 16,
+      "cardinality": "7225",
+      "lockingBaseDigits": 18,
+      "profilesChecked": 7225,
+      "exhaustive": true,
+      "radixClasses": [
+        {
+          "radices": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            35
+          ],
+          "activeBlocks": 2,
+          "dimension": 18
+        },
+        {
+          "radices": [
+            3,
+            6,
+            9,
+            12,
+            15,
+            21,
+            30,
+            42,
+            60,
+            105,
+            210
+          ],
+          "activeBlocks": 0,
+          "dimension": 16
+        }
+      ]
+    },
+    {
+      "moduli": [
+        3,
+        4
+      ],
+      "realDimension": 18,
+      "cardinality": "21760",
+      "lockingBaseDigits": 21,
+      "profilesChecked": 34,
+      "exhaustive": false,
+      "radixClasses": [
+        {
+          "radices": [
+            1,
+            5,
+            7,
+            35
+          ],
+          "activeBlocks": 2,
+          "dimension": 20
+        },
+        {
+          "radices": [
+            2,
+            4,
+            8,
+            10
+          ],
+          "activeBlocks": 1,
+          "dimension": 19
+        },
+        {
+          "radices": [
+            3,
+            9,
+            15,
+            21,
+            105
+          ],
+          "activeBlocks": 1,
+          "dimension": 19
+        },
+        {
+          "radices": [
+            6,
+            12,
+            30,
+            42,
+            60,
+            210
+          ],
+          "activeBlocks": 0,
+          "dimension": 18
+        }
+      ]
+    },
+    {
+      "moduli": [
+        3,
+        5,
+        7
+      ],
+      "realDimension": 36,
+      "cardinality": "844126415",
+      "lockingBaseDigits": 49,
+      "profilesChecked": 34,
+      "exhaustive": false,
+      "radixClasses": [
+        {
+          "radices": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "activeBlocks": 3,
+          "dimension": 38
+        },
+        {
+          "radices": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "activeBlocks": 2,
+          "dimension": 38
+        },
+        {
+          "radices": [
+            5,
+            10
+          ],
+          "activeBlocks": 2,
+          "dimension": 38
+        },
+        {
+          "radices": [
+            7
+          ],
+          "activeBlocks": 2,
+          "dimension": 38
+        },
+        {
+          "radices": [
+            15,
+            30,
+            60
+          ],
+          "activeBlocks": 1,
+          "dimension": 37
+        },
+        {
+          "radices": [
+            21,
+            42
+          ],
+          "activeBlocks": 1,
+          "dimension": 37
+        },
+        {
+          "radices": [
+            35
+          ],
+          "activeBlocks": 1,
+          "dimension": 37
+        },
+        {
+          "radices": [
+            105,
+            210
+          ],
+          "activeBlocks": 0,
+          "dimension": 36
+        }
+      ]
+    },
+    {
+      "moduli": [
+        3,
+        4,
+        5,
+        9,
+        15
+      ],
+      "realDimension": 82,
+      "cardinality": "1778097255469802881280",
+      "lockingBaseDigits": 133,
+      "profilesChecked": 34,
+      "exhaustive": false,
+      "radixClasses": [
+        {
+          "radices": [
+            1,
+            7
+          ],
+          "activeBlocks": 5,
+          "dimension": 85
+        },
+        {
+          "radices": [
+            2,
+            4,
+            8
+          ],
+          "activeBlocks": 4,
+          "dimension": 85
+        },
+        {
+          "radices": [
+            3,
+            9,
+            21
+          ],
+          "activeBlocks": 3,
+          "dimension": 84
+        },
+        {
+          "radices": [
+            5,
+            35
+          ],
+          "activeBlocks": 4,
+          "dimension": 85
+        },
+        {
+          "radices": [
+            6,
+            12,
+            42
+          ],
+          "activeBlocks": 2,
+          "dimension": 84
+        },
+        {
+          "radices": [
+            10
+          ],
+          "activeBlocks": 3,
+          "dimension": 84
+        },
+        {
+          "radices": [
+            15,
+            105
+          ],
+          "activeBlocks": 1,
+          "dimension": 83
+        },
+        {
+          "radices": [
+            30,
+            60,
+            210
+          ],
+          "activeBlocks": 0,
+          "dimension": 82
+        }
+      ]
+    },
+    {
+      "moduli": [
+        3,
+        3,
+        5,
+        5,
+        7
+      ],
+      "realDimension": 56,
+      "cardinality": "61633890191225",
+      "lockingBaseDigits": 84,
+      "profilesChecked": 34,
+      "exhaustive": false,
+      "radixClasses": [
+        {
+          "radices": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "activeBlocks": 5,
+          "dimension": 59
+        },
+        {
+          "radices": [
+            3,
+            6,
+            9,
+            12
+          ],
+          "activeBlocks": 3,
+          "dimension": 58
+        },
+        {
+          "radices": [
+            5,
+            10
+          ],
+          "activeBlocks": 3,
+          "dimension": 58
+        },
+        {
+          "radices": [
+            7
+          ],
+          "activeBlocks": 4,
+          "dimension": 59
+        },
+        {
+          "radices": [
+            15,
+            30,
+            60
+          ],
+          "activeBlocks": 1,
+          "dimension": 57
+        },
+        {
+          "radices": [
+            21,
+            42
+          ],
+          "activeBlocks": 2,
+          "dimension": 58
+        },
+        {
+          "radices": [
+            35
+          ],
+          "activeBlocks": 2,
+          "dimension": 58
+        },
+        {
+          "radices": [
+            105,
+            210
+          ],
+          "activeBlocks": 0,
+          "dimension": 56
+        }
+      ]
+    },
+    {
+      "moduli": [
+        4,
+        6,
+        9,
+        10,
+        15
+      ],
+      "realDimension": 98,
+      "cardinality": "48755819063639608077688320",
+      "lockingBaseDigits": 165,
+      "profilesChecked": 34,
+      "exhaustive": false,
+      "radixClasses": [
+        {
+          "radices": [
+            1,
+            5,
+            7,
+            35
+          ],
+          "activeBlocks": 5,
+          "dimension": 101
+        },
+        {
+          "radices": [
+            2,
+            4,
+            8
+          ],
+          "activeBlocks": 4,
+          "dimension": 101
+        },
+        {
+          "radices": [
+            3,
+            9,
+            21
+          ],
+          "activeBlocks": 4,
+          "dimension": 101
+        },
+        {
+          "radices": [
+            6,
+            12,
+            42
+          ],
+          "activeBlocks": 2,
+          "dimension": 100
+        },
+        {
+          "radices": [
+            10
+          ],
+          "activeBlocks": 3,
+          "dimension": 100
+        },
+        {
+          "radices": [
+            15,
+            105
+          ],
+          "activeBlocks": 3,
+          "dimension": 100
+        },
+        {
+          "radices": [
+            30,
+            60,
+            210
+          ],
+          "activeBlocks": 0,
+          "dimension": 98
+        }
+      ]
+    }
+  ]
+}
