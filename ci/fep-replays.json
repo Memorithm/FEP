@@ -192,6 +192,22 @@
     {
       "script": "verification/boolean/verify_order_four_periodic_filter.js",
       "expected": "results/boolean/order_four_periodic_filter.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_number_unification.js",
+      "expected": "results/boolean/dyadic_number_unification.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_adaptive_arithmetic.js",
+      "expected": "results/boolean/dyadic_adaptive_arithmetic.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_composition.js",
+      "expected": "results/boolean/dyadic_composition.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_boolean_weights.js",
+      "expected": "results/boolean/dyadic_boolean_weights.json"
     }
   ],
   "python": [
