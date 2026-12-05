@@ -260,6 +260,10 @@
     {
       "script": "verification/boolean/verify_dyadic_polynomial_rigid_construction.js",
       "expected": "results/boolean/dyadic_polynomial_rigid_construction.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_rolling_counts.js",
+      "expected": "results/boolean/dyadic_rolling_counts.json"
     }
   ],
   "python": [
