@@ -1,0 +1,752 @@
+{
+  "status": "PASS_EXACT",
+  "sets": 32767,
+  "compressed": 2859,
+  "gainHist": {
+    "0": 29908,
+    "1": 2723,
+    "2": 128,
+    "3": 8
+  },
+  "hist": {
+    "2": {
+      "1": 15
+    },
+    "3": {
+      "2": 105
+    },
+    "4": {
+      "2": 49,
+      "3": 406
+    },
+    "5": {
+      "3": 1023,
+      "4": 342
+    },
+    "6": {
+      "3": 941,
+      "4": 2062
+    },
+    "7": {
+      "3": 371,
+      "4": 4634
+    },
+    "8": {
+      "3": 44,
+      "4": 6391
+    },
+    "9": {
+      "4": 6435
+    },
+    "10": {
+      "4": 5005
+    },
+    "11": {
+      "4": 3003
+    },
+    "12": {
+      "4": 1365
+    },
+    "13": {
+      "4": 455
+    },
+    "14": {
+      "4": 105
+    },
+    "15": {
+      "4": 15
+    },
+    "16": {
+      "4": 1
+    }
+  },
+  "examples": {
+    "2:1": {
+      "values": [
+        0,
+        1
+      ],
+      "r": 1,
+      "canonicalWidth": 1,
+      "twiceWeights": [
+        2
+      ],
+      "profiles": [
+        1
+      ]
+    },
+    "3:2": {
+      "values": [
+        0,
+        1,
+        2
+      ],
+      "r": 2,
+      "canonicalWidth": 2,
+      "twiceWeights": [
+        2,
+        4
+      ],
+      "profiles": [
+        1,
+        2
+      ]
+    },
+    "4:2": {
+      "values": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "r": 2,
+      "canonicalWidth": 2,
+      "twiceWeights": [
+        2,
+        4
+      ],
+      "profiles": [
+        1,
+        2,
+        3
+      ]
+    },
+    "4:3": {
+      "values": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "r": 3,
+      "canonicalWidth": 3,
+      "twiceWeights": [
+        2,
+        4,
+        8
+      ],
+      "profiles": [
+        1,
+        2,
+        4
+      ]
+    },
+    "5:3": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "r": 3,
+      "canonicalWidth": 3,
+      "twiceWeights": [
+        2,
+        4,
+        8
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "6:3": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "r": 3,
+      "canonicalWidth": 3,
+      "twiceWeights": [
+        2,
+        4,
+        8
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "7:3": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "r": 3,
+      "canonicalWidth": 3,
+      "twiceWeights": [
+        2,
+        4,
+        8
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "8:3": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "r": 3,
+      "canonicalWidth": 3,
+      "twiceWeights": [
+        2,
+        4,
+        8
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "5:4": {
+      "values": [
+        0,
+        1,
+        2,
+        4,
+        8
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "6:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    "7:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    "8:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    "9:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "10:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "11:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "12:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "13:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    "14:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    "15:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    "16:4": {
+      "values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "r": 4,
+      "canonicalWidth": 4,
+      "twiceWeights": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "profiles": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  "determinants": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+  ],
+  "sizes": [
+    {
+      "nonzeroValues": 4,
+      "embeddings": 840,
+      "systems": 35
+    },
+    {
+      "nonzeroValues": 5,
+      "embeddings": 2520,
+      "systems": 255
+    },
+    {
+      "nonzeroValues": 6,
+      "embeddings": 5040,
+      "systems": 840
+    },
+    {
+      "nonzeroValues": 7,
+      "embeddings": 5040,
+      "systems": 840
+    }
+  ],
+  "determinantChecks": 512,
+  "patternChecks": 13440,
+  "linearChecks": 16282260,
+  "witnessChecks": 257399,
+  "oracleChecks": 64,
+  "oracleTriples": 105995,
+  "saturatedChecks": 7025,
+  "genericChecks": 65,
+  "generic": [
+    {
+      "values": 3,
+      "base": "2",
+      "largest": "2",
+      "minimum": 2,
+      "cardinalityLower": 2
+    },
+    {
+      "values": 4,
+      "base": "3",
+      "largest": "9",
+      "minimum": 3,
+      "cardinalityLower": 2
+    },
+    {
+      "values": 5,
+      "base": "7",
+      "largest": "343",
+      "minimum": 4,
+      "cardinalityLower": 3
+    },
+    {
+      "values": 6,
+      "base": "25",
+      "largest": "390625",
+      "minimum": 5,
+      "cardinalityLower": 3
+    },
+    {
+      "values": 7,
+      "base": "121",
+      "largest": "25937424601",
+      "minimum": 6,
+      "cardinalityLower": 3
+    },
+    {
+      "values": 8,
+      "base": "721",
+      "largest": "140479058634340321",
+      "minimum": 7,
+      "cardinalityLower": 3
+    },
+    {
+      "values": 9,
+      "base": "5041",
+      "largest": "82721210695570328927708881",
+      "minimum": 8,
+      "cardinalityLower": 4
+    },
+    {
+      "values": 10,
+      "base": "40321",
+      "largest": "6986350273056379308522135986017397761",
+      "minimum": 9,
+      "cardinalityLower": 4
+    },
+    {
+      "values": 11,
+      "base": "362881",
+      "largest": "109113394563665129313908522363684881554424664872321",
+      "minimum": 10,
+      "cardinalityLower": 4
+    },
+    {
+      "values": 12,
+      "base": "3628801",
+      "largest": "395941957230662409083489926421774677189306491005875734569201088001",
+      "minimum": 11,
+      "cardinalityLower": 4
+    }
+  ]
+}
