@@ -224,6 +224,10 @@
     {
       "script": "verification/boolean/verify_dyadic_dimension_separation.js",
       "expected": "results/boolean/dyadic_dimension_separation.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_universal_overhead.js",
+      "expected": "results/boolean/dyadic_universal_overhead.json"
     }
   ],
   "python": [
