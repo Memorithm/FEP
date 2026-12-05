@@ -292,6 +292,10 @@
     {
       "script": "verification/boolean/verify_dyadic_native_width_audit.js",
       "expected": "results/boolean/dyadic_native_width_audit.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_boundary_parity.js",
+      "expected": "results/boolean/dyadic_boundary_parity.json"
     }
   ],
   "python": [
