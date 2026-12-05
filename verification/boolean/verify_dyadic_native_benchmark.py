@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "verification/boolean/verify_dyadic_native_event_constructor.rs"
 REFERENCE = ROOT / "results/boolean/dyadic_native_event_reference.json"
 WIDTH = ROOT / "results/boolean/dyadic_native_width_audit.json"
+BOUNDARY = ROOT / "results/boolean/dyadic_boundary_parity.json"
 SOURCE_BLOB = "798249dc3b1733879a8c17b1e2b77d4dccf15735"
 WRAPPER = r'''
 #[cfg(dyad_alloc)]
@@ -132,9 +133,17 @@ def main():
     reference = json.loads(REFERENCE.read_text())["totals"]["cases"]
     width = json.loads(WIDTH.read_text())["boundary"]
     require(len(reference)==11 and len(width)==8, "fixture count")
-    targets = [(x["q"],x["c"],x["newChoices"],x) for x in reference]
-    targets += [(x["q"],x["c"],x["configurations"],None) for x in width]
-    require(len({(q,c) for q,c,_,_ in targets})==19, "duplicate targets")
+    independent = json.loads(BOUNDARY.read_text())
+    require(independent["status"]=="PASS_EXACT", "independent certificate status")
+    require(independent["cases"][:11]==reference, "independent historical parity")
+    boundary = independent["cases"][11:]
+    require(len(boundary)==8 and independent["boundaryProfiles"]==3346, "boundary fixture count")
+    require(all((a["q"],a["c"],a["n"],a["newChoices"]) ==
+                (b["q"],b["c"],b["n"],b["configurations"])
+                for a,b in zip(boundary,width)), "independent plan parity")
+    targets = [(x["q"],x["c"],x["newChoices"],x,False) for x in reference]
+    targets += [(x["q"],x["c"],x["newChoices"],x,True) for x in boundary]
+    require(len({(q,c) for q,c,_,_,_ in targets})==19, "duplicate targets")
     deadline = time.monotonic()+480
     flags = ["--edition=2021","-O","-C","overflow-checks=yes"]
     metadata = {"commit":command(["git","rev-parse","HEAD"]),
@@ -158,7 +167,7 @@ def main():
         plain=tmp/"plain"; instrumented=tmp/"instrumented"
         command(["rustc",*flags,str(src),"-o",str(plain)])
         command(["rustc",*flags,"--cfg","dyad_alloc",str(src),"-o",str(instrumented)])
-        for q,c,choices,expected in targets:
+        for q,c,choices,expected,is_boundary in targets:
             samples=[]
             first=None
             for _ in range(3):
@@ -166,8 +175,7 @@ def main():
                 actual=result["case"]
                 validate_case(actual,q,c,choices)
                 require(all(result[x]==0 for x in ("alloc","alloc_zeroed","realloc","dealloc","requested_bytes")), "plain instrumentation")
-                if expected is not None:
-                    require(actual==expected, "Rust/JS ordered profile mismatch")
+                require(actual==expected, "Rust/JS ordered profile mismatch")
                 if first is None: first=actual
                 require(actual==first, "native repeat mismatch")
                 samples.append(measurement)
@@ -176,16 +184,16 @@ def main():
             allocation={x:measured[x] for x in ("alloc","alloc_zeroed","realloc","dealloc","requested_bytes")}
             require(all(isinstance(x,int) and x>=0 for x in allocation.values()), "allocation values")
             require(allocation["alloc"]+allocation["alloc_zeroed"]+allocation["realloc"]>0 and allocation["requested_bytes"]>0, "allocation scope empty")
-            mode="independent_JS_profile_parity" if expected is not None else "native_repeat_and_independent_plan_count"
-            if expected is not None: total_reference_profiles+=first["cardinality"]
-            else: boundary_profiles+=first["cardinality"]
+            mode="independent_graph_JS_boundary_parity" if is_boundary else "independent_JS_profile_parity"
+            if is_boundary: boundary_profiles+=first["cardinality"]
+            else: total_reference_profiles+=first["cardinality"]
             print("DYAD27_CASE "+json.dumps({"q":q,"c":c,"n":2*q+c,"qualification":mode,
                   "profiles":first["cardinality"],"initial_candidates":first["initialCandidates"],
                   "choices":choices,"corrections":first["added"],"samples":samples,
                   "median_elapsed_ns":int(statistics.median(x["elapsed_ns"] for x in samples)),
                   "max_rss_kib":max(x["max_rss_kib"] for x in samples),
                   "allocation":allocation},sort_keys=True),flush=True)
-    require(total_reference_profiles==1380, "reference profile total")
+    require(total_reference_profiles==1380 and boundary_profiles==3346, "reference and boundary profile totals")
     print("PASS_NATIVE_BENCHMARK "+json.dumps({"reference_cases":11,"boundary_cases":8,
           "reference_profiles":total_reference_profiles,"boundary_profiles":boundary_profiles,
           "plain_runs":57,"instrumented_runs":19},sort_keys=True),flush=True)
