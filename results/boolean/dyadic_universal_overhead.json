@@ -1,0 +1,271 @@
+{
+  "status": "PASS_EXACT",
+  "patterns": 7600,
+  "scales": 20785,
+  "doublingChecks": 13170,
+  "periodicChecks": 7605,
+  "finiteChecks": 7615,
+  "profileChecks": 51060,
+  "bitChecks": 51060,
+  "sharpChecks": 15,
+  "blockCases": 65,
+  "blockProfiles": 428,
+  "blockChecks": 1754,
+  "smallerSpectra": 5,
+  "smallerProfiles": 1322,
+  "hadamardChecks": 55,
+  "detChecks": 400,
+  "sharp": [
+    {
+      "r": 1,
+      "s": 1,
+      "j": 0,
+      "lo": "0",
+      "hi": "0",
+      "bits": 0,
+      "profiles": 1
+    },
+    {
+      "r": 2,
+      "s": 2,
+      "j": 0,
+      "lo": "0",
+      "hi": "0",
+      "bits": 0,
+      "profiles": 1
+    },
+    {
+      "r": 3,
+      "s": 3,
+      "j": 0,
+      "lo": "0",
+      "hi": "1",
+      "bits": 1,
+      "profiles": 2
+    },
+    {
+      "r": 4,
+      "s": 4,
+      "j": 0,
+      "lo": "0",
+      "hi": "1",
+      "bits": 1,
+      "profiles": 5
+    },
+    {
+      "r": 5,
+      "s": 5,
+      "j": 0,
+      "lo": "0",
+      "hi": "1",
+      "bits": 1,
+      "profiles": 11
+    },
+    {
+      "r": 6,
+      "s": 6,
+      "j": 0,
+      "lo": "0",
+      "hi": "2",
+      "bits": 2,
+      "profiles": 22
+    },
+    {
+      "r": 7,
+      "s": 7,
+      "j": 0,
+      "lo": "0",
+      "hi": "2",
+      "bits": 2,
+      "profiles": 43
+    },
+    {
+      "r": 8,
+      "s": 8,
+      "j": 0,
+      "lo": "0",
+      "hi": "2",
+      "bits": 2,
+      "profiles": 85
+    },
+    {
+      "r": 9,
+      "s": 9,
+      "j": 0,
+      "lo": "0",
+      "hi": "3",
+      "bits": 2,
+      "profiles": 170
+    },
+    {
+      "r": 10,
+      "s": 10,
+      "j": 0,
+      "lo": "0",
+      "hi": "3",
+      "bits": 2,
+      "profiles": 341
+    },
+    {
+      "r": 11,
+      "s": 11,
+      "j": 0,
+      "lo": "0",
+      "hi": "3",
+      "bits": 2,
+      "profiles": 683
+    },
+    {
+      "r": 12,
+      "s": 12,
+      "j": 0,
+      "lo": "0",
+      "hi": "4",
+      "bits": 3,
+      "profiles": 1366
+    },
+    {
+      "r": 13,
+      "s": 13,
+      "j": 0,
+      "lo": "0",
+      "hi": "4",
+      "bits": 3,
+      "profiles": 2731
+    },
+    {
+      "r": 14,
+      "s": 14,
+      "j": 0,
+      "lo": "0",
+      "hi": "4",
+      "bits": 3,
+      "profiles": 5461
+    },
+    {
+      "r": 15,
+      "s": 15,
+      "j": 0,
+      "lo": "0",
+      "hi": "5",
+      "bits": 3,
+      "profiles": 10922
+    }
+  ],
+  "blockExamples": [
+    {
+      "q": "105",
+      "componentSizes": [
+        3,
+        5,
+        2
+      ],
+      "componentDenominators": [
+        "3",
+        "5",
+        "7"
+      ],
+      "integerProfiles": 4
+    },
+    {
+      "q": "315",
+      "componentSizes": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "componentDenominators": [
+        "9",
+        "5",
+        "7",
+        "1"
+      ],
+      "integerProfiles": 4
+    },
+    {
+      "q": "105",
+      "componentSizes": [
+        7,
+        1
+      ],
+      "componentDenominators": [
+        "105",
+        "1"
+      ],
+      "integerProfiles": 2
+    },
+    {
+      "q": "385",
+      "componentSizes": [
+        3,
+        2,
+        2,
+        1
+      ],
+      "componentDenominators": [
+        "5",
+        "7",
+        "11",
+        "1"
+      ],
+      "integerProfiles": 4
+    },
+    {
+      "q": "1",
+      "componentSizes": [
+        1,
+        1,
+        1
+      ],
+      "componentDenominators": [
+        "1",
+        "1",
+        "1"
+      ],
+      "integerProfiles": 8
+    }
+  ],
+  "bases": [
+    {
+      "r": 7,
+      "base": "79",
+      "oldBase": "40321",
+      "strictDeterminantUpper": "77",
+      "profiles": 43,
+      "maxValue": "82067987120"
+    },
+    {
+      "r": 8,
+      "base": "196",
+      "oldBase": "362881",
+      "strictDeterminantUpper": "196",
+      "profiles": 85,
+      "maxValue": "3722997158648432"
+    },
+    {
+      "r": 9,
+      "base": "523",
+      "oldBase": "3628801",
+      "strictDeterminantUpper": "522",
+      "profiles": 170,
+      "maxValue": "1869491272677579252507"
+    },
+    {
+      "r": 10,
+      "base": "1459",
+      "oldBase": "39916801",
+      "strictDeterminantUpper": "1459",
+      "profiles": 341,
+      "maxValue": "9992499615774076197853658433"
+    },
+    {
+      "r": 11,
+      "base": "4249",
+      "oldBase": "479001601",
+      "strictDeterminantUpper": "4249",
+      "profiles": 683,
+      "maxValue": "639511383105791385445202935515095667"
+    }
+  ]
+}
