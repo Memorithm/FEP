@@ -147,6 +147,7 @@ function verify(){
  // DYAD-23: direct interval reconstruction from at most four active edges.
  let directEncodings=0,breakpointEvaluations=0,peakBreakpoints=0,directRunParity=0,directTrivialChecks=0,directDenseWordsAvoided=0;
  // DYAD-24: local core consistency and sparse adjacent differences.
+ let exactCountChecks=0,exactCountTotal=0;
  let eventPairs=0,eventCoreRejects=0,eventNonzero=0,eventForced=0,eventOptional=0,eventGap=0,eventPairParity=0,eventChoices=0,eventDenseCoreSlots=0,eventDenseExtraSlots=0,eventMaxDelta=0;
  function eventCore(q,h,ak,bk){
   // ak is the index of the M1 source, bk that of M2.
@@ -381,6 +382,10 @@ function verify(){
      for(let k=0;k<c;k++)if(k!==extraHole){const e=byExtra.get(k);emit(a,b,e[2],e[3]);optionalBranches++;eventOptional++}
     }
    }
+   const m=extras.length,baseCount=q*q+Number(h<0),unforced=m+(q-m)*(q-m)+Number(h<0);
+   const exact=2*(baseCount+m*unforced);
+   ok(emittedHere===exact,"closed coherent configuration count");
+   exactCountChecks++;exactCountTotal+=exact;
    ok(emittedHere<=2*(M[0].length+1)*(M[1].length+1)*(extras.length+1),"reduced enumeration bound");
    // Qualification only: old four-way enumeration, not needed in production.
    function gen(j,sel){if(j===4){audit(sel,0,true);audit(sel,1,true);return}gen(j+1,[...sel,-1]);for(let k=0;k<M[j].length;k++)gen(j+1,[...sel,offset[j]+k])}
@@ -477,7 +482,7 @@ function verify(){
  }
  auditHistograms();
  const cases=[];for(const [q,c] of [[2,2],[3,2],[3,3],[4,2],[4,4],[5,4],[6,3],[8,4],[12,4],[16,4],[8,6]])cases.push(build(q,c));
- return {status:"PASS_EXACT",eventPairs,eventCoreRejects,eventNonzero,eventForced,eventOptional,eventGap,eventPairParity,eventChoices,eventDenseCoreSlots,eventDenseExtraSlots,eventMaxDelta,directEncodings,breakpointEvaluations,peakBreakpoints,directRunParity,directTrivialChecks,directDenseWordsAvoided,compressedConfigurations,runChecks,maxRuns,runHistogram,prefixChecks,oldRowTerms,newRowTerms,levelReads,histogramParity,finalScoreChecks,storedCandidates,storedDenseWords,storedRunWords,singletonChecks,threeLevelCandidates,singletonRequests,threeLevelRequests,reflectionChoices,maxConstructorTerms,syntheticSingletonChecks,syntheticSingletonMax,syntheticCanonical,syntheticThree,syntheticTerms,queries,outside,hits,misses,canonicalTerms,zeroSupport,singleLevel,twoLevels,threeLevels,scopes,rawUnique,canonicalUnique,peakCache,queryParity,symmetryChecks,corePairs,coreInconsistent,forcedInconsistent,coreLevelChecks,optionalBranches,levelChecks,levelWidths,legacyChoices,legacyFinalChoices,legacyOracleChoices,candidateSetChecks,candidateSetItems,normalizations,histograms,removals,histogramChecks,directQueries,directTerms,histOracleQueries,histOracleTerms,histOracleProfiles,histOracleCases,histOracleMassChecks,graphs,choices,consistent,seedChecks,coverChecks,conditionalChecks,rejectionChecks,greedySteps,finalChoices,oracleForms,oracleBad,witnesses,cases}
+ return {status:"PASS_EXACT",exactCountChecks,exactCountTotal,eventPairs,eventCoreRejects,eventNonzero,eventForced,eventOptional,eventGap,eventPairParity,eventChoices,eventDenseCoreSlots,eventDenseExtraSlots,eventMaxDelta,directEncodings,breakpointEvaluations,peakBreakpoints,directRunParity,directTrivialChecks,directDenseWordsAvoided,compressedConfigurations,runChecks,maxRuns,runHistogram,prefixChecks,oldRowTerms,newRowTerms,levelReads,histogramParity,finalScoreChecks,storedCandidates,storedDenseWords,storedRunWords,singletonChecks,threeLevelCandidates,singletonRequests,threeLevelRequests,reflectionChoices,maxConstructorTerms,syntheticSingletonChecks,syntheticSingletonMax,syntheticCanonical,syntheticThree,syntheticTerms,queries,outside,hits,misses,canonicalTerms,zeroSupport,singleLevel,twoLevels,threeLevels,scopes,rawUnique,canonicalUnique,peakCache,queryParity,symmetryChecks,corePairs,coreInconsistent,forcedInconsistent,coreLevelChecks,optionalBranches,levelChecks,levelWidths,legacyChoices,legacyFinalChoices,legacyOracleChoices,candidateSetChecks,candidateSetItems,normalizations,histograms,removals,histogramChecks,directQueries,directTerms,histOracleQueries,histOracleTerms,histOracleProfiles,histOracleCases,histOracleMassChecks,graphs,choices,consistent,seedChecks,coverChecks,conditionalChecks,rejectionChecks,greedySteps,finalChoices,oracleForms,oracleBad,witnesses,cases}
 }
 function compare(result,baseline){
  const ok=(b,m)=>{if(!b)throw Error(m)};
@@ -495,7 +500,7 @@ function compare(result,baseline){
   if(["cases","parity"].includes(k))continue;
   ok(JSON.stringify(result[k])===JSON.stringify(baseline[k]),"counter parity "+k);counterParity++
  }
- ok(result.eventPairs===result.corePairs&&result.eventPairParity===result.eventPairs&&result.eventCoreRejects===result.coreInconsistent&&result.eventChoices===result.directEncodings&&result.eventOptional===result.optionalBranches&&result.eventMaxDelta<=2,"event accounting");
+ ok(result.eventPairs===result.corePairs&&result.eventPairParity===result.eventPairs&&result.eventCoreRejects===result.coreInconsistent&&result.eventChoices===result.directEncodings&&result.eventOptional===result.optionalBranches&&result.eventMaxDelta<=2&&result.exactCountTotal===result.eventChoices&&result.exactCountChecks===result.graphs,"event accounting");
  return {caseFields,profileParity,counterParity}
 }
 const result=verify();
