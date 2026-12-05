@@ -256,6 +256,10 @@
     {
       "script": "verification/boolean/verify_dyadic_cardinality_width_tradeoff.js",
       "expected": "results/boolean/dyadic_cardinality_width_tradeoff.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_polynomial_rigid_construction.js",
+      "expected": "results/boolean/dyadic_polynomial_rigid_construction.json"
     }
   ],
   "python": [
