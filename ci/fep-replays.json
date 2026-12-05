@@ -280,6 +280,10 @@
     {
       "script": "verification/boolean/verify_dyadic_interval_candidates.js",
       "expected": "results/boolean/dyadic_interval_candidates.json"
+    },
+    {
+      "script": "verification/boolean/verify_dyadic_direct_intervals.js",
+      "expected": "results/boolean/dyadic_direct_intervals.json"
     }
   ],
   "python": [
