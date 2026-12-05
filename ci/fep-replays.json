@@ -210,6 +210,10 @@
     {
       "script": "verification/boolean/verify_modular_dilation.js",
       "expected": "results/boolean/modular_dilation.json"
+    },
+    {
+      "script": "verification/boolean/verify_shortened_dilation.js",
+      "expected": "results/boolean/shortened_dilation.json"
     }
   ],
   "python": [
