@@ -1,0 +1,15 @@
+{
+  "status": "PASS_EXACT",
+  "subsets": 8084,
+  "occupancyChecks": 12487,
+  "equalityChecks": 2716,
+  "oddChecks": 3393,
+  "negativeCases": 16504,
+  "pairs": 79,
+  "witnesses": 158,
+  "shortWitnesses": 58,
+  "prefixChecks": 360,
+  "spanChecks": 360,
+  "deficitChecks": 360,
+  "disjunctionChecks": 415
+}

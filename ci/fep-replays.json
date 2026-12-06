@@ -336,6 +336,10 @@
     {
       "script": "verification/boolean/verify_order_five_a19_dead_bitmap.js",
       "expected": "results/boolean/order_five_a19_dead_bitmap_ci.json"
+    },
+    {
+      "script": "verification/boolean/verify_semicircle_occupancy_bound.js",
+      "expected": "results/boolean/semicircle_occupancy_bound.json"
     }
   ],
   "python": [
