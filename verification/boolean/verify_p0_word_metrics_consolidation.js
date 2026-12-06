@@ -22,7 +22,7 @@ const pins={
   "research/boolean/FUSION_A14_MODULAR_DILATION.md": "ffd4cfaf2f301cea21288dcf913cbec38115d426"
 };
 const source="research/boolean/CONSOLIDATION_P0_WORD_METRICS.md";
-const expectedNote="b8d6f1b7faefd2b4b97f15a282b5aef102ac6ecf";
+const expectedNote="501b43d244bb02b4babd3958cb38ac6e74af9079";
 const replays=[
   {
     "script": "verification/boolean/verify_phase_modular_spectrum.js",
@@ -101,10 +101,32 @@ assert.deepStrictEqual(links,Object.keys(pins).filter(p=>p.startsWith("research/
 assert.strictEqual(links.length,14);
 assert(/## 9\. Antériorité/.test(text));
 const manifest=JSON.parse(read("ci/fep-replays.json"));
+const certPins={
+  "phase_modular_spectrum": "1d60d4743c1aeb37697d8d9e489c8811bce1d00c",
+  "modular_word_length": "5dd4d21389993c7f857712faa5e94d3e95abb3b7",
+  "maximal_local_word_length": "9e3526d766ecf1208b4bcb3ce3cc277771e5307a",
+  "marked_subset_word_metrics": "e8e2cb897b45aa87afcf18fb6ea2953a2d6bacfb",
+  "order_two_locality": "d7e780d92bee7694fc0b1ef6fbe1f4b87acb04ed",
+  "order_two_symbolic_exclusion": "96d1e6ed6e9e06a5b538804431fbb0371cf5ea13",
+  "order_three_metric": "c3e4f1bae17e059cb3d6af08b2302c46c945dcf7",
+  "order_four_cyclic_metric": "2755b09f7f8d0d8a0cfc0999f41a3a515e4aa5b5",
+  "order_four_local_upper": "c5d8d4d9b4e678f615127b62c3d7672590d2c90c",
+  "order_four_odd_local": "a9f24da4b0b9c0e3436e80cef2e69eff6b297cc8",
+  "order_four_even_exclusion": "baeb7893d10aefd14a488f449c50b49c43fa52dc",
+  "order_four_periodic_filter": "453b32fdda463c13aa674aec4112d919d8a4db83",
+  "order_four_sector_rank": "8413a571c21da1ce9d39e2289c899b18f917af7d",
+  "order_five_sector_metrics": "d5e6e7cf93772f63f25e7df6a3c8f37edf3fe441",
+  "order_five_locality_counterexamples": "abef954bf3f3eb63aa0873b939e7105f5d4c721c",
+  "order_five_metrics_29_30": "31fb2633334edc4486112c0defa1d133f887c987",
+  "modular_dilation": "6246d997ddbdd12b6f862bab709e1af679fbe679"
+};
+assert.strictEqual(Object.keys(certPins).length,replays.length);
 for(const item of replays){
   assert(manifest.json_replays.some(x=>x.script===item.script&&x.expected===item.expected),"missing replay "+item.script);
   assert(read(item.script).length>0,"empty replay "+item.script);
-  const c=JSON.parse(read(item.expected));
-  assert(c&&typeof c==="object","invalid certificate "+item.expected);
+  const raw=read(item.expected), name=path.basename(item.expected,".json");
+  assert.strictEqual(blob(raw),certPins[name],"historical certificate pin "+item.expected);
+  const c=JSON.parse(raw);
+  assert.strictEqual(c.status,name==="phase_modular_spectrum"?"PASS_PHASE_MODULAR_SPECTRUM":"PASS_EXACT","historical certificate status "+item.expected);
 }
-console.log(JSON.stringify({status:"PASS_EXACT",kind:"editorial_provenance_only",sourcePins:Object.keys(pins).length,notes:links.length,historicalReplays:replays.length,annexBlob:expectedNote},null,2));
+console.log(JSON.stringify({status:"PASS_EXACT",kind:"editorial_provenance_only",sourcePins:Object.keys(pins).length,notes:links.length,historicalReplays:replays.length,certificatePins:Object.keys(certPins).length,annexBlob:expectedNote},null,2));
