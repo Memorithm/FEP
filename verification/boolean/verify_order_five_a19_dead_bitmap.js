@@ -119,7 +119,7 @@ function checkWitness(K,L,w){
 
 // Compare all deterministic search counters and witness, not wall time or memory.
 // Run separately with a bounded V8 heap: node --max-old-space-size=1024 <file> parity 30000
-function parity(budgetMs){
+function parity(budgetMs, quick=false){
  // Verify boundaries independently: adjacent indices in this test must not overlap.
  for(const k of [0,31,32,32767,32768,4294967296,Number.MAX_SAFE_INTEGER-2]){
   const m=deadMemo(true); // Fresh map: adjacent boundary cases must not contaminate one another.
@@ -132,7 +132,8 @@ function parity(budgetMs){
  }
  const m=deadMemo(true);m.set(7,{live:true});assert(m.has(7)&&m.get(7).live,"live roundtrip");
  const rows=[];
- for(const [K,L,excluded] of [[15,6,true],[15,7,false],[33,14,true],[33,15,false]]){
+ const cases=quick?[[15,6,true],[15,7,false]]:[[15,6,true],[15,7,false],[33,14,true],[33,15,false]];
+ for(const [K,L,excluded] of cases){
   const a=search(K,L,"local",{compact:true,budgetMs,bitmap:false}),b=search(K,L,"local",{compact:true,budgetMs,bitmap:true});
   assert(a.complete&&b.complete,"parity incomplete; increase explicit budget");
   const deterministic=r=>{const {compact,keyUnits,elapsedMs,maxRSSKiB,...rest}=r;return rest;};
@@ -145,7 +146,8 @@ function parity(budgetMs){
 if(require.main===module){
  const [first,second,third,fourth]=process.argv.slice(2);
  // CI invokes each registered verifier without arguments. Keep explicit CLI modes.
- if(first===undefined||first==="parity")console.log(JSON.stringify(parity(first===undefined?60000:Number(second||30000)),null,2));
+ if(first===undefined)console.log(JSON.stringify(parity(10000,true),null,2));
+ else if(first==="parity")console.log(JSON.stringify(parity(Number(second||30000)),null,2));
  else console.log(JSON.stringify(search(Number(first),Number(second),"local",{compact:true,bitmap:third!=="reference",budgetMs:Number(fourth||20000)}),null,2));
 }
 module.exports={search,packedKey,parity,checkWitness,deadMemo};

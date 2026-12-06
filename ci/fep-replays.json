@@ -332,6 +332,10 @@
     {
       "script": "verification/boolean/verify_order_five_a18_bounded_search.js",
       "expected": "results/boolean/order_five_a18_bounded_search.json"
+    },
+    {
+      "script": "verification/boolean/verify_order_five_a19_dead_bitmap.js",
+      "expected": "results/boolean/order_five_a19_dead_bitmap_ci.json"
     }
   ],
   "python": [

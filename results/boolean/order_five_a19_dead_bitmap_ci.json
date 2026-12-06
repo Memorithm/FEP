@@ -1,0 +1,40 @@
+{
+  "status": "PASS_PARITY",
+  "rows": [
+    {
+      "K": 15,
+      "L": 6,
+      "excluded": true,
+      "referenceKeyUnits": 0,
+      "compactKeyUnits": 0,
+      "witness": null
+    },
+    {
+      "K": 15,
+      "L": 7,
+      "excluded": false,
+      "referenceKeyUnits": 112,
+      "compactKeyUnits": 112,
+      "witness": {
+        "gaps": [
+          1,
+          3,
+          3,
+          3,
+          5
+        ],
+        "word": [
+          11,
+          12,
+          0,
+          2,
+          6,
+          6,
+          10
+        ],
+        "h": 1,
+        "upper": 1
+      }
+    }
+  ]
+}
