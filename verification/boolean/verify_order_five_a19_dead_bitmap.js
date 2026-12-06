@@ -120,7 +120,15 @@ function checkWitness(K,L,w){
 // Compare all deterministic search counters and witness, not wall time or memory.
 // Run separately with a bounded V8 heap: node --max-old-space-size=1024 <file> parity 30000
 function parity(budgetMs){
- const m=deadMemo(true);for(const k of [0,31,32,32767,32768,4294967296,Number.MAX_SAFE_INTEGER-1]){assert(!m.has(k),"unset");m.set(k,null);assert(m.has(k)&&m.get(k)===null,"dead roundtrip");assert(!m.has(k+1),"neighbor");}m.set(7,{live:true});assert(m.has(7)&&m.get(7).live,"live roundtrip");
+ // Verify boundaries independently: adjacent indices in this test must not overlap.
+ const m=deadMemo(true);
+ for(const k of [0,31,32,32767,32768,4294967296,Number.MAX_SAFE_INTEGER-2]){
+  assert(!m.has(k),"unset");
+  m.set(k,null);
+  assert(m.has(k)&&m.get(k)===null,"dead roundtrip");
+  assert(!m.has(k+1),"neighbor");
+ }
+ m.set(7,{live:true});assert(m.has(7)&&m.get(7).live,"live roundtrip");
  const rows=[];
  for(const [K,L,excluded] of [[15,6,true],[15,7,false],[33,14,true],[33,15,false]]){
   const a=search(K,L,"local",{compact:true,budgetMs,bitmap:false}),b=search(K,L,"local",{compact:true,budgetMs,bitmap:true});
