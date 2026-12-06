@@ -340,6 +340,10 @@
     {
       "script": "verification/reconstruction/verify_p0_consolidation.js",
       "expected": "results/reconstruction/p0_consolidation.json"
+    },
+    {
+      "script": "verification/boolean/verify_p0_word_metrics_consolidation.js",
+      "expected": "results/boolean/p0_word_metrics_consolidation.json"
     }
   ],
   "python": [
