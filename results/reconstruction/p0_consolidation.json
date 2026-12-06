@@ -1,0 +1,11 @@
+{
+  "status": "PASS_EXACT",
+  "sourcePins": 13,
+  "basePages": 44,
+  "appendedPages": 5,
+  "retainedBytes": 2140980,
+  "updatedBytes": 2164566,
+  "previewSha256": "8c6df6f59ddf57613ecb57bd0ebebf54345f7510dc074132c63ddbb87008d7a1",
+  "pdfBlob": "7c832b2a8d387f8ff51da562067706e373ab952c",
+  "xrefRows": 16
+}

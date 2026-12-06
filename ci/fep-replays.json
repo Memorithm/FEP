@@ -336,6 +336,10 @@
     {
       "script": "verification/boolean/verify_order_five_a19_dead_bitmap.js",
       "expected": "results/boolean/order_five_a19_dead_bitmap_ci.json"
+    },
+    {
+      "script": "verification/reconstruction/verify_p0_consolidation.js",
+      "expected": "results/reconstruction/p0_consolidation.json"
     }
   ],
   "python": [
