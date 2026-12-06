@@ -52,7 +52,7 @@ Source : [A3](FUSION_A3_MARKED_SUBSET_METRICS.md), #97 ; marked_subset_word_metr
 
 ## 5. Ordres deux et trois (A4–A5)
 
-Ordre deux (DA pour la classification complète, D pour la borne cyclique). Pour tout K≥5,
+Ordre deux (DA pour la classification complète, D pour la borne cyclique). Ordre absent pour K≤4. Pour tout K≥5,
 
     c(K,2)=floor(K/2)+2 ;
     Δ(K,2)=1 si K≡2 mod 4 et K≥14, 0 sinon ;
@@ -75,7 +75,7 @@ DA. Ordre absent pour K≤6. Pour K≥7,
 
 A6 : borne cyclique par écarts et déplacements ; quatre familles paramétriques et petits cas exacts. A7 : constructions locales donnent c≤g≤c+1. A8 : famille de rang huit pour la classe 3 modulo 4, avec variantes des petits modules ; la classe 1 modulo 4 était couverte par A6. Ainsi g=c pour tout K impair réalisable. Les certificats affines établissent les familles sur tout leur domaine, non seulement sur les modules rejoués.
 
-A9 (D+V) : à K=2m et L=m, une rotation cyclique d'ordre quatre, après réflexion si nécessaire, exige à chaque lettre trois pas +1 et un pas −1, sans immobilité. Les écarts initiaux ont la parité de m ; l'automate des déficits et le parcours de tables complètes permettent des exclusions locales tous rangs. A10 (D) remplace les tables complètes par un état (E,S,N,U|N) : déficits marqués, image courante, candidats périodiques initiaux et restriction du préfixe à ces candidats. Les relations rétrogrades R et, sous la rigidité A9, Z sans immobilité, éliminent les points qui ne peuvent appartenir à un chemin périodique de longueur quatre. À l'horizon terminal le test est exact. Un état peut être rejeté si un point de son image ne peut atteindre aucun candidat périodique. Les contrôles finis jusqu'à K=34 n'étaient pas, à eux seuls, une preuve universelle.
+A9 (D+V) : à K=2m≥12 et L=m, une rotation cyclique d'ordre quatre, après réflexion si nécessaire, exige à chaque lettre trois pas +1 et un pas −1, sans immobilité. Les écarts initiaux ont la parité de m ; l'automate des déficits et le parcours de tables complètes permettent des exclusions locales tous rangs. A10 (D) remplace les tables complètes par un état (E,S,N,U|N) : déficits marqués, image courante, candidats périodiques initiaux et restriction du préfixe à ces candidats. Les relations rétrogrades R et, sous la rigidité A9, Z sans immobilité, éliminent les points qui ne peuvent appartenir à un chemin périodique de longueur quatre. À l'horizon terminal le test est exact. Un état peut être rejeté si un point de son image ne peut atteindre aucun candidat périodique. Les contrôles finis jusqu'à K=34 n'étaient pas, à eux seuls, une preuve universelle.
 
 A11 (D) ferme la question pour tout K pair=2m≥12 : aucun mot de longueur m ne représente un élément local d'ordre quatre, à aucun rang. Si son image a 4h points, le budget de pertes d'un secteur à extrémités mobiles impose m−h≤d_j+d_(j+1)≤m+h. À la première lettre, les 3h points positifs sont dans un arc entier de largeur m−2, alors que les inégalités sectorielles imposent une étendue au moins (m−h)+(h−1)=m−1. Contradiction. La conclusion ne nie pas l'existence de cycles d'ordre quatre à longueur m.
 
@@ -147,8 +147,8 @@ Source : [A14](FUSION_A14_MODULAR_DILATION.md), #100 ; modular_dilation.json, ve
 Hérité : les monoïdes finis, groupes locaux, actions sur les ensembles circulairement ordonnés et outils de graphe ne sont pas introduits par FEP. Les références primaires citées dans A1 sont :
 
 - D. A. Mix Barrington et D. Thérien, Finite Monoids and the Fine Structure of NC¹, JACM 35 (1988), https://doi.org/10.1145/48014.63138 — classification algébrique des problèmes du mot.
-- R. Smolensky, Algebraic Methods in the Theory of Lower Bounds, STOC (1987), https://doi.org/10.1145/28395.28404 — bornes inférieures modulaires.
-- I. Levi et J. D. Mitchell, On rank properties of endomorphisms of finite circular orders (2006), https://doi.org/10.1080/00927870500454091 — contexte des transformations circulaires.
+- R. Smolensky, Algebraic Methods in the Theory of Lower Bounds for Boolean Circuit Complexity, STOC (1987), https://doi.org/10.1145/28395.28404 — bornes inférieures modulaires.
+- I. Levi et J. D. Mitchell, On rank properties of endomorphisms of finite circular orders, Communications in Algebra 34(4), 1237–1250 (2006), https://doi.org/10.1080/00927870500454091 — contexte des transformations circulaires.
 
 Les classifications de c et g, budgets de déplacement, obstructions et dilatations se rapportent aux générateurs précis de FEP §7.1. Leur antériorité spécifique n'est pas établie : cette synthèse n'est pas une nouvelle recherche bibliographique et ne revendique pas de priorité. Les preuves et certificats détaillés restent les notes A1–A14 et les résultats des PR [#96](https://github.com/Memorithm/FEP/pull/96), [#97](https://github.com/Memorithm/FEP/pull/97), [#99](https://github.com/Memorithm/FEP/pull/99), [#100](https://github.com/Memorithm/FEP/pull/100), tous lus au SHA de base indiqué en tête. Les scripts sont conservés dans verification/boolean/ et les résultats dans results/boolean/. Leur présence est vérifiée séparément ; aucune campagne scientifique nouvelle n'est lancée pour cette consolidation.
 
