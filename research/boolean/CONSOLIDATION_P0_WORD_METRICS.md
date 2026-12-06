@@ -4,7 +4,7 @@ Candidat non normatif, 6 décembre 2026. Auteur du référentiel : ZEKRITI TAREK
 
 ## 1. Objet, unités et statut
 
-Référentiel unique : [FEP 6.0 release 1.0](../../docs/FEP_6.0_manuel_de_reference.pdf), chapitre 7, §7.1, théorème 7.1 (fermeture), et chapitre 1 pour le module entier. Le secteur saturé donne la loi f_K(a,b)=a+u_K(b-a) modulo K sous les hypothèses du théorème. Le pas est nul au centre et à l'antipode pair ; ailleurs il vaut +1 ou -1 suivant le plus court chemin.
+Référentiel unique : [FEP 6.0 release 1.0](../../docs/FEP_6.0_manuel_de_reference.pdf), chapitre 7, §7.1, théorème 7.1 (fermeture). Le secteur saturé donne la loi f_K(a,b)=a+u_K(b-a) modulo K sous les hypothèses du théorème. Le pas est nul au centre et à l'antipode pair ; ailleurs il vaut +1 ou -1 suivant le plus court chemin.
 
 Trois objets distincts : l'algèbre complète (assemblage, écho, effacement, oubli, conjugaison et couplage sur l'état complet) ; la loi binaire f_K dans le secteur fermé ; le monoïde M_K des transformations T_b:x↦f_K(x,b). Toute proposition ci-dessous concerne M_K, sauf le rappel explicite de la réduction de §7.1. Le produit de transformations est associatif, ce qui ne rend pas f_K associative. Aucune loi normative n'est modifiée.
 
@@ -16,7 +16,7 @@ D : preuve analytique ; DA : preuve assistée par certificat exact ; V : vérifi
 
 Propre au modèle : D. Les relèvements de T_b sont non décroissants et vérifient T_b(x+K)=T_b(x)+K. Cette propriété passe aux compositions. Un groupe local de neutre e agit fidèlement par permutations circulaires sur Im(e), puisque g=g∘e. Il est donc cyclique (propriété structurelle classique, appliquée ici aux lettres de §7.1).
 
-K=2 : monoïde trivial ; K=3 : identité et constantes ; K=4 : identité, quatre projections sur paires antipodales et quatre constantes. À K=4, les lettres suivantes fixent une paire antipodale point par point ou la contractent. Ces monoïdes sont apériodiques. Les ordres locaux impairs K≥5 sont exactement 1,...,K−2 (D, chapitre 18 §18.6 de la recherche de niveau 1). Pour K pair≥16, le résultat de rang K−4 fournit un groupe d'ordre (K−4)/2 (DA). Les petits modules pairs K=6,...,14 sont couverts par les certificats finis A1. La non-apériodicité pour chaque K≥5 combine ces statuts ; le spectre pair général n'est pas classifié.
+K=2 : monoïde trivial ; K=3 : identité et constantes ; K=4 : identité, quatre projections sur paires antipodales et quatre constantes. À K=4, les lettres suivantes fixent une paire antipodale point par point ou la contractent. Ces monoïdes sont apériodiques. Pour K impair≥5, les ordres locaux sont exactement 1,...,K−2 (D, chapitre 18 §18.6 de la recherche de niveau 1). Pour K pair≥16, le résultat de rang K−4 fournit un groupe d'ordre (K−4)/2 (DA). Les petits modules pairs K=6,...,14 sont couverts par les certificats finis A1. La non-apériodicité pour chaque K≥5 combine ces statuts ; le spectre pair général n'est pas classifié.
 
 Le codage MOD_p par substitution fixe de deux mots et lecture du produit est possible exactement lorsqu'il existe un groupe local d'ordre divisible par p. Dans un sens, utiliser son neutre et un élément d'ordre p ; dans l'autre, la suite des puissances du mot codant 1 doit avoir période éventuelle divisible par p. Pour K impair≥5, les premiers possibles sont exactement p≤K−2. V (modules pairs) : K=6 : 2,3 ; K=8 : 2,3,5 ; K=10,12,14 : 2,3,5,7 ; K=16 : 2,3,5,7,11. Cela ne classifie pas toutes les réductions calculatoires.
 
