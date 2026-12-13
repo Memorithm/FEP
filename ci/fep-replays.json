@@ -340,6 +340,10 @@
     {
       "script": "verification/boolean/verify_semicircle_occupancy_bound.js",
       "expected": "results/boolean/semicircle_occupancy_bound.json"
+    },
+    {
+      "script": "verification/reconstruction/verify_graph_probe.js",
+      "expected": "results/reconstruction/graph_probe.json"
     }
   ],
   "python": [
@@ -387,6 +391,23 @@
         "depth15",
         "depth16",
         "edges"
+      ]
+    },
+    {
+      "script": "verification/reconstruction/verify_graph_probe.rs",
+      "reference": "results/reconstruction/graph_probe.json",
+      "fields": [
+        "exhaustive",
+        "cases",
+        "full",
+        "vertices",
+        "arcs",
+        "reads",
+        "writes",
+        "gate_checks",
+        "digest",
+        "boolean_rows",
+        "phase_rows"
       ]
     }
   ]
