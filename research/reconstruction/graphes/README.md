@@ -57,6 +57,16 @@ Pour $n$ sommets accessibles et $m$ fils, il y a exactement $r+m+n$ classificati
 
 Cette croissance en lectures est optimale en ordre de grandeur dans le pire cas à degré deux et une sortie. Prendre une chaîne de $n$ sommets depuis la sortie par le port 0, puis au port 1 de chaque sommet, y compris le dernier, choisir une cible quelconque. Pour rendre la chaîne conforme à la contiguïté, le port 0 du dernier revient à lui-même. Les distances le long du port 0 fixent tous les sommets. Il reste $n^n$ graphes non isomorphes. Une lecture donne au plus trois réponses et les écritures sont muettes. Tout arbre de décision exact a donc profondeur maximale au moins $\lceil n\log_3 n\rceil$. Même dans le cas acyclique, on peut limiter les seconds ports des $n-2$ premiers sommets aux destinations strictement après leur successeur, soit $(n-2)!$ possibilités. Cette borne ne porte ni sur les écritures ni sur la consommation.
 
+### 4.1. Mutualiser les écritures avec des lectures non destructives (D)
+
+Si chaque lecture préserve les marques et si plusieurs impulsions de lecture et d'écriture peuvent alterner entre deux remises à zéro, on peut séparer découverte et identification. Cela réduit le coût maximal des écritures de $O(n(r+m+n)\log(n+1))$ à $O(n\log(n+1))$ pour $n\ge1$.
+
+1. Remettre à zéro une fois. Parcourir les mêmes sorties et extensions que précédemment. Au retour 1, ajouter le nouveau représentant et le marquer immédiatement. Au retour 3, garder la route et le nombre $k$ de représentants connus à cet instant. Au retour 0, arrêter la ligne. Par induction, les marques désignent exactement les sommets découverts. On obtient les mêmes représentants dans le même ordre, sans encore connaître la cible des routes différées.
+2. Numéroter les représentants à partir de **zéro** dans cette variante. Soit $K_*$ le maximum des $k$ différés, ou 0 si aucun. Pour chaque position binaire de $K_*-1$, en commençant par le bit faible, remettre à zéro et marquer parmi les $K_*$ premiers représentants ceux dont ce bit vaut 1. Lire avec ce même masque toutes les routes différées encore ambiguës. Si $K_*\le1$, aucune passe n'est nécessaire.
+3. Après $j$ bits lus, les indices possibles sont les entiers de $[0,k)$ congrus au code partiel $c$ modulo $2^j$. Le plus petit vaut $c$. Dès que $c+2^j\ge k$, l'indice est déterminé. La cible était déjà connue lors de la découverte, donc elle ne peut pas être un sommet ajouté ultérieurement.
+
+**Coûts exacts.** Pour une route différée de cible $i$ parmi $k$ choix, l'arrêt intervient au plus petit $j$ tel que $2^j>\max(i,k-1-i)$. En effet les concurrents les plus proches sont $i\pm2^j$. Le total des lectures est donc $r+m+n$ plus la somme de ces $j$. Les écritures sont au nombre de $n+\sum_{i=0}^{K_*-1}\mathrm{popcount}(i)$, les remises à zéro au nombre de $1+\lceil\log_2\max(1,K_*)\rceil$. Le nombre de routes différées vaut $r+m-n$. Le contrôleur doit les conserver en mémoire et garantir la stabilité des chemins jusqu'à la fin des passes.
+
 ## 5. Porte logique et portée scientifique
 
 Une extension facultative distingue ET, OU et XOR sur un sommet binaire. Il faut pouvoir isoler ses deux entrées en mode test, les forcer localement aux couples $(1,1)$ puis $(1,0)$ et convertir le bit de sortie en impulsion de marquage. Lire au même chemin après chaque essai. Les réponses décodées sont respectivement 10, 11 et 01. Ce mode ajoute deux lectures par porte et exige une intervention locale supplémentaire. Si les deux ports sont normalement reliés au même fil, il faut pouvoir les forcer séparément.
@@ -81,8 +91,13 @@ Pour $n=1,2,3,4$, une sortie au sommet 0 et tous les sommets numérotés, chaque
 | Fils accessibles cumulés | 968 838 |
 | Lectures de topologie | 2 681 879 |
 | Écritures de topologie | 4 264 709 |
+| Lectures de topologie mutualisées | 2 619 571 |
+| Écritures de topologie mutualisées | 997 607 |
+| Remises à zéro mutualisées | 490 947 |
 | Vérifications facultatives de type de porte, trois par sommet binaire | 1 291 560 |
 | Tables du témoin A/B | 16 lignes booléennes et 256 lignes de phase |
+
+Les deux reconstructions sont comparées en totalité sur chaque instance. Par rapport au §3 avec une remise à zéro par lecture, la variante du §4.1 réduit sur ce banc les écritures de 76,61 %, les lectures de 2,32 % et les remises à zéro de 81,69 %. Chaque réduction est calculée par $100(1-\mathrm{nouveau}/\mathrm{initial})$. Ce sont des comptes de commandes, sans mesure de temps, de mémoire du contrôleur ou de dépense énergétique.
 
 Les compteurs de topologie excluent les essais de type et les sondes d'illustration. Les tests de type isolent chaque porte successivement sous les trois lois. Les graphes de 7 à 256 sommets sont des exemples déterministes, sans exhaustivité à ces tailles. Le cas général repose sur la preuve du §3.
 

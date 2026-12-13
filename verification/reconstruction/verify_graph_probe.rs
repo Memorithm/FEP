@@ -81,6 +81,100 @@ pub fn reconstruct(r: usize, probe: &mut impl Probe) -> (Graph, Vec<Route>) {
     (Graph { roots, sources }, reps)
 }
 
+// Variante à lecture non destructive. Les indices différés renvoient à une
+// liste de chemins à départager ensemble, une fois la découverte terminée.
+enum Link {
+    Fresh(usize),
+    Pending(usize),
+}
+struct Repeat {
+    route: Route,
+    choices: usize,
+    code: usize,
+}
+fn discover(
+    probe: &mut impl Probe,
+    reps: &mut Vec<Route>,
+    pending: &mut Vec<Repeat>,
+    route: Route,
+) -> Option<Link> {
+    match probe.read(&route) {
+        0 => None,
+        1 => {
+            probe.write(&route);
+            reps.push(route);
+            Some(Link::Fresh(reps.len() - 1))
+        }
+        3 if !reps.is_empty() => {
+            pending.push(Repeat {
+                route,
+                choices: reps.len(),
+                code: 0,
+            });
+            Some(Link::Pending(pending.len() - 1))
+        }
+        _ => panic!("inconsistent discovery response"),
+    }
+}
+pub fn reconstruct_batched(r: usize, probe: &mut impl Probe) -> Graph {
+    probe.reset();
+    let mut reps = vec![];
+    let mut pending = vec![];
+    let mut roots = vec![];
+    let mut rows = vec![];
+    for root in 0..r {
+        let route = Route {
+            root,
+            ports: vec![],
+        };
+        roots.push(discover(probe, &mut reps, &mut pending, route).expect("missing root"));
+    }
+    while rows.len() < reps.len() {
+        let mut row = vec![];
+        loop {
+            let mut next = reps[rows.len()].clone();
+            next.ports.push(row.len());
+            match discover(probe, &mut reps, &mut pending, next) {
+                Some(link) => row.push(link),
+                None => break,
+            }
+        }
+        rows.push(row);
+    }
+    let k = pending.last().map_or(0, |p| p.choices);
+    for bit in 0..(usize::BITS - k.saturating_sub(1).leading_zeros()) {
+        let step = 1usize << bit;
+        probe.reset();
+        for (i, p) in reps.iter().take(k).enumerate() {
+            if i & step != 0 {
+                probe.write(p);
+            }
+        }
+        for p in &mut pending {
+            // Après les bits bas, l'alternative la plus proche est code + step.
+            if step >= p.choices - p.code {
+                continue;
+            }
+            match probe.read(&p.route) {
+                1 => (),
+                3 => p.code += step,
+                _ => panic!("route changed during decoding"),
+            }
+        }
+    }
+    let resolve = |link| match link {
+        Link::Fresh(i) => i,
+        Link::Pending(j) => pending[j].code,
+    };
+    Graph {
+        roots: roots.into_iter().map(resolve).collect(),
+        sources: rows
+            .into_iter()
+            .map(|row| row.into_iter().map(resolve).collect())
+            .collect(),
+    }
+}
+
 pub trait LocalTest: Probe {
     fn force_and_mark(&mut self, route: &Route, x: bool, y: bool);
 }
@@ -119,6 +213,7 @@ struct Lab<'a> {
     state: Vec<u8>,
     reads: u64,
     writes: u64,
+    resets: u64,
     misses: u64,
     gate: Gate,
 }
@@ -129,6 +224,7 @@ impl<'a> Lab<'a> {
             state: vec![0; graph.sources.len()],
             reads: 0,
             writes: 0,
+            resets: 0,
             misses: 0,
             gate: Gate::And,
         }
@@ -143,6 +239,7 @@ impl<'a> Lab<'a> {
 }
 impl Probe for Lab<'_> {
     fn reset(&mut self) {
+        self.resets += 1;
         self.state.fill(0);
     }
     fn write(&mut self, p: &Route) {
@@ -216,6 +313,9 @@ struct Totals {
     arcs: u64,
     reads: u64,
     writes: u64,
+    batch_writes: u64,
+    batch_reads: u64,
+    batch_resets: u64,
     gate_checks: u64,
     digest: u32,
 }
@@ -237,6 +337,14 @@ impl Totals {
         self.arcs += m as u64;
         self.reads += lab.reads;
         self.writes += lab.writes;
+        assert_eq!(lab.resets, lab.reads);
+        let mut alt = Lab::new(graph);
+        let batched = reconstruct_batched(graph.roots.len(), &mut alt);
+        assert_eq!(batched, found);
+        assert_eq!(alt.misses, n as u64);
+        self.batch_writes += alt.writes;
+        self.batch_reads += alt.reads;
+        self.batch_resets += alt.resets;
         self.feed(n);
         self.feed(found.roots.len());
         for &x in &found.roots {
@@ -384,6 +492,7 @@ fn main() {
         concat!(
             "{{\"status\":\"PASS_EXACT\",\"exhaustive\":{},\"cases\":{},\"full\":{},",
             "\"vertices\":{},\"arcs\":{},\"reads\":{},\"writes\":{},",
+            "\"batch_writes\":{},\"batch_reads\":{},\"batch_resets\":{},",
             "\"gate_checks\":{},\"digest\":{},\"boolean_rows\":16,\"phase_rows\":256}}"
         ),
         exhaustive,
@@ -393,6 +502,9 @@ fn main() {
         totals.arcs,
         totals.reads,
         totals.writes,
+        totals.batch_writes,
+        totals.batch_reads,
+        totals.batch_resets,
         totals.gate_checks,
         totals.digest
     );

@@ -4,7 +4,8 @@
 const assert = require('node:assert/strict');
 
 const t = {exhaustive: 0, cases: 0, full: 0, vertices: 0, arcs: 0, reads: 0,
-    writes: 0, gate_checks: 0, digest: 0, boolean_rows: 0, phase_rows: 0};
+    writes: 0, batch_writes: 0, batch_reads: 0, batch_resets: 0,
+    gate_checks: 0, digest: 0, boolean_rows: 0, phase_rows: 0};
 function feed(x) {
     t.digest = Math.imul(t.digest ^ x, 16777619) >>> 0;
 }
@@ -21,7 +22,16 @@ function cost(k) {
 }
 function visit(roots, rows) {
     const ids = new Map(), queue = [], adjacency = [];
+    let maxChoices = 0;
     function see(v) {
+        t.batch_reads++;
+        if (ids.has(v)) {
+            const i = ids.get(v);
+            maxChoices = ids.size;
+            // Minimum number of low bits distinguishing i from every other candidate.
+            const radius = Math.max(i, ids.size - 1 - i);
+            t.batch_reads += Math.ceil(Math.log2(1 + radius));
+        }
         const c = cost(ids.size);
         t.reads += c.reads;
         t.writes += c.writes;
@@ -41,6 +51,9 @@ function visit(roots, rows) {
         t.reads++;
         t.writes += cost(ids.size).first;
     }
+    t.batch_reads += queue.length;
+    t.batch_writes += queue.length + cost(Math.max(0, maxChoices - 1)).writes;
+    t.batch_resets += 1 + Math.ceil(Math.log2(maxChoices || 1));
     t.cases++;
     t.full += Number(queue.length === rows.length);
     t.vertices += queue.length;
