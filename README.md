@@ -14,6 +14,28 @@ Projet autonome de recherche mathématique. Objectif : découvrir les propriét�
 - Manuel : [`docs/FEP_6.0_manuel_de_reference.pdf`](docs/FEP_6.0_manuel_de_reference.pdf) (source dans `docs/source/`).
 - Nouveautés : voir [`CHANGELOG.md`](CHANGELOG.md).
 
+## Reconstruction active de graphes : contrôleur Rust borné
+
+Le [modèle de sondage actif](research/reconstruction/graphes/README.md) reconstruit
+la partie accessible d'un graphe fini statique, avec ports ordonnés, cycles et
+partages. Le [noyau Rust réutilisable](research/reconstruction/graphes/probe.rs)
+ajoute des routes compactes, des masques limités aux candidats encore possibles,
+des budgets inclusifs et des erreurs de transport explicites. La
+[note du 14 décembre 2026](research/reconstruction/graphes/BOUNDED_CONTROLLER.md)
+prouve la mémoire structurelle linéaire et précise les hypothèses du transport.
+
+Le [certificat](results/reconstruction/graph_probe_bounded.json) vérifie
+197 118 graphes, dont 196 730 exhaustivement jusqu'à quatre sommets, et un
+cycle de 4 096 sommets. Sur ce corpus, le nombre de lectures reste identique à
+la variante mutualisée précédente ; les écritures passent de 1 088 504 à
+1 015 482. Les 983 040 combinaisons adverses vérifient les limites et les
+compteurs ; elles ne certifient pas la stabilité d'une sonde réelle.
+
+```sh
+rustc --edition=2021 -O -D warnings verification/reconstruction/verify_graph_probe_bounded.rs -o /tmp/fep-probe-bounded
+/tmp/fep-probe-bounded
+```
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :

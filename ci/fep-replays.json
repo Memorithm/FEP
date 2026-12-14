@@ -412,6 +412,36 @@
         "boolean_rows",
         "phase_rows"
       ]
+    },
+    {
+      "script": "verification/reconstruction/verify_graph_probe_bounded.rs",
+      "reference": "results/reconstruction/graph_probe_bounded.json",
+      "fields": [
+        "exhaustive",
+        "cases",
+        "full",
+        "vertices",
+        "edges",
+        "reads",
+        "writes",
+        "resets",
+        "route_steps",
+        "baseline_reads",
+        "baseline_writes",
+        "baseline_resets",
+        "explicit_candidate_cases",
+        "strict_write_savings",
+        "strict_reset_savings",
+        "limit_checks",
+        "fault_checks",
+        "deep_vertices",
+        "deep_reads",
+        "deep_writes",
+        "deep_resets",
+        "adversarial_cases",
+        "adversarial_accepted",
+        "digest"
+      ]
     }
   ]
 }

@@ -108,3 +108,11 @@ rustc --edition=2021 -O verification/reconstruction/verify_graph_probe.rs -o /tm
 /tmp/fep-graph-probe
 node verification/reconstruction/verify_graph_probe.js
 ```
+
+## 7. Suite du 14 décembre 2026 : contrôleur borné
+
+Le [noyau Rust `probe.rs`](probe.rs) conserve le modèle ci-dessus et ajoute une
+représentation compacte des routes, des masques de décodage ciblés et une API
+avec limites et erreurs de transport. Les [preuves, résultats et commandes](BOUNDED_CONTROLLER.md)
+décrivent ce prolongement. Le présent certificat et ses deux vérificateurs
+restent la référence de la variante mutualisée initiale.

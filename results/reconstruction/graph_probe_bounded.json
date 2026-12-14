@@ -1,0 +1,29 @@
+{
+  "status": "PASS_BOUNDED_GRAPH_PROBE_REFERENCE",
+  "totals": {
+    "exhaustive": 196730,
+    "cases": 197118,
+    "full": 70427,
+    "vertices": 585819,
+    "edges": 972892,
+    "reads": 2662724,
+    "writes": 1015482,
+    "resets": 487456,
+    "route_steps": 40045418,
+    "baseline_reads": 2662724,
+    "baseline_writes": 1088504,
+    "baseline_resets": 493369,
+    "explicit_candidate_cases": 197115,
+    "strict_write_savings": 22769,
+    "strict_reset_savings": 5913,
+    "limit_checks": 23,
+    "fault_checks": 29,
+    "deep_vertices": 4096,
+    "deep_reads": 8205,
+    "deep_writes": 8191,
+    "deep_resets": 13,
+    "adversarial_cases": 983040,
+    "adversarial_accepted": 277341,
+    "digest": 2990354191
+  }
+}
