@@ -2,6 +2,9 @@
 
 Note de développement du **14 décembre 2026**.
 
+Suite : [conserver les marques entre passes](PERSISTENT_MARKS.md), mode
+`ResetPolicy::WhenNeeded`. Le présent certificat décrit le mode `EveryPass`.
+
 Le [noyau Rust `probe.rs`](probe.rs) reprend le modèle actif et la reconstruction
 du [§2 au §4.1 de la note scientifique](README.md). Il expose un contrôleur
 réutilisable, des limites explicites et des erreurs de transport. Les lois de
