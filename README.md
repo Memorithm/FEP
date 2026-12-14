@@ -142,6 +142,14 @@ les ports reconstruits sur le corpus passent de 16 570 472 à 10 308 018.
 Un seul grand graphe explique la majeure partie de ce gain. Le cache partagé
 reste le choix par défaut. Les deux modes demandent les mêmes parcours à la sonde.
 
+### Sélection du meilleur préfixe
+
+[BestPrefix et BestThenSplit](research/reconstruction/graphes/BEST_PREFIX.md)
+utilisent deux chemins dès la découverte. Pour les ports reconstruits,
+le premier garantit la borne du cache partagé et le second celle du cache
+séparé, commande par commande. Le choix reste explicite. Le coût des
+consultations supplémentaires est documenté dans le certificat.
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :

@@ -61,6 +61,12 @@ pub enum CachePolicy {
     /// During decoding retain distinct read and write paths. Discovery uses
     /// one shared path, which becomes the initial read path.
     SplitDecoding,
+    /// Reuse the longer prefix of two routes throughout reconstruction.
+    /// Positive ties update the latest route. Zero ties preserve it.
+    BestPrefix,
+    /// BestPrefix in discovery, then SplitDecoding with an empty write
+    /// path. Never rebuilds more ports than SplitDecoding.
+    BestThenSplit,
 }
 
 /// Inclusive limits. Route steps count port traversals requested in read/write
@@ -265,7 +271,7 @@ struct Controller<'a, P: TryProbe> {
     limits: Limits,
     stats: Stats,
     preparation: PreparationStats,
-    split_decoding: bool,
+    cache_policy: CachePolicy,
     write_active: bool,
     spare: Option<(Route, Vec<Access>)>,
     scratch: Route,
@@ -329,12 +335,14 @@ impl<P: TryProbe> Controller<'_, P> {
         // Observe adjacency before selecting the cache. A rejected operation
         // cannot switch slots. Resets never enter this function.
         let unchanged = self.cached.last() == Some(&access);
-        if let Some((route, nodes)) = &mut self.spare {
-            let writing = operation == Operation::Write;
-            if writing != self.write_active {
-                std::mem::swap(route, &mut self.scratch);
-                std::mem::swap(nodes, &mut self.cached);
-                self.write_active = writing;
+        if self.cache_policy == CachePolicy::SplitDecoding {
+            if let Some((route, nodes)) = &mut self.spare {
+                let writing = operation == Operation::Write;
+                if writing != self.write_active {
+                    std::mem::swap(route, &mut self.scratch);
+                    std::mem::swap(nodes, &mut self.cached);
+                    self.write_active = writing;
+                }
             }
         }
         self.preparation.unchanged_routes += u64::from(unchanged);
@@ -349,7 +357,27 @@ impl<P: TryProbe> Controller<'_, P> {
         self.suffix.clear();
         let mut cursor_depth = depth;
         let common = loop {
-            if self.cached.get(cursor_depth) == Some(&access) {
+            // Both slots participate in a single ascent. At depth zero
+            // neither can save a port, so replace the older route and
+            // materialize the requested root even if it matches.
+            if matches!(
+                self.cache_policy,
+                CachePolicy::BestPrefix | CachePolicy::BestThenSplit
+            ) {
+                if cursor_depth > 0 && self.cached.get(cursor_depth) == Some(&access) {
+                    break Some(cursor_depth);
+                }
+                let (route, nodes) = self.spare.as_mut().expect("two prefix slots");
+                if cursor_depth == 0 || nodes.get(cursor_depth) == Some(&access) {
+                    std::mem::swap(route, &mut self.scratch);
+                    std::mem::swap(nodes, &mut self.cached);
+                    if cursor_depth == 0 {
+                        self.suffix.push(access);
+                        break None;
+                    }
+                    break Some(cursor_depth);
+                }
+            } else if self.cached.get(cursor_depth) == Some(&access) {
                 break Some(cursor_depth);
             }
             self.suffix.push(access);
@@ -492,7 +520,14 @@ impl<P: TryProbe> Controller<'_, P> {
             rows.push(row);
         }
 
-        if self.split_decoding {
+        if self.cache_policy == CachePolicy::BestThenSplit {
+            // The active route equals the shared discovery tail. Retain the
+            // allocation, but no prefix, for the first decoding write.
+            let (route, nodes) = self.spare.as_mut().expect("two prefix slots");
+            route.ports.clear();
+            nodes.clear();
+            self.cache_policy = CachePolicy::SplitDecoding;
+        } else if self.cache_policy == CachePolicy::SplitDecoding {
             self.spare = Some((
                 Route {
                     root: 0,
@@ -798,6 +833,9 @@ pub fn reconstruct_with_policies<P: TryProbe>(
 /// Select the local cache independently from marking and reset policies.
 /// Split decoding may rebuild more or fewer ports. It retains at most two
 /// paths of at most max_route_len ports each and one shared reverse suffix.
+/// BestPrefix also uses two paths with a shared suffix. It rebuilds at most
+/// as many ports as Shared on each command, at the cost of checking a second
+/// slot when the latest path misses at positive depth.
 /// unchanged_routes still measures consecutive requests across both slots.
 /// max_cached_nodes is the largest single path including its root.
 pub fn reconstruct_with_cache<P: TryProbe>(
@@ -809,9 +847,21 @@ pub fn reconstruct_with_cache<P: TryProbe>(
     cache_policy: CachePolicy,
 ) -> Result<Reconstruction, Failure<P::Error>> {
     let mut controller = Controller {
-        split_decoding: cache_policy == CachePolicy::SplitDecoding,
+        cache_policy,
         write_active: false,
-        spare: None,
+        spare: matches!(
+            cache_policy,
+            CachePolicy::BestPrefix | CachePolicy::BestThenSplit
+        )
+        .then(|| {
+            (
+                Route {
+                    root: 0,
+                    ports: vec![],
+                },
+                vec![],
+            )
+        }),
         probe,
         limits,
         stats: Stats::default(),

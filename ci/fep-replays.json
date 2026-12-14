@@ -628,7 +628,11 @@
         "cases",
         "interrupted",
         "rows",
-        "fanout"
+        "fanout",
+        "best",
+        "best_fanout",
+        "hybrid",
+        "hybrid_fanout"
       ]
     }
   ]

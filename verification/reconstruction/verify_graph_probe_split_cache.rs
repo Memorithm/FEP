@@ -1,4 +1,4 @@
-//! Compare shared and split caches with a vector-prefix oracle.
+//! Compare shared, split and best-prefix caches with a vector-prefix oracle.
 //! rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstruction/verify_graph_probe_split_cache.rs -o verify
 
 #[path = "../../research/reconstruction/graphes/probe.rs"]
@@ -34,6 +34,9 @@ struct Lab<'a> {
     last: Option<Route>,
     slots: [Option<Route>; 2],
     discovery: u64,
+    best: bool,
+    extra_checks: u64,
+    wins: u64,
     capture: bool,
     calls: Vec<Call>,
     writes_by_vertex: Vec<u64>,
@@ -50,6 +53,9 @@ impl<'a> Lab<'a> {
             last: None,
             slots: [None, None],
             discovery: u64::MAX,
+            best: false,
+            extra_checks: 0,
+            wins: 0,
             capture,
             calls: vec![],
             writes_by_vertex: vec![0; graph.sources.len()],
@@ -73,20 +79,36 @@ impl<'a> Lab<'a> {
             Operation::Write => self.stats.writes += 1,
         }
         if let Some(route) = route {
-            let mut common = 0;
-            let slot =
+            let prefix = |prev: &Option<Route>| {
+                prev.as_ref()
+                    .filter(|x| x.root == route.root)
+                    .map_or(0, |x| {
+                        x.ports
+                            .iter()
+                            .zip(&route.ports)
+                            .take_while(|(a, b)| a == b)
+                            .count()
+                    })
+            };
+            let mut slot =
                 usize::from(self.stats.calls > self.discovery && operation == Operation::Write);
-            self.preparation.unchanged_routes += u64::from(self.last.as_ref() == Some(route));
-            if let Some(previous) = &self.slots[slot] {
-                if previous.root == route.root {
-                    common = previous
-                        .ports
-                        .iter()
-                        .zip(&route.ports)
-                        .take_while(|(a, b)| a == b)
-                        .count();
+            let mut common = prefix(&self.slots[slot]);
+            if self.best && self.stats.calls <= self.discovery {
+                // Vector oracle: slot zero is always the previous command.
+                assert_eq!(self.slots[0], self.last);
+                let other = prefix(&self.slots[1]);
+                let previous = common;
+                common = previous.max(other);
+                self.extra_checks +=
+                    (route.ports.len() - common) as u64 + u64::from(other > previous);
+                self.wins += u64::from(other > previous);
+                if common == 0 || other > previous {
+                    self.slots.swap(0, 1);
                 }
+                slot = 0;
+                assert!(common >= previous);
             }
+            self.preparation.unchanged_routes += u64::from(self.last.as_ref() == Some(route));
             let depth = route.ports.len();
             self.stats.route_steps += depth as u64;
             self.stats.max_route_len = self.stats.max_route_len.max(depth);
@@ -115,6 +137,10 @@ impl TryProbe for Lab<'_> {
     type Error = u64;
 
     fn reset(&mut self) -> Result<(), Self::Error> {
+        // Decoding starts with a reset whenever any ambiguity remains.
+        if self.best && self.stats.calls == self.discovery {
+            self.slots[1] = None;
+        }
         self.attempt(Operation::Reset, None)?;
         self.marks.fill(false);
         Ok(())
@@ -176,67 +202,81 @@ fn discovery(g: &Graph) -> u64 {
     }
     count as u64
 }
-fn pair(
-    g: &Graph,
-    r: ResetPolicy,
-    m: MarkPolicy,
-    l: Limits,
-    f: Faults,
-    capture: bool,
-) -> (u64, u64, u64) {
+fn pair(g: &Graph, r: ResetPolicy, m: MarkPolicy, l: Limits, f: Faults, capture: bool) -> [u64; 7] {
     let mut a = Lab::new(g, capture, f);
     let mut b = Lab::new(g, capture, f);
     b.discovery = discovery(g);
     let x = reconstruct_with_policies(g.roots.len(), &mut a, l, r, m);
-    let y = reconstruct_with_cache(g.roots.len(), &mut b, l, r, m, CachePolicy::SplitDecoding);
-    assert_eq!(a.calls, b.calls);
-    assert_eq!(a.marks, b.marks);
-    assert_eq!(a.writes_by_vertex, b.writes_by_vertex);
-    let (stats, u, v) = match (x, y) {
-        (Ok(x), Ok(y)) => {
-            assert!(
-                f.call.is_none()
-                    && f.phase.is_none()
-                    && l.max_calls == u64::MAX
-                    && l.max_route_steps == u64::MAX
-            );
-            assert_eq!(x.graph, y.graph);
-            assert_eq!(x.stats, y.stats);
-            assert_eq!(x.witnesses.len(), y.witnesses.len());
-            for i in 0..x.witnesses.len() {
-                assert_eq!(x.witnesses.route(i), y.witnesses.route(i));
+    let mut c = Lab::new(g, capture, f);
+    c.best = true;
+    let mut hybrid = Lab::new(g, capture, f);
+    hybrid.best = true;
+    hybrid.discovery = b.discovery;
+    let mut counts = [0; 7];
+    for (policy, b, index) in [
+        (CachePolicy::SplitDecoding, &mut b, 1),
+        (CachePolicy::BestPrefix, &mut c, 2),
+        (CachePolicy::BestThenSplit, &mut hybrid, 5),
+    ] {
+        let y = reconstruct_with_cache(g.roots.len(), b, l, r, m, policy);
+        assert_eq!(a.calls, b.calls);
+        assert_eq!(a.marks, b.marks);
+        assert_eq!(a.writes_by_vertex, b.writes_by_vertex);
+        let (stats, u, v) = match (&x, y) {
+            (Ok(x), Ok(y)) => {
+                assert!(
+                    f.call.is_none()
+                        && f.phase.is_none()
+                        && l.max_calls == u64::MAX
+                        && l.max_route_steps == u64::MAX
+                );
+                assert_eq!(x.graph, y.graph);
+                assert_eq!(x.stats, y.stats);
+                assert_eq!(x.witnesses.len(), y.witnesses.len());
+                for i in 0..x.witnesses.len() {
+                    assert_eq!(x.witnesses.route(i), y.witnesses.route(i));
+                }
+                (x.stats, x.preparation, y.preparation)
             }
-            (x.stats, x.preparation, y.preparation)
-        }
-        (Err(x), Err(y)) => {
-            assert!(
-                f.call.is_some()
-                    || f.phase.is_some()
-                    || l.max_calls != u64::MAX
-                    || l.max_route_steps != u64::MAX
-            );
-            assert_eq!(x.kind, y.kind);
-            assert_eq!(x.stats, y.stats);
-            (x.stats, x.preparation, y.preparation)
-        }
-        _ => panic!("outcomes differ"),
-    };
-    assert_observed(stats, u, &a);
-    assert_observed(stats, v, &b);
-    assert_eq!(u.unchanged_routes, v.unchanged_routes);
-    (stats.calls, u.rebuilt_ports, v.rebuilt_ports)
+            (Err(x), Err(y)) => {
+                assert!(
+                    f.call.is_some()
+                        || f.phase.is_some()
+                        || l.max_calls != u64::MAX
+                        || l.max_route_steps != u64::MAX
+                );
+                assert_eq!(x.kind, y.kind);
+                assert_eq!(x.stats, y.stats);
+                (x.stats, x.preparation, y.preparation)
+            }
+            _ => panic!("outcomes differ"),
+        };
+        assert_observed(stats, u, &a);
+        assert_observed(stats, v, b);
+        assert_eq!(u.unchanged_routes, v.unchanged_routes);
+        counts[0] = u.rebuilt_ports;
+        counts[index] = v.rebuilt_ports;
+    }
+    assert!(counts[2] <= counts[0]);
+    counts[3] = c.extra_checks;
+    counts[4] = c.wins;
+    assert!(counts[5] <= counts[1]);
+    counts[6] = hybrid.extra_checks;
+    counts
 }
 #[derive(Default)]
 struct Totals {
     cases: u64,
     rows: [[u64; 4]; 6],
+    best: [[u64; 6]; 6],
+    hybrid: [[u64; 4]; 6],
 }
 impl Totals {
     fn check(&mut self, g: &Graph) {
         self.cases += 1;
         for (i, r) in POLICIES.into_iter().enumerate() {
             for (j, m) in MARKS.into_iter().enumerate() {
-                let (_, u, v) = pair(
+                let [u, v, w, checks, wins, h, hchecks] = pair(
                     g,
                     r,
                     m,
@@ -244,6 +284,24 @@ impl Totals {
                     Faults::default(),
                     g.sources.len() < 4096,
                 );
+                for (a, b) in self.hybrid[2 * i + j].iter_mut().zip([
+                    h,
+                    u64::from(h < v),
+                    u64::from(h > u),
+                    hchecks,
+                ]) {
+                    *a += b;
+                }
+                for (a, b) in self.best[2 * i + j].iter_mut().zip([
+                    w,
+                    u64::from(w < u),
+                    u64::from(w < v),
+                    u64::from(w > v),
+                    checks,
+                    wins,
+                ]) {
+                    *a += b;
+                }
                 let row = &mut self.rows[2 * i + j];
                 for (a, b) in row
                     .iter_mut()
@@ -411,7 +469,12 @@ fn main() {
     totals.check(&chain(deep_n, vec![]));
     totals.check(&chain(deep_n, vec![0]));
     let before = totals.rows;
+    let before_best = totals.best;
+    let before_hybrid = totals.hybrid;
     totals.check(&chain(deep_n, (0..deep_n).collect()));
+    let best_fanout: [u64; 6] = std::array::from_fn(|i| totals.best[i][0] - before_best[i][0]);
+    let hybrid_fanout: [u64; 6] =
+        std::array::from_fn(|i| totals.hybrid[i][0] - before_hybrid[i][0]);
     let mut deep = [[0u64; 2]; 6];
     for i in 0..6 {
         for j in 0..2 {
@@ -491,7 +554,14 @@ fn main() {
         }
     }
     println!(
-        r#"{{"status":"PASS_EXACT","cases":{},"interrupted":{},"rows":{:?},"fanout":{:?}}}"#,
-        totals.cases, interrupted, totals.rows, deep
+        r#"{{"status":"PASS_EXACT","cases":{},"interrupted":{},"rows":{:?},"fanout":{:?},"best":{:?},"best_fanout":{:?},"hybrid":{:?},"hybrid_fanout":{:?}}}"#,
+        totals.cases,
+        interrupted,
+        totals.rows,
+        deep,
+        totals.best,
+        best_fanout,
+        totals.hybrid,
+        hybrid_fanout
     );
 }
