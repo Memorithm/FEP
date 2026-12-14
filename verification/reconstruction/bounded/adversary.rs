@@ -1,7 +1,9 @@
 //! Bounded transcript tests, independent of any static graph simulator.
 //! An accepted transcript only establishes structural and accounting consistency.
 
-use crate::probe::{reconstruct_bounded, Limits, Operation, Route, Stats, TryProbe};
+use crate::probe::{
+    reconstruct_with_reset_policy, Limits, Operation, ResetPolicy, Route, Stats, TryProbe,
+};
 
 struct Adversary {
     code: u64,
@@ -56,6 +58,11 @@ impl TryProbe for Adversary {
 
 /// Return (tested transcripts, accepted transcripts).
 pub fn run() -> (u64, u64) {
+    run_with_policy(ResetPolicy::EveryPass)
+}
+
+/// Exercise the same hostile response space with either reset policy.
+pub fn run_with_policy(policy: ResetPolicy) -> (u64, u64) {
     let mut cases = 0u64;
     let mut successes = 0u64;
     for code in 0..4u64.pow(8) {
@@ -75,7 +82,7 @@ pub fn run() -> (u64, u64) {
                     max_calls: 20,
                     max_route_steps: 16,
                 };
-                let result = reconstruct_bounded(roots, &mut probe, limits);
+                let result = reconstruct_with_reset_policy(roots, &mut probe, limits, policy);
                 let stats = match result {
                     Ok(result) => {
                         successes += 1;

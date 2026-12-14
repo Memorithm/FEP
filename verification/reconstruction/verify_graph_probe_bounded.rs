@@ -4,6 +4,8 @@
 #[path = "bounded/adversary.rs"]
 mod adversary;
 #[path = "../../research/reconstruction/graphes/probe.rs"]
+// This historical certificate deliberately exercises only EveryPass.
+#[allow(dead_code)]
 mod probe;
 
 use probe::{

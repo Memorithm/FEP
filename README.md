@@ -36,6 +36,25 @@ rustc --edition=2021 -O -D warnings verification/reconstruction/verify_graph_pro
 /tmp/fep-probe-bounded
 ```
 
+### Conserver les marques entre passes de décodage
+
+Le mode `ResetPolicy::WhenNeeded` conserve les marques lorsque tous les
+ensembles de candidats encore ambigus sont déjà non marqués. Il supprime ainsi
+des remises à zéro en gardant les mêmes lectures, écritures et chemins que le
+mode `EveryPass`. L'appel explicite est
+`reconstruct_with_reset_policy(root_count, probe, limits, ResetPolicy::WhenNeeded)`.
+La [preuve et le protocole de vérification](research/reconstruction/graphes/PERSISTENT_MARKS.md)
+précisent l'invariant de marquage et le nombre exact de remises à zéro.
+Le [certificat dédié](results/reconstruction/graph_probe_persistent.json) exécute
+les deux modes sur 197 125 graphes : les remises à zéro passent de 487 490 à
+420 397 (**-13,76 %**), avec les mêmes lectures, écritures et traversées de
+ports. Le cycle de 4 096 sommets passe de 13 à 2 remises à zéro.
+
+```sh
+rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstruction/verify_graph_probe_persistent.rs -o /tmp/fep-probe-persistent
+/tmp/fep-probe-persistent
+```
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :

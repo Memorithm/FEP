@@ -442,6 +442,45 @@
         "adversarial_accepted",
         "digest"
       ]
+    },
+    {
+      "script": "verification/reconstruction/verify_graph_probe_persistent.rs",
+      "reference": "results/reconstruction/graph_probe_persistent.json",
+      "fields": [
+        "exhaustive",
+        "cases",
+        "full",
+        "vertices",
+        "edges",
+        "reads",
+        "writes",
+        "route_steps",
+        "every_pass_resets",
+        "when_needed_resets",
+        "every_pass_calls",
+        "when_needed_calls",
+        "strict_reset_savings",
+        "trace_cases",
+        "explicit_candidate_cases",
+        "formula_cases",
+        "single_target_cases",
+        "targeted_cases",
+        "limit_checks",
+        "transport_fault_checks",
+        "phase_checks",
+        "saved_budget_checks",
+        "repeat_run_checks",
+        "deep_vertices",
+        "deep_zero_reads",
+        "deep_zero_writes",
+        "deep_zero_every_resets",
+        "deep_zero_needed_resets",
+        "deep_last_every_resets",
+        "deep_last_needed_resets",
+        "adversarial_cases",
+        "adversarial_accepted",
+        "digest"
+      ]
     }
   ]
 }
