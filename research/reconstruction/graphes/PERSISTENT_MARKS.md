@@ -8,6 +8,11 @@ Cette politique complète les [routes compactes et masques ciblés](BOUNDED_CONT
 Le [modèle de sondage actif](README.md) et les lois de FEP 6.0 restent ceux
 des travaux précédents.
 
+Le mode ultérieur [`ResetPolicy::ByClass`](CLASS_DECODING.md) réordonne les
+classes de candidats et peut encore réduire les remises à zéro. La présente
+note et son certificat conservent leur comparaison des deux politiques à
+passes synchrones, `EveryPass` et `WhenNeeded`.
+
 ## 1. Interface et hypothèses
 
 Le choix est explicite dans l'API :

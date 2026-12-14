@@ -55,6 +55,32 @@ rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstr
 /tmp/fep-probe-persistent
 ```
 
+### Faire avancer séparément les classes de candidats
+
+Le mode `ResetPolicy::ByClass` traite les classes encore non marquées avant
+la prochaine remise à zéro globale. Les classes dont la dernière réponse vaut
+3 attendent cet effacement uniquement si elles restent ambiguës. Ce découpage
+conserve les mêmes lectures, écritures et chemins, avec leurs multiplicités,
+mais change leur ordre. Le nombre de remises à zéro ne dépasse jamais celui
+de `WhenNeeded` sous les hypothèses du modèle statique.
+
+La [preuve et la formule exacte](research/reconstruction/graphes/CLASS_DECODING.md)
+reposent sur une frontière de préfixes disjoints. Les budgets et erreurs de
+transport restent contrôlés avant chaque appel ; l'ordre différent peut
+changer le préfixe exécuté lorsqu'une limite ou une erreur interrompt le travail.
+Le [certificat dédié](results/reconstruction/graph_probe_classes.json) compare
+les deux politiques sur 197 235 graphes et vérifie les limites, les fautes et
+les réponses adverses. Les remises à zéro passent de 421 260 à 421 059 sur
+l'ensemble du corpus. Sur 96 chaînes synthétiques avec plusieurs retours,
+elles passent de 754 à 621 ; sur la chaîne témoin à une racine, 4 096 sommets
+et 4 106 arcs, elles passent de 13 à 3. Ces résultats comptent des opérations
+et ne constituent pas une mesure de temps sur du matériel réel.
+
+```sh
+rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstruction/verify_graph_probe_classes.rs -o /tmp/fep-probe-classes
+/tmp/fep-probe-classes
+```
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :
