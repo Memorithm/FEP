@@ -1,5 +1,9 @@
 # Contrôleur Rust borné : routes compactes et masques ciblés
 
+Le [cache ultérieur des préfixes](ROUTE_CACHE.md) réduit le travail local de
+matérialisation tout en conservant les commandes et les compteurs physiques
+de ce certificat. Ses compteurs de préparation et sa preuve sont séparés.
+
 Note de développement du **14 décembre 2026**.
 
 Suite : [conserver les marques entre passes](PERSISTENT_MARKS.md), mode
