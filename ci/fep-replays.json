@@ -620,6 +620,16 @@
         "by_class",
         "digest"
       ]
+    },
+    {
+      "script": "verification/reconstruction/verify_graph_probe_split_cache.rs",
+      "reference": "results/reconstruction/graph_probe_split_cache.json",
+      "fields": [
+        "cases",
+        "interrupted",
+        "rows",
+        "fanout"
+      ]
     }
   ]
 }

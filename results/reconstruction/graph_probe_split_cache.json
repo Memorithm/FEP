@@ -1,0 +1,89 @@
+{
+  "status": "PASS_GRAPH_PROBE_SPLIT_CACHE_REFERENCE",
+  "row_order": [
+    "EveryPass/HighBit",
+    "EveryPass/ShorterTerminal",
+    "WhenNeeded/HighBit",
+    "WhenNeeded/ShorterTerminal",
+    "ByClass/HighBit",
+    "ByClass/ShorterTerminal"
+  ],
+  "columns": [
+    "shared_rebuilt",
+    "split_rebuilt",
+    "fewer_cases",
+    "more_cases"
+  ],
+  "fanout_columns": [
+    "shared_rebuilt",
+    "split_rebuilt"
+  ],
+  "totals": {
+    "cases": 197362,
+    "interrupted": 4214,
+    "rows": [
+      [
+        3879399,
+        4049630,
+        3032,
+        143511
+      ],
+      [
+        3940547,
+        3909674,
+        52162,
+        62540
+      ],
+      [
+        3879399,
+        4049630,
+        3032,
+        143511
+      ],
+      [
+        3940547,
+        3909674,
+        52162,
+        62540
+      ],
+      [
+        12212054,
+        10098012,
+        4575,
+        146105
+      ],
+      [
+        16570472,
+        10308018,
+        72102,
+        41901
+      ]
+    ],
+    "fanout": [
+      [
+        110579,
+        110580
+      ],
+      [
+        112627,
+        110580
+      ],
+      [
+        110579,
+        110580
+      ],
+      [
+        112627,
+        110580
+      ],
+      [
+        8447999,
+        6121245
+      ],
+      [
+        12642303,
+        6470770
+      ]
+    ]
+  }
+}
