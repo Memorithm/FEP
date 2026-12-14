@@ -5,6 +5,8 @@
 #[allow(dead_code)]
 mod adversary;
 #[path = "../../research/reconstruction/graphes/probe.rs"]
+// This historical certificate measures probe commands, not optional preparation telemetry.
+#[allow(dead_code)]
 mod probe;
 
 use probe::{

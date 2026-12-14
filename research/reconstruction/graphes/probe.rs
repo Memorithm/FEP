@@ -110,14 +110,28 @@ pub struct Stats {
     pub representative_routes: usize,
 }
 
+/// Controller-side path preparation for attempted read/write commands. These
+/// counts do not measure transport work or elapsed time. Each requested port
+/// is either rebuilt or reused, so their sum equals [`Stats::route_steps`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct PreparationStats {
+    pub rebuilt_ports: u64,
+    pub reused_ports: u64,
+    /// Complete route equal to the preceding read/write route; resets ignored.
+    pub unchanged_routes: u64,
+    /// Largest cached path, including its root. Zero before any routed command.
+    pub max_cached_nodes: usize,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Failure<E> {
     pub kind: ErrorKind<E>,
     pub stats: Stats,
+    pub preparation: PreparationStats,
 }
 
 // A child points to an earlier representative, not to an unknown graph ID.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Access {
     Root(usize),
     Child { parent: usize, port: usize },
@@ -185,6 +199,7 @@ pub struct Reconstruction {
     pub graph: Graph,
     pub witnesses: Witnesses,
     pub stats: Stats,
+    pub preparation: PreparationStats,
 }
 
 #[derive(Clone, Copy)]
@@ -215,7 +230,13 @@ struct Controller<'a, P: TryProbe> {
     probe: &'a mut P,
     limits: Limits,
     stats: Stats,
+    preparation: PreparationStats,
     scratch: Route,
+    // Structural access at every depth, including Root at depth zero. The
+    // cache describes requested paths even when their last port was absent.
+    cached: Vec<Access>,
+    // Reverse-order suffix, reused between commands instead of reallocating.
+    suffix: Vec<Access>,
 }
 
 impl<P: TryProbe> Controller<'_, P> {
@@ -268,8 +289,55 @@ impl<P: TryProbe> Controller<'_, P> {
     ) -> Result<(), ErrorKind<P::Error>> {
         let depth = paths.depth(access).ok_or(ErrorKind::CounterOverflow)?;
         self.charge(operation, depth)?;
-        paths.materialize(access, &mut self.scratch);
+        self.materialize_cached(paths, access, depth);
         Ok(())
+    }
+
+    fn materialize_cached(&mut self, paths: &Witnesses, mut access: Access, depth: usize) {
+        // An Access uniquely identifies its structural path: representative
+        // paths are distinct, and a Child includes both its parent and port.
+        // Matching it at the same depth therefore matches the entire prefix.
+        let unchanged =
+            self.cached.len().checked_sub(1) == Some(depth) && self.cached.last() == Some(&access);
+        self.suffix.clear();
+        let mut cursor_depth = depth;
+        let common = loop {
+            if self.cached.get(cursor_depth) == Some(&access) {
+                break Some(cursor_depth);
+            }
+            self.suffix.push(access);
+            match access {
+                Access::Root(_) => break None,
+                Access::Child { parent, .. } => {
+                    access = paths.entries[parent].access;
+                    cursor_depth = paths.entries[parent].depth;
+                }
+            }
+        };
+        let reused = common.unwrap_or(0);
+        if let Some(prefix) = common {
+            // The matching cached entry exists, so prefix + 1 cannot overflow.
+            self.cached.truncate(prefix + 1);
+            self.scratch.ports.truncate(prefix);
+        } else {
+            self.cached.clear();
+            self.scratch.ports.clear();
+        }
+        for &node in self.suffix.iter().rev() {
+            match node {
+                Access::Root(root) => self.scratch.root = root,
+                Access::Child { port, .. } => self.scratch.ports.push(port),
+            }
+            self.cached.push(node);
+        }
+        // charge() has already accepted the complete depth and call. These
+        // nonnegative partitions are bounded by the checked route_steps total;
+        // unchanged_routes is bounded by the checked total number of calls.
+        self.preparation.rebuilt_ports += (depth - reused) as u64;
+        self.preparation.reused_ports += reused as u64;
+        self.preparation.unchanged_routes += u64::from(unchanged);
+        self.preparation.max_cached_nodes =
+            self.preparation.max_cached_nodes.max(self.cached.len());
     }
 
     fn write(&mut self, paths: &Witnesses, access: Access) -> Result<(), ErrorKind<P::Error>> {
@@ -614,20 +682,25 @@ pub fn reconstruct_with_reset_policy<P: TryProbe>(
         probe,
         limits,
         stats: Stats::default(),
+        preparation: PreparationStats::default(),
         scratch: Route {
             root: 0,
             ports: vec![],
         },
+        cached: vec![],
+        suffix: vec![],
     };
     match controller.reconstruct(root_count, reset_policy) {
         Ok((graph, witnesses)) => Ok(Reconstruction {
             graph,
             witnesses,
             stats: controller.stats,
+            preparation: controller.preparation,
         }),
         Err(kind) => Err(Failure {
             kind,
             stats: controller.stats,
+            preparation: controller.preparation,
         }),
     }
 }

@@ -537,6 +537,45 @@
         "adversarial_accepted",
         "digest"
       ]
+    },
+    {
+      "script": "verification/reconstruction/verify_graph_probe_route_cache.rs",
+      "reference": "results/reconstruction/graph_probe_route_cache.json",
+      "fields": [
+        "reference_commit",
+        "exhaustive",
+        "cases",
+        "policy_runs",
+        "preparation_runs",
+        "exact_trace_runs",
+        "full",
+        "vertices",
+        "edges",
+        "targeted_cases",
+        "family_cases",
+        "deep_cases",
+        "deep_vertices",
+        "deep_chain_route_steps",
+        "deep_chain_rebuilt_ports",
+        "deep_chain_reused_ports",
+        "deep_cycle_route_steps",
+        "deep_cycle_rebuilt_ports",
+        "deep_cycle_reused_ports",
+        "deep_cycle_max_cached_nodes",
+        "deep_shared_by_class_rebuilt_ports",
+        "deep_shared_by_class_reused_ports",
+        "deep_star_rebuilt_ports",
+        "deep_star_reused_ports",
+        "budget_checks",
+        "prefix_budget_checks",
+        "transport_fault_checks",
+        "phase_checks",
+        "repeat_checks",
+        "every_pass",
+        "when_needed",
+        "by_class",
+        "digest"
+      ]
     }
   ]
 }

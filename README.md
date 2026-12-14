@@ -81,6 +81,27 @@ rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstr
 /tmp/fep-probe-classes
 ```
 
+### Réutiliser les préfixes des chemins préparés
+
+Le [cache local de routes](research/reconstruction/graphes/ROUTE_CACHE.md)
+conserve le préfixe commun avec la commande précédente et ne reconstruit que
+le suffixe différent. Il s'applique automatiquement aux trois politiques,
+avec les mêmes commandes dans le même ordre. Les compteurs `PreparationStats`
+distinguent ce travail local des traversées demandées au transport.
+
+Le [certificat](results/reconstruction/graph_probe_route_cache.json) compare
+197 158 graphes sous les trois politiques à la version historique sans cache,
+soit 591 474 comparaisons. Les traces ordonnées sont comparées exactement sur
+591 459 exécutions. Sur le cycle de 4 096 sommets, la préparation reconstruit
+57 344 éléments de chemin au lieu de 33 603 584 ; les traversées demandées
+restent à 33 603 584. Ce résultat porte sur les éléments reconstruits,
+sans mesure de durée ou d'énergie.
+
+```sh
+rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstruction/verify_graph_probe_route_cache.rs -o /tmp/fep-probe-route-cache
+/tmp/fep-probe-route-cache
+```
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :
