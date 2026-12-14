@@ -1,0 +1,458 @@
+//! Bounded active reconstruction under the static, contiguous-port probe model.
+//!
+//! The transport exposes only reset, mark and non-destructive phase reads.
+//! A zero response certifies an absent route; transport failures are separate.
+//! Representative paths form a discovery tree. Only the current command's path
+//! is materialized, including while resolving shared vertices and cycles.
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Route {
+    pub root: usize,
+    pub ports: Vec<usize>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Graph {
+    pub roots: Vec<usize>,
+    pub sources: Vec<Vec<usize>>,
+}
+
+/// Implementations must finish each call and faithfully implement the model.
+/// In particular, a timeout is an error, not a certified missing port (phase 0).
+pub trait TryProbe {
+    type Error;
+    fn reset(&mut self) -> Result<(), Self::Error>;
+    fn write(&mut self, route: &Route) -> Result<(), Self::Error>;
+    fn read(&mut self, route: &Route) -> Result<u8, Self::Error>;
+}
+
+/// Inclusive limits. Route steps count port traversals requested in read/write
+/// commands, not transport time or the cost of a global reset.
+#[derive(Clone, Copy, Debug)]
+pub struct Limits {
+    pub max_roots: usize,
+    pub max_vertices: usize,
+    pub max_edges: usize,
+    pub max_route_len: usize,
+    pub max_calls: u64,
+    pub max_route_steps: u64,
+}
+
+impl Limits {
+    /// For finite laboratory oracles only. Live callers should supply bounds.
+    pub const UNBOUNDED: Self = Self {
+        max_roots: usize::MAX,
+        max_vertices: usize::MAX,
+        max_edges: usize::MAX,
+        max_route_len: usize::MAX,
+        max_calls: u64::MAX,
+        max_route_steps: u64::MAX,
+    };
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Limit {
+    Roots,
+    Vertices,
+    Edges,
+    RouteLength,
+    Calls,
+    RouteSteps,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Operation {
+    Reset,
+    Write,
+    Read,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Stage {
+    Discovery,
+    Decoding,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ErrorKind<E> {
+    LimitExceeded(Limit),
+    Probe { operation: Operation, source: E },
+    MissingRoot(usize),
+    UnexpectedPhase { stage: Stage, phase: u8 },
+    InvalidCode { code: usize, choices: usize },
+    CounterOverflow,
+}
+
+/// Attempted calls, including a transport call that returns an error. Rejected
+/// commands consume no budget. Description counts exclude the scratch route.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Stats {
+    pub reads: u64,
+    pub writes: u64,
+    pub resets: u64,
+    pub calls: u64,
+    pub route_steps: u64,
+    pub max_route_len: usize,
+    pub pending_routes: usize,
+    pub representative_routes: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Failure<E> {
+    pub kind: ErrorKind<E>,
+    pub stats: Stats,
+}
+
+// A child points to an earlier representative, not to an unknown graph ID.
+#[derive(Clone, Copy, Debug)]
+enum Access {
+    Root(usize),
+    Child { parent: usize, port: usize },
+}
+
+#[derive(Clone, Debug)]
+struct Representative {
+    access: Access,
+    depth: usize,
+}
+
+/// Compact discovery paths, in the same canonical order as the graph vertices.
+/// Materializing one witness costs O(depth); no vector of all paths is stored.
+#[derive(Clone, Debug, Default)]
+pub struct Witnesses {
+    entries: Vec<Representative>,
+}
+
+impl Witnesses {
+    pub fn len(&self) -> usize {
+        self.entries.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.entries.is_empty()
+    }
+
+    pub fn route(&self, vertex: usize) -> Option<Route> {
+        let access = self.entries.get(vertex)?.access;
+        let mut route = Route {
+            root: 0,
+            ports: vec![],
+        };
+        self.materialize(access, &mut route);
+        Some(route)
+    }
+
+    fn depth(&self, access: Access) -> Option<usize> {
+        match access {
+            Access::Root(_) => Some(0),
+            Access::Child { parent, .. } => self.entries[parent].depth.checked_add(1),
+        }
+    }
+
+    fn materialize(&self, mut access: Access, route: &mut Route) {
+        route.ports.clear();
+        loop {
+            match access {
+                Access::Root(root) => {
+                    route.root = root;
+                    route.ports.reverse();
+                    return;
+                }
+                Access::Child { parent, port } => {
+                    route.ports.push(port);
+                    access = self.entries[parent].access;
+                }
+            }
+        }
+    }
+}
+
+#[derive(Clone, Debug)]
+pub struct Reconstruction {
+    pub graph: Graph,
+    pub witnesses: Witnesses,
+    pub stats: Stats,
+}
+
+#[derive(Clone, Copy)]
+enum Link {
+    Fresh(usize),
+    Pending(usize),
+}
+
+struct Repeat {
+    access: Access,
+    choices: usize,
+    code: usize,
+}
+
+struct Controller<'a, P: TryProbe> {
+    probe: &'a mut P,
+    limits: Limits,
+    stats: Stats,
+    scratch: Route,
+}
+
+impl<P: TryProbe> Controller<'_, P> {
+    fn charge(&mut self, operation: Operation, depth: usize) -> Result<(), ErrorKind<P::Error>> {
+        if depth > self.limits.max_route_len {
+            return Err(ErrorKind::LimitExceeded(Limit::RouteLength));
+        }
+        let steps = u64::try_from(depth).map_err(|_| ErrorKind::CounterOverflow)?;
+        let calls = self
+            .stats
+            .calls
+            .checked_add(1)
+            .ok_or(ErrorKind::CounterOverflow)?;
+        let route_steps = self
+            .stats
+            .route_steps
+            .checked_add(steps)
+            .ok_or(ErrorKind::CounterOverflow)?;
+        if calls > self.limits.max_calls {
+            return Err(ErrorKind::LimitExceeded(Limit::Calls));
+        }
+        if route_steps > self.limits.max_route_steps {
+            return Err(ErrorKind::LimitExceeded(Limit::RouteSteps));
+        }
+        // Each individual count is bounded by the checked total number of calls.
+        match operation {
+            Operation::Read => self.stats.reads += 1,
+            Operation::Write => self.stats.writes += 1,
+            Operation::Reset => self.stats.resets += 1,
+        }
+        self.stats.calls = calls;
+        self.stats.route_steps = route_steps;
+        self.stats.max_route_len = self.stats.max_route_len.max(depth);
+        Ok(())
+    }
+
+    fn reset(&mut self) -> Result<(), ErrorKind<P::Error>> {
+        self.charge(Operation::Reset, 0)?;
+        self.probe.reset().map_err(|source| ErrorKind::Probe {
+            operation: Operation::Reset,
+            source,
+        })
+    }
+
+    fn prepare(
+        &mut self,
+        paths: &Witnesses,
+        access: Access,
+        operation: Operation,
+    ) -> Result<(), ErrorKind<P::Error>> {
+        let depth = paths.depth(access).ok_or(ErrorKind::CounterOverflow)?;
+        self.charge(operation, depth)?;
+        paths.materialize(access, &mut self.scratch);
+        Ok(())
+    }
+
+    fn write(&mut self, paths: &Witnesses, access: Access) -> Result<(), ErrorKind<P::Error>> {
+        self.prepare(paths, access, Operation::Write)?;
+        self.probe
+            .write(&self.scratch)
+            .map_err(|source| ErrorKind::Probe {
+                operation: Operation::Write,
+                source,
+            })
+    }
+
+    fn read(&mut self, paths: &Witnesses, access: Access) -> Result<u8, ErrorKind<P::Error>> {
+        self.prepare(paths, access, Operation::Read)?;
+        self.probe
+            .read(&self.scratch)
+            .map_err(|source| ErrorKind::Probe {
+                operation: Operation::Read,
+                source,
+            })
+    }
+
+    fn discover(
+        &mut self,
+        paths: &mut Witnesses,
+        pending: &mut Vec<Repeat>,
+        access: Access,
+        edges: &mut usize,
+    ) -> Result<Option<Link>, ErrorKind<P::Error>> {
+        let phase = self.read(paths, access)?;
+        match phase {
+            0 => return Ok(None),
+            1 => (),
+            3 if !paths.is_empty() => (),
+            _ => {
+                return Err(ErrorKind::UnexpectedPhase {
+                    stage: Stage::Discovery,
+                    phase,
+                })
+            }
+        }
+        // Test the edge bound after the read: at the exact limit, a missing-port
+        // sentinel must still be allowed. No further mark is sent on overflow.
+        if matches!(access, Access::Child { .. }) {
+            if *edges >= self.limits.max_edges {
+                return Err(ErrorKind::LimitExceeded(Limit::Edges));
+            }
+            *edges = edges.checked_add(1).ok_or(ErrorKind::CounterOverflow)?;
+        }
+        if phase == 1 {
+            if paths.len() >= self.limits.max_vertices {
+                return Err(ErrorKind::LimitExceeded(Limit::Vertices));
+            }
+            let depth = paths.depth(access).ok_or(ErrorKind::CounterOverflow)?;
+            self.write(paths, access)?;
+            let vertex = paths.len();
+            paths.entries.push(Representative { access, depth });
+            self.stats.representative_routes = paths.len();
+            Ok(Some(Link::Fresh(vertex)))
+        } else {
+            let index = pending.len();
+            pending.push(Repeat {
+                access,
+                choices: paths.len(),
+                code: 0,
+            });
+            self.stats.pending_routes = pending.len();
+            Ok(Some(Link::Pending(index)))
+        }
+    }
+
+    fn reconstruct(
+        &mut self,
+        root_count: usize,
+    ) -> Result<(Graph, Witnesses), ErrorKind<P::Error>> {
+        if root_count > self.limits.max_roots {
+            return Err(ErrorKind::LimitExceeded(Limit::Roots));
+        }
+        let mut paths = Witnesses::default();
+        let mut pending = vec![];
+        let mut roots = vec![];
+        let mut rows = vec![];
+        let mut edges = 0;
+        self.reset()?;
+        for root in 0..root_count {
+            let link = self
+                .discover(&mut paths, &mut pending, Access::Root(root), &mut edges)?
+                .ok_or(ErrorKind::MissingRoot(root))?;
+            roots.push(link);
+        }
+        while rows.len() < paths.len() {
+            let mut row = vec![];
+            loop {
+                let access = Access::Child {
+                    parent: rows.len(),
+                    port: row.len(),
+                };
+                match self.discover(&mut paths, &mut pending, access, &mut edges)? {
+                    Some(link) => row.push(link),
+                    None => break,
+                }
+            }
+            rows.push(row);
+        }
+
+        // At bit j the candidates for a repeated route are c modulo 2^j in
+        // [0, choices). Only mark vertices still possible for an active route.
+        // This leaves every measured bit unchanged and can omit entire passes.
+        let mut thresholds: Vec<usize> = vec![];
+        for bit in 0..usize::BITS {
+            let step = 1usize << bit;
+            thresholds.clear();
+            let mut last_choice = 0;
+            for repeat in &pending {
+                if repeat.code >= repeat.choices {
+                    return Err(ErrorKind::InvalidCode {
+                        code: repeat.code,
+                        choices: repeat.choices,
+                    });
+                }
+                if step < repeat.choices - repeat.code {
+                    if thresholds.len() <= repeat.code {
+                        thresholds.resize(repeat.code + 1, 0);
+                    }
+                    thresholds[repeat.code] = thresholds[repeat.code].max(repeat.choices);
+                    last_choice = last_choice.max(repeat.choices);
+                }
+            }
+            if last_choice == 0 {
+                break;
+            }
+            self.reset()?;
+            for (index, representative) in paths.entries.iter().take(last_choice).enumerate() {
+                let cutoff = thresholds.get(index & (step - 1)).copied().unwrap_or(0);
+                if index & step != 0 && index < cutoff {
+                    self.write(&paths, representative.access)?;
+                }
+            }
+            for repeat in &mut pending {
+                if step >= repeat.choices - repeat.code {
+                    continue;
+                }
+                match self.read(&paths, repeat.access)? {
+                    1 => (),
+                    3 => {
+                        repeat.code = repeat
+                            .code
+                            .checked_add(step)
+                            .ok_or(ErrorKind::CounterOverflow)?
+                    }
+                    phase => {
+                        return Err(ErrorKind::UnexpectedPhase {
+                            stage: Stage::Decoding,
+                            phase,
+                        })
+                    }
+                }
+                if repeat.code >= repeat.choices {
+                    return Err(ErrorKind::InvalidCode {
+                        code: repeat.code,
+                        choices: repeat.choices,
+                    });
+                }
+            }
+        }
+        let resolve = |link| match link {
+            Link::Fresh(index) => index,
+            Link::Pending(index) => pending[index].code,
+        };
+        Ok((
+            Graph {
+                roots: roots.into_iter().map(resolve).collect(),
+                sources: rows
+                    .into_iter()
+                    .map(|row| row.into_iter().map(resolve).collect())
+                    .collect(),
+            },
+            paths,
+        ))
+    }
+}
+
+/// Reconstruct the reachable graph, preserving roots, port order and sharing.
+/// On failure, return the attempted-command counters and no partial graph.
+/// The probe's marks are not reset on return; cleanup is the caller's policy.
+pub fn reconstruct_bounded<P: TryProbe>(
+    root_count: usize,
+    probe: &mut P,
+    limits: Limits,
+) -> Result<Reconstruction, Failure<P::Error>> {
+    let mut controller = Controller {
+        probe,
+        limits,
+        stats: Stats::default(),
+        scratch: Route {
+            root: 0,
+            ports: vec![],
+        },
+    };
+    match controller.reconstruct(root_count) {
+        Ok((graph, witnesses)) => Ok(Reconstruction {
+            graph,
+            witnesses,
+            stats: controller.stats,
+        }),
+        Err(kind) => Err(Failure {
+            kind,
+            stats: controller.stats,
+        }),
+    }
+}
