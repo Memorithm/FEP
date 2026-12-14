@@ -26,14 +26,17 @@ pub trait TryProbe {
     fn read(&mut self, route: &Route) -> Result<u8, Self::Error>;
 }
 
-/// How marks are cleared between decoding passes. Both policies use the same
-/// queries and targeted masks on a faithful probe; only reset calls can differ.
+/// How decoding is scheduled and marks are cleared. On a faithful probe all
+/// policies use the same multiset of non-reset commands. [`Self::ByClass`]
+/// changes their order; the other two policies preserve the original order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ResetPolicy {
     /// Reset before every nonempty decoding pass (the original certificate).
     EveryPass,
     /// Keep marks when every still-ambiguous candidate set is unmarked.
     WhenNeeded,
+    /// Exhaust unmarked, disjoint candidate classes before clearing marks.
+    ByClass,
 }
 
 /// Inclusive limits. Route steps count port traversals requested in read/write
@@ -197,6 +200,15 @@ struct Repeat {
     // Meaningful only while this route is unresolved: all of its remaining
     // candidates have the mark observed at the preceding decoding read.
     marked: bool,
+}
+
+// Every member has the same low-bit prefix and is still ambiguous at `step`.
+// Distinct frontier classes have incompatible prefixes, hence disjoint sets
+// of possible representatives even when their individual choice counts differ.
+struct Class {
+    code: usize,
+    step: usize,
+    routes: Vec<usize>,
 }
 
 struct Controller<'a, P: TryProbe> {
@@ -365,6 +377,33 @@ impl<P: TryProbe> Controller<'_, P> {
             rows.push(row);
         }
 
+        if reset_policy == ResetPolicy::ByClass {
+            self.decode_classes(&paths, &mut pending)?;
+        } else {
+            self.decode_passes(&paths, &mut pending, reset_policy)?;
+        }
+        let resolve = |link| match link {
+            Link::Fresh(index) => index,
+            Link::Pending(index) => pending[index].code,
+        };
+        Ok((
+            Graph {
+                roots: roots.into_iter().map(resolve).collect(),
+                sources: rows
+                    .into_iter()
+                    .map(|row| row.into_iter().map(resolve).collect())
+                    .collect(),
+            },
+            paths,
+        ))
+    }
+
+    fn decode_passes(
+        &mut self,
+        paths: &Witnesses,
+        pending: &mut [Repeat],
+        reset_policy: ResetPolicy,
+    ) -> Result<(), ErrorKind<P::Error>> {
         // At bit j the candidates for a repeated route are c modulo 2^j in
         // [0, choices). Only mark vertices still possible for an active route.
         // This leaves every measured bit unchanged and can omit entire passes.
@@ -374,7 +413,7 @@ impl<P: TryProbe> Controller<'_, P> {
             thresholds.clear();
             let mut last_choice = 0;
             let mut reset_required = reset_policy == ResetPolicy::EveryPass;
-            for repeat in &pending {
+            for repeat in pending.iter() {
                 if repeat.code >= repeat.choices {
                     return Err(ErrorKind::InvalidCode {
                         code: repeat.code,
@@ -403,14 +442,14 @@ impl<P: TryProbe> Controller<'_, P> {
             for (index, representative) in paths.entries.iter().take(last_choice).enumerate() {
                 let cutoff = thresholds.get(index & (step - 1)).copied().unwrap_or(0);
                 if index & step != 0 && index < cutoff {
-                    self.write(&paths, representative.access)?;
+                    self.write(paths, representative.access)?;
                 }
             }
-            for repeat in &mut pending {
+            for repeat in pending.iter_mut() {
                 if step >= repeat.choices - repeat.code {
                     continue;
                 }
-                match self.read(&paths, repeat.access)? {
+                match self.read(paths, repeat.access)? {
                     1 => repeat.marked = false,
                     3 => {
                         repeat.code = repeat
@@ -434,20 +473,114 @@ impl<P: TryProbe> Controller<'_, P> {
                 }
             }
         }
-        let resolve = |link| match link {
-            Link::Fresh(index) => index,
-            Link::Pending(index) => pending[index].code,
-        };
-        Ok((
-            Graph {
-                roots: roots.into_iter().map(resolve).collect(),
-                sources: rows
-                    .into_iter()
-                    .map(|row| row.into_iter().map(resolve).collect())
-                    .collect(),
-            },
-            paths,
-        ))
+        Ok(())
+    }
+
+    fn decode_classes(
+        &mut self,
+        paths: &Witnesses,
+        pending: &mut [Repeat],
+    ) -> Result<(), ErrorKind<P::Error>> {
+        let routes: Vec<_> = pending
+            .iter()
+            .enumerate()
+            .filter_map(|(index, repeat)| (repeat.choices > 1).then_some(index))
+            .collect();
+        if routes.is_empty() {
+            return Ok(());
+        }
+        let mut ready: Vec<Class> = vec![];
+        // Discovery left all representatives marked. The first reset therefore
+        // obeys exactly the same rule as the subsequent frontier resets.
+        let mut marked = vec![Class {
+            code: 0,
+            step: 1,
+            routes,
+        }];
+        loop {
+            if ready.is_empty() {
+                if marked.is_empty() {
+                    return Ok(());
+                }
+                self.reset()?;
+                std::mem::swap(&mut ready, &mut marked);
+            }
+            let class = ready.pop().expect("a nonempty frontier was selected");
+            let cutoff = class
+                .routes
+                .iter()
+                .map(|&index| pending[index].choices)
+                .max()
+                .expect("only nonempty classes enter the frontier");
+            let one_code = class
+                .code
+                .checked_add(class.step)
+                .ok_or(ErrorKind::CounterOverflow)?;
+            let mut vertex = one_code;
+            // Enumerate this class's targeted mask directly. Other frontier
+            // classes are disjoint, so their marks cannot affect these reads.
+            while vertex < cutoff {
+                self.write(paths, paths.entries[vertex].access)?;
+                let Some(next) = vertex
+                    .checked_add(class.step)
+                    .and_then(|next| next.checked_add(class.step))
+                else {
+                    break;
+                };
+                vertex = next;
+            }
+            let next_step = class.step.checked_mul(2);
+            let mut zero = vec![];
+            let mut one = vec![];
+            for index in class.routes {
+                let repeat = &mut pending[index];
+                match self.read(paths, repeat.access)? {
+                    1 => repeat.marked = false,
+                    3 => {
+                        repeat.code = repeat
+                            .code
+                            .checked_add(class.step)
+                            .ok_or(ErrorKind::CounterOverflow)?;
+                        repeat.marked = true;
+                    }
+                    phase => {
+                        return Err(ErrorKind::UnexpectedPhase {
+                            stage: Stage::Decoding,
+                            phase,
+                        })
+                    }
+                }
+                if repeat.code >= repeat.choices {
+                    return Err(ErrorKind::InvalidCode {
+                        code: repeat.code,
+                        choices: repeat.choices,
+                    });
+                }
+                if next_step.is_some_and(|step| step < repeat.choices - repeat.code) {
+                    if repeat.marked {
+                        one.push(index);
+                    } else {
+                        zero.push(index);
+                    }
+                }
+            }
+            if let Some(step) = next_step {
+                if !one.is_empty() {
+                    marked.push(Class {
+                        code: one_code,
+                        step,
+                        routes: one,
+                    });
+                }
+                if !zero.is_empty() {
+                    ready.push(Class {
+                        code: class.code,
+                        step,
+                        routes: zero,
+                    });
+                }
+            }
+        }
     }
 }
 
@@ -466,8 +599,11 @@ pub fn reconstruct_bounded<P: TryProbe>(
 /// Reconstruct with a choice of reset policy, using the same inclusive budgets.
 /// [`ResetPolicy::WhenNeeded`] preserves the masks, reads and writes while
 /// omitting resets that cannot change any still-ambiguous candidate's response.
+/// [`ResetPolicy::ByClass`] further reduces resets by allowing disjoint candidate
+/// classes to advance independently. It preserves non-reset command counts but
+/// changes their order, including the prefix reached on a budget or probe error.
 /// This relies on the faithful, persistent-mark transport contract of [`TryProbe`].
-/// Neither policy resets marks on return or provides a partial graph on error.
+/// No policy resets marks on return or provides a partial graph on error.
 pub fn reconstruct_with_reset_policy<P: TryProbe>(
     root_count: usize,
     probe: &mut P,
