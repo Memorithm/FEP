@@ -26,6 +26,16 @@ pub trait TryProbe {
     fn read(&mut self, route: &Route) -> Result<u8, Self::Error>;
 }
 
+/// How marks are cleared between decoding passes. Both policies use the same
+/// queries and targeted masks on a faithful probe; only reset calls can differ.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ResetPolicy {
+    /// Reset before every nonempty decoding pass (the original certificate).
+    EveryPass,
+    /// Keep marks when every still-ambiguous candidate set is unmarked.
+    WhenNeeded,
+}
+
 /// Inclusive limits. Route steps count port traversals requested in read/write
 /// commands, not transport time or the cost of a global reset.
 #[derive(Clone, Copy, Debug)]
@@ -184,6 +194,9 @@ struct Repeat {
     access: Access,
     choices: usize,
     code: usize,
+    // Meaningful only while this route is unresolved: all of its remaining
+    // candidates have the mark observed at the preceding decoding read.
+    marked: bool,
 }
 
 struct Controller<'a, P: TryProbe> {
@@ -310,6 +323,7 @@ impl<P: TryProbe> Controller<'_, P> {
                 access,
                 choices: paths.len(),
                 code: 0,
+                marked: true,
             });
             self.stats.pending_routes = pending.len();
             Ok(Some(Link::Pending(index)))
@@ -319,6 +333,7 @@ impl<P: TryProbe> Controller<'_, P> {
     fn reconstruct(
         &mut self,
         root_count: usize,
+        reset_policy: ResetPolicy,
     ) -> Result<(Graph, Witnesses), ErrorKind<P::Error>> {
         if root_count > self.limits.max_roots {
             return Err(ErrorKind::LimitExceeded(Limit::Roots));
@@ -358,6 +373,7 @@ impl<P: TryProbe> Controller<'_, P> {
             let step = 1usize << bit;
             thresholds.clear();
             let mut last_choice = 0;
+            let mut reset_required = reset_policy == ResetPolicy::EveryPass;
             for repeat in &pending {
                 if repeat.code >= repeat.choices {
                     return Err(ErrorKind::InvalidCode {
@@ -366,6 +382,7 @@ impl<P: TryProbe> Controller<'_, P> {
                     });
                 }
                 if step < repeat.choices - repeat.code {
+                    reset_required |= repeat.marked;
                     if thresholds.len() <= repeat.code {
                         thresholds.resize(repeat.code + 1, 0);
                     }
@@ -376,7 +393,13 @@ impl<P: TryProbe> Controller<'_, P> {
             if last_choice == 0 {
                 break;
             }
-            self.reset()?;
+            // Each active candidate set is monochromatic. If all are already
+            // unmarked, retained marks lie outside their union and cannot affect
+            // this pass. Resolved routes never become active again, so their
+            // possibly stale `marked` flags must not trigger a reset.
+            if reset_required {
+                self.reset()?;
+            }
             for (index, representative) in paths.entries.iter().take(last_choice).enumerate() {
                 let cutoff = thresholds.get(index & (step - 1)).copied().unwrap_or(0);
                 if index & step != 0 && index < cutoff {
@@ -388,12 +411,13 @@ impl<P: TryProbe> Controller<'_, P> {
                     continue;
                 }
                 match self.read(&paths, repeat.access)? {
-                    1 => (),
+                    1 => repeat.marked = false,
                     3 => {
                         repeat.code = repeat
                             .code
                             .checked_add(step)
-                            .ok_or(ErrorKind::CounterOverflow)?
+                            .ok_or(ErrorKind::CounterOverflow)?;
+                        repeat.marked = true;
                     }
                     phase => {
                         return Err(ErrorKind::UnexpectedPhase {
@@ -428,12 +452,27 @@ impl<P: TryProbe> Controller<'_, P> {
 }
 
 /// Reconstruct the reachable graph, preserving roots, port order and sharing.
+/// Uses [`ResetPolicy::EveryPass`] to preserve the original command certificate.
 /// On failure, return the attempted-command counters and no partial graph.
 /// The probe's marks are not reset on return; cleanup is the caller's policy.
 pub fn reconstruct_bounded<P: TryProbe>(
     root_count: usize,
     probe: &mut P,
     limits: Limits,
+) -> Result<Reconstruction, Failure<P::Error>> {
+    reconstruct_with_reset_policy(root_count, probe, limits, ResetPolicy::EveryPass)
+}
+
+/// Reconstruct with a choice of reset policy, using the same inclusive budgets.
+/// [`ResetPolicy::WhenNeeded`] preserves the masks, reads and writes while
+/// omitting resets that cannot change any still-ambiguous candidate's response.
+/// This relies on the faithful, persistent-mark transport contract of [`TryProbe`].
+/// Neither policy resets marks on return or provides a partial graph on error.
+pub fn reconstruct_with_reset_policy<P: TryProbe>(
+    root_count: usize,
+    probe: &mut P,
+    limits: Limits,
+    reset_policy: ResetPolicy,
 ) -> Result<Reconstruction, Failure<P::Error>> {
     let mut controller = Controller {
         probe,
@@ -444,7 +483,7 @@ pub fn reconstruct_bounded<P: TryProbe>(
             ports: vec![],
         },
     };
-    match controller.reconstruct(root_count) {
+    match controller.reconstruct(root_count, reset_policy) {
         Ok((graph, witnesses)) => Ok(Reconstruction {
             graph,
             witnesses,
