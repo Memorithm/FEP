@@ -102,6 +102,38 @@ rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstr
 /tmp/fep-probe-route-cache
 ```
 
+### Raccourcir les écritures qui terminent le décodage
+
+L'option `MarkPolicy::ShorterTerminal` choisit le représentant au chemin le
+plus court lorsqu'une classe entière ne contient plus que deux candidats.
+Le contrôleur inverse alors l'interprétation de la phase pour restituer le
+même indice. Elle s'emploie avec les trois politiques de remise à zéro via
+`reconstruct_with_policies(root_count, probe, limits, reset_policy, mark_policy)`.
+Les API précédentes conservent `MarkPolicy::HighBit` et leurs certificats.
+
+La [preuve](research/reconstruction/graphes/TERMINAL_MARKS.md) conserve les
+routes lues, l'ordre des types d'opérations et les nombres de lectures,
+d'écritures et de remises à zéro. Seules certaines routes d'écriture sont
+raccourcies. Le gain total est au plus `floor(n²/4)` traversées demandées,
+borne atteinte pour les puissances de deux par une chaîne dont le dernier
+sommet possède un port vers chacun des sommets. Le résultat concerne les
+parcours demandés au transport ; les compteurs du cache local peuvent évoluer
+dans les deux sens.
+
+Le [certificat](results/reconstruction/graph_probe_terminal_marks.json) compare
+197 362 cas de graphes sous les trois politiques, avec 592 077 traces complètes
+et neuf comparaisons de grands cas sans stockage intégral des traces. Sur la
+chaîne à 4 096 sommets avec tous les retours, les parcours demandés passent de
+297 780 224 à 293 585 920, soit 4 194 304 parcours évités, avec les mêmes
+61 440 lectures, 28 672 écritures et 13 remises à zéro. Le gain de routage
+peut s'accompagner d'un travail accru du cache local ; aucune accélération
+temporelle n'est déduite de ces comptes.
+
+```sh
+rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstruction/verify_graph_probe_terminal_marks.rs -o /tmp/fep-probe-terminal-marks
+/tmp/fep-probe-terminal-marks
+```
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :

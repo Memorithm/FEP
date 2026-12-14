@@ -576,6 +576,50 @@
         "by_class",
         "digest"
       ]
+    },
+    {
+      "script": "verification/reconstruction/verify_graph_probe_terminal_marks.rs",
+      "reference": "results/reconstruction/graph_probe_terminal_marks.json",
+      "fields": [
+        "exhaustive",
+        "cases",
+        "policy_runs",
+        "exact_trace_runs",
+        "full",
+        "vertices",
+        "edges",
+        "targeted_cases",
+        "family_cases",
+        "random_cases",
+        "deep_cases",
+        "terminal_classes",
+        "tied_terminal_classes",
+        "inverted_classes",
+        "inverted_reads",
+        "saved_route_steps_per_policy",
+        "strict_savings_cases",
+        "deep_vertices",
+        "deep_chain_route_steps",
+        "deep_cycle_high_bit_route_steps",
+        "deep_cycle_shorter_route_steps",
+        "deep_fanout_high_bit_route_steps",
+        "deep_fanout_shorter_route_steps",
+        "deep_fanout_saved_route_steps",
+        "deep_fanout_reads",
+        "deep_fanout_writes",
+        "deep_fanout_resets",
+        "budget_checks",
+        "prefix_budget_checks",
+        "saved_budget_checks",
+        "transport_fault_checks",
+        "phase_checks",
+        "repeat_checks",
+        "legacy_api_checks",
+        "every_pass",
+        "when_needed",
+        "by_class",
+        "digest"
+      ]
     }
   ]
 }
