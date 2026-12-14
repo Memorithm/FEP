@@ -4,6 +4,10 @@ Le [cache ultérieur des préfixes](ROUTE_CACHE.md) réduit le travail local de
 matérialisation tout en conservant les commandes et les compteurs physiques
 de ce certificat. Ses compteurs de préparation et sa preuve sont séparés.
 
+L'option ultérieure [de marquage terminal](TERMINAL_MARKS.md) raccourcit
+certaines routes d'écriture sans modifier leurs nombres ni les lectures et
+remises à zéro. Elle est explicite ; ce certificat conserve le masque historique.
+
 Note de développement du **14 décembre 2026**.
 
 Suite : [conserver les marques entre passes](PERSISTENT_MARKS.md), mode

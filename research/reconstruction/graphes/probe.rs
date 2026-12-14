@@ -26,9 +26,10 @@ pub trait TryProbe {
     fn read(&mut self, route: &Route) -> Result<u8, Self::Error>;
 }
 
-/// How decoding is scheduled and marks are cleared. On a faithful probe all
-/// policies use the same multiset of non-reset commands. [`Self::ByClass`]
-/// changes their order; the other two policies preserve the original order.
+/// How decoding is scheduled and marks are cleared. For a fixed [`MarkPolicy`],
+/// all policies use the same multiset of non-reset commands on a faithful probe.
+/// [`Self::ByClass`] changes their order; the other two policies preserve the
+/// original order.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ResetPolicy {
     /// Reset before every nonempty decoding pass (the original certificate).
@@ -37,6 +38,19 @@ pub enum ResetPolicy {
     WhenNeeded,
     /// Exhaust unmarked, disjoint candidate classes before clearing marks.
     ByClass,
+}
+
+/// Which half of a candidate class is marked. All existing entry points retain
+/// [`Self::HighBit`]; use [`reconstruct_with_policies`] to opt into shorter final
+/// writes without changing the reset policy or adding a transport primitive.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MarkPolicy {
+    /// Mark candidates whose next binary bit is one (the original certificate).
+    HighBit,
+    /// For an entire class with exactly two candidates, mark the low candidate
+    /// if its representative route is strictly shorter, then invert the read.
+    /// Ties and nonterminal classes keep the original mask.
+    ShorterTerminal,
 }
 
 /// Inclusive limits. Route steps count port traversals requested in read/write
@@ -224,6 +238,16 @@ struct Class {
     code: usize,
     step: usize,
     routes: Vec<usize>,
+}
+
+// Every active route in this class has candidates code and code + step. If
+// these are its union's only candidates, either response resolves every route:
+// the inverted marks cannot survive into an active child of this class.
+fn shorter_terminal(paths: &Witnesses, code: usize, step: usize, cutoff: usize) -> bool {
+    let Some(high) = code.checked_add(step) else {
+        return false;
+    };
+    high < cutoff && cutoff - high <= step && paths.entries[code].depth < paths.entries[high].depth
 }
 
 struct Controller<'a, P: TryProbe> {
@@ -414,6 +438,7 @@ impl<P: TryProbe> Controller<'_, P> {
         &mut self,
         root_count: usize,
         reset_policy: ResetPolicy,
+        mark_policy: MarkPolicy,
     ) -> Result<(Graph, Witnesses), ErrorKind<P::Error>> {
         if root_count > self.limits.max_roots {
             return Err(ErrorKind::LimitExceeded(Limit::Roots));
@@ -446,9 +471,9 @@ impl<P: TryProbe> Controller<'_, P> {
         }
 
         if reset_policy == ResetPolicy::ByClass {
-            self.decode_classes(&paths, &mut pending)?;
+            self.decode_classes(&paths, &mut pending, mark_policy)?;
         } else {
-            self.decode_passes(&paths, &mut pending, reset_policy)?;
+            self.decode_passes(&paths, &mut pending, reset_policy, mark_policy)?;
         }
         let resolve = |link| match link {
             Link::Fresh(index) => index,
@@ -471,11 +496,14 @@ impl<P: TryProbe> Controller<'_, P> {
         paths: &Witnesses,
         pending: &mut [Repeat],
         reset_policy: ResetPolicy,
+        mark_policy: MarkPolicy,
     ) -> Result<(), ErrorKind<P::Error>> {
         // At bit j the candidates for a repeated route are c modulo 2^j in
         // [0, choices). Only mark vertices still possible for an active route.
-        // This leaves every measured bit unchanged and can omit entire passes.
+        // This leaves every decoded binary bit unchanged and can omit entire
+        // passes; terminal inversion may complement the measured phase.
         let mut thresholds: Vec<usize> = vec![];
+        let mut inverted: Vec<bool> = vec![];
         for bit in 0..usize::BITS {
             let step = 1usize << bit;
             thresholds.clear();
@@ -507,10 +535,27 @@ impl<P: TryProbe> Controller<'_, P> {
             if reset_required {
                 self.reset()?;
             }
+            // Decide once per class. An inverted class contributes exactly one
+            // write to this pass; replace it in place to preserve call order.
+            inverted.clear();
+            if mark_policy == MarkPolicy::ShorterTerminal {
+                inverted.extend(
+                    thresholds
+                        .iter()
+                        .enumerate()
+                        .map(|(code, &cutoff)| shorter_terminal(paths, code, step, cutoff)),
+                );
+            }
             for (index, representative) in paths.entries.iter().take(last_choice).enumerate() {
-                let cutoff = thresholds.get(index & (step - 1)).copied().unwrap_or(0);
+                let code = index & (step - 1);
+                let cutoff = thresholds.get(code).copied().unwrap_or(0);
                 if index & step != 0 && index < cutoff {
-                    self.write(paths, representative.access)?;
+                    let access = if inverted.get(code).copied().unwrap_or(false) {
+                        paths.entries[code].access
+                    } else {
+                        representative.access
+                    };
+                    self.write(paths, access)?;
                 }
             }
             for repeat in pending.iter_mut() {
@@ -518,13 +563,18 @@ impl<P: TryProbe> Controller<'_, P> {
                     continue;
                 }
                 match self.read(paths, repeat.access)? {
-                    1 => repeat.marked = false,
-                    3 => {
-                        repeat.code = repeat
-                            .code
-                            .checked_add(step)
-                            .ok_or(ErrorKind::CounterOverflow)?;
-                        repeat.marked = true;
+                    phase @ (1 | 3) => {
+                        let invert = inverted.get(repeat.code).copied().unwrap_or(false);
+                        // This flag describes the actual phase, not the decoded
+                        // bit. Inverted routes resolve now and cannot request a
+                        // later reset through their retained mark.
+                        repeat.marked = phase == 3;
+                        if repeat.marked ^ invert {
+                            repeat.code = repeat
+                                .code
+                                .checked_add(step)
+                                .ok_or(ErrorKind::CounterOverflow)?;
+                        }
                     }
                     phase => {
                         return Err(ErrorKind::UnexpectedPhase {
@@ -548,6 +598,7 @@ impl<P: TryProbe> Controller<'_, P> {
         &mut self,
         paths: &Witnesses,
         pending: &mut [Repeat],
+        mark_policy: MarkPolicy,
     ) -> Result<(), ErrorKind<P::Error>> {
         let routes: Vec<_> = pending
             .iter()
@@ -584,18 +635,24 @@ impl<P: TryProbe> Controller<'_, P> {
                 .code
                 .checked_add(class.step)
                 .ok_or(ErrorKind::CounterOverflow)?;
-            let mut vertex = one_code;
-            // Enumerate this class's targeted mask directly. Other frontier
-            // classes are disjoint, so their marks cannot affect these reads.
-            while vertex < cutoff {
-                self.write(paths, paths.entries[vertex].access)?;
-                let Some(next) = vertex
-                    .checked_add(class.step)
-                    .and_then(|next| next.checked_add(class.step))
-                else {
-                    break;
-                };
-                vertex = next;
+            let inverted = mark_policy == MarkPolicy::ShorterTerminal
+                && shorter_terminal(paths, class.code, class.step, cutoff);
+            if inverted {
+                self.write(paths, paths.entries[class.code].access)?;
+            } else {
+                let mut vertex = one_code;
+                // Enumerate this class's targeted mask directly. Other frontier
+                // classes are disjoint, so their marks cannot affect these reads.
+                while vertex < cutoff {
+                    self.write(paths, paths.entries[vertex].access)?;
+                    let Some(next) = vertex
+                        .checked_add(class.step)
+                        .and_then(|next| next.checked_add(class.step))
+                    else {
+                        break;
+                    };
+                    vertex = next;
+                }
             }
             let next_step = class.step.checked_mul(2);
             let mut zero = vec![];
@@ -603,13 +660,14 @@ impl<P: TryProbe> Controller<'_, P> {
             for index in class.routes {
                 let repeat = &mut pending[index];
                 match self.read(paths, repeat.access)? {
-                    1 => repeat.marked = false,
-                    3 => {
-                        repeat.code = repeat
-                            .code
-                            .checked_add(class.step)
-                            .ok_or(ErrorKind::CounterOverflow)?;
-                        repeat.marked = true;
+                    phase @ (1 | 3) => {
+                        repeat.marked = phase == 3;
+                        if repeat.marked ^ inverted {
+                            repeat.code = repeat
+                                .code
+                                .checked_add(class.step)
+                                .ok_or(ErrorKind::CounterOverflow)?;
+                        }
                     }
                     phase => {
                         return Err(ErrorKind::UnexpectedPhase {
@@ -672,11 +730,29 @@ pub fn reconstruct_bounded<P: TryProbe>(
 /// changes their order, including the prefix reached on a budget or probe error.
 /// This relies on the faithful, persistent-mark transport contract of [`TryProbe`].
 /// No policy resets marks on return or provides a partial graph on error.
+/// Uses [`MarkPolicy::HighBit`] to preserve the existing command certificates.
 pub fn reconstruct_with_reset_policy<P: TryProbe>(
     root_count: usize,
     probe: &mut P,
     limits: Limits,
     reset_policy: ResetPolicy,
+) -> Result<Reconstruction, Failure<P::Error>> {
+    reconstruct_with_policies(root_count, probe, limits, reset_policy, MarkPolicy::HighBit)
+}
+
+/// Reconstruct with independent reset scheduling and marking policies.
+/// On a faithful probe, [`MarkPolicy::ShorterTerminal`] replaces only final
+/// two-candidate writes by strictly shorter representative routes. For a fixed
+/// reset policy, successful unbounded runs keep the same reads, writes, resets
+/// and call order, with no increase in requested route steps. The changed
+/// routes can allow execution to continue farther under a route-step budget.
+/// The same inclusive limits, transport errors and no-cleanup rule apply.
+pub fn reconstruct_with_policies<P: TryProbe>(
+    root_count: usize,
+    probe: &mut P,
+    limits: Limits,
+    reset_policy: ResetPolicy,
+    mark_policy: MarkPolicy,
 ) -> Result<Reconstruction, Failure<P::Error>> {
     let mut controller = Controller {
         probe,
@@ -690,7 +766,7 @@ pub fn reconstruct_with_reset_policy<P: TryProbe>(
         cached: vec![],
         suffix: vec![],
     };
-    match controller.reconstruct(root_count, reset_policy) {
+    match controller.reconstruct(root_count, reset_policy, mark_policy) {
         Ok((graph, witnesses)) => Ok(Reconstruction {
             graph,
             witnesses,
