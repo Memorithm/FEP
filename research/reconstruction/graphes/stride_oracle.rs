@@ -20,6 +20,14 @@ impl Schedule {
         }
     }
 
+    #[cfg(all(heap, guarded, lookup_audit))]
+    pub fn audit_state(&self) -> (bool, bool) {
+        (
+            self.eligible + 1 < self.retry_at,
+            self.eligible < self.train_after,
+        )
+    }
+
     pub fn due(&mut self, current: &super::Route, spare: Option<&super::Route>) -> bool {
         self.eligible += 1;
         if self.eligible >= self.retry_at {

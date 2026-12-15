@@ -168,6 +168,9 @@ pub struct PreparationStats {
     // Optional bench counters, absent in ordinary builds.
     #[cfg(lookup_audit)]
     pub(crate) lookup: [u64; 5],
+    // Short, divergent, resumed miss, resumed hit, direct-window lookup.
+    #[cfg(all(lookup_audit, stride_backoff))]
+    pub(crate) pauses: [u64; 5],
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -645,7 +648,15 @@ impl<P: TryProbe> Controller<'_, P> {
                     };
                     #[cfg(not(any(root_filter, branch_filter, third_filter, stride_backoff)))]
                     let reject: Option<usize> = None;
+                    #[cfg(all(lookup_audit, direct_window, stride_backoff))]
+                    if self.run.direct > 0 {
+                        self.preparation.pauses[4] += 1;
+                    }
                     if paused && reject.is_some() {
+                        #[cfg(all(lookup_audit, stride_backoff))]
+                        {
+                            self.preparation.pauses[reject.unwrap()] += 1;
+                        }
                         #[cfg(lookup_audit)]
                         assert!(!CacheKey::matches(nodes, route, cursor_depth, access));
                     } else {
@@ -662,6 +673,10 @@ impl<P: TryProbe> Controller<'_, P> {
                             #[cfg(lookup_audit)]
                             {
                                 self.preparation.lookup[3] += 1;
+                            }
+                            #[cfg(all(lookup_audit, stride_backoff))]
+                            if paused {
+                                self.preparation.pauses[3] += 1;
                             }
                             hit = true;
                             std::mem::swap(route, &mut self.scratch);
@@ -688,6 +703,10 @@ impl<P: TryProbe> Controller<'_, P> {
                                 }
                             }
                             break Some(cursor_depth);
+                        }
+                        #[cfg(all(lookup_audit, stride_backoff))]
+                        if paused {
+                            self.preparation.pauses[2] += 1;
                         }
                         #[cfg(all(stride_backoff, direct_window))]
                         self.run.window_miss(paused);
@@ -1453,7 +1472,7 @@ mod guarded_tests {
         assert_eq!(run.direct, 0);
     }
 
-    #[cfg(all(stride_backoff, direct_window))]
+    #[cfg(stride_backoff)]
     #[test]
     fn ambiguous_prefixes_trigger_direct_probes_then_retrain() {
         // Spare = 80 zeros. Each near miss branches exactly at k, so
@@ -1515,19 +1534,30 @@ mod guarded_tests {
             c.prepare(&paths, paths.entries[parent].access(), Operation::Write)
                 .unwrap();
             assert_eq!(c.scratch, paths.route(parent).unwrap());
+            #[cfg(direct_window)]
             if (3..=11).contains(&i) {
                 assert_eq!(c.run.direct as usize, 11 - i);
                 assert_eq!(c.run.left, 0);
             }
         }
-        assert_eq!(attempts, [3, 14]);
-        assert_eq!(c.run.direct, 8);
+        #[cfg(direct_window)]
+        {
+            assert_eq!(attempts, [3, 14]);
+            assert_eq!(c.run.direct, 8);
+        }
+        #[cfg(not(direct_window))]
+        assert_eq!(attempts, [3, 6, 9, 12]);
         let before = c.preparation.rebuilt_ports;
         c.prepare(&paths, paths.entries[78].access(), Operation::Write)
             .unwrap();
         assert_eq!(c.preparation.rebuilt_ports, before);
+        #[cfg(direct_window)]
         assert_eq!(c.run.direct, 0);
         assert_eq!(c.scratch, paths.route(78).unwrap());
+        #[cfg(all(lookup_audit, direct_window))]
+        assert_eq!(c.preparation.pauses, [0, 0, 2, 0, 9]);
+        #[cfg(all(lookup_audit, not(direct_window)))]
+        assert_eq!(c.preparation.pauses, [0, 0, 4, 1, 0]);
     }
 
     #[cfg(stride_backoff)]
@@ -1591,6 +1621,11 @@ mod guarded_tests {
             c.limits = Limits::UNBOUNDED;
             let before = c.preparation.rebuilt_ports;
             c.prepare(&paths, at(0, 16), op).unwrap();
+            #[cfg(lookup_audit)]
+            assert_eq!(
+                c.preparation.pauses,
+                [0, 0, 0, u64::from(op == Operation::Write), 0]
+            );
             assert_eq!(c.scratch.root, 0);
             assert_eq!(c.scratch.ports, vec![0; 16]);
             assert_eq!(c.preparation.rebuilt_ports, before);

@@ -240,6 +240,8 @@ struct GuardOracle<'a> {
     checks: usize,
     #[cfg(lookup_audit)]
     lookup: [u64; 5],
+    #[cfg(all(lookup_audit, stride_backoff))]
+    pauses: [u64; 5],
 }
 #[cfg(all(heap, guarded))]
 impl<'a> GuardOracle<'a> {
@@ -270,10 +272,29 @@ impl<'a> GuardOracle<'a> {
             if self.skip > 0 {
                 self.skip -= 1;
             } else if let Some(other) = self.spare {
+                #[cfg(all(lookup_audit, stride_backoff))]
+                let (pending, direct) = self.schedule.audit_state();
                 #[cfg(stride_backoff)]
                 let due = self.schedule.due(r, other);
                 #[cfg(not(stride_backoff))]
                 let due = true;
+                #[cfg(all(lookup_audit, stride_backoff))]
+                {
+                    if pending {
+                        let k = 4.max(depth - 3);
+                        let bucket = if other.unwrap().ports.len() < k {
+                            0
+                        } else if !due {
+                            1
+                        } else if prefix(other) < k {
+                            2
+                        } else {
+                            3
+                        };
+                        self.pauses[bucket] += 1;
+                    }
+                    self.pauses[4] += u64::from(direct);
+                }
                 if due {
                     self.checks += 1;
                     let matched = prefix(other);
@@ -452,6 +473,8 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         assert_eq!(adapt.rebuilt as u64, preps[2].rebuilt_ports);
         #[cfg(lookup_audit)]
         assert_eq!(adapt.lookup, preps[2].lookup);
+        #[cfg(all(lookup_audit, stride_backoff))]
+        assert_eq!(adapt.pauses, preps[2].pauses);
         checks[2] = adapt.checks;
     }
     checks
@@ -506,6 +529,10 @@ fn bench(name: &str, g: Graph, batch: usize) {
                 for value in preps[i].lookup {
                     print!(",{value}");
                 }
+                #[cfg(all(lookup_audit, stride_backoff))]
+                for value in preps[i].pauses {
+                    print!(",{value}");
+                }
                 println!();
             }
         }
@@ -540,6 +567,8 @@ fn main() {
                 "root_rejects"
             }
         );
+        #[cfg(all(lookup_audit, stride_backoff))]
+        print!(",pause_short,pause_divergent,resumed_miss,resumed_hit,window_lookups");
         println!();
     }
     #[cfg(not(heap))]

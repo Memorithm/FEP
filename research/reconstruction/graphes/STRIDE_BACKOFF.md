@@ -323,3 +323,53 @@ Les autres vérifications tournaient en parallèle. Ces données ne permettent
 pas d’attribuer cet écart à une cause précise. Les compteurs des 306 graphes
 restent identiques à ceux de la suspension seule. Aucune économie CPU
 générale n’est démontrée et l’option reste désactivée.
+
+## Audit des décisions du 15 décembre 2026
+
+Le [tableau par graphe](../../../results/reconstruction/pause_audit.csv)
+regroupe 306 graphes du banc et quatre graphes de développement (dev).
+Chaque ligne décrit AdaptiveLease. La CI exige les mêmes compteurs en
+parcours et en rejeu pour chacune des deux variantes sur ces données.
+Les quatre lignes dev sont exclues des totaux. La référence est commune
+aux deux variantes parce que la fenêtre ne s'ouvre jamais sur ces traces.
+
+| Compteur | Événement | Total hors dev |
+|---|---|---:|
+| key_checks | Consultation exacte au point k | 108 790 |
+| key_hits | Succès parmi ces consultations | 88 868 |
+| pause_short | Chemin secondaire trop court | 4 083 |
+| pause_divergent | Longueur suffisante et préfixe différent | 7 707 |
+| resumed_miss | Pause annulée, puis échec exact | 0 |
+| resumed_hit | Pause annulée, puis succès exact | 0 |
+| window_lookups | Consultation durant le repli, succès compris | 0 |
+
+Les quatre issues de pause sont exclusives. Les reprises et consultations
+durant le repli sont déjà incluses dans key_checks. La CI vérifie par
+graphe que la différence de consultations avec le témoin vaut exactement
+pause_short + pause_divergent. On obtient 120 580 − 108 790 = 4 083 + 7 707.
+Un chemin court aurait échoué sur la borne de keys.get(k) dans CacheKey::matches.
+Un préfixe divergent exige lui-même une lecture d'ancêtre. Ces 11 790
+consultations évitées ne représentent donc ni 11 790 lectures physiques
+économisées ni une estimation du temps gagné.
+
+Sur star2048, même key_checks vaut zéro. Le surcoût observé dans le banc
+CPU ne peut pas provenir de consultations effectuées pendant le repli.
+La cause de l'écart de temps reste inconnue. Les cinq nouveaux compteurs
+sont absents des exécutables de chronométrage sans lookup_audit.
+
+### Contrôles positifs
+
+Le test de divergence au port k ci-dessus est exécuté avec les deux
+politiques. Sur 14 échecs suivis d'un succès de profondeur 78, la suspension
+seule donne quatre reprises en échec et une reprise réussie. Avec la fenêtre,
+on observe deux reprises en échec et neuf recherches directes, dont la
+dernière réussit. Huit recherches suivent la première ouverture et une
+suit la deuxième. Les 78 ports sont réutilisés dans les deux cas.
+
+Le contrôleur classe les événements au moment de la décision. Le banc
+reconstruit indépendamment la même ventilation avec les profondeurs,
+les vecteurs de ports et les échéances absolues du modèle de rejeu.
+Le [vérificateur](../../../verification/reconstruction/verify_cache_readmission.py)
+compare les deux variantes à la référence et rejette les graphes manquants,
+les doublons et les compteurs incohérents. La commande de reproduction est
+`python3 -B verification/reconstruction/verify_cache_readmission.py`.
