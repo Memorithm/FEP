@@ -160,7 +160,10 @@ const MODES: [CachePolicy; 4] = [
     CachePolicy::Shared,
     CachePolicy::SplitDecoding,
     CachePolicy::BestPrefix,
+    #[cfg(not(guarded))]
     CachePolicy::BestThenSplit,
+    #[cfg(guarded)]
+    CachePolicy::Guarded,
 ];
 fn run<P: TryProbe<Error = ()>>(p: &mut P, n: usize, c: CachePolicy) -> Reconstruction {
     reconstruct_with_cache(
@@ -208,6 +211,50 @@ fn validate(g: &Graph) -> (Vec<u8>, [PreparationStats; 4], Stats) {
     });
     (phases, preps, x.stats)
 }
+#[cfg(all(heap, guarded))]
+#[derive(Default)]
+struct GuardOracle<'a> {
+    last: Option<&'a Route>,
+    spare: Option<Option<&'a Route>>,
+    skip: usize,
+    rebuilt: usize,
+    checks: usize,
+}
+#[cfg(all(heap, guarded))]
+impl<'a> GuardOracle<'a> {
+    fn observe(&mut self, r: &'a Route) {
+        let prefix = |s: Option<&Route>| {
+            s.filter(|t| t.root == r.root).map_or(0, |t| {
+                t.ports
+                    .iter()
+                    .zip(&r.ports)
+                    .take_while(|(x, y)| x == y)
+                    .count()
+            })
+        };
+        let depth = r.ports.len();
+        let mut reuse = prefix(self.last);
+        if depth >= 4 && reuse < 4.max(depth - 3) {
+            let mut swap = reuse == 0;
+            if self.skip > 0 {
+                self.skip -= 1;
+            } else if let Some(other) = self.spare {
+                self.checks += 1;
+                if prefix(other) >= 4.max(depth - 3) {
+                    reuse = 4.max(depth - 3);
+                    swap = true;
+                } else {
+                    self.skip = 6;
+                }
+            }
+            if swap {
+                self.spare = Some(self.last);
+            }
+        }
+        self.last = Some(r);
+        self.rebuilt += depth - reuse;
+    }
+}
 // Logical secondary lookups from the actual command trace. Every vertex
 // in these fixtures is reachable. The second reset ends discovery.
 #[cfg(heap)]
@@ -215,13 +262,19 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
     let mut log = Walk::<true>::new(g);
     run(&mut log, g.roots.len(), CachePolicy::Shared);
     let mut slots: [Option<&Route>; 2] = [None, None];
+    #[cfg(not(guarded))]
     let mut resets = 0;
+    #[cfg(guarded)]
+    let mut guard = GuardOracle::default();
     let mut checks = [0; 4];
     let mut rebuilt = 0;
     for event in &log.trace {
         let r = match event {
             Event::Reset => {
-                resets += 1;
+                #[cfg(not(guarded))]
+                {
+                    resets += 1;
+                }
                 continue;
             }
             Event::Read(r, _) | Event::Write(r) => r,
@@ -240,6 +293,9 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         rebuilt += suffix;
         let q = suffix + usize::from(b > a);
         checks[2] += q;
+        #[cfg(guarded)]
+        guard.observe(r);
+        #[cfg(not(guarded))]
         if resets == 1 {
             checks[3] += q;
         }
@@ -247,6 +303,11 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
             slots.swap(0, 1);
         }
         slots[0] = Some(r);
+    }
+    #[cfg(guarded)]
+    {
+        assert_eq!(guard.rebuilt as u64, preps[3].rebuilt_ports);
+        checks[3] = guard.checks;
     }
     assert_eq!(rebuilt as u64, preps[2].rebuilt_ports);
     checks

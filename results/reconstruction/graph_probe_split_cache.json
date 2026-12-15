@@ -188,6 +188,56 @@
       110579,
       6121244,
       6470769
+    ],
+    "guarded": [
+      [
+        3877520,
+        20,
+        1580,
+        161,
+        7288,
+        38
+      ],
+      [
+        3938706,
+        18,
+        2251,
+        154,
+        7008,
+        35
+      ],
+      [
+        3877520,
+        20,
+        1580,
+        161,
+        7288,
+        38
+      ],
+      [
+        3938706,
+        18,
+        2251,
+        154,
+        7008,
+        35
+      ],
+      [
+        12210534,
+        31,
+        1904,
+        173,
+        9127,
+        86
+      ],
+      [
+        16569064,
+        27,
+        9538,
+        139,
+        28179,
+        61
+      ]
     ]
   },
   "best_columns": [
@@ -205,5 +255,13 @@
     "secondary_lookups_discovery"
   ],
   "best_fanout_unit": "rebuilt_ports",
-  "hybrid_fanout_unit": "rebuilt_ports"
+  "hybrid_fanout_unit": "rebuilt_ports",
+  "guarded_columns": [
+    "rebuilt",
+    "fewer_than_shared",
+    "secondary_checks",
+    "hits",
+    "skipped",
+    "hits_after_suspension"
+  ]
 }
