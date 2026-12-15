@@ -1,0 +1,361 @@
+//! Single-threaded Linux x86_64 benchmark. See CACHE_BENCH.md.
+#[allow(dead_code)]
+mod probe;
+use probe::*;
+use std::hint::black_box;
+
+#[cfg(not(all(
+    target_os = "linux",
+    target_arch = "x86_64",
+    target_pointer_width = "64"
+)))]
+compile_error!("clock ABI tested on Linux x86_64 only");
+
+#[cfg(heap)]
+mod heap {
+    use std::alloc::{GlobalAlloc, Layout, System};
+    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+    static LIVE: AtomicUsize = AtomicUsize::new(0);
+    static PEAK: AtomicUsize = AtomicUsize::new(0);
+    static ALLOCS: AtomicUsize = AtomicUsize::new(0);
+    static REALLOCS: AtomicUsize = AtomicUsize::new(0);
+    static BYTES: AtomicUsize = AtomicUsize::new(0);
+    struct Meter;
+    #[global_allocator]
+    static METER: Meter = Meter;
+    fn add(n: usize) {
+        BYTES.fetch_add(n, Relaxed);
+        let live = LIVE.fetch_add(n, Relaxed) + n;
+        PEAK.fetch_max(live, Relaxed);
+    }
+    // SAFETY: all pointers, sizes and layouts are delegated unchanged to System.
+    // Counters neither allocate nor inspect memory owned by the caller.
+    unsafe impl GlobalAlloc for Meter {
+        unsafe fn alloc(&self, l: Layout) -> *mut u8 {
+            let p = unsafe { System.alloc(l) };
+            if !p.is_null() {
+                ALLOCS.fetch_add(1, Relaxed);
+                add(l.size());
+            }
+            p
+        }
+        unsafe fn dealloc(&self, p: *mut u8, l: Layout) {
+            LIVE.fetch_sub(l.size(), Relaxed);
+            unsafe { System.dealloc(p, l) }
+        }
+        unsafe fn realloc(&self, p: *mut u8, l: Layout, n: usize) -> *mut u8 {
+            let q = unsafe { System.realloc(p, l, n) };
+            if !q.is_null() {
+                REALLOCS.fetch_add(1, Relaxed);
+                LIVE.fetch_sub(l.size(), Relaxed);
+                add(n);
+            }
+            q
+        }
+    }
+    pub fn begin() -> usize {
+        let l = LIVE.load(Relaxed);
+        PEAK.store(l, Relaxed);
+        for x in [&ALLOCS, &REALLOCS, &BYTES] {
+            x.store(0, Relaxed);
+        }
+        l
+    }
+    pub fn end(l: usize) -> [usize; 4] {
+        assert_eq!(l, LIVE.load(Relaxed));
+        [
+            ALLOCS.load(Relaxed),
+            REALLOCS.load(Relaxed),
+            BYTES.load(Relaxed),
+            PEAK.load(Relaxed) - l,
+        ]
+    }
+}
+#[cfg(not(heap))]
+fn cpu() -> u64 {
+    unsafe extern "C" {
+        fn clock_gettime(id: i32, ts: *mut [i64; 2]) -> i32;
+    }
+    let mut t = [0; 2];
+    // SAFETY: Linux LP64 timespec consists of two consecutive signed longs.
+    assert_eq!(unsafe { clock_gettime(3, &mut t) }, 0);
+    t[0] as u64 * 1_000_000_000 + t[1] as u64
+}
+#[derive(Debug, PartialEq)]
+enum Event {
+    Reset,
+    Write(Route),
+    Read(Route, u8),
+}
+struct Walk<'a, const LOG: bool> {
+    graph: &'a Graph,
+    marks: Vec<bool>,
+    trace: Vec<Event>,
+}
+impl<'a, const LOG: bool> Walk<'a, LOG> {
+    fn new(graph: &'a Graph) -> Self {
+        Self {
+            graph,
+            marks: vec![false; graph.sources.len()],
+            trace: vec![],
+        }
+    }
+    fn target(&self, r: &Route) -> Option<usize> {
+        let mut i = self.graph.roots[r.root];
+        for &p in &r.ports {
+            i = *self.graph.sources[i].get(p)?;
+        }
+        Some(i)
+    }
+}
+impl<const LOG: bool> TryProbe for Walk<'_, LOG> {
+    type Error = ();
+    fn reset(&mut self) -> Result<(), ()> {
+        if LOG {
+            self.trace.push(Event::Reset);
+        }
+        self.marks.fill(false);
+        Ok(())
+    }
+    fn write(&mut self, r: &Route) -> Result<(), ()> {
+        let i = self.target(r).unwrap();
+        assert!(!self.marks[i]);
+        self.marks[i] = true;
+        if LOG {
+            self.trace.push(Event::Write(r.clone()));
+        }
+        Ok(())
+    }
+    fn read(&mut self, r: &Route) -> Result<u8, ()> {
+        let v = self
+            .target(r)
+            .map_or(0, |i| if self.marks[i] { 3 } else { 1 });
+        if LOG {
+            self.trace.push(Event::Read(r.clone(), v));
+        }
+        Ok(v)
+    }
+}
+struct Replay<'a> {
+    phases: &'a [u8],
+    pos: usize,
+}
+impl TryProbe for Replay<'_> {
+    type Error = ();
+    fn reset(&mut self) -> Result<(), ()> {
+        Ok(())
+    }
+    fn write(&mut self, r: &Route) -> Result<(), ()> {
+        black_box(r);
+        Ok(())
+    }
+    fn read(&mut self, r: &Route) -> Result<u8, ()> {
+        black_box(r);
+        let v = self.phases[self.pos];
+        self.pos += 1;
+        Ok(v)
+    }
+}
+const MODES: [CachePolicy; 4] = [
+    CachePolicy::Shared,
+    CachePolicy::SplitDecoding,
+    CachePolicy::BestPrefix,
+    CachePolicy::BestThenSplit,
+];
+fn run<P: TryProbe<Error = ()>>(p: &mut P, n: usize, c: CachePolicy) -> Reconstruction {
+    reconstruct_with_cache(
+        n,
+        p,
+        Limits::UNBOUNDED,
+        ResetPolicy::ByClass,
+        MarkPolicy::ShorterTerminal,
+        c,
+    )
+    .unwrap()
+}
+fn validate(g: &Graph) -> (Vec<u8>, [PreparationStats; 4], Stats) {
+    let mut base = Walk::<true>::new(g);
+    let x = run(&mut base, g.roots.len(), MODES[0]);
+    let phases: Vec<_> = base
+        .trace
+        .iter()
+        .filter_map(|e| {
+            if let Event::Read(_, v) = e {
+                Some(*v)
+            } else {
+                None
+            }
+        })
+        .collect();
+    let preps = MODES.map(|c| {
+        let mut w = Walk::<true>::new(g);
+        let y = run(&mut w, g.roots.len(), c);
+        assert!(w.trace == base.trace && w.marks == base.marks);
+        assert_eq!(x.graph, y.graph);
+        assert_eq!(x.stats, y.stats);
+        let z = run(
+            &mut Replay {
+                phases: &phases,
+                pos: 0,
+            },
+            g.roots.len(),
+            c,
+        );
+        assert_eq!(z.graph, x.graph);
+        assert_eq!(z.stats, x.stats);
+        assert_eq!(z.preparation, y.preparation);
+        y.preparation
+    });
+    (phases, preps, x.stats)
+}
+// Logical secondary lookups from the actual command trace. Every vertex
+// in these fixtures is reachable. The second reset ends discovery.
+#[cfg(heap)]
+fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
+    let mut log = Walk::<true>::new(g);
+    run(&mut log, g.roots.len(), CachePolicy::Shared);
+    let mut slots: [Option<&Route>; 2] = [None, None];
+    let mut resets = 0;
+    let mut checks = [0; 4];
+    let mut rebuilt = 0;
+    for event in &log.trace {
+        let r = match event {
+            Event::Reset => {
+                resets += 1;
+                continue;
+            }
+            Event::Read(r, _) | Event::Write(r) => r,
+        };
+        let [a, b] = slots.map(|s| {
+            s.filter(|t| t.root == r.root).map_or(0, |t| {
+                t.ports
+                    .iter()
+                    .zip(&r.ports)
+                    .take_while(|(x, y)| x == y)
+                    .count()
+            })
+        });
+        let p = a.max(b);
+        let suffix = r.ports.len() - p;
+        rebuilt += suffix;
+        let q = suffix + usize::from(b > a);
+        checks[2] += q;
+        if resets == 1 {
+            checks[3] += q;
+        }
+        if p == 0 || b > a {
+            slots.swap(0, 1);
+        }
+        slots[0] = Some(r);
+    }
+    assert_eq!(rebuilt as u64, preps[2].rebuilt_ports);
+    checks
+}
+fn bench(name: &str, g: Graph, batch: usize) {
+    let (phases, preps, stats) = validate(&g);
+    #[cfg(heap)]
+    let checks = secondary(&g, &preps);
+    let mut w = Walk::<false>::new(&g);
+    for live in [false, true] {
+        let mode = if live { "walk" } else { "replay" };
+        let mut once = |i: usize| {
+            let c = black_box(MODES[i]);
+            let result = if live {
+                run(&mut w, g.roots.len(), c)
+            } else {
+                let mut p = Replay {
+                    phases: &phases,
+                    pos: 0,
+                };
+                let z = run(&mut p, g.roots.len(), c);
+                assert_eq!(p.pos, phases.len());
+                z
+            };
+            black_box(result);
+        };
+        for i in 0..4 {
+            once(i);
+        }
+        #[cfg(heap)]
+        {
+            let _ = batch;
+            for i in 0..4 {
+                let l = heap::begin();
+                once(i);
+                let a = heap::end(l);
+                let l = heap::begin();
+                once(i);
+                assert_eq!(a, heap::end(l));
+                println!(
+                    "{name},{mode},{:?},{},{},{},{},{},{},{}",
+                    MODES[i],
+                    stats.route_steps,
+                    preps[i].rebuilt_ports,
+                    a[0],
+                    a[1],
+                    a[2],
+                    a[3],
+                    checks[i]
+                );
+            }
+        }
+        #[cfg(not(heap))]
+        {
+            let _ = (preps, stats);
+            for round in 0..12 {
+                for k in 0..4 {
+                    let i = (round + [0, 1, 3, 2][k]) % 4;
+                    let n = if live { 1 } else { batch };
+                    let start = cpu();
+                    for _ in 0..n {
+                        once(i);
+                    }
+                    let elapsed = cpu() - start;
+                    println!("{name},{mode},{:?},{round},{n},{elapsed}", MODES[i]);
+                }
+            }
+        }
+    }
+}
+fn main() {
+    #[cfg(heap)]
+    println!("graph,probe,cache,steps,rebuilt,allocs,reallocs,requested_bytes,peak_live_bytes,secondary_lookups");
+    #[cfg(not(heap))]
+    println!("graph,probe,cache,round,batch,thread_cpu_ns");
+    let n = 512;
+    let mut chain: Vec<Vec<usize>> = (1..n).map(|i| vec![i]).collect();
+    chain.push((0..n).collect());
+    bench(
+        "fanout512",
+        Graph {
+            roots: vec![0],
+            sources: chain,
+        },
+        8,
+    );
+    let mut star = vec![vec![0, 1]; 2048];
+    star[0] = (1..2048).collect();
+    bench(
+        "star2048",
+        Graph {
+            roots: vec![0],
+            sources: star,
+        },
+        8,
+    );
+    let mut arms = vec![vec![]; 2 * n];
+    for a in [0, n] {
+        for i in 1..n {
+            arms[a + i - 1] = vec![a + i];
+        }
+        arms[a + n - 1] = vec![0, n, 2 * n - 1];
+    }
+    bench(
+        "arms512",
+        Graph {
+            roots: vec![0, n, 0, n],
+            sources: arms,
+        },
+        8,
+    );
+}

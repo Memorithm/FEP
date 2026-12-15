@@ -150,6 +150,14 @@ le premier garantit la borne du cache partagé et le second celle du cache
 séparé, commande par commande. Le choix reste explicite. Le coût des
 consultations supplémentaires est documenté dans le certificat.
 
+### Temps CPU et allocations des quatre caches
+
+Le [banc Rust](research/reconstruction/graphes/CACHE_BENCH.md) mesure les
+quatre politiques avec phases enregistrées et parcours en mémoire. Sur les
+deux chaînes alternées, BestPrefix diminue le temps CPU avec parcours dans
+36 paires sur 36. Sur l’étoile, il l’augmente dans les 36 paires. Ces mesures
+locales restent distinctes des certificats déterministes.
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :
