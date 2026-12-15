@@ -168,6 +168,11 @@ pub struct PreparationStats {
     // Optional bench counters, absent in ordinary builds.
     #[cfg(lookup_audit)]
     pub(crate) lookup: [u64; 5],
+    #[cfg(all(shallow_cache, lookup_audit))]
+    pub(crate) shallow: [u64; 2],
+    // Short, divergent, resumed miss, resumed hit, direct-window lookup.
+    #[cfg(all(lookup_audit, stride_backoff))]
+    pub(crate) pauses: [u64; 5],
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -441,7 +446,12 @@ impl WriteRun {
     }
 }
 
+#[cfg(all(shallow_run, not(shallow_cache)))]
+compile_error!("shallow_run requires shallow_cache");
+
 struct Controller<'a, P: TryProbe> {
+    #[cfg(shallow_run)]
+    short_run: u8,
     probe: &'a mut P,
     limits: Limits,
     stats: Stats,
@@ -499,6 +509,10 @@ impl<P: TryProbe> Controller<'_, P> {
 
     fn reset(&mut self) -> Result<(), ErrorKind<P::Error>> {
         self.charge(Operation::Reset, 0)?;
+        #[cfg(shallow_run)]
+        {
+            self.short_run = 0;
+        }
         #[cfg(stride_backoff)]
         {
             self.run = WriteRun::default();
@@ -549,6 +563,69 @@ impl<P: TryProbe> Controller<'_, P> {
             }
         }
         self.preparation.unchanged_routes += u64::from(unchanged);
+        // No checkpoint below depth four. With neither a spare nor a
+        // readmission delay, there is no lease to advance. Only overwrite
+        // existing slots so the ordinary growth policy stays in charge.
+        #[cfg(shallow_run)]
+        let short = {
+            // Eight accepted short commands, counting this one. Changes
+            // between one and two ports do not break a shallow sequence.
+            self.short_run = if (1..=2).contains(&depth) {
+                (self.short_run + 1).min(8)
+            } else {
+                0
+            };
+            self.short_run == 8
+        };
+        #[cfg(all(shallow_cache, not(shallow_run)))]
+        let short = depth == 1 || depth == 2;
+        #[cfg(shallow_cache)]
+        if short
+            && self.scratch.ports.len() == depth
+            && self.spare.is_none()
+            && self.lifetime == 0
+            && matches!(
+                self.cache_policy,
+                CachePolicy::AdaptiveLease | CachePolicy::Expiring
+            )
+            && self.suffix.capacity() > depth
+        {
+            let Access::Child { parent, port } = access else {
+                unreachable!("positive depth");
+            };
+            #[cfg(lookup_audit)]
+            {
+                self.preparation.shallow[depth - 1] += 1;
+            }
+            let mut rebuilt = usize::from(!unchanged);
+            if self.cached[depth] != CacheKey(parent) {
+                let root = if depth == 2 {
+                    let Access::Child {
+                        parent: root,
+                        port: first,
+                    } = paths.entries[parent].access()
+                    else {
+                        unreachable!("positive parent depth");
+                    };
+                    self.cached[1] = CacheKey(root);
+                    self.scratch.ports[0] = first;
+                    root
+                } else {
+                    parent
+                };
+                let Access::Root(number) = paths.entries[root].access() else {
+                    unreachable!("root depth");
+                };
+                self.cached[0] = CacheKey(number);
+                self.scratch.root = number;
+                self.cached[depth] = CacheKey(parent);
+                rebuilt = depth;
+            }
+            self.scratch.ports[depth - 1] = port;
+            self.preparation.rebuilt_ports += rebuilt as u64;
+            self.preparation.reused_ports += (depth - rebuilt) as u64;
+            return Ok(());
+        }
         self.materialize_cached(paths, access, depth);
         Ok(())
     }
@@ -645,7 +722,15 @@ impl<P: TryProbe> Controller<'_, P> {
                     };
                     #[cfg(not(any(root_filter, branch_filter, third_filter, stride_backoff)))]
                     let reject: Option<usize> = None;
+                    #[cfg(all(lookup_audit, direct_window, stride_backoff))]
+                    if self.run.direct > 0 {
+                        self.preparation.pauses[4] += 1;
+                    }
                     if paused && reject.is_some() {
+                        #[cfg(all(lookup_audit, stride_backoff))]
+                        {
+                            self.preparation.pauses[reject.unwrap()] += 1;
+                        }
                         #[cfg(lookup_audit)]
                         assert!(!CacheKey::matches(nodes, route, cursor_depth, access));
                     } else {
@@ -662,6 +747,10 @@ impl<P: TryProbe> Controller<'_, P> {
                             #[cfg(lookup_audit)]
                             {
                                 self.preparation.lookup[3] += 1;
+                            }
+                            #[cfg(all(lookup_audit, stride_backoff))]
+                            if paused {
+                                self.preparation.pauses[3] += 1;
                             }
                             hit = true;
                             std::mem::swap(route, &mut self.scratch);
@@ -688,6 +777,10 @@ impl<P: TryProbe> Controller<'_, P> {
                                 }
                             }
                             break Some(cursor_depth);
+                        }
+                        #[cfg(all(lookup_audit, stride_backoff))]
+                        if paused {
+                            self.preparation.pauses[2] += 1;
                         }
                         #[cfg(all(stride_backoff, direct_window))]
                         self.run.window_miss(paused);
@@ -1263,6 +1356,8 @@ pub fn reconstruct_with_cache<P: TryProbe>(
         cooldown: 0,
         #[cfg(stride_backoff)]
         run: WriteRun::default(),
+        #[cfg(shallow_run)]
+        short_run: 0,
         write_active: false,
         spare: matches!(
             cache_policy,
@@ -1365,6 +1460,118 @@ mod guarded_tests {
             }
         );
     }
+    #[cfg(all(shallow_cache, lookup_audit))]
+    #[test]
+    fn shallow_overwrites_match_generic_routes_and_keys() {
+        let mut paths = fixture();
+        // Another child of root zero with a distinct first port.
+        paths.entries.push(Representative::new(
+            &paths,
+            Access::Child { parent: 0, port: 7 },
+            1,
+        ));
+        for policy in [CachePolicy::AdaptiveLease, CachePolicy::Expiring] {
+            for parents in [&[0, 8, 16][..], &[1, 9, 17, 24][..]] {
+                let accesses: Vec<_> = parents
+                    .iter()
+                    .flat_map(|&parent| {
+                        [0, 1, 7, usize::MAX].map(|port| Access::Child { parent, port })
+                    })
+                    .collect();
+                for &a in &accesses {
+                    for &b in &accesses {
+                        let (mut idle, mut baseline) = (Idle, Idle);
+                        let mut fast = controller(&mut idle, policy);
+                        let mut slow = controller(&mut baseline, CachePolicy::Shared);
+                        #[cfg(shallow_run)]
+                        {
+                            fast.short_run = 7;
+                        }
+                        for (op, access) in [
+                            (Operation::Read, a),
+                            (Operation::Write, b),
+                            (Operation::Read, b),
+                            (Operation::Read, a),
+                        ] {
+                            fast.prepare(&paths, access, op).unwrap();
+                            slow.prepare(&paths, access, op).unwrap();
+                            assert_eq!(fast.stats, slow.stats);
+                            assert_eq!(fast.scratch, slow.scratch);
+                            assert!(fast.cached == slow.cached);
+                            let mut observed = fast.preparation;
+                            observed.shallow = [0; 2];
+                            assert_eq!(observed, slow.preparation);
+                        }
+                        assert_eq!(fast.preparation.shallow.iter().sum::<u64>(), 3);
+                    }
+                }
+            }
+        }
+    }
+
+    #[cfg(all(shallow_cache, lookup_audit))]
+    #[test]
+    fn shallow_requests_preserve_lease_and_rejection_semantics() {
+        let paths = fixture();
+        let mut idle = Idle;
+        let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+        let a = paths.entries[2].access();
+        c.prepare(&paths, a, Operation::Read).unwrap();
+        c.spare = Some((c.scratch.clone(), c.cached.clone()));
+        c.lifetime = 1;
+        c.prepare(&paths, a, Operation::Read).unwrap();
+        assert!(c.spare.is_none());
+        assert_eq!(c.lifetime, 32);
+        for remaining in (0..32).rev() {
+            c.prepare(&paths, a, Operation::Write).unwrap();
+            assert_eq!(c.lifetime, remaining);
+        }
+        assert_eq!(c.preparation.shallow, [0, 0]);
+        c.limits.max_route_len = 1;
+        let before = (c.stats, c.preparation, c.scratch.clone());
+        assert!(c
+            .prepare(&paths, paths.entries[10].access(), Operation::Read)
+            .is_err());
+        assert_eq!((c.stats, c.preparation, c.scratch.clone()), before);
+        c.limits = Limits::UNBOUNDED;
+        c.prepare(&paths, a, Operation::Read).unwrap();
+        assert_eq!(c.preparation.shallow, [0, 1]);
+    }
+
+    #[cfg(all(shallow_run, lookup_audit))]
+    #[test]
+    fn short_runs_are_broken_only_by_accepted_boundaries() {
+        let paths = fixture();
+        let mut idle = Idle;
+        let mut c = controller(&mut idle, CachePolicy::Expiring);
+        let at = |i: usize| paths.entries[i].access();
+        for boundary in [0, 3, 7] {
+            for i in [1, 2, 1, 2, 1, 2, 2] {
+                c.prepare(&paths, at(i), Operation::Read).unwrap();
+            }
+            assert_eq!(c.short_run, 7);
+            let before = c.preparation.shallow;
+            c.limits.max_route_len = 2;
+            assert!(c.prepare(&paths, at(7), Operation::Write).is_err());
+            c.limits = Limits::UNBOUNDED;
+            c.limits.max_calls = c.stats.calls;
+            assert!(c.reset().is_err());
+            c.limits = Limits::UNBOUNDED;
+            assert_eq!(c.short_run, 7);
+            c.prepare(&paths, at(2), Operation::Write).unwrap();
+            assert_eq!(c.preparation.shallow, [before[0], before[1] + 1]);
+            for _ in 0..300 {
+                c.prepare(&paths, at(2), Operation::Read).unwrap();
+            }
+            assert_eq!(c.short_run, 8);
+            c.prepare(&paths, at(boundary), Operation::Write).unwrap();
+            assert_eq!(c.short_run, 0);
+        }
+        c.prepare(&paths, at(2), Operation::Read).unwrap();
+        c.reset().unwrap();
+        assert_eq!(c.short_run, 0);
+    }
+
     fn fixture() -> Witnesses {
         let mut paths = Witnesses::default();
         for root in 0..3 {
@@ -1397,6 +1604,8 @@ mod guarded_tests {
             cooldown: 0,
             #[cfg(stride_backoff)]
             run: WriteRun::default(),
+            #[cfg(shallow_run)]
+            short_run: 0,
             write_active: false,
             spare: None,
             scratch: Route {
@@ -1453,7 +1662,7 @@ mod guarded_tests {
         assert_eq!(run.direct, 0);
     }
 
-    #[cfg(all(stride_backoff, direct_window))]
+    #[cfg(stride_backoff)]
     #[test]
     fn ambiguous_prefixes_trigger_direct_probes_then_retrain() {
         // Spare = 80 zeros. Each near miss branches exactly at k, so
@@ -1515,19 +1724,30 @@ mod guarded_tests {
             c.prepare(&paths, paths.entries[parent].access(), Operation::Write)
                 .unwrap();
             assert_eq!(c.scratch, paths.route(parent).unwrap());
+            #[cfg(direct_window)]
             if (3..=11).contains(&i) {
                 assert_eq!(c.run.direct as usize, 11 - i);
                 assert_eq!(c.run.left, 0);
             }
         }
-        assert_eq!(attempts, [3, 14]);
-        assert_eq!(c.run.direct, 8);
+        #[cfg(direct_window)]
+        {
+            assert_eq!(attempts, [3, 14]);
+            assert_eq!(c.run.direct, 8);
+        }
+        #[cfg(not(direct_window))]
+        assert_eq!(attempts, [3, 6, 9, 12]);
         let before = c.preparation.rebuilt_ports;
         c.prepare(&paths, paths.entries[78].access(), Operation::Write)
             .unwrap();
         assert_eq!(c.preparation.rebuilt_ports, before);
+        #[cfg(direct_window)]
         assert_eq!(c.run.direct, 0);
         assert_eq!(c.scratch, paths.route(78).unwrap());
+        #[cfg(all(lookup_audit, direct_window))]
+        assert_eq!(c.preparation.pauses, [0, 0, 2, 0, 9]);
+        #[cfg(all(lookup_audit, not(direct_window)))]
+        assert_eq!(c.preparation.pauses, [0, 0, 4, 1, 0]);
     }
 
     #[cfg(stride_backoff)]
@@ -1591,6 +1811,11 @@ mod guarded_tests {
             c.limits = Limits::UNBOUNDED;
             let before = c.preparation.rebuilt_ports;
             c.prepare(&paths, at(0, 16), op).unwrap();
+            #[cfg(lookup_audit)]
+            assert_eq!(
+                c.preparation.pauses,
+                [0, 0, 0, u64::from(op == Operation::Write), 0]
+            );
             assert_eq!(c.scratch.root, 0);
             assert_eq!(c.scratch.ports, vec![0; 16]);
             assert_eq!(c.preparation.rebuilt_ports, before);

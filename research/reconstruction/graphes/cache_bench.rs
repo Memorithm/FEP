@@ -240,6 +240,12 @@ struct GuardOracle<'a> {
     checks: usize,
     #[cfg(lookup_audit)]
     lookup: [u64; 5],
+    #[cfg(all(lookup_audit, stride_backoff))]
+    pauses: [u64; 5],
+    #[cfg(all(lookup_audit, shallow_cache))]
+    shallow: [u64; 2],
+    #[cfg(all(lookup_audit, shallow_run))]
+    last_boundary: usize,
 }
 #[cfg(all(heap, guarded))]
 impl<'a> GuardOracle<'a> {
@@ -255,6 +261,26 @@ impl<'a> GuardOracle<'a> {
         };
         let depth = r.ports.len();
         self.tick += 1;
+        // Absolute distance from the last break, independent of the
+        // controller's saturating streak counter.
+        #[cfg(all(lookup_audit, shallow_run))]
+        if !(1..=2).contains(&depth) {
+            self.last_boundary = self.tick;
+        }
+        #[cfg(all(lookup_audit, shallow_run))]
+        let ready = self.tick - self.last_boundary >= 8;
+        #[cfg(all(lookup_audit, shallow_cache, not(shallow_run)))]
+        let ready = true;
+        #[cfg(all(lookup_audit, shallow_cache))]
+        if ready
+            && self.expire
+            && (1..=2).contains(&depth)
+            && self.last.is_some_and(|last| last.ports.len() == depth)
+            && self.spare.is_none()
+            && self.tick > self.until
+        {
+            self.shallow[depth - 1] += 1;
+        }
         #[cfg(stride_backoff)]
         self.schedule.begin(
             self.last.map_or(0, |p| p.ports.len()),
@@ -270,10 +296,29 @@ impl<'a> GuardOracle<'a> {
             if self.skip > 0 {
                 self.skip -= 1;
             } else if let Some(other) = self.spare {
+                #[cfg(all(lookup_audit, stride_backoff))]
+                let (pending, direct) = self.schedule.audit_state();
                 #[cfg(stride_backoff)]
                 let due = self.schedule.due(r, other);
                 #[cfg(not(stride_backoff))]
                 let due = true;
+                #[cfg(all(lookup_audit, stride_backoff))]
+                {
+                    if pending {
+                        let k = 4.max(depth - 3);
+                        let bucket = if other.unwrap().ports.len() < k {
+                            0
+                        } else if !due {
+                            1
+                        } else if prefix(other) < k {
+                            2
+                        } else {
+                            3
+                        };
+                        self.pauses[bucket] += 1;
+                    }
+                    self.pauses[4] += u64::from(direct);
+                }
                 if due {
                     self.checks += 1;
                     let matched = prefix(other);
@@ -380,6 +425,14 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
             Event::Reset => {
                 {
                     resets += 1;
+                    #[cfg(all(lookup_audit, shallow_run, expiry))]
+                    {
+                        expiry.last_boundary = expiry.tick;
+                    }
+                    #[cfg(all(lookup_audit, shallow_run, adaptive))]
+                    {
+                        adapt.last_boundary = adapt.tick;
+                    }
                     #[cfg(all(stride_backoff, adaptive))]
                     {
                         adapt.schedule = Default::default();
@@ -441,6 +494,8 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         assert_eq!(expiry.rebuilt as u64, preps[1].rebuilt_ports);
         #[cfg(lookup_audit)]
         assert_eq!(expiry.lookup, preps[1].lookup);
+        #[cfg(all(lookup_audit, shallow_cache))]
+        assert_eq!(expiry.shallow, preps[1].shallow);
         checks[1] = expiry.checks;
     }
     assert!(resets >= 1);
@@ -452,6 +507,10 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         assert_eq!(adapt.rebuilt as u64, preps[2].rebuilt_ports);
         #[cfg(lookup_audit)]
         assert_eq!(adapt.lookup, preps[2].lookup);
+        #[cfg(all(lookup_audit, stride_backoff))]
+        assert_eq!(adapt.pauses, preps[2].pauses);
+        #[cfg(all(lookup_audit, shallow_cache))]
+        assert_eq!(adapt.shallow, preps[2].shallow);
         checks[2] = adapt.checks;
     }
     checks
@@ -506,6 +565,14 @@ fn bench(name: &str, g: Graph, batch: usize) {
                 for value in preps[i].lookup {
                     print!(",{value}");
                 }
+                #[cfg(all(lookup_audit, stride_backoff))]
+                for value in preps[i].pauses {
+                    print!(",{value}");
+                }
+                #[cfg(all(shallow_cache, lookup_audit))]
+                for value in preps[i].shallow {
+                    print!(",{value}");
+                }
                 println!();
             }
         }
@@ -540,12 +607,31 @@ fn main() {
                 "root_rejects"
             }
         );
+        #[cfg(all(lookup_audit, stride_backoff))]
+        print!(",pause_short,pause_divergent,resumed_miss,resumed_hit,window_lookups");
+        #[cfg(all(shallow_cache, lookup_audit))]
+        print!(",shallow_one,shallow_two");
         println!();
     }
     #[cfg(not(heap))]
     println!("graph,probe,cache,round,batch,thread_cpu_ns");
     #[cfg(adaptive)]
     if let Some(arg) = std::env::args().nth(1) {
+        if arg == "--stars" {
+            for n in [63, 257, 1009, 2048, 4093] {
+                let mut star = vec![vec![0, 1]; n];
+                star[0] = (1..n).collect();
+                bench(
+                    &format!("star{n}"),
+                    Graph {
+                        roots: vec![0],
+                        sources: star,
+                    },
+                    8,
+                );
+            }
+            return;
+        }
         let sample = std::env::args().nth(2).as_deref() == Some("--sample");
         let (lengths, divisors): (&[usize], &[usize]) = match arg.as_str() {
             "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),
