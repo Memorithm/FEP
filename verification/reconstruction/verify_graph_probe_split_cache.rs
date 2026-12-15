@@ -34,6 +34,7 @@ struct Lab<'a> {
     last: Option<Route>,
     slots: [Option<Route>; 2],
     discovery: u64,
+    adaptive: bool,
     expiry: bool,
     routed: u64,
     deadline: u64,
@@ -63,6 +64,7 @@ impl<'a> Lab<'a> {
             last: None,
             slots: [None, None],
             discovery: u64::MAX,
+            adaptive: false,
             expiry: false,
             routed: 0,
             deadline: 0,
@@ -94,7 +96,16 @@ impl<'a> Lab<'a> {
     fn attempt(&mut self, operation: Operation, route: Option<&Route>) -> Result<(), u64> {
         self.stats.calls += 1;
         match operation {
-            Operation::Reset => self.stats.resets += 1,
+            Operation::Reset => {
+                self.stats.resets += 1;
+                if self.adaptive
+                    && self.stats.resets == 2
+                    && self.slots[1].is_some()
+                    && self.deadline > self.routed + 32
+                {
+                    self.deadline = self.routed + 16 * (self.deadline - self.routed);
+                }
+            }
             Operation::Read => self.stats.reads += 1,
             Operation::Write => self.stats.writes += 1,
         }
@@ -141,7 +152,12 @@ impl<'a> Lab<'a> {
                             && (self.slots[1].is_some() || self.routed > self.deadline)))
                 {
                     if self.expiry && self.slots[1].is_none() {
-                        self.deadline = self.routed + if self.stats.resets > 1 { 2048 } else { 32 };
+                        self.deadline = self.routed
+                            + if !self.adaptive && self.stats.resets > 1 {
+                                2048
+                            } else {
+                                32
+                            };
                         self.admissions += 1;
                     }
                     self.slots.swap(0, 1);
@@ -149,7 +165,14 @@ impl<'a> Lab<'a> {
             }
             if self.expiry && self.slots[1].is_some() {
                 if used {
-                    self.deadline = self.routed + if self.stats.resets > 1 { 2048 } else { 32 };
+                    self.deadline = if self.adaptive {
+                        (self.deadline + common as u64).clamp(
+                            self.routed + 32,
+                            self.routed + if self.stats.resets > 1 { 4096 } else { 256 },
+                        )
+                    } else {
+                        self.routed + if self.stats.resets > 1 { 2048 } else { 32 }
+                    };
                 } else if self.routed == self.deadline {
                     self.slots[1] = None;
                     self.skip = 0;
@@ -273,7 +296,7 @@ fn pair(
     l: Limits,
     f: Faults,
     capture: bool,
-) -> [u64; 17] {
+) -> [u64; 22] {
     let mut a = Lab::new(g, capture, f);
     let mut b = Lab::new(g, capture, f);
     b.discovery = discovery(g);
@@ -288,13 +311,18 @@ fn pair(
     let mut exp = Lab::new(g, capture, f);
     exp.expiry = true;
     exp.guard = true;
-    let mut counts = [0; 17];
+    let mut adapt = Lab::new(g, capture, f);
+    adapt.adaptive = true;
+    adapt.expiry = true;
+    adapt.guard = true;
+    let mut counts = [0; 22];
     for (policy, b, index) in [
         (CachePolicy::SplitDecoding, &mut b, 1),
         (CachePolicy::BestPrefix, &mut c, 2),
         (CachePolicy::BestThenSplit, &mut hybrid, 5),
         (CachePolicy::Guarded, &mut guard, 7),
         (CachePolicy::Expiring, &mut exp, 12),
+        (CachePolicy::AdaptiveLease, &mut adapt, 17),
     ] {
         let y = reconstruct_with_cache(g.roots.len(), b, l, r, m, policy);
         assert_eq!(a.calls, b.calls);
@@ -342,7 +370,14 @@ fn pair(
     counts[6] = hybrid.extra_checks;
     assert!(counts[7] <= counts[0]);
     assert!(counts[12] <= counts[0]);
-    counts[13..].copy_from_slice(&[exp.extra_checks, exp.wins, exp.admissions, exp.releases]);
+    assert!(counts[17] <= counts[0]);
+    counts[18..].copy_from_slice(&[
+        adapt.extra_checks,
+        adapt.wins,
+        adapt.admissions,
+        adapt.releases,
+    ]);
+    counts[13..17].copy_from_slice(&[exp.extra_checks, exp.wins, exp.admissions, exp.releases]);
     counts[8..12].copy_from_slice(&[guard.extra_checks, guard.wins, guard.skips, guard.retries]);
     counts
 }
@@ -354,13 +389,14 @@ struct Totals {
     hybrid: [[u64; 4]; 6],
     guarded: [[u64; 6]; 6],
     expiry: [[u64; 5]; 6],
+    adaptive: [[u64; 5]; 6],
 }
 impl Totals {
     fn check(&mut self, g: &Graph) {
         self.cases += 1;
         for (i, r) in POLICIES.into_iter().enumerate() {
             for (j, m) in MARKS.into_iter().enumerate() {
-                let [u, v, w, checks, wins, h, hchecks, z, q, hits, skips, retries, e, eq, eh, ad, rel] =
+                let [u, v, w, checks, wins, h, hchecks, z, q, hits, skips, retries, e, eq, eh, ad, rel, ar, aq, ah, aa, ae] =
                     pair(
                         g,
                         r,
@@ -369,6 +405,12 @@ impl Totals {
                         Faults::default(),
                         g.sources.len() < 4096,
                     );
+                for (a, b) in self.adaptive[2 * i + j]
+                    .iter_mut()
+                    .zip([ar, aq, ah, aa, ae])
+                {
+                    *a += b;
+                }
                 for (a, b) in self.expiry[2 * i + j].iter_mut().zip([e, eq, eh, ad, rel]) {
                     *a += b;
                 }
@@ -655,7 +697,7 @@ fn main() {
         assert!(row[4] > 0 && row[5] > 0);
     }
     println!(
-        r#"{{"status":"PASS_EXACT","cases":{},"interrupted":{},"rows":{:?},"fanout":{:?},"best":{:?},"best_fanout":{:?},"hybrid":{:?},"hybrid_fanout":{:?},"guarded":{:?},"expiry":{:?}}}"#,
+        r#"{{"status":"PASS_EXACT","cases":{},"interrupted":{},"rows":{:?},"fanout":{:?},"best":{:?},"best_fanout":{:?},"hybrid":{:?},"hybrid_fanout":{:?},"guarded":{:?},"expiry":{:?},"adaptive":{:?}}}"#,
         totals.cases,
         interrupted,
         totals.rows,
@@ -665,6 +707,7 @@ fn main() {
         totals.hybrid,
         hybrid_fanout,
         totals.guarded,
-        totals.expiry
+        totals.expiry,
+        totals.adaptive
     );
 }

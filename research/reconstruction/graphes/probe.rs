@@ -73,6 +73,9 @@ pub enum CachePolicy {
     /// Guarded with deep-only admission and a phase-dependent idle limit.
     /// Wait 32 routed commands after eviction before re-admission.
     Expiring,
+    /// Start with 32 commands. Secondary hits extend retention in
+    /// proportion to the reused prefix, with phase-specific caps.
+    AdaptiveLease,
 }
 
 /// Inclusive limits. Route steps count port traversals requested in read/write
@@ -326,6 +329,15 @@ impl<P: TryProbe> Controller<'_, P> {
 
     fn reset(&mut self) -> Result<(), ErrorKind<P::Error>> {
         self.charge(Operation::Reset, 0)?;
+        // Carry demonstrated utility across the longer decoding passes.
+        if self.stats.resets == 2
+            && self.cache_policy == CachePolicy::AdaptiveLease
+            && self.spare.is_some()
+            && self.lifetime > 32
+        {
+            self.lifetime *= 16;
+        }
+
         self.probe.reset().map_err(|source| ErrorKind::Probe {
             operation: Operation::Reset,
             source,
@@ -364,7 +376,8 @@ impl<P: TryProbe> Controller<'_, P> {
         // Matching it at the same depth therefore matches the entire prefix.
         self.suffix.clear();
         // A single checkpoint. Zero disables it for shallow requests.
-        let expires = self.cache_policy == CachePolicy::Expiring;
+        let adaptive = self.cache_policy == CachePolicy::AdaptiveLease;
+        let expires = adaptive || self.cache_policy == CachePolicy::Expiring;
         let mut hit = false;
         let checkpoint = if (self.cache_policy == CachePolicy::Guarded || expires) && depth >= 4 {
             (depth - 3).max(4)
@@ -427,9 +440,24 @@ impl<P: TryProbe> Controller<'_, P> {
             // Without one, it counts requests barred from reallocation.
             seed &= self.cached.len() > 4;
             // Decoding may alternate long runs of writes and reads.
-            let lease = if self.stats.resets > 1 { 2048 } else { 32 };
+            let lease = if adaptive {
+                32
+            } else if self.stats.resets > 1 {
+                2048
+            } else {
+                32
+            };
             if hit {
-                self.lifetime = lease;
+                self.lifetime = if adaptive {
+                    let credit = checkpoint.min(4096) as u16;
+                    let cap = if self.stats.resets > 1 { 4096 } else { 256 };
+                    self.lifetime
+                        .saturating_sub(1)
+                        .saturating_add(credit)
+                        .clamp(32, cap)
+                } else {
+                    lease
+                };
             } else if self.spare.is_some() {
                 self.lifetime -= 1;
                 if self.lifetime == 0 {
@@ -1102,5 +1130,32 @@ mod guarded_tests {
             c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
         }
         assert!(c.spare.is_none());
+    }
+
+    #[test]
+    fn only_earned_time_crosses_the_phase_boundary() {
+        let paths = fixture();
+        let mut idle = Idle;
+        for hits in [0, 1, 80] {
+            let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+            c.reset().unwrap();
+            let at = |root: usize| paths.entries[root * 8 + 7].access;
+            for i in 0..hits + 2 {
+                c.prepare(&paths, at(i % 2), Operation::Read).unwrap();
+            }
+            // Each hit reuses four ports after one unit of ageing.
+            let expected = (32 + 3 * hits).min(256) as u16;
+            assert_eq!(c.lifetime, expected);
+            c.reset().unwrap();
+            let extended = if hits == 0 { 32 } else { expected * 16 };
+            assert_eq!(c.lifetime, extended);
+            c.reset().unwrap();
+            assert_eq!(c.lifetime, extended);
+            for _ in 0..extended {
+                c.prepare(&paths, at((hits + 1) % 2), Operation::Read)
+                    .unwrap();
+            }
+            assert!(c.spare.is_none());
+        }
     }
 }

@@ -634,7 +634,8 @@
         "hybrid",
         "hybrid_fanout",
         "guarded",
-        "expiry"
+        "expiry",
+        "adaptive"
       ]
     }
   ]
