@@ -134,6 +134,14 @@ rustc --edition=2021 -O -D warnings -C overflow-checks=yes verification/reconstr
 /tmp/fep-probe-terminal-marks
 ```
 
+### Séparer les routes de lecture et d’écriture pendant le décodage
+
+Le [cache séparé](research/reconstruction/graphes/SPLIT_CACHE.md) conserve le
+dernier chemin lu pendant les écritures. Avec `ByClass` et `ShorterTerminal`,
+les ports reconstruits sur le corpus passent de 16 570 472 à 10 308 018.
+Un seul grand graphe explique la majeure partie de ce gain. Le cache partagé
+reste le choix par défaut. Les deux modes demandent les mêmes parcours à la sonde.
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :

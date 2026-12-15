@@ -2,8 +2,8 @@
 //!
 //! The transport exposes only reset, mark and non-destructive phase reads.
 //! A zero response certifies an absent route; transport failures are separate.
-//! Representative paths form a discovery tree. Only the current command's path
-//! is materialized, including while resolving shared vertices and cycles.
+//! Representative paths form a discovery tree. At most two command paths
+//! are cached, including while resolving shared vertices and cycles.
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Route {
@@ -51,6 +51,16 @@ pub enum MarkPolicy {
     /// if its representative route is strictly shorter, then invert the read.
     /// Ties and nonterminal classes keep the original mask.
     ShorterTerminal,
+}
+
+/// Local route preparation. Neither choice changes transport commands.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CachePolicy {
+    /// Keep the last read or write, as in the original API.
+    Shared,
+    /// During decoding retain distinct read and write paths. Discovery uses
+    /// one shared path, which becomes the initial read path.
+    SplitDecoding,
 }
 
 /// Inclusive limits. Route steps count port traversals requested in read/write
@@ -255,6 +265,9 @@ struct Controller<'a, P: TryProbe> {
     limits: Limits,
     stats: Stats,
     preparation: PreparationStats,
+    split_decoding: bool,
+    write_active: bool,
+    spare: Option<(Route, Vec<Access>)>,
     scratch: Route,
     // Structural access at every depth, including Root at depth zero. The
     // cache describes requested paths even when their last port was absent.
@@ -313,6 +326,18 @@ impl<P: TryProbe> Controller<'_, P> {
     ) -> Result<(), ErrorKind<P::Error>> {
         let depth = paths.depth(access).ok_or(ErrorKind::CounterOverflow)?;
         self.charge(operation, depth)?;
+        // Observe adjacency before selecting the cache. A rejected operation
+        // cannot switch slots. Resets never enter this function.
+        let unchanged = self.cached.last() == Some(&access);
+        if let Some((route, nodes)) = &mut self.spare {
+            let writing = operation == Operation::Write;
+            if writing != self.write_active {
+                std::mem::swap(route, &mut self.scratch);
+                std::mem::swap(nodes, &mut self.cached);
+                self.write_active = writing;
+            }
+        }
+        self.preparation.unchanged_routes += u64::from(unchanged);
         self.materialize_cached(paths, access, depth);
         Ok(())
     }
@@ -321,8 +346,6 @@ impl<P: TryProbe> Controller<'_, P> {
         // An Access uniquely identifies its structural path: representative
         // paths are distinct, and a Child includes both its parent and port.
         // Matching it at the same depth therefore matches the entire prefix.
-        let unchanged =
-            self.cached.len().checked_sub(1) == Some(depth) && self.cached.last() == Some(&access);
         self.suffix.clear();
         let mut cursor_depth = depth;
         let common = loop {
@@ -359,7 +382,6 @@ impl<P: TryProbe> Controller<'_, P> {
         // unchanged_routes is bounded by the checked total number of calls.
         self.preparation.rebuilt_ports += (depth - reused) as u64;
         self.preparation.reused_ports += reused as u64;
-        self.preparation.unchanged_routes += u64::from(unchanged);
         self.preparation.max_cached_nodes =
             self.preparation.max_cached_nodes.max(self.cached.len());
     }
@@ -470,6 +492,15 @@ impl<P: TryProbe> Controller<'_, P> {
             rows.push(row);
         }
 
+        if self.split_decoding {
+            self.spare = Some((
+                Route {
+                    root: 0,
+                    ports: vec![],
+                },
+                vec![],
+            ));
+        }
         if reset_policy == ResetPolicy::ByClass {
             self.decode_classes(&paths, &mut pending, mark_policy)?;
         } else {
@@ -754,7 +785,33 @@ pub fn reconstruct_with_policies<P: TryProbe>(
     reset_policy: ResetPolicy,
     mark_policy: MarkPolicy,
 ) -> Result<Reconstruction, Failure<P::Error>> {
+    reconstruct_with_cache(
+        root_count,
+        probe,
+        limits,
+        reset_policy,
+        mark_policy,
+        CachePolicy::Shared,
+    )
+}
+
+/// Select the local cache independently from marking and reset policies.
+/// Split decoding may rebuild more or fewer ports. It retains at most two
+/// paths of at most max_route_len ports each and one shared reverse suffix.
+/// unchanged_routes still measures consecutive requests across both slots.
+/// max_cached_nodes is the largest single path including its root.
+pub fn reconstruct_with_cache<P: TryProbe>(
+    root_count: usize,
+    probe: &mut P,
+    limits: Limits,
+    reset_policy: ResetPolicy,
+    mark_policy: MarkPolicy,
+    cache_policy: CachePolicy,
+) -> Result<Reconstruction, Failure<P::Error>> {
     let mut controller = Controller {
+        split_decoding: cache_policy == CachePolicy::SplitDecoding,
+        write_active: false,
+        spare: None,
         probe,
         limits,
         stats: Stats::default(),
