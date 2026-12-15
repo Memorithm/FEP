@@ -6,6 +6,7 @@ pub struct Schedule {
     eligible: u64,
     retry_at: u64,
     failures: usize,
+    train_after: u64,
 }
 
 impl Schedule {
@@ -46,12 +47,20 @@ impl Schedule {
             );
             return false;
         }
-        *self = Self::default();
+        if !cfg!(direct_window) {
+            *self = Self::default();
+            return true;
+        }
+        // A hit clears the entire schedule in the caller. Otherwise the
+        // current miss and eight more are excluded from retraining.
+        self.train_after = self.eligible.saturating_add(8);
+        self.retry_at = 0;
+        self.failures = 0;
         true
     }
 
     pub fn missed(&mut self) {
-        if self.delta.is_some() {
+        if self.delta.is_some() && self.eligible > self.train_after {
             let pause = [0, 2, 4, 8, 16][self.failures];
             self.retry_at = self.eligible.saturating_add(1 + pause);
             self.failures = (self.failures + 1).min(4);

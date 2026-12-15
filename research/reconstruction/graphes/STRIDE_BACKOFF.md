@@ -26,6 +26,36 @@ possible annule la pause avant la vérification exacte.
 Une pause ne prolonge pas la durée de conservation. À pas constant, si le
 chemin reste disponible, le contrôleur réessaie au plus tard à la 17e
 occasion. Il utilise un usize et deux u8, sans historique alloué.
+
+### Repli après un contrôle non concluant
+
+Cette variante exige explicitement `--cfg stride_backoff --cfg direct_window`.
+Elle ajoute un compteur u8. La suspension seule garde sa règle précédente.
+
+Si le préfixe semble compatible pendant une pause mais que la recherche
+exacte échoue, le contrôleur a payé deux contrôles pour un seul échec.
+Il efface la progression et effectue directement les recherches pendant
+les huit prochaines occasions admissibles au même pas. Après ces huit
+échecs, deux nouveaux échecs ordinaires sont nécessaires pour proposer
+une pause. Un succès reste immédiatement exploitable. Une lecture, un
+changement de pas, un reset ou une expulsion effacent aussi le repli.
+
+La fenêtre de huit est un choix expérimental. Elle borne à une tentative
+pour onze occasions la fréquence des contrôles non concluants répétés
+à pas constant sans succès ni réinitialisation. Elle peut aussi empêcher
+des sauts utiles si la structure change sans changer le pas. Ce compteur
+mesure les échecs de prédiction et ne mesure pas le temps CPU.
+
+Le test ambiguous_prefixes_trigger_direct_probes_then_retrain conserve
+80 ports nuls dans la réserve. Les 14 écritures de profondeur 3 + 5i
+(i de 1 à 14) divergent exactement au port k. Sur cette trace, la version
+b057ead tente le contrôle aux écritures 3, 6, 9 et 12, la nouvelle aux
+écritures 3 et 14. Les 14 recherches exactes restent nécessaires dans
+les deux cas. À l’écriture suivante, les 78 ports sont réutilisés.
+Le test direct_window_matches_absolute_schedule énumère les 16 384 suites
+de 14 échecs de deux types (racine distincte ou divergence au port k)
+et compare chaque décision au calendrier absolu du modèle indépendant.
+
 Le [modèle de vérification](stride_oracle.rs) utilise les indices absolus
 des occasions pour calculer la prochaine consultation autorisée.
 
@@ -225,7 +255,11 @@ commandes suivantes et la boucle de chronométrage de la section Reproduction.
 
 ```bash
 rustc "${flags[@]}" "$d/fixed/cache_bench.rs" -o "$d/off"
-rustc "${flags[@]}" "$src/cache_bench.rs" -o "$d/paced"
+mkdir "$d/lazy"
+for f in probe.rs cache_bench.rs stride_oracle.rs; do
+  git show "b057ead92fd1bd364f9b60d4b7d2cad6aae95cd2:$src/$f" > "$d/lazy/$f"
+done
+rustc "${flags[@]}" "$d/lazy/cache_bench.rs" -o "$d/paced"
 ```
 
 Pour chaque graphe et mode, on apparie les lignes AdaptiveLease de même
@@ -249,3 +283,43 @@ inférieures à 1. Les parcours fork et arms512 augmentent de 1,1 % et
 ne démontrent ni un gain systématique ni un avantage sur le mode par
 défaut. Les préfixes comparés changent de longueur. Sur d'autres traces,
 la décision de reprendre une consultation peut donc différer.
+
+## Mesure du repli du 15 décembre 2026
+
+[Durées brutes des deux essais](../../../results/reconstruction/direct_stride_cpu.csv).
+Le dénominateur est b057ead avec suspension seule. Même protocole
+d'appariement et mêmes sept graphes que ci-dessus. La première série
+(prototype) précède l’ajout de l’option de compilation. La seconde
+(option) porte sur le code final avec direct_window. Ces séries ne sont
+pas indépendantes au sens statistique et le prototype ne constitue pas
+une version publiée. Les rapports supérieurs à 1 indiquent un surcoût.
+
+Pour reproduire la seconde série, réutiliser le répertoire lazy du bloc
+précédent puis la boucle de chronométrage. La CI exécute les tests
+unitaires supplémentaires. Le banc complet de la variante a été vérifié
+localement avec les mêmes commandes que pour paced en ajoutant
+`--cfg direct_window` à `--cfg stride_backoff`.
+
+```bash
+rustc "${flags[@]}" "$d/lazy/cache_bench.rs" -o "$d/off"
+rustc "${flags[@]}" --cfg direct_window "$src/cache_bench.rs" -o "$d/paced"
+```
+
+| Graphe | Prototype rejeu | Prototype parcours | Option rejeu | Option parcours |
+|---|---:|---:|---:|---:|
+| fork | 1,017 | 1,037 | 0,976 | 0,981 |
+| stem | 1,045 | 1,106 | 1,003 | 1,005 |
+| deep | 1,103 | 1,087 | 1,032 | 1,015 |
+| fanout512 | 1,066 | 1,041 | 1,014 | 1,028 |
+| star2048 | 0,994 | 0,913 | 1,022 | 1,449 |
+| unequal512_128 | 0,994 | 0,973 | 0,983 | 0,979 |
+| arms512 | 1,019 | 0,973 | 1,016 | 0,989 |
+
+Dans chaque essai, neuf médianes sur quatorze dépassent 1. Le parcours
+star2048 est particulièrement variable. Sur la version finale, ses quatre
+rapports médians par paire de processus sont 1,077, 1,639, 1,575 et 1,247.
+Le rapport médian global de 1,449 porte sur 48 observations appariées.
+Les autres vérifications tournaient en parallèle. Ces données ne permettent
+pas d’attribuer cet écart à une cause précise. Les compteurs des 306 graphes
+restent identiques à ceux de la suspension seule. Aucune économie CPU
+générale n’est démontrée et l’option reste désactivée.

@@ -382,6 +382,9 @@ impl CacheKey {
     }
 }
 
+#[cfg(all(direct_window, not(stride_backoff)))]
+compile_error!("direct_window requires stride_backoff");
+
 // Experimental pacing only for adaptive decoding writes. The first
 // miss is retried immediately. A changing stride cancels the pause.
 #[cfg(stride_backoff)]
@@ -389,6 +392,8 @@ impl CacheKey {
 struct WriteRun {
     stride: usize,
     penalty: u8,
+    #[cfg(direct_window)]
+    direct: u8,
     left: u8,
 }
 
@@ -409,6 +414,23 @@ impl WriteRun {
         }
         self.left -= 1;
         true
+    }
+
+    #[cfg(direct_window)]
+    fn window_miss(&mut self, inconclusive: bool) {
+        // A speculative prefix check followed by a full miss paid twice.
+        // Leave the next eight eligible misses out of the training sample.
+        if inconclusive {
+            self.left = 0;
+            self.penalty = 0;
+            self.direct = 8;
+            return;
+        }
+        if self.direct > 0 {
+            self.direct -= 1;
+            return;
+        }
+        self.miss();
     }
 
     fn miss(&mut self) {
@@ -627,7 +649,7 @@ impl<P: TryProbe> Controller<'_, P> {
                         #[cfg(lookup_audit)]
                         assert!(!CacheKey::matches(nodes, route, cursor_depth, access));
                     } else {
-                        #[cfg(stride_backoff)]
+                        #[cfg(all(stride_backoff, not(direct_window)))]
                         if paused {
                             self.run = WriteRun::default();
                         }
@@ -667,7 +689,9 @@ impl<P: TryProbe> Controller<'_, P> {
                             }
                             break Some(cursor_depth);
                         }
-                        #[cfg(stride_backoff)]
+                        #[cfg(all(stride_backoff, direct_window))]
+                        self.run.window_miss(paused);
+                        #[cfg(all(stride_backoff, not(direct_window)))]
                         self.run.miss();
                         self.cooldown = if adaptive && self.stats.resets > 1 {
                             0
@@ -1279,6 +1303,10 @@ pub fn reconstruct_with_cache<P: TryProbe>(
     }
 }
 
+#[cfg(all(test, stride_backoff, direct_window))]
+#[path = "stride_oracle.rs"]
+mod test_oracle;
+
 #[cfg(test)]
 mod guarded_tests {
     use super::*;
@@ -1378,6 +1406,128 @@ mod guarded_tests {
             cached: vec![],
             suffix: vec![],
         }
+    }
+
+    #[cfg(all(stride_backoff, direct_window))]
+    #[test]
+    fn direct_window_matches_absolute_schedule() {
+        // Exhaust all mixtures of provable and ambiguous misses up to
+        // the first possible retry after a failed prediction at step 3.
+        let spare = Route {
+            root: 0,
+            ports: vec![0; 80],
+        };
+        let routes: Vec<_> = (1..=14)
+            .map(|i| {
+                let mut ports = vec![0; 3 + 5 * i];
+                ports[5 * i - 1] = 2;
+                Route { root: 0, ports }
+            })
+            .collect();
+        for mask in 0u16..(1 << 14) {
+            let mut run = WriteRun::default();
+            let mut oracle = test_oracle::Schedule::default();
+            for (i, near) in routes.iter().enumerate() {
+                let far = mask & (1 << i) != 0;
+                let mut route = near.clone();
+                route.root = usize::from(far);
+                run.begin(5);
+                oracle.begin(3 + 5 * i, route.ports.len(), true);
+                let paused = run.defer();
+                let lookup = !(paused && far);
+                assert_eq!(
+                    lookup,
+                    oracle.due(&route, Some(&spare)),
+                    "mask={mask}, i={i}"
+                );
+                if lookup {
+                    run.window_miss(paused);
+                    oracle.missed();
+                }
+            }
+        }
+        let mut run = WriteRun::default();
+        run.begin(5);
+        run.window_miss(true);
+        run.begin(6);
+        assert_eq!(run.direct, 0);
+    }
+
+    #[cfg(all(stride_backoff, direct_window))]
+    #[test]
+    fn ambiguous_prefixes_trigger_direct_probes_then_retrain() {
+        // Spare = 80 zeros. Each near miss branches exactly at k, so
+        // neither the previous request nor the spare matches there.
+        let mut paths = Witnesses::default();
+        for depth in 0..=80 {
+            let access = if depth == 0 {
+                Access::Root(0)
+            } else {
+                Access::Child {
+                    parent: depth - 1,
+                    port: 0,
+                }
+            };
+            paths
+                .entries
+                .push(Representative::new(&paths, access, depth));
+        }
+        let mut idle = Idle;
+        let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+        c.reset().unwrap();
+        let mut other = 0;
+        for depth in 0..=4 {
+            let access = if depth == 0 {
+                Access::Root(1)
+            } else {
+                Access::Child {
+                    parent: other,
+                    port: 1,
+                }
+            };
+            other = paths.len();
+            paths
+                .entries
+                .push(Representative::new(&paths, access, depth));
+        }
+        for index in [80, other, 80, other] {
+            c.prepare(&paths, paths.entries[index].access(), Operation::Read)
+                .unwrap();
+        }
+        c.reset().unwrap();
+        // A shallow read changes the primary root without reseeding the spare.
+        c.prepare(&paths, paths.entries[3].access(), Operation::Read)
+            .unwrap();
+        let mut attempts = vec![];
+        for i in 1..=14 {
+            let d = 3 + 5 * i;
+            let mut parent = d - 4;
+            for depth in d - 3..=d {
+                let access = Access::Child { parent, port: 2 };
+                parent = paths.len();
+                paths
+                    .entries
+                    .push(Representative::new(&paths, access, depth));
+            }
+            if c.run.left > 0 {
+                attempts.push(i);
+            }
+            c.prepare(&paths, paths.entries[parent].access(), Operation::Write)
+                .unwrap();
+            assert_eq!(c.scratch, paths.route(parent).unwrap());
+            if (3..=11).contains(&i) {
+                assert_eq!(c.run.direct as usize, 11 - i);
+                assert_eq!(c.run.left, 0);
+            }
+        }
+        assert_eq!(attempts, [3, 14]);
+        assert_eq!(c.run.direct, 8);
+        let before = c.preparation.rebuilt_ports;
+        c.prepare(&paths, paths.entries[78].access(), Operation::Write)
+            .unwrap();
+        assert_eq!(c.preparation.rebuilt_ports, before);
+        assert_eq!(c.run.direct, 0);
+        assert_eq!(c.scratch, paths.route(78).unwrap());
     }
 
     #[cfg(stride_backoff)]

@@ -190,7 +190,9 @@ La [suspension expérimentale à pas constant](research/reconstruction/graphes/S
 La CI compare cinq configurations. La suspension vérifie maintenant la
 longueur et, si nécessaire, le grand-parent du point de contrôle.
 Ce calcul à la demande préserve les réutilisations sur le banc.
-Elle reste désactivée par défaut.
+Elle reste désactivée par défaut. L’option supplémentaire `direct_window`
+limite les contrôles de préfixe non concluants à pas constant. Son effet
+sur le temps CPU reste expérimental.
 
 ## Reproductibilité FEP 6.0
 
