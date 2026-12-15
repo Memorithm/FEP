@@ -151,7 +151,7 @@ impl<'a> Lab<'a> {
                     self.skips += 1;
                 } else if self.slots[1].is_some() {
                     #[cfg(stride_backoff)]
-                    let due = self.schedule.due();
+                    let due = self.schedule.due(route, self.slots[1].as_ref());
                     #[cfg(not(stride_backoff))]
                     let due = true;
                     if due {

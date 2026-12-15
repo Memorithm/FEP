@@ -70,6 +70,11 @@ def main():
             subprocess.run([*compiler, "--test", "-C", "overflow-checks=yes",
                             SRC / "probe.rs", "-o", tests], check=True, timeout=120)
             subprocess.run([tests], check=True, timeout=60)
+            if label == "paced":
+                subprocess.run([*compiler, "--cfg", "direct_window", "--test",
+                                "-C", "overflow-checks=yes", SRC / "probe.rs",
+                                "-o", tests], check=True, timeout=120)
+                subprocess.run([tests], check=True, timeout=60)
             binaries.append(binary)
         for option, lengths, divisors in [
             ("--stride", [37, 83, 123, 241, 349, 517], [1, 2, 4]),

@@ -382,6 +382,9 @@ impl CacheKey {
     }
 }
 
+#[cfg(all(direct_window, not(stride_backoff)))]
+compile_error!("direct_window requires stride_backoff");
+
 // Experimental pacing only for adaptive decoding writes. The first
 // miss is retried immediately. A changing stride cancels the pause.
 #[cfg(stride_backoff)]
@@ -389,6 +392,8 @@ impl CacheKey {
 struct WriteRun {
     stride: usize,
     penalty: u8,
+    #[cfg(direct_window)]
+    direct: u8,
     left: u8,
 }
 
@@ -409,6 +414,23 @@ impl WriteRun {
         }
         self.left -= 1;
         true
+    }
+
+    #[cfg(direct_window)]
+    fn window_miss(&mut self, inconclusive: bool) {
+        // A speculative prefix check followed by a full miss paid twice.
+        // Leave the next eight eligible misses out of the training sample.
+        if inconclusive {
+            self.left = 0;
+            self.penalty = 0;
+            self.direct = 8;
+            return;
+        }
+        if self.direct > 0 {
+            self.direct -= 1;
+            return;
+        }
+        self.miss();
     }
 
     fn miss(&mut self) {
@@ -577,38 +599,60 @@ impl<P: TryProbe> Controller<'_, P> {
                     self.cooldown -= 1;
                 } else if let Some((route, nodes)) = &mut self.spare {
                     #[cfg(stride_backoff)]
-                    let due = !self.run.defer();
+                    let paused = self.run.defer();
                     #[cfg(not(stride_backoff))]
-                    let due = true;
-                    if due {
-                        // A positive prefix requires both enough ports and
-                        // the same initial path. Rejections are still misses:
-                        // cooldown, eviction and swaps must not change.
-                        #[cfg(any(root_filter, branch_filter, third_filter))]
-                        let reject = if expires && route.ports.len() < checkpoint {
+                    let paused = false;
+                    // During a pause require proof that a hit is impossible.
+                    // A checkpoint is at least four ports deep. Even for a
+                    // missing terminal port, its parent is a representative.
+                    #[cfg(any(root_filter, branch_filter, third_filter, stride_backoff))]
+                    let reject = if paused
+                        || (expires && cfg!(any(root_filter, branch_filter, third_filter)))
+                    {
+                        if route.ports.len() < checkpoint {
                             Some(0)
-                        } else if expires
-                            && match access {
-                                Access::Child { parent, .. } => {
-                                    // The checkpoint is at least four, even for
-                                    // an absent last port. Its parent and the
-                                    // cached child at anchor+1 therefore exist.
-                                    let expected = paths.entries[parent].anchor;
-                                    if ANCHOR_DEPTH == 0 {
-                                        expected != route.root
-                                    } else {
-                                        nodes[ANCHOR_DEPTH + 1].0 != expected
-                                    }
-                                }
-                                Access::Root(_) => unreachable!("positive checkpoint"),
-                            }
-                        {
-                            Some(1)
                         } else {
-                            None
-                        };
-                        #[cfg(not(any(root_filter, branch_filter, third_filter)))]
-                        let reject: Option<usize> = None;
+                            let Access::Child { parent, .. } = access else {
+                                unreachable!("positive checkpoint");
+                            };
+                            #[cfg(any(root_filter, branch_filter, third_filter))]
+                            let (expected, stored) = {
+                                let stored = if ANCHOR_DEPTH == 0 {
+                                    route.root
+                                } else {
+                                    nodes[ANCHOR_DEPTH + 1].0
+                                };
+                                (paths.entries[parent].anchor, stored)
+                            };
+                            // At k >= 4 the parent is itself a child. Its parent
+                            // identifies the prefix at k-2, as does slot k-1
+                            // of the spare. Equality still requires a full probe.
+                            #[cfg(not(any(root_filter, branch_filter, third_filter)))]
+                            let (expected, stored) = {
+                                let Access::Child {
+                                    parent: grandparent,
+                                    ..
+                                } = paths.entries[parent].access()
+                                else {
+                                    unreachable!("checkpoint parent has positive depth");
+                                };
+                                (grandparent, nodes[checkpoint - 1].0)
+                            };
+                            (expected != stored).then_some(1)
+                        }
+                    } else {
+                        None
+                    };
+                    #[cfg(not(any(root_filter, branch_filter, third_filter, stride_backoff)))]
+                    let reject: Option<usize> = None;
+                    if paused && reject.is_some() {
+                        #[cfg(lookup_audit)]
+                        assert!(!CacheKey::matches(nodes, route, cursor_depth, access));
+                    } else {
+                        #[cfg(all(stride_backoff, not(direct_window)))]
+                        if paused {
+                            self.run = WriteRun::default();
+                        }
                         #[cfg(lookup_audit)]
                         {
                             self.preparation.lookup[reject.unwrap_or(2)] += 1;
@@ -645,7 +689,9 @@ impl<P: TryProbe> Controller<'_, P> {
                             }
                             break Some(cursor_depth);
                         }
-                        #[cfg(stride_backoff)]
+                        #[cfg(all(stride_backoff, direct_window))]
+                        self.run.window_miss(paused);
+                        #[cfg(all(stride_backoff, not(direct_window)))]
                         self.run.miss();
                         self.cooldown = if adaptive && self.stats.resets > 1 {
                             0
@@ -1257,6 +1303,10 @@ pub fn reconstruct_with_cache<P: TryProbe>(
     }
 }
 
+#[cfg(all(test, stride_backoff, direct_window))]
+#[path = "stride_oracle.rs"]
+mod test_oracle;
+
 #[cfg(test)]
 mod guarded_tests {
     use super::*;
@@ -1358,6 +1408,128 @@ mod guarded_tests {
         }
     }
 
+    #[cfg(all(stride_backoff, direct_window))]
+    #[test]
+    fn direct_window_matches_absolute_schedule() {
+        // Exhaust all mixtures of provable and ambiguous misses up to
+        // the first possible retry after a failed prediction at step 3.
+        let spare = Route {
+            root: 0,
+            ports: vec![0; 80],
+        };
+        let routes: Vec<_> = (1..=14)
+            .map(|i| {
+                let mut ports = vec![0; 3 + 5 * i];
+                ports[5 * i - 1] = 2;
+                Route { root: 0, ports }
+            })
+            .collect();
+        for mask in 0u16..(1 << 14) {
+            let mut run = WriteRun::default();
+            let mut oracle = test_oracle::Schedule::default();
+            for (i, near) in routes.iter().enumerate() {
+                let far = mask & (1 << i) != 0;
+                let mut route = near.clone();
+                route.root = usize::from(far);
+                run.begin(5);
+                oracle.begin(3 + 5 * i, route.ports.len(), true);
+                let paused = run.defer();
+                let lookup = !(paused && far);
+                assert_eq!(
+                    lookup,
+                    oracle.due(&route, Some(&spare)),
+                    "mask={mask}, i={i}"
+                );
+                if lookup {
+                    run.window_miss(paused);
+                    oracle.missed();
+                }
+            }
+        }
+        let mut run = WriteRun::default();
+        run.begin(5);
+        run.window_miss(true);
+        run.begin(6);
+        assert_eq!(run.direct, 0);
+    }
+
+    #[cfg(all(stride_backoff, direct_window))]
+    #[test]
+    fn ambiguous_prefixes_trigger_direct_probes_then_retrain() {
+        // Spare = 80 zeros. Each near miss branches exactly at k, so
+        // neither the previous request nor the spare matches there.
+        let mut paths = Witnesses::default();
+        for depth in 0..=80 {
+            let access = if depth == 0 {
+                Access::Root(0)
+            } else {
+                Access::Child {
+                    parent: depth - 1,
+                    port: 0,
+                }
+            };
+            paths
+                .entries
+                .push(Representative::new(&paths, access, depth));
+        }
+        let mut idle = Idle;
+        let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+        c.reset().unwrap();
+        let mut other = 0;
+        for depth in 0..=4 {
+            let access = if depth == 0 {
+                Access::Root(1)
+            } else {
+                Access::Child {
+                    parent: other,
+                    port: 1,
+                }
+            };
+            other = paths.len();
+            paths
+                .entries
+                .push(Representative::new(&paths, access, depth));
+        }
+        for index in [80, other, 80, other] {
+            c.prepare(&paths, paths.entries[index].access(), Operation::Read)
+                .unwrap();
+        }
+        c.reset().unwrap();
+        // A shallow read changes the primary root without reseeding the spare.
+        c.prepare(&paths, paths.entries[3].access(), Operation::Read)
+            .unwrap();
+        let mut attempts = vec![];
+        for i in 1..=14 {
+            let d = 3 + 5 * i;
+            let mut parent = d - 4;
+            for depth in d - 3..=d {
+                let access = Access::Child { parent, port: 2 };
+                parent = paths.len();
+                paths
+                    .entries
+                    .push(Representative::new(&paths, access, depth));
+            }
+            if c.run.left > 0 {
+                attempts.push(i);
+            }
+            c.prepare(&paths, paths.entries[parent].access(), Operation::Write)
+                .unwrap();
+            assert_eq!(c.scratch, paths.route(parent).unwrap());
+            if (3..=11).contains(&i) {
+                assert_eq!(c.run.direct as usize, 11 - i);
+                assert_eq!(c.run.left, 0);
+            }
+        }
+        assert_eq!(attempts, [3, 14]);
+        assert_eq!(c.run.direct, 8);
+        let before = c.preparation.rebuilt_ports;
+        c.prepare(&paths, paths.entries[78].access(), Operation::Write)
+            .unwrap();
+        assert_eq!(c.preparation.rebuilt_ports, before);
+        assert_eq!(c.run.direct, 0);
+        assert_eq!(c.scratch, paths.route(78).unwrap());
+    }
+
     #[cfg(stride_backoff)]
     #[test]
     fn bounded_pauses_and_stride_changes() {
@@ -1383,7 +1555,7 @@ mod guarded_tests {
 
     #[cfg(stride_backoff)]
     #[test]
-    fn same_stride_can_hide_a_root_switch_but_read_resumes_immediately() {
+    fn same_stride_root_switch_resumes_on_both_read_and_write() {
         let mut paths = Witnesses::default();
         for root in 0..2 {
             for depth in 0..=20 {
@@ -1421,12 +1593,77 @@ mod guarded_tests {
             c.prepare(&paths, at(0, 16), op).unwrap();
             assert_eq!(c.scratch.root, 0);
             assert_eq!(c.scratch.ports, vec![0; 16]);
-            assert_eq!(
-                c.preparation.rebuilt_ports - before,
-                if op == Operation::Read { 0 } else { 16 }
-            );
+            assert_eq!(c.preparation.rebuilt_ports, before);
+            assert_eq!(c.run.left, 0);
             c.reset().unwrap();
             assert_eq!(c.run.left, 0);
+        }
+    }
+
+    #[cfg(stride_backoff)]
+    #[test]
+    fn paused_writes_preserve_every_prefix_at_the_checkpoint_boundary() {
+        // A fixed stride of four forces two misses before the paused write.
+        for start in 4..=8 {
+            let end = start + 12;
+            let checkpoint = end - 3;
+            // On root 0 vary both the spare length and the first differing port.
+            for shared in 0..=end {
+                let mut paths = Witnesses::default();
+                for root in 0..2 {
+                    for depth in 0..=20 {
+                        let access = if depth == 0 {
+                            Access::Root(root)
+                        } else {
+                            Access::Child {
+                                parent: paths.len() - 1,
+                                port: root,
+                            }
+                        };
+                        paths
+                            .entries
+                            .push(Representative::new(&paths, access, depth));
+                    }
+                }
+                let mut target = shared;
+                for depth in shared + 1..=end {
+                    let access = Access::Child {
+                        parent: target,
+                        port: 2,
+                    };
+                    target = paths.len();
+                    paths
+                        .entries
+                        .push(Representative::new(&paths, access, depth));
+                }
+                for len in 4..=20 {
+                    let mut idle = Idle;
+                    let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+                    c.reset().unwrap();
+                    for index in [len, 21 + start, len, 21 + start] {
+                        c.prepare(&paths, paths.entries[index].access(), Operation::Read)
+                            .unwrap();
+                    }
+                    c.reset().unwrap();
+                    for index in [21 + start + 4, 21 + start + 8] {
+                        c.prepare(&paths, paths.entries[index].access(), Operation::Write)
+                            .unwrap();
+                    }
+                    assert_eq!(c.run.left, 2);
+                    let before = c.preparation.rebuilt_ports;
+                    c.prepare(&paths, paths.entries[target].access(), Operation::Write)
+                        .unwrap();
+                    let matched = shared.min(len);
+                    let reused = if matched >= checkpoint { matched } else { 0 };
+                    assert_eq!(c.preparation.rebuilt_ports - before, (end - reused) as u64);
+                    assert_eq!(c.scratch, paths.route(target).unwrap());
+                    #[cfg(any(root_filter, branch_filter, third_filter))]
+                    let width = ANCHOR_DEPTH;
+                    #[cfg(not(any(root_filter, branch_filter, third_filter)))]
+                    let width = checkpoint - 2;
+                    assert_eq!(c.run.left, u8::from(len < checkpoint || shared < width));
+                }
+            }
         }
     }
 
