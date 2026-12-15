@@ -271,7 +271,7 @@ impl<'a> GuardOracle<'a> {
                 self.skip -= 1;
             } else if let Some(other) = self.spare {
                 #[cfg(stride_backoff)]
-                let due = self.schedule.due();
+                let due = self.schedule.due(r, other);
                 #[cfg(not(stride_backoff))]
                 let due = true;
                 if due {

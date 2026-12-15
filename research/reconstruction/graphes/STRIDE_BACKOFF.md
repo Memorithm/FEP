@@ -3,7 +3,7 @@
 **Option de recherche désactivée par défaut.** Mesures du 15 décembre 2026,
 Rust 1.89.0 sur Linux x86_64. Le [contrôleur](probe.rs) applique la règle
 uniquement avec `--cfg stride_backoff`, pour les écritures du décodage
-qui ont conservé AdaptiveLease. Aucun filtre de préfixe n'est requis.
+qui ont conservé AdaptiveLease. Le contrôle d'ancêtre est intégré à cette option.
 
 ## Règle
 
@@ -12,9 +12,10 @@ celle de la dernière commande routée. Un changement de pas, un pas nul
 ou décroissant, une lecture, une remise à zéro, une expulsion ou un succès
 annulent la progression. Une commande refusée par les limites ne la modifie
 pas. Un échec est une consultation secondaire sans correspondance.
-Seules les occasions admissibles consomment une pause.
+Seules les occasions admissibles consomment une pause. Une correspondance
+possible annule la pause avant la vérification exacte.
 
-| Échecs successifs au même pas | Occasions suivantes ignorées |
+| Échecs successifs au même pas | Maximum de sauts consécutifs |
 |---:|---:|
 | 1 | 0 |
 | 2 | 2 |
@@ -56,20 +57,56 @@ régulée n'augmente pas les consultations et conserve les compteurs
 de succès, d'extension, de reconstruction et d'allocation de la variante
 sans suspension. Ces comparaisons ne démontrent pas une borne générale.
 
-## Contre-exemple hors du corpus
+## Quand peut-on sauter une consultation ?
 
-Le test Rust `same_stride_can_hide_a_root_switch_but_read_resumes_immediately`
-construit une suite de commandes avec deux racines. Un chemin de profondeur
-20 est disponible. Les écritures à 8 et 12 échouent à le réutiliser.
-L'écriture suivante, à 16, change de racine en gardant le pas de quatre.
-Elle reconstruit alors 16 ports malgré la présence du préfixe utile.
-À la même position une lecture réactive la recherche et réutilise les
-16 ports. La route obtenue est exacte dans les deux cas. Cette trace
-synthétique de contrôleur ne démontre pas qu'un graphe du banc produit
-la séquence. Elle empêche de généraliser la protection à toute suite de
-commandes.
+La [version initiale](https://github.com/Memorithm/FEP/commit/55ee1415c761108d709b1da30a6156f6946cf449)
+suspendait la consultation sur la seule régularité des écritures.
+Dans une trace à deux racines, le chemin secondaire de profondeur 20
+était disponible. Après deux échecs aux profondeurs 8 et 12, une écriture
+à 16 changeait de racine à pas constant et reconstruisait les 16 ports.
 
-## Mesures de temps CPU
+Le pas propose désormais une pause. Pour l'appliquer à une demande de
+profondeur d, le contrôleur vérifie une condition nécessaire de succès
+au point k = max(4, d − 3). Il saute la consultation uniquement si le
+chemin secondaire est plus court que k ou si son préfixe diffère à la
+profondeur a. Par défaut avec stride_backoff, a = 3. Les options explicites
+root_filter et branch_filter choisissent respectivement 0 et 1.
+
+### Justification locale
+
+Un succès à k impose une longueur au moins égale à k et le même chemin
+jusqu'à k. Comme a < k, les deux chemins ont alors le même représentant
+à a. Pour a positif, son indice est conservé dans le parent de la commande
+au point k et dans la clé du chemin secondaire à a+1. Même un port terminal
+absent possède ce parent. À a = 0, on compare les numéros de racine.
+Une différence exclut donc un succès. En cas de doute, la pause est
+annulée avant la consultation exacte sur la commande en cours.
+
+Un saut ne peut survenir que pendant le décodage adaptatif, où un échec
+normal n'impose aucune suspension fixe. Le saut laisse s'exécuter le même
+traitement de suffixe, de mise à jour des chemins et d'expiration qu'un
+échec. À chemins identiques en entrée, le contrôleur préserve ainsi les
+réutilisations du mode sans suspension. Le raisonnement suppose les
+invariants de l'arbre de découverte et des deux chemins du cache. Il ne
+donne pas de borne sur le temps CPU.
+
+### Vérifications
+
+- Le test same_stride_root_switch_resumes_on_both_read_and_write exige
+  zéro port reconstruit dans la trace initiale en lecture et en écriture.
+- Le test paused_writes_preserve_every_prefix_at_the_checkpoint_boundary
+  croise 17 longueurs de chemin secondaire (4 à 20) et 17 longueurs de
+  préfixe commun (0 à 16). Il vérifie la route, le travail et la pause
+  pour les 289 cas, dont la frontière de réutilisation à 13 ports.
+- En mode lookup_audit, chaque saut est contrôlé par une comparaison
+  exacte supplémentaire exclue des compteurs. Le modèle indépendant
+  compare les vecteurs de ports au lieu des identifiants d'ancêtres.
+- Le CSV des 306 graphes a été régénéré et comparé octet par octet au
+  fichier historique. Les valeurs sont identiques. Les 11 790 consultations
+  évitées désignent les recherches au point k. Le contrôle préalable de
+  longueur ou d'ancêtre a lui-même un coût.
+
+## Mesures de temps CPU de la version initiale
 
 [Échantillons AdaptiveLease](../../../results/reconstruction/stride_cpu.csv).
 CPU logique 3, quatre paires de processus en ordre alterné et douze tours
@@ -127,3 +164,43 @@ Le vérificateur expérimental donne PASS_EXACT sur 197 362 cas et 4 214
 interruptions. Face au certificat sans suspension, seules les consultations
 adaptatives des deux lignes ByClass varient (1 411 → 1 395 et 1 345 → 1 329).
 La référence du mode par défaut reste inchangée.
+
+## Coût du contrôle ajouté le 15 décembre 2026
+
+[Durées brutes avant et après correction](../../../results/reconstruction/certified_stride_cpu.csv).
+Le dénominateur est ici la version initiale **avec suspension**. Les deux
+exécutables utilisent stride_backoff sans lookup_audit. Même protocole
+que ci-dessus, quatre paires de processus en ordre alterné en commençant
+par l'ancienne version, CPU logique 3 et 48 rapports appariés par cellule.
+Un rapport supérieur à 1 indique un ralentissement.
+
+| Graphe | Rejeu | Parcours |
+|---|---:|---:|
+| fork | 1,180 | 0,988 |
+| stem | 1,119 | 1,049 |
+| deep | 1,162 | 1,055 |
+| fanout512 | 1,169 | 1,037 |
+| star2048 | 1,005 | 1,012 |
+| unequal512_128 | 0,838 | 0,989 |
+| arms512 | 1,082 | 1,036 |
+
+Les cinq hausses sur sept parcours, la nouvelle représentation des
+chemins et les vérifications concurrentes interdisent de conclure à un
+gain CPU général. Le mode normal sans suspension reste le défaut.
+
+Pour reproduire cette comparaison, utiliser les commandes de chronométrage
+ci-dessus en remplaçant les deux exécutables par ceux construits ci-dessous.
+Les séries off et paced deviennent respectivement before et after.
+
+```bash
+set -eu
+d=$(mktemp -d)
+base=55ee1415c761108d709b1da30a6156f6946cf449
+src=research/reconstruction/graphes
+for f in probe.rs cache_bench.rs stride_oracle.rs; do
+  git show "$base:$src/$f" > "$d/$f"
+done
+flags=(--edition=2021 -D warnings -O --cfg guarded --cfg expiry --cfg adaptive --cfg stride_backoff)
+rustc "${flags[@]}" "$d/cache_bench.rs" -o "$d/off"
+rustc "${flags[@]}" "$src/cache_bench.rs" -o "$d/paced"
+```

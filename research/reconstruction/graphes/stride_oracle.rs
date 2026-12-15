@@ -19,9 +19,33 @@ impl Schedule {
         }
     }
 
-    pub fn due(&mut self) -> bool {
+    pub fn due(&mut self, current: &super::Route, spare: Option<&super::Route>) -> bool {
         self.eligible += 1;
-        self.eligible >= self.retry_at
+        if self.eligible >= self.retry_at {
+            return true;
+        }
+        let cached = spare.expect("active pause requires an occupied slot");
+        let checkpoint = 4.max(current.ports.len() - 3);
+        let width = if cfg!(root_filter) {
+            0
+        } else if cfg!(branch_filter) {
+            1
+        } else {
+            3
+        };
+        if cached.ports.len() < checkpoint
+            || cached.root != current.root
+            || cached.ports[..width] != current.ports[..width]
+        {
+            assert!(
+                cached.ports.len() < checkpoint
+                    || cached.root != current.root
+                    || cached.ports[..checkpoint] != current.ports[..checkpoint]
+            );
+            return false;
+        }
+        *self = Self::default();
+        true
     }
 
     pub fn missed(&mut self) {
