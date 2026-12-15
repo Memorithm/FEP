@@ -156,9 +156,14 @@ impl TryProbe for Replay<'_> {
         Ok(v)
     }
 }
+#[cfg(all(expiry, not(guarded)))]
+compile_error!("use --cfg guarded with --cfg expiry");
 const MODES: [CachePolicy; 4] = [
     CachePolicy::Shared,
+    #[cfg(not(expiry))]
     CachePolicy::SplitDecoding,
+    #[cfg(expiry)]
+    CachePolicy::Expiring,
     CachePolicy::BestPrefix,
     #[cfg(not(guarded))]
     CachePolicy::BestThenSplit,
@@ -216,13 +221,16 @@ fn validate(g: &Graph) -> (Vec<u8>, [PreparationStats; 4], Stats) {
 struct GuardOracle<'a> {
     last: Option<&'a Route>,
     spare: Option<Option<&'a Route>>,
+    expire: bool,
+    tick: usize,
+    until: usize,
     skip: usize,
     rebuilt: usize,
     checks: usize,
 }
 #[cfg(all(heap, guarded))]
 impl<'a> GuardOracle<'a> {
-    fn observe(&mut self, r: &'a Route) {
+    fn observe(&mut self, r: &'a Route, lease: usize) {
         let prefix = |s: Option<&Route>| {
             s.filter(|t| t.root == r.root).map_or(0, |t| {
                 t.ports
@@ -233,23 +241,36 @@ impl<'a> GuardOracle<'a> {
             })
         };
         let depth = r.ports.len();
+        self.tick += 1;
         let mut reuse = prefix(self.last);
         if depth >= 4 && reuse < 4.max(depth - 3) {
-            let mut swap = reuse == 0;
+            let mut swap = reuse == 0
+                && (!self.expire
+                    || (self.last.is_some_and(|x| x.ports.len() >= 4)
+                        && (self.spare.is_some() || self.tick > self.until)));
             if self.skip > 0 {
                 self.skip -= 1;
             } else if let Some(other) = self.spare {
                 self.checks += 1;
                 if prefix(other) >= 4.max(depth - 3) {
                     reuse = 4.max(depth - 3);
+                    self.until = self.tick + lease;
                     swap = true;
                 } else {
                     self.skip = 6;
                 }
             }
             if swap {
+                if self.spare.is_none() {
+                    self.until = self.tick + lease;
+                }
                 self.spare = Some(self.last);
             }
+        }
+        if self.expire && self.spare.is_some() && self.tick == self.until {
+            self.spare = None;
+            self.until = self.tick + 32;
+            self.skip = 0;
         }
         self.last = Some(r);
         self.rebuilt += depth - reuse;
@@ -262,16 +283,19 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
     let mut log = Walk::<true>::new(g);
     run(&mut log, g.roots.len(), CachePolicy::Shared);
     let mut slots: [Option<&Route>; 2] = [None, None];
-    #[cfg(not(guarded))]
     let mut resets = 0;
     #[cfg(guarded)]
     let mut guard = GuardOracle::default();
+    #[cfg(expiry)]
+    let mut expiry = GuardOracle {
+        expire: true,
+        ..Default::default()
+    };
     let mut checks = [0; 4];
     let mut rebuilt = 0;
     for event in &log.trace {
         let r = match event {
             Event::Reset => {
-                #[cfg(not(guarded))]
                 {
                     resets += 1;
                 }
@@ -294,7 +318,9 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         let q = suffix + usize::from(b > a);
         checks[2] += q;
         #[cfg(guarded)]
-        guard.observe(r);
+        guard.observe(r, 32);
+        #[cfg(expiry)]
+        expiry.observe(r, if resets > 1 { 2048 } else { 32 });
         #[cfg(not(guarded))]
         if resets == 1 {
             checks[3] += q;
@@ -309,6 +335,12 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         assert_eq!(guard.rebuilt as u64, preps[3].rebuilt_ports);
         checks[3] = guard.checks;
     }
+    #[cfg(expiry)]
+    {
+        assert_eq!(expiry.rebuilt as u64, preps[1].rebuilt_ports);
+        checks[1] = expiry.checks;
+    }
+    assert!(resets >= 1);
     assert_eq!(rebuilt as u64, preps[2].rebuilt_ports);
     checks
 }
@@ -404,6 +436,24 @@ fn main() {
         },
         8,
     );
+    #[cfg(expiry)]
+    {
+        let mut rows = vec![vec![]; n + 128];
+        for i in 1..n {
+            rows[i - 1] = vec![i];
+        }
+        for i in n + 1..n + 128 {
+            rows[i - 1] = vec![i];
+        }
+        bench(
+            "unequal512_128",
+            Graph {
+                roots: vec![0, n],
+                sources: rows,
+            },
+            8,
+        );
+    }
     let mut arms = vec![vec![]; 2 * n];
     for a in [0, n] {
         for i in 1..n {

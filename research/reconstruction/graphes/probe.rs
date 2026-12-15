@@ -70,6 +70,9 @@ pub enum CachePolicy {
     /// Suppress shallow secondary lookups, bound each search to one
     /// lookup and skip six eligible misses after an unsuccessful search.
     Guarded,
+    /// Guarded with deep-only admission and a phase-dependent idle limit.
+    /// Wait 32 routed commands after eviction before re-admission.
+    Expiring,
 }
 
 /// Inclusive limits. Route steps count port traversals requested in read/write
@@ -275,6 +278,7 @@ struct Controller<'a, P: TryProbe> {
     stats: Stats,
     preparation: PreparationStats,
     cache_policy: CachePolicy,
+    lifetime: u16,
     cooldown: u8,
     write_active: bool,
     spare: Option<(Route, Vec<Access>)>,
@@ -360,7 +364,9 @@ impl<P: TryProbe> Controller<'_, P> {
         // Matching it at the same depth therefore matches the entire prefix.
         self.suffix.clear();
         // A single checkpoint. Zero disables it for shallow requests.
-        let checkpoint = if self.cache_policy == CachePolicy::Guarded && depth >= 4 {
+        let expires = self.cache_policy == CachePolicy::Expiring;
+        let mut hit = false;
+        let checkpoint = if (self.cache_policy == CachePolicy::Guarded || expires) && depth >= 4 {
             (depth - 3).max(4)
         } else {
             0
@@ -395,6 +401,7 @@ impl<P: TryProbe> Controller<'_, P> {
                     self.cooldown -= 1;
                 } else if let Some((route, nodes)) = &mut self.spare {
                     if nodes.get(cursor_depth) == Some(&access) {
+                        hit = true;
                         std::mem::swap(route, &mut self.scratch);
                         std::mem::swap(nodes, &mut self.cached);
                         break Some(cursor_depth);
@@ -414,7 +421,31 @@ impl<P: TryProbe> Controller<'_, P> {
         let reused = common.unwrap_or(0);
         // No common port: seed the spare without copying the old path.
         // Force root installation even if the primary root matched.
-        let common = if checkpoint != 0 && reused == 0 {
+        let mut seed = checkpoint != 0 && reused == 0;
+        if expires {
+            // With a spare, lifetime counts remaining idle requests.
+            // Without one, it counts requests barred from reallocation.
+            seed &= self.cached.len() > 4;
+            // Decoding may alternate long runs of writes and reads.
+            let lease = if self.stats.resets > 1 { 2048 } else { 32 };
+            if hit {
+                self.lifetime = lease;
+            } else if self.spare.is_some() {
+                self.lifetime -= 1;
+                if self.lifetime == 0 {
+                    self.spare = None;
+                    self.cooldown = 0;
+                    self.lifetime = 32;
+                    seed = false;
+                }
+            } else if self.lifetime > 0 {
+                self.lifetime -= 1;
+                seed = false;
+            } else if seed {
+                self.lifetime = lease;
+            }
+        }
+        let common = if seed {
             let (route, nodes) = self.spare.get_or_insert_with(|| {
                 (
                     Route {
@@ -891,6 +922,7 @@ pub fn reconstruct_with_cache<P: TryProbe>(
 ) -> Result<Reconstruction, Failure<P::Error>> {
     let mut controller = Controller {
         cache_policy,
+        lifetime: 0,
         cooldown: 0,
         write_active: false,
         spare: matches!(
@@ -951,37 +983,9 @@ mod guarded_tests {
 
     #[test]
     fn miss_pauses_six_eligible_requests_then_hits_again() {
-        let mut paths = Witnesses::default();
-        for root in 0..3 {
-            for depth in 0..=7 {
-                let access = if depth == 0 {
-                    Access::Root(root)
-                } else {
-                    Access::Child {
-                        parent: paths.len() - 1,
-                        port: root,
-                    }
-                };
-                paths.entries.push(Representative { access, depth });
-            }
-        }
+        let paths = fixture();
         let mut idle = Idle;
-        let mut c = Controller {
-            probe: &mut idle,
-            limits: Limits::UNBOUNDED,
-            stats: Stats::default(),
-            preparation: PreparationStats::default(),
-            cache_policy: CachePolicy::Guarded,
-            cooldown: 0,
-            write_active: false,
-            spare: None,
-            scratch: Route {
-                root: 0,
-                ports: vec![],
-            },
-            cached: vec![],
-            suffix: vec![],
-        };
+        let mut c = controller(&mut idle, CachePolicy::Guarded);
         let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access;
         for root in [0, 1, 2] {
             c.prepare(&paths, at(root, 3), Operation::Read).unwrap();
@@ -1017,5 +1021,86 @@ mod guarded_tests {
                 ports: vec![0; 7]
             }
         );
+    }
+    fn fixture() -> Witnesses {
+        let mut paths = Witnesses::default();
+        for root in 0..3 {
+            for depth in 0..=7 {
+                let access = if depth == 0 {
+                    Access::Root(root)
+                } else {
+                    Access::Child {
+                        parent: paths.len() - 1,
+                        port: root,
+                    }
+                };
+                paths.entries.push(Representative { access, depth });
+            }
+        }
+        paths
+    }
+    fn controller(idle: &mut Idle, cache_policy: CachePolicy) -> Controller<'_, Idle> {
+        Controller {
+            probe: idle,
+            limits: Limits::UNBOUNDED,
+            stats: Stats::default(),
+            preparation: PreparationStats::default(),
+            cache_policy,
+            lifetime: 0,
+            cooldown: 0,
+            write_active: false,
+            spare: None,
+            scratch: Route {
+                root: 0,
+                ports: vec![],
+            },
+            cached: vec![],
+            suffix: vec![],
+        }
+    }
+
+    #[test]
+    fn release_retry_and_renewal_boundaries() {
+        let paths = fixture();
+        let mut idle = Idle;
+        let mut c = controller(&mut idle, CachePolicy::Expiring);
+        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access;
+        c.reset().unwrap();
+        c.prepare(&paths, at(0, 3), Operation::Read).unwrap();
+        c.prepare(&paths, at(1, 7), Operation::Write).unwrap();
+        assert!(c.spare.is_none());
+        c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
+        assert_eq!(c.lifetime, 32);
+        for _ in 0..31 {
+            c.prepare(&paths, at(0, 7), Operation::Write).unwrap();
+        }
+        assert_eq!(c.lifetime, 1);
+        assert!(c.spare.as_ref().unwrap().1.capacity() >= 8);
+        c.reset().unwrap();
+        c.limits.max_route_len = 6;
+        assert!(c.prepare(&paths, at(0, 7), Operation::Read).is_err());
+        assert_eq!(c.lifetime, 1);
+        c.limits = Limits::UNBOUNDED;
+        c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
+        assert!(c.spare.is_none());
+        for i in 0..32 {
+            c.prepare(&paths, at(1 - i % 2, 7), Operation::Read)
+                .unwrap();
+            assert!(c.spare.is_none());
+        }
+        c.prepare(&paths, at(1, 7), Operation::Read).unwrap();
+        assert_eq!(c.lifetime, 2048);
+        for _ in 0..2047 {
+            c.prepare(&paths, at(1, 7), Operation::Read).unwrap();
+        }
+        assert_eq!(c.lifetime, 1);
+        let before = c.preparation.rebuilt_ports;
+        c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
+        assert_eq!(c.preparation.rebuilt_ports - before, 3);
+        assert_eq!(c.lifetime, 2048);
+        for _ in 0..2048 {
+            c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
+        }
+        assert!(c.spare.is_none());
     }
 }

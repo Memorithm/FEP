@@ -165,6 +165,13 @@ courtes au cache principal. Sur un chemin profond, la variante essaie au plus
 une profondeur secondaire et suspend six occasions après un échec. La borne
 de reconstruction face à Shared est conservée. Le choix reste explicite.
 
+### Expiration du chemin secondaire
+
+[Expiring](research/reconstruction/graphes/EXPIRING.md) écarte les chemins
+trop courts pour être réutilisés et restitue les vecteurs secondaires après
+inactivité. Sur fanout512, le pic demandé revient de 187 136 à 146 176 octets.
+Les réallocations peuvent augmenter sur les bras alternés.
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :
