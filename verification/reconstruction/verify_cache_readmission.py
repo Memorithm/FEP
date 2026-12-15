@@ -30,7 +30,7 @@ def check(output, lengths, divisors, boundary=False, variant="default"):
                                          field, "key_checks", "key_hits", "extension_checks"))
         if min(attempts, short, root, checks, hits, extra) < 0:
             raise ValueError(f"negative lookup count {key}")
-        if variant == "default" and (short or root):
+        if variant in ("default", "paced") and (short or root):
             raise ValueError(f"unexpected filter {key}")
         if attempts != short + root + checks or hits > checks or extra > 3 * hits:
             raise ValueError(f"inconsistent lookup counts {key}")
@@ -56,8 +56,11 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         binaries = []
         variants = ("default", "root", "branch", "third")
-        for label in variants:
+        saved = 0
+        for label in (*variants, "paced"):
             flags = [] if label == "default" else ["--cfg", label + "_filter"]
+            if label == "paced":
+                flags = ["--cfg", "stride_backoff"]
             binary = Path(tmp) / label
             tests = Path(tmp) / (label + "-tests")
             compiler = ["rustc", "--edition=2021", "-O", "--cfg", "lookup_audit", *flags]
@@ -69,6 +72,7 @@ def main():
             subprocess.run([tests], check=True, timeout=60)
             binaries.append(binary)
         for option, lengths, divisors in [
+            ("--stride", [37, 83, 123, 241, 349, 517], [1, 2, 4]),
             ("--sweep", [31, 63, 127, 255, 383, 641], [1, 3]),
             ("--validation", [32, 65, 96, 129, 256, 384, 513, 768], [1, 2, 5]),
             ("--stem", [24, 49, 98, 197, 394], [1, 2, 3]),
@@ -78,11 +82,20 @@ def main():
             ("--boundary", [64, 101, 193, 320, 520], [1, 8, 15, 16, 31, 32]),
         ]:
             runs = {}
-            for variant, binary in zip(variants, binaries):
+            for variant, binary in zip((*variants, "paced"), binaries, strict=True):
                 output = subprocess.check_output([binary, option], text=True, timeout=180)
                 runs[variant] = check(output, lengths, divisors,
                                       boundary=option == "--boundary", variant=variant)
             for key, values in runs["default"][0].items():
+                paced = runs["paced"][0][key]
+                # All signature fields except attempts must remain identical.
+                if paced[:-3] != values[:-3] or paced[-2:] != values[-2:]:
+                    raise ValueError(f"{option} pacing changed reconstruction or hits {key}")
+                delta = values[-3] - paced[-3]
+                if delta < 0 or (key[2] != "AdaptiveLease" and delta):
+                    raise ValueError(f"{option} invalid lookup delta {key}")
+                if key[1] == "walk":
+                    saved += delta
                 previous = 0
                 for variant in variants[1:]:
                     signature, rejected = runs[variant]
@@ -104,7 +117,9 @@ def main():
                             "--deep": [True, True, True]}
                 if [x > 0 for x in misses] != expected[option]:
                     raise ValueError(f"{option} unexpected residual misses {misses}")
-    print("PASS readmission: 270 graphs x 2 modes x 4 metrics x 4 variants")
+        if saved == 0:
+            raise ValueError("pacing did not suppress any lookups")
+    print(f"PASS readmission: 306 graphs x 2 modes x 4 metrics x 5 variants, {saved} avoided lookups")
 
 
 if __name__ == "__main__":

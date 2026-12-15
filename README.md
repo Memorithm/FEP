@@ -182,8 +182,13 @@ augmentent dans 33 cas. Shared reste le choix par défaut.
 
 Les [filtres expérimentaux par ancêtre](research/reconstruction/graphes/BRANCH_FILTER.md)
 étendent le [filtre de racine](research/reconstruction/graphes/LOOKUP_AUDIT.md).
-La CI couvre 270 graphes et quatre configurations. La version sans filtre
+La version sans filtre
 reste le défaut au vu des temps CPU mesurés.
+
+La [suspension expérimentale à pas constant](research/reconstruction/graphes/STRIDE_BACKOFF.md)
+évite 11 790 consultations sur 120 580 dans le banc de 306 graphes.
+La CI compare cinq configurations. Une trace à changement de racine montre
+pourquoi la suspension reste désactivée par défaut.
 
 ## Reproductibilité FEP 6.0
 

@@ -1,6 +1,8 @@
 //! Single-threaded Linux x86_64 benchmark. See CACHE_BENCH.md.
 #[allow(dead_code)]
 mod probe;
+#[cfg(all(stride_backoff, heap, guarded))]
+mod stride_oracle;
 use probe::*;
 use std::hint::black_box;
 
@@ -232,6 +234,8 @@ struct GuardOracle<'a> {
     until: usize,
     stale: usize,
     skip: usize,
+    #[cfg(stride_backoff)]
+    schedule: stride_oracle::Schedule,
     rebuilt: usize,
     checks: usize,
     #[cfg(lookup_audit)]
@@ -239,7 +243,7 @@ struct GuardOracle<'a> {
 }
 #[cfg(all(heap, guarded))]
 impl<'a> GuardOracle<'a> {
-    fn observe(&mut self, r: &'a Route, lease: usize) {
+    fn observe(&mut self, r: &'a Route, lease: usize, _write: bool) {
         let prefix = |s: Option<&Route>| {
             s.filter(|t| t.root == r.root).map_or(0, |t| {
                 t.ports
@@ -251,6 +255,12 @@ impl<'a> GuardOracle<'a> {
         };
         let depth = r.ports.len();
         self.tick += 1;
+        #[cfg(stride_backoff)]
+        self.schedule.begin(
+            self.last.map_or(0, |p| p.ports.len()),
+            depth,
+            _write && self.adaptive && lease > 32,
+        );
         let mut reuse = prefix(self.last);
         if depth >= 4 && reuse < 4.max(depth - 3) {
             let mut swap = reuse == 0
@@ -260,49 +270,61 @@ impl<'a> GuardOracle<'a> {
             if self.skip > 0 {
                 self.skip -= 1;
             } else if let Some(other) = self.spare {
-                self.checks += 1;
-                let matched = prefix(other);
-                #[cfg(lookup_audit)]
-                {
-                    let k = 4.max(depth - 3);
-                    let bucket = match other {
-                        Some(t)
-                            if cfg!(any(root_filter, branch_filter, third_filter))
-                                && self.expire
-                                && t.ports.len() < k =>
+                #[cfg(stride_backoff)]
+                let due = self.schedule.due();
+                #[cfg(not(stride_backoff))]
+                let due = true;
+                if due {
+                    self.checks += 1;
+                    let matched = prefix(other);
+                    #[cfg(lookup_audit)]
+                    {
+                        let k = 4.max(depth - 3);
+                        let bucket = match other {
+                            Some(t)
+                                if cfg!(any(root_filter, branch_filter, third_filter))
+                                    && self.expire
+                                    && t.ports.len() < k =>
+                            {
+                                0
+                            }
+                            Some(t) if cfg!(root_filter) && self.expire && t.root != r.root => 1,
+                            _ if self.expire && cfg!(branch_filter) && matched < 1 => 1,
+                            _ if self.expire && cfg!(third_filter) && matched < 3 => 1,
+                            _ => 2,
+                        };
+                        self.lookup[bucket] += 1;
+                        if matched >= k {
+                            assert_eq!(bucket, 2);
+                            self.lookup[3] += 1;
+                            if self.adaptive {
+                                self.lookup[4] += (depth - k).min(matched - k + 1) as u64;
+                            }
+                        }
+                    }
+                    if matched >= 4.max(depth - 3) {
+                        #[cfg(stride_backoff)]
                         {
-                            0
+                            self.schedule = Default::default();
                         }
-                        Some(t) if cfg!(root_filter) && self.expire && t.root != r.root => 1,
-                        _ if self.expire && cfg!(branch_filter) && matched < 1 => 1,
-                        _ if self.expire && cfg!(third_filter) && matched < 3 => 1,
-                        _ => 2,
-                    };
-                    self.lookup[bucket] += 1;
-                    if matched >= k {
-                        assert_eq!(bucket, 2);
-                        self.lookup[3] += 1;
+                        reuse = 4.max(depth - 3);
+                        self.stale = self.tick + 32;
+                        self.until = if self.adaptive {
+                            self.tick
+                                + (self.until - self.tick + reuse)
+                                    .clamp(32, if lease > 32 { 4096 } else { 256 })
+                        } else {
+                            self.tick + lease
+                        };
                         if self.adaptive {
-                            self.lookup[4] += (depth - k).min(matched - k + 1) as u64;
+                            reuse = matched;
                         }
-                    }
-                }
-                if matched >= 4.max(depth - 3) {
-                    reuse = 4.max(depth - 3);
-                    self.stale = self.tick + 32;
-                    self.until = if self.adaptive {
-                        self.tick
-                            + (self.until - self.tick + reuse)
-                                .clamp(32, if lease > 32 { 4096 } else { 256 })
+                        swap = true;
                     } else {
-                        self.tick + lease
-                    };
-                    if self.adaptive {
-                        reuse = matched;
+                        #[cfg(stride_backoff)]
+                        self.schedule.missed();
+                        self.skip = if self.adaptive && lease > 32 { 0 } else { 6 };
                     }
-                    swap = true;
-                } else {
-                    self.skip = if self.adaptive && lease > 32 { 0 } else { 6 };
                 }
             }
             if swap {
@@ -318,6 +340,10 @@ impl<'a> GuardOracle<'a> {
             && (self.tick == self.until
                 || (self.adaptive && lease == 32 && self.tick == self.stale))
         {
+            #[cfg(stride_backoff)]
+            {
+                self.schedule = Default::default();
+            }
             self.spare = None;
             self.until = self.tick + 32;
             self.skip = 0;
@@ -354,6 +380,10 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
             Event::Reset => {
                 {
                     resets += 1;
+                    #[cfg(all(stride_backoff, adaptive))]
+                    {
+                        adapt.schedule = Default::default();
+                    }
                     #[cfg(adaptive)]
                     if resets == 2 {
                         adapt.adaptive = adapt.spare.is_some() && adapt.until > adapt.tick + 32;
@@ -381,11 +411,15 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         let q = suffix + usize::from(b > a);
         checks[2] += q;
         #[cfg(guarded)]
-        guard.observe(r, 32);
+        guard.observe(r, 32, false);
         #[cfg(expiry)]
-        expiry.observe(r, if resets > 1 { 2048 } else { 32 });
+        expiry.observe(r, if resets > 1 { 2048 } else { 32 }, false);
         #[cfg(adaptive)]
-        adapt.observe(r, if resets > 1 { 2048 } else { 32 });
+        adapt.observe(
+            r,
+            if resets > 1 { 2048 } else { 32 },
+            matches!(event, Event::Write(_)),
+        );
         #[cfg(not(guarded))]
         if resets == 1 {
             checks[3] += q;
@@ -515,6 +549,7 @@ fn main() {
         let sample = std::env::args().nth(2).as_deref() == Some("--sample");
         let (lengths, divisors): (&[usize], &[usize]) = match arg.as_str() {
             "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),
+            "--stride" => (&[37, 83, 123, 241, 349, 517], &[1, 2, 4]),
             "--validation" => (&[32, 65, 96, 129, 256, 384, 513, 768], &[1, 2, 5]),
             "--boundary" => (&[64, 101, 193, 320, 520], &[1, 8, 15, 16, 31, 32]),
             "--returns" => (&[23, 48, 79, 159, 257, 401, 511, 640], &[1, 2, 4]),
@@ -540,7 +575,9 @@ fn main() {
                             rows[start + i - 1] = vec![start + i];
                         }
                         if loops {
-                            rows[start + len - 1] = if arg == "--returns" {
+                            rows[start + len - 1] = if arg == "--stride" {
+                                vec![n + m - 1, n / 3, n, 0, n + m / 3]
+                            } else if arg == "--returns" {
                                 vec![n, 0, n / 2, n + m / 2]
                             } else {
                                 vec![0, n, n + m - 1]
