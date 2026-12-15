@@ -172,6 +172,14 @@ trop courts pour être réutilisés et restitue les vecteurs secondaires après
 inactivité. Sur fanout512, le pic demandé revient de 187 136 à 146 176 octets.
 Les réallocations peuvent augmenter sur les bras alternés.
 
+### Durée de conservation adaptative
+
+[AdaptiveLease](research/reconstruction/graphes/RETENTION.md) libère le chemin
+secondaire après 32 commandes sans réutilisation en découverte. Sur 132 graphes
+à deux bras, la politique réduit les réallocations et les octets demandés
+dans 56 cas face à Expiring. Les pics sont identiques dans tous les cas.
+Shared reste le choix par défaut.
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :

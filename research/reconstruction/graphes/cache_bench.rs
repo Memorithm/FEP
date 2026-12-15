@@ -158,13 +158,18 @@ impl TryProbe for Replay<'_> {
 }
 #[cfg(all(expiry, not(guarded)))]
 compile_error!("use --cfg guarded with --cfg expiry");
+#[cfg(all(adaptive, not(expiry)))]
+compile_error!("use --cfg expiry with --cfg adaptive");
 const MODES: [CachePolicy; 4] = [
     CachePolicy::Shared,
     #[cfg(not(expiry))]
     CachePolicy::SplitDecoding,
     #[cfg(expiry)]
     CachePolicy::Expiring,
+    #[cfg(not(adaptive))]
     CachePolicy::BestPrefix,
+    #[cfg(adaptive)]
+    CachePolicy::AdaptiveLease,
     #[cfg(not(guarded))]
     CachePolicy::BestThenSplit,
     #[cfg(guarded)]
@@ -222,8 +227,10 @@ struct GuardOracle<'a> {
     last: Option<&'a Route>,
     spare: Option<Option<&'a Route>>,
     expire: bool,
+    adaptive: bool,
     tick: usize,
     until: usize,
+    stale: usize,
     skip: usize,
     rebuilt: usize,
     checks: usize,
@@ -254,7 +261,14 @@ impl<'a> GuardOracle<'a> {
                 self.checks += 1;
                 if prefix(other) >= 4.max(depth - 3) {
                     reuse = 4.max(depth - 3);
-                    self.until = self.tick + lease;
+                    self.stale = self.tick + 32;
+                    self.until = if self.adaptive {
+                        self.tick
+                            + (self.until - self.tick + reuse)
+                                .clamp(32, if lease > 32 { 4096 } else { 256 })
+                    } else {
+                        self.tick + lease
+                    };
                     swap = true;
                 } else {
                     self.skip = 6;
@@ -262,12 +276,17 @@ impl<'a> GuardOracle<'a> {
             }
             if swap {
                 if self.spare.is_none() {
-                    self.until = self.tick + lease;
+                    self.stale = self.tick + 32;
+                    self.until = self.tick + if self.adaptive { 32 } else { lease };
                 }
                 self.spare = Some(self.last);
             }
         }
-        if self.expire && self.spare.is_some() && self.tick == self.until {
+        if self.expire
+            && self.spare.is_some()
+            && (self.tick == self.until
+                || (self.adaptive && lease == 32 && self.tick == self.stale))
+        {
             self.spare = None;
             self.until = self.tick + 32;
             self.skip = 0;
@@ -291,6 +310,12 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         expire: true,
         ..Default::default()
     };
+    #[cfg(adaptive)]
+    let mut adapt = GuardOracle {
+        expire: true,
+        adaptive: true,
+        ..Default::default()
+    };
     let mut checks = [0; 4];
     let mut rebuilt = 0;
     for event in &log.trace {
@@ -298,6 +323,13 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
             Event::Reset => {
                 {
                     resets += 1;
+                    #[cfg(adaptive)]
+                    if resets == 2 {
+                        adapt.adaptive = adapt.spare.is_some() && adapt.until > adapt.tick + 32;
+                        if adapt.adaptive {
+                            adapt.until = adapt.tick + 16 * (adapt.until - adapt.tick);
+                        }
+                    }
                 }
                 continue;
             }
@@ -321,6 +353,8 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         guard.observe(r, 32);
         #[cfg(expiry)]
         expiry.observe(r, if resets > 1 { 2048 } else { 32 });
+        #[cfg(adaptive)]
+        adapt.observe(r, if resets > 1 { 2048 } else { 32 });
         #[cfg(not(guarded))]
         if resets == 1 {
             checks[3] += q;
@@ -341,7 +375,14 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         checks[1] = expiry.checks;
     }
     assert!(resets >= 1);
+    #[cfg(not(adaptive))]
     assert_eq!(rebuilt as u64, preps[2].rebuilt_ports);
+    #[cfg(adaptive)]
+    {
+        assert!(rebuilt <= preps[0].rebuilt_ports as usize);
+        assert_eq!(adapt.rebuilt as u64, preps[2].rebuilt_ports);
+        checks[2] = adapt.checks;
+    }
     checks
 }
 fn bench(name: &str, g: Graph, batch: usize) {
@@ -415,6 +456,44 @@ fn main() {
     println!("graph,probe,cache,steps,rebuilt,allocs,reallocs,requested_bytes,peak_live_bytes,secondary_lookups");
     #[cfg(not(heap))]
     println!("graph,probe,cache,round,batch,thread_cpu_ns");
+    #[cfg(all(heap, adaptive))]
+    if let Some(arg) = std::env::args().nth(1) {
+        let (lengths, divisors): (&[usize], &[usize]) = match arg.as_str() {
+            "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),
+            "--validation" => (&[32, 65, 96, 129, 256, 384, 513, 768], &[1, 2, 5]),
+            "--boundary" => (&[64, 101, 193, 320, 520], &[1, 8, 15, 16, 31, 32]),
+            _ => panic!("expected --sweep, --validation or --boundary"),
+        };
+        for &n in lengths {
+            for &divisor in divisors {
+                let m = if arg == "--boundary" {
+                    n - divisor
+                } else {
+                    n / divisor
+                };
+                for loops in [false, true] {
+                    let mut rows = vec![vec![]; n + m];
+                    for (start, len) in [(0, n), (n, m)] {
+                        for i in 1..len {
+                            rows[start + i - 1] = vec![start + i];
+                        }
+                        if loops {
+                            rows[start + len - 1] = vec![0, n, n + m - 1];
+                        }
+                    }
+                    bench(
+                        &format!("arms_{n}_{m}_{}", usize::from(loops)),
+                        Graph {
+                            roots: vec![0, n],
+                            sources: rows,
+                        },
+                        8,
+                    );
+                }
+            }
+        }
+        return;
+    }
     let n = 512;
     let mut chain: Vec<Vec<usize>> = (1..n).map(|i| vec![i]).collect();
     chain.push((0..n).collect());

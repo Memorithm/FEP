@@ -73,6 +73,12 @@ pub enum CachePolicy {
     /// Guarded with deep-only admission and a phase-dependent idle limit.
     /// Wait 32 routed commands after eviction before re-admission.
     Expiring,
+    /// Start with 32 commands. Secondary hits extend retention in
+    /// proportion to the reused prefix, with phase-specific caps.
+    /// Discovery expires after 32 consecutive routed commands without a hit.
+    /// Without surplus credit at decoding, use Expiring for the rest of the run.
+    /// After adaptive eviction, pre-size newly admitted buffers geometrically.
+    AdaptiveLease,
 }
 
 /// Inclusive limits. Route steps count port traversals requested in read/write
@@ -272,6 +278,31 @@ fn shorter_terminal(paths: &Witnesses, code: usize, step: usize, cutoff: usize) 
     high < cutoff && cutoff - high <= step && paths.entries[code].depth < paths.entries[high].depth
 }
 
+// A compact key stores the root at depth zero and the parent elsewhere.
+// The route already owns the matching port. Both vectors move together.
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct CacheKey(usize);
+
+impl CacheKey {
+    fn encode(access: Access) -> Self {
+        match access {
+            Access::Root(root) => Self(root),
+            Access::Child { parent, .. } => Self(parent),
+        }
+    }
+
+    fn matches(keys: &[Self], route: &Route, depth: usize, access: Access) -> bool {
+        match access {
+            Access::Root(root) => depth == 0 && keys.first() == Some(&Self(root)),
+            Access::Child { parent, port } => {
+                depth > 0
+                    && keys.get(depth) == Some(&Self(parent))
+                    && route.ports.get(depth - 1) == Some(&port)
+            }
+        }
+    }
+}
+
 struct Controller<'a, P: TryProbe> {
     probe: &'a mut P,
     limits: Limits,
@@ -279,13 +310,15 @@ struct Controller<'a, P: TryProbe> {
     preparation: PreparationStats,
     cache_policy: CachePolicy,
     lifetime: u16,
+    idle: u8,
+    presize_on_admission: bool,
     cooldown: u8,
     write_active: bool,
-    spare: Option<(Route, Vec<Access>)>,
+    spare: Option<(Route, Vec<CacheKey>)>,
     scratch: Route,
     // Structural access at every depth, including Root at depth zero. The
     // cache describes requested paths even when their last port was absent.
-    cached: Vec<Access>,
+    cached: Vec<CacheKey>,
     // Reverse-order suffix, reused between commands instead of reallocating.
     suffix: Vec<Access>,
 }
@@ -326,6 +359,15 @@ impl<P: TryProbe> Controller<'_, P> {
 
     fn reset(&mut self) -> Result<(), ErrorKind<P::Error>> {
         self.charge(Operation::Reset, 0)?;
+        // A stale discovery path must not earn a long decoding lease.
+        if self.stats.resets == 2 && self.cache_policy == CachePolicy::AdaptiveLease {
+            if self.spare.is_some() && self.lifetime > 32 {
+                self.lifetime *= 16;
+            } else {
+                self.cache_policy = CachePolicy::Expiring;
+            }
+        }
+
         self.probe.reset().map_err(|source| ErrorKind::Probe {
             operation: Operation::Reset,
             source,
@@ -342,7 +384,8 @@ impl<P: TryProbe> Controller<'_, P> {
         self.charge(operation, depth)?;
         // Observe adjacency before selecting the cache. A rejected operation
         // cannot switch slots. Resets never enter this function.
-        let unchanged = self.cached.last() == Some(&access);
+        let unchanged = self.scratch.ports.len() == depth
+            && CacheKey::matches(&self.cached, &self.scratch, depth, access);
         if self.cache_policy == CachePolicy::SplitDecoding {
             if let Some((route, nodes)) = &mut self.spare {
                 let writing = operation == Operation::Write;
@@ -364,7 +407,8 @@ impl<P: TryProbe> Controller<'_, P> {
         // Matching it at the same depth therefore matches the entire prefix.
         self.suffix.clear();
         // A single checkpoint. Zero disables it for shallow requests.
-        let expires = self.cache_policy == CachePolicy::Expiring;
+        let adaptive = self.cache_policy == CachePolicy::AdaptiveLease;
+        let expires = adaptive || self.cache_policy == CachePolicy::Expiring;
         let mut hit = false;
         let checkpoint = if (self.cache_policy == CachePolicy::Guarded || expires) && depth >= 4 {
             (depth - 3).max(4)
@@ -380,11 +424,13 @@ impl<P: TryProbe> Controller<'_, P> {
                 self.cache_policy,
                 CachePolicy::BestPrefix | CachePolicy::BestThenSplit
             ) {
-                if cursor_depth > 0 && self.cached.get(cursor_depth) == Some(&access) {
+                if cursor_depth > 0
+                    && CacheKey::matches(&self.cached, &self.scratch, cursor_depth, access)
+                {
                     break Some(cursor_depth);
                 }
                 let (route, nodes) = self.spare.as_mut().expect("two prefix slots");
-                if cursor_depth == 0 || nodes.get(cursor_depth) == Some(&access) {
+                if cursor_depth == 0 || CacheKey::matches(nodes, route, cursor_depth, access) {
                     std::mem::swap(route, &mut self.scratch);
                     std::mem::swap(nodes, &mut self.cached);
                     if cursor_depth == 0 {
@@ -393,14 +439,14 @@ impl<P: TryProbe> Controller<'_, P> {
                     }
                     break Some(cursor_depth);
                 }
-            } else if self.cached.get(cursor_depth) == Some(&access) {
+            } else if CacheKey::matches(&self.cached, &self.scratch, cursor_depth, access) {
                 break Some(cursor_depth);
             }
             if checkpoint != 0 && cursor_depth == checkpoint {
                 if self.cooldown > 0 {
                     self.cooldown -= 1;
                 } else if let Some((route, nodes)) = &mut self.spare {
-                    if nodes.get(cursor_depth) == Some(&access) {
+                    if CacheKey::matches(nodes, route, cursor_depth, access) {
                         hit = true;
                         std::mem::swap(route, &mut self.scratch);
                         std::mem::swap(nodes, &mut self.cached);
@@ -427,13 +473,34 @@ impl<P: TryProbe> Controller<'_, P> {
             // Without one, it counts requests barred from reallocation.
             seed &= self.cached.len() > 4;
             // Decoding may alternate long runs of writes and reads.
-            let lease = if self.stats.resets > 1 { 2048 } else { 32 };
+            let lease = if adaptive {
+                32
+            } else if self.stats.resets > 1 {
+                2048
+            } else {
+                32
+            };
             if hit {
-                self.lifetime = lease;
+                self.idle = 0;
+                self.lifetime = if adaptive {
+                    let credit = checkpoint.min(4096) as u16;
+                    let cap = if self.stats.resets > 1 { 4096 } else { 256 };
+                    self.lifetime
+                        .saturating_sub(1)
+                        .saturating_add(credit)
+                        .clamp(32, cap)
+                } else {
+                    lease
+                };
             } else if self.spare.is_some() {
                 self.lifetime -= 1;
-                if self.lifetime == 0 {
+                if adaptive && self.stats.resets < 2 {
+                    self.idle += 1;
+                }
+                if self.lifetime == 0 || self.idle == 32 {
+                    self.idle = 0;
                     self.spare = None;
+                    self.presize_on_admission |= adaptive;
                     self.cooldown = 0;
                     self.lifetime = 32;
                     seed = false;
@@ -446,13 +513,25 @@ impl<P: TryProbe> Controller<'_, P> {
             }
         }
         let common = if seed {
+            // After an adaptive eviction, avoid growing both empty vectors
+            // by successive pushes on readmission. The full suffix already
+            // exists, so depth + 1 fits. Keep geometric slack for later steps.
+            let presize = self.presize_on_admission;
             let (route, nodes) = self.spare.get_or_insert_with(|| {
                 (
                     Route {
                         root: 0,
-                        ports: vec![],
+                        ports: Vec::with_capacity(if presize {
+                            depth.next_power_of_two()
+                        } else {
+                            0
+                        }),
                     },
-                    vec![],
+                    Vec::with_capacity(if presize {
+                        (depth + 1).next_power_of_two()
+                    } else {
+                        0
+                    }),
                 )
             });
             std::mem::swap(route, &mut self.scratch);
@@ -477,7 +556,7 @@ impl<P: TryProbe> Controller<'_, P> {
                 Access::Root(root) => self.scratch.root = root,
                 Access::Child { port, .. } => self.scratch.ports.push(port),
             }
-            self.cached.push(node);
+            self.cached.push(CacheKey::encode(node));
         }
         // charge() has already accepted the complete depth and call. These
         // nonnegative partitions are bounded by the checked route_steps total;
@@ -923,6 +1002,8 @@ pub fn reconstruct_with_cache<P: TryProbe>(
     let mut controller = Controller {
         cache_policy,
         lifetime: 0,
+        idle: 0,
+        presize_on_admission: false,
         cooldown: 0,
         write_active: false,
         spare: matches!(
@@ -1047,6 +1128,8 @@ mod guarded_tests {
             preparation: PreparationStats::default(),
             cache_policy,
             lifetime: 0,
+            idle: 0,
+            presize_on_admission: false,
             cooldown: 0,
             write_active: false,
             spare: None,
@@ -1102,5 +1185,85 @@ mod guarded_tests {
             c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
         }
         assert!(c.spare.is_none());
+    }
+
+    #[test]
+    fn compact_keys_distinguish_root_parent_and_sibling_ports() {
+        let route = Route {
+            root: 3,
+            ports: vec![5],
+        };
+        let keys = [CacheKey(3), CacheKey(3)];
+        let child = |parent, port| Access::Child { parent, port };
+        assert!(CacheKey::matches(&keys, &route, 0, Access::Root(3)));
+        assert!(!CacheKey::matches(&keys, &route, 1, Access::Root(3)));
+        assert!(!CacheKey::matches(&keys, &route, 0, child(3, 5)));
+        assert!(CacheKey::matches(&keys, &route, 1, child(3, 5)));
+        assert!(!CacheKey::matches(&keys, &route, 1, child(3, 6)));
+        assert!(!CacheKey::matches(&keys, &route, 1, child(4, 5)));
+        assert!(!CacheKey::matches(&keys, &route, 2, child(3, 5)));
+    }
+
+    #[test]
+    fn idle_limit_precedes_credit_and_allows_last_chance_hit() {
+        let paths = fixture();
+        let at = |root: usize| paths.entries[root * 8 + 7].access;
+        for rescue in [false, true] {
+            let mut idle = Idle;
+            let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+            c.reset().unwrap();
+            for i in 0..82 {
+                c.prepare(&paths, at(i % 2), Operation::Read).unwrap();
+            }
+            for _ in 0..31 {
+                c.prepare(&paths, at(1), Operation::Read).unwrap();
+            }
+            assert_eq!(c.idle, 31);
+            assert!(c.lifetime > 32);
+            c.limits.max_route_len = 6;
+            assert!(c.prepare(&paths, at(1), Operation::Write).is_err());
+            assert_eq!(c.idle, 31);
+            c.limits = Limits::UNBOUNDED;
+            c.prepare(&paths, at(usize::from(!rescue)), Operation::Write)
+                .unwrap();
+            assert_eq!(c.idle, 0);
+            assert_eq!(c.spare.is_some(), rescue);
+            c.reset().unwrap();
+            assert_eq!(c.cache_policy == CachePolicy::AdaptiveLease, rescue);
+            if !rescue {
+                for _ in 0..32 {
+                    c.prepare(&paths, at(1), Operation::Read).unwrap();
+                }
+                c.prepare(&paths, at(0), Operation::Read).unwrap();
+                assert_eq!(c.lifetime, 2048);
+            }
+        }
+    }
+
+    #[test]
+    fn only_earned_time_crosses_the_phase_boundary() {
+        let paths = fixture();
+        let mut idle = Idle;
+        for hits in [0, 1, 80] {
+            let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+            c.reset().unwrap();
+            let at = |root: usize| paths.entries[root * 8 + 7].access;
+            for i in 0..hits + 2 {
+                c.prepare(&paths, at(i % 2), Operation::Read).unwrap();
+            }
+            // Each hit reuses four ports after one unit of ageing.
+            let expected = (32 + 3 * hits).min(256) as u16;
+            assert_eq!(c.lifetime, expected);
+            c.reset().unwrap();
+            let extended = if hits == 0 { 32 } else { expected * 16 };
+            assert_eq!(c.lifetime, extended);
+            c.reset().unwrap();
+            assert_eq!(c.lifetime, extended);
+            for _ in 0..extended {
+                c.prepare(&paths, at((hits + 1) % 2), Operation::Read)
+                    .unwrap();
+            }
+            assert!(c.spare.is_none());
+        }
     }
 }

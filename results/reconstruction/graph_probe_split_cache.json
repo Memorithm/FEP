@@ -282,6 +282,50 @@
         102,
         65
       ]
+    ],
+    "adaptive": [
+      [
+        3877496,
+        1040,
+        168,
+        102,
+        63
+      ],
+      [
+        3938661,
+        992,
+        160,
+        102,
+        63
+      ],
+      [
+        3877496,
+        1040,
+        168,
+        102,
+        63
+      ],
+      [
+        3938661,
+        992,
+        160,
+        102,
+        63
+      ],
+      [
+        12210468,
+        1289,
+        194,
+        100,
+        63
+      ],
+      [
+        16569000,
+        1227,
+        159,
+        100,
+        63
+      ]
     ]
   },
   "best_columns": [
@@ -309,6 +353,13 @@
     "hits_after_suspension"
   ],
   "expiry_columns": [
+    "rebuilt",
+    "secondary_checks",
+    "hits",
+    "admissions",
+    "evictions_before_return"
+  ],
+  "adaptive_columns": [
     "rebuilt",
     "secondary_checks",
     "hits",
