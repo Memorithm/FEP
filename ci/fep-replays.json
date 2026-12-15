@@ -633,7 +633,8 @@
         "best_fanout",
         "hybrid",
         "hybrid_fanout",
-        "guarded"
+        "guarded",
+        "expiry"
       ]
     }
   ]

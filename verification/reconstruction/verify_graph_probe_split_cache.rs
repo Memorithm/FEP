@@ -34,6 +34,11 @@ struct Lab<'a> {
     last: Option<Route>,
     slots: [Option<Route>; 2],
     discovery: u64,
+    expiry: bool,
+    routed: u64,
+    deadline: u64,
+    releases: u64,
+    admissions: u64,
     guard: bool,
     skip: usize,
     skips: u64,
@@ -58,6 +63,11 @@ impl<'a> Lab<'a> {
             last: None,
             slots: [None, None],
             discovery: u64::MAX,
+            expiry: false,
+            routed: 0,
+            deadline: 0,
+            releases: 0,
+            admissions: 0,
             guard: false,
             skip: 0,
             skips: 0,
@@ -104,6 +114,8 @@ impl<'a> Lab<'a> {
                 usize::from(self.stats.calls > self.discovery && operation == Operation::Write);
             let mut common = prefix(&self.slots[slot]);
             let d = route.ports.len();
+            self.routed += 1;
+            let mut used = false;
             if self.guard && d >= 4 && common < 4.max(d - 3) {
                 if self.skip > 0 {
                     self.skip -= 1;
@@ -113,6 +125,7 @@ impl<'a> Lab<'a> {
                     let level = 4.max(d - 3);
                     if prefix(&self.slots[1]) >= level {
                         common = level;
+                        used = true;
                         self.slots.swap(0, 1);
                         self.wins += 1;
                         self.retries += u64::from(self.retry);
@@ -122,8 +135,26 @@ impl<'a> Lab<'a> {
                         self.retry = true;
                     }
                 }
-                if common == 0 {
+                if common == 0
+                    && (!self.expiry
+                        || (self.last.as_ref().is_some_and(|r| r.ports.len() >= 4)
+                            && (self.slots[1].is_some() || self.routed > self.deadline)))
+                {
+                    if self.expiry && self.slots[1].is_none() {
+                        self.deadline = self.routed + if self.stats.resets > 1 { 2048 } else { 32 };
+                        self.admissions += 1;
+                    }
                     self.slots.swap(0, 1);
+                }
+            }
+            if self.expiry && self.slots[1].is_some() {
+                if used {
+                    self.deadline = self.routed + if self.stats.resets > 1 { 2048 } else { 32 };
+                } else if self.routed == self.deadline {
+                    self.slots[1] = None;
+                    self.skip = 0;
+                    self.releases += 1;
+                    self.deadline = self.routed + 32;
                 }
             }
             if self.best && self.stats.calls <= self.discovery {
@@ -242,7 +273,7 @@ fn pair(
     l: Limits,
     f: Faults,
     capture: bool,
-) -> [u64; 12] {
+) -> [u64; 17] {
     let mut a = Lab::new(g, capture, f);
     let mut b = Lab::new(g, capture, f);
     b.discovery = discovery(g);
@@ -254,12 +285,16 @@ fn pair(
     hybrid.discovery = b.discovery;
     let mut guard = Lab::new(g, capture, f);
     guard.guard = true;
-    let mut counts = [0; 12];
+    let mut exp = Lab::new(g, capture, f);
+    exp.expiry = true;
+    exp.guard = true;
+    let mut counts = [0; 17];
     for (policy, b, index) in [
         (CachePolicy::SplitDecoding, &mut b, 1),
         (CachePolicy::BestPrefix, &mut c, 2),
         (CachePolicy::BestThenSplit, &mut hybrid, 5),
         (CachePolicy::Guarded, &mut guard, 7),
+        (CachePolicy::Expiring, &mut exp, 12),
     ] {
         let y = reconstruct_with_cache(g.roots.len(), b, l, r, m, policy);
         assert_eq!(a.calls, b.calls);
@@ -306,7 +341,9 @@ fn pair(
     assert!(counts[5] <= counts[1]);
     counts[6] = hybrid.extra_checks;
     assert!(counts[7] <= counts[0]);
-    counts[8..].copy_from_slice(&[guard.extra_checks, guard.wins, guard.skips, guard.retries]);
+    assert!(counts[12] <= counts[0]);
+    counts[13..].copy_from_slice(&[exp.extra_checks, exp.wins, exp.admissions, exp.releases]);
+    counts[8..12].copy_from_slice(&[guard.extra_checks, guard.wins, guard.skips, guard.retries]);
     counts
 }
 #[derive(Default)]
@@ -316,20 +353,25 @@ struct Totals {
     best: [[u64; 6]; 6],
     hybrid: [[u64; 4]; 6],
     guarded: [[u64; 6]; 6],
+    expiry: [[u64; 5]; 6],
 }
 impl Totals {
     fn check(&mut self, g: &Graph) {
         self.cases += 1;
         for (i, r) in POLICIES.into_iter().enumerate() {
             for (j, m) in MARKS.into_iter().enumerate() {
-                let [u, v, w, checks, wins, h, hchecks, z, q, hits, skips, retries] = pair(
-                    g,
-                    r,
-                    m,
-                    Limits::UNBOUNDED,
-                    Faults::default(),
-                    g.sources.len() < 4096,
-                );
+                let [u, v, w, checks, wins, h, hchecks, z, q, hits, skips, retries, e, eq, eh, ad, rel] =
+                    pair(
+                        g,
+                        r,
+                        m,
+                        Limits::UNBOUNDED,
+                        Faults::default(),
+                        g.sources.len() < 4096,
+                    );
+                for (a, b) in self.expiry[2 * i + j].iter_mut().zip([e, eq, eh, ad, rel]) {
+                    *a += b;
+                }
                 for (a, b) in self.guarded[2 * i + j].iter_mut().zip([
                     z,
                     u64::from(z < u),
@@ -613,7 +655,7 @@ fn main() {
         assert!(row[4] > 0 && row[5] > 0);
     }
     println!(
-        r#"{{"status":"PASS_EXACT","cases":{},"interrupted":{},"rows":{:?},"fanout":{:?},"best":{:?},"best_fanout":{:?},"hybrid":{:?},"hybrid_fanout":{:?},"guarded":{:?}}}"#,
+        r#"{{"status":"PASS_EXACT","cases":{},"interrupted":{},"rows":{:?},"fanout":{:?},"best":{:?},"best_fanout":{:?},"hybrid":{:?},"hybrid_fanout":{:?},"guarded":{:?},"expiry":{:?}}}"#,
         totals.cases,
         interrupted,
         totals.rows,
@@ -622,6 +664,7 @@ fn main() {
         best_fanout,
         totals.hybrid,
         hybrid_fanout,
-        totals.guarded
+        totals.guarded,
+        totals.expiry
     );
 }
