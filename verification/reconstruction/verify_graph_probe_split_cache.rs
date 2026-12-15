@@ -34,6 +34,11 @@ struct Lab<'a> {
     last: Option<Route>,
     slots: [Option<Route>; 2],
     discovery: u64,
+    guard: bool,
+    skip: usize,
+    skips: u64,
+    retries: u64,
+    retry: bool,
     best: bool,
     extra_checks: u64,
     wins: u64,
@@ -53,6 +58,11 @@ impl<'a> Lab<'a> {
             last: None,
             slots: [None, None],
             discovery: u64::MAX,
+            guard: false,
+            skip: 0,
+            skips: 0,
+            retries: 0,
+            retry: false,
             best: false,
             extra_checks: 0,
             wins: 0,
@@ -93,6 +103,29 @@ impl<'a> Lab<'a> {
             let mut slot =
                 usize::from(self.stats.calls > self.discovery && operation == Operation::Write);
             let mut common = prefix(&self.slots[slot]);
+            let d = route.ports.len();
+            if self.guard && d >= 4 && common < 4.max(d - 3) {
+                if self.skip > 0 {
+                    self.skip -= 1;
+                    self.skips += 1;
+                } else if self.slots[1].is_some() {
+                    self.extra_checks += 1;
+                    let level = 4.max(d - 3);
+                    if prefix(&self.slots[1]) >= level {
+                        common = level;
+                        self.slots.swap(0, 1);
+                        self.wins += 1;
+                        self.retries += u64::from(self.retry);
+                        self.retry = false;
+                    } else {
+                        self.skip = 6;
+                        self.retry = true;
+                    }
+                }
+                if common == 0 {
+                    self.slots.swap(0, 1);
+                }
+            }
             if self.best && self.stats.calls <= self.discovery {
                 // Vector oracle: slot zero is always the previous command.
                 assert_eq!(self.slots[0], self.last);
@@ -202,7 +235,14 @@ fn discovery(g: &Graph) -> u64 {
     }
     count as u64
 }
-fn pair(g: &Graph, r: ResetPolicy, m: MarkPolicy, l: Limits, f: Faults, capture: bool) -> [u64; 7] {
+fn pair(
+    g: &Graph,
+    r: ResetPolicy,
+    m: MarkPolicy,
+    l: Limits,
+    f: Faults,
+    capture: bool,
+) -> [u64; 12] {
     let mut a = Lab::new(g, capture, f);
     let mut b = Lab::new(g, capture, f);
     b.discovery = discovery(g);
@@ -212,11 +252,14 @@ fn pair(g: &Graph, r: ResetPolicy, m: MarkPolicy, l: Limits, f: Faults, capture:
     let mut hybrid = Lab::new(g, capture, f);
     hybrid.best = true;
     hybrid.discovery = b.discovery;
-    let mut counts = [0; 7];
+    let mut guard = Lab::new(g, capture, f);
+    guard.guard = true;
+    let mut counts = [0; 12];
     for (policy, b, index) in [
         (CachePolicy::SplitDecoding, &mut b, 1),
         (CachePolicy::BestPrefix, &mut c, 2),
         (CachePolicy::BestThenSplit, &mut hybrid, 5),
+        (CachePolicy::Guarded, &mut guard, 7),
     ] {
         let y = reconstruct_with_cache(g.roots.len(), b, l, r, m, policy);
         assert_eq!(a.calls, b.calls);
@@ -262,6 +305,8 @@ fn pair(g: &Graph, r: ResetPolicy, m: MarkPolicy, l: Limits, f: Faults, capture:
     counts[4] = c.wins;
     assert!(counts[5] <= counts[1]);
     counts[6] = hybrid.extra_checks;
+    assert!(counts[7] <= counts[0]);
+    counts[8..].copy_from_slice(&[guard.extra_checks, guard.wins, guard.skips, guard.retries]);
     counts
 }
 #[derive(Default)]
@@ -270,13 +315,14 @@ struct Totals {
     rows: [[u64; 4]; 6],
     best: [[u64; 6]; 6],
     hybrid: [[u64; 4]; 6],
+    guarded: [[u64; 6]; 6],
 }
 impl Totals {
     fn check(&mut self, g: &Graph) {
         self.cases += 1;
         for (i, r) in POLICIES.into_iter().enumerate() {
             for (j, m) in MARKS.into_iter().enumerate() {
-                let [u, v, w, checks, wins, h, hchecks] = pair(
+                let [u, v, w, checks, wins, h, hchecks, z, q, hits, skips, retries] = pair(
                     g,
                     r,
                     m,
@@ -284,6 +330,16 @@ impl Totals {
                     Faults::default(),
                     g.sources.len() < 4096,
                 );
+                for (a, b) in self.guarded[2 * i + j].iter_mut().zip([
+                    z,
+                    u64::from(z < u),
+                    q,
+                    hits,
+                    skips,
+                    retries,
+                ]) {
+                    *a += b;
+                }
                 for (a, b) in self.hybrid[2 * i + j].iter_mut().zip([
                     h,
                     u64::from(h < v),
@@ -553,8 +609,11 @@ fn main() {
             }
         }
     }
+    for row in totals.guarded {
+        assert!(row[4] > 0 && row[5] > 0);
+    }
     println!(
-        r#"{{"status":"PASS_EXACT","cases":{},"interrupted":{},"rows":{:?},"fanout":{:?},"best":{:?},"best_fanout":{:?},"hybrid":{:?},"hybrid_fanout":{:?}}}"#,
+        r#"{{"status":"PASS_EXACT","cases":{},"interrupted":{},"rows":{:?},"fanout":{:?},"best":{:?},"best_fanout":{:?},"hybrid":{:?},"hybrid_fanout":{:?},"guarded":{:?}}}"#,
         totals.cases,
         interrupted,
         totals.rows,
@@ -562,6 +621,7 @@ fn main() {
         totals.best,
         best_fanout,
         totals.hybrid,
-        hybrid_fanout
+        hybrid_fanout,
+        totals.guarded
     );
 }

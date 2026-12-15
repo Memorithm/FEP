@@ -632,7 +632,8 @@
         "best",
         "best_fanout",
         "hybrid",
-        "hybrid_fanout"
+        "hybrid_fanout",
+        "guarded"
       ]
     }
   ]

@@ -67,6 +67,9 @@ pub enum CachePolicy {
     /// BestPrefix in discovery, then SplitDecoding with an empty write
     /// path. Never rebuilds more ports than SplitDecoding.
     BestThenSplit,
+    /// Suppress shallow secondary lookups, bound each search to one
+    /// lookup and skip six eligible misses after an unsuccessful search.
+    Guarded,
 }
 
 /// Inclusive limits. Route steps count port traversals requested in read/write
@@ -272,6 +275,7 @@ struct Controller<'a, P: TryProbe> {
     stats: Stats,
     preparation: PreparationStats,
     cache_policy: CachePolicy,
+    cooldown: u8,
     write_active: bool,
     spare: Option<(Route, Vec<Access>)>,
     scratch: Route,
@@ -355,6 +359,12 @@ impl<P: TryProbe> Controller<'_, P> {
         // paths are distinct, and a Child includes both its parent and port.
         // Matching it at the same depth therefore matches the entire prefix.
         self.suffix.clear();
+        // A single checkpoint. Zero disables it for shallow requests.
+        let checkpoint = if self.cache_policy == CachePolicy::Guarded && depth >= 4 {
+            (depth - 3).max(4)
+        } else {
+            0
+        };
         let mut cursor_depth = depth;
         let common = loop {
             // Both slots participate in a single ascent. At depth zero
@@ -380,6 +390,18 @@ impl<P: TryProbe> Controller<'_, P> {
             } else if self.cached.get(cursor_depth) == Some(&access) {
                 break Some(cursor_depth);
             }
+            if checkpoint != 0 && cursor_depth == checkpoint {
+                if self.cooldown > 0 {
+                    self.cooldown -= 1;
+                } else if let Some((route, nodes)) = &mut self.spare {
+                    if nodes.get(cursor_depth) == Some(&access) {
+                        std::mem::swap(route, &mut self.scratch);
+                        std::mem::swap(nodes, &mut self.cached);
+                        break Some(cursor_depth);
+                    }
+                    self.cooldown = 6;
+                }
+            }
             self.suffix.push(access);
             match access {
                 Access::Root(_) => break None,
@@ -390,6 +412,27 @@ impl<P: TryProbe> Controller<'_, P> {
             }
         };
         let reused = common.unwrap_or(0);
+        // No common port: seed the spare without copying the old path.
+        // Force root installation even if the primary root matched.
+        let common = if checkpoint != 0 && reused == 0 {
+            let (route, nodes) = self.spare.get_or_insert_with(|| {
+                (
+                    Route {
+                        root: 0,
+                        ports: vec![],
+                    },
+                    vec![],
+                )
+            });
+            std::mem::swap(route, &mut self.scratch);
+            std::mem::swap(nodes, &mut self.cached);
+            if common.is_some() {
+                self.suffix.push(access);
+            }
+            None
+        } else {
+            common
+        };
         if let Some(prefix) = common {
             // The matching cached entry exists, so prefix + 1 cannot overflow.
             self.cached.truncate(prefix + 1);
@@ -848,6 +891,7 @@ pub fn reconstruct_with_cache<P: TryProbe>(
 ) -> Result<Reconstruction, Failure<P::Error>> {
     let mut controller = Controller {
         cache_policy,
+        cooldown: 0,
         write_active: false,
         spare: matches!(
             cache_policy,
@@ -885,5 +929,93 @@ pub fn reconstruct_with_cache<P: TryProbe>(
             stats: controller.stats,
             preparation: controller.preparation,
         }),
+    }
+}
+
+#[cfg(test)]
+mod guarded_tests {
+    use super::*;
+    struct Idle;
+    impl TryProbe for Idle {
+        type Error = ();
+        fn reset(&mut self) -> Result<(), ()> {
+            Ok(())
+        }
+        fn read(&mut self, _: &Route) -> Result<u8, ()> {
+            unreachable!()
+        }
+        fn write(&mut self, _: &Route) -> Result<(), ()> {
+            unreachable!()
+        }
+    }
+
+    #[test]
+    fn miss_pauses_six_eligible_requests_then_hits_again() {
+        let mut paths = Witnesses::default();
+        for root in 0..3 {
+            for depth in 0..=7 {
+                let access = if depth == 0 {
+                    Access::Root(root)
+                } else {
+                    Access::Child {
+                        parent: paths.len() - 1,
+                        port: root,
+                    }
+                };
+                paths.entries.push(Representative { access, depth });
+            }
+        }
+        let mut idle = Idle;
+        let mut c = Controller {
+            probe: &mut idle,
+            limits: Limits::UNBOUNDED,
+            stats: Stats::default(),
+            preparation: PreparationStats::default(),
+            cache_policy: CachePolicy::Guarded,
+            cooldown: 0,
+            write_active: false,
+            spare: None,
+            scratch: Route {
+                root: 0,
+                ports: vec![],
+            },
+            cached: vec![],
+            suffix: vec![],
+        };
+        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access;
+        for root in [0, 1, 2] {
+            c.prepare(&paths, at(root, 3), Operation::Read).unwrap();
+            assert!(c.spare.is_none());
+        }
+        c.prepare(&paths, at(2, 7), Operation::Read).unwrap();
+        c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
+        c.prepare(&paths, at(1, 7), Operation::Read).unwrap();
+        assert_eq!(c.cooldown, 6);
+        c.reset().unwrap();
+        c.prepare(&paths, at(1, 7), Operation::Read).unwrap();
+        c.prepare(&paths, at(1, 3), Operation::Read).unwrap();
+        c.limits.max_route_len = 6;
+        assert_eq!(
+            c.prepare(&paths, at(0, 7), Operation::Read),
+            Err(ErrorKind::LimitExceeded(Limit::RouteLength))
+        );
+        assert_eq!(c.cooldown, 6);
+        c.limits = Limits::UNBOUNDED;
+        for (i, root) in [0, 1, 0, 1, 0, 1].into_iter().enumerate() {
+            let before = c.preparation.rebuilt_ports;
+            c.prepare(&paths, at(root, 7), Operation::Read).unwrap();
+            assert_eq!(c.preparation.rebuilt_ports - before, 7);
+            assert_eq!(c.cooldown as usize, 5 - i);
+        }
+        let before = c.preparation.rebuilt_ports;
+        c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
+        assert_eq!(c.preparation.rebuilt_ports - before, 3);
+        assert_eq!(
+            c.scratch,
+            Route {
+                root: 0,
+                ports: vec![0; 7]
+            }
+        );
     }
 }

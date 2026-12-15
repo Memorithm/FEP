@@ -158,6 +158,13 @@ deux chaînes alternées, BestPrefix diminue le temps CPU avec parcours dans
 36 paires sur 36. Sur l’étoile, il l’augmente dans les 36 paires. Ces mesures
 locales restent distinctes des certificats déterministes.
 
+### Limiter les recherches secondaires inutiles
+
+[Guarded](research/reconstruction/graphes/GUARDED.md) laisse les demandes
+courtes au cache principal. Sur un chemin profond, la variante essaie au plus
+une profondeur secondaire et suspend six occasions après un échec. La borne
+de reconstruction face à Shared est conservée. Le choix reste explicite.
+
 ## Reproductibilité FEP 6.0
 
 Python 3.10+ et un compilateur C (GCC, entiers 128 bits), sans dépendances tierces :
