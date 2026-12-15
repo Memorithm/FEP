@@ -180,10 +180,10 @@ Sur 180 graphes à deux bras, la politique reconstruit moins de ports dans
 177 cas et autant dans trois cas face à Expiring. Les consultations secondaires
 augmentent dans 33 cas. Shared reste le choix par défaut.
 
-Le [filtre expérimental de longueur et de racine](research/reconstruction/graphes/LOOKUP_AUDIT.md)
-évite 14 109 appels au comparateur de clés sur 85 467 essais d’AdaptiveLease.
-La CI couvre désormais 210 graphes. Le filtre reste désactivé par défaut
-car le gain de temps CPU dépend du graphe.
+Les [filtres expérimentaux par ancêtre](research/reconstruction/graphes/BRANCH_FILTER.md)
+étendent le [filtre de racine](research/reconstruction/graphes/LOOKUP_AUDIT.md).
+La CI couvre 270 graphes et quatre configurations. La version sans filtre
+reste le défaut au vu des temps CPU mesurés.
 
 ## Reproductibilité FEP 6.0
 

@@ -12,26 +12,29 @@ SRC = ROOT / "research/reconstruction/graphes"
 METRICS = ("rebuilt", "reallocs", "requested_bytes", "peak_live_bytes")
 
 
-def check(output, lengths, divisors, boundary=False, filtered=False):
+def check(output, lengths, divisors, boundary=False, variant="default"):
     expected = {(f"arms_{n}_{n - d if boundary else n // d}_{loop}", mode, policy)
                 for n in lengths for d in divisors for loop in (0, 1)
                 for mode in ("walk", "replay")
                 for policy in ("Shared", "Expiring", "AdaptiveLease", "Guarded")}
     counts = {}
     signature = {}
+    rejected = {}
+    field = "prefix_rejects" if variant in ("branch", "third") else "root_rejects"
     for row in csv.DictReader(io.StringIO(output)):
         key = row["graph"], row["probe"], row["cache"]
         if key in counts or key not in expected:
             raise ValueError(f"duplicate or unexpected measurement {key}")
         attempts, short, root, checks, hits, extra = (
             int(row[field]) for field in ("secondary_lookups", "short_rejects",
-                                         "root_rejects", "key_checks", "key_hits", "extension_checks"))
+                                         field, "key_checks", "key_hits", "extension_checks"))
         if min(attempts, short, root, checks, hits, extra) < 0:
             raise ValueError(f"negative lookup count {key}")
-        if not filtered and (short or root):
+        if variant == "default" and (short or root):
             raise ValueError(f"unexpected filter {key}")
         if attempts != short + root + checks or hits > checks or extra > 3 * hits:
             raise ValueError(f"inconsistent lookup counts {key}")
+        rejected[key] = (short, root)
         signature[key] = tuple(int(row[field]) for field in (
             "steps", "allocs", *METRICS, "secondary_lookups", "key_hits", "extension_checks"))
         counts[key] = tuple(int(row[field]) for field in METRICS)
@@ -46,12 +49,15 @@ def check(output, lengths, divisors, boundary=False, filtered=False):
                 if actual > limit:
                     raise ValueError(f"{graph}/{mode}: {metric} {actual} > {limit}")
 
-    return signature
+    return signature, rejected
+
 
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         binaries = []
-        for label, flags in [("default", []), ("filter", ["--cfg", "root_filter"])]:
+        variants = ("default", "root", "branch", "third")
+        for label in variants:
+            flags = [] if label == "default" else ["--cfg", label + "_filter"]
             binary = Path(tmp) / label
             tests = Path(tmp) / (label + "-tests")
             compiler = ["rustc", "--edition=2021", "-O", "--cfg", "lookup_audit", *flags]
@@ -65,19 +71,40 @@ def main():
         for option, lengths, divisors in [
             ("--sweep", [31, 63, 127, 255, 383, 641], [1, 3]),
             ("--validation", [32, 65, 96, 129, 256, 384, 513, 768], [1, 2, 5]),
+            ("--stem", [24, 49, 98, 197, 394], [1, 2, 3]),
+            ("--deep", [24, 49, 98, 197, 394], [1, 2, 3]),
             ("--fork", [24, 49, 98, 197, 394], [1, 2, 3]),
             ("--returns", [23, 48, 79, 159, 257, 401, 511, 640], [1, 2, 4]),
             ("--boundary", [64, 101, 193, 320, 520], [1, 8, 15, 16, 31, 32]),
         ]:
-            signatures = []
-            for index, binary in enumerate(binaries):
+            runs = {}
+            for variant, binary in zip(variants, binaries):
                 output = subprocess.check_output([binary, option], text=True, timeout=180)
-                signatures.append(check(output, lengths, divisors,
-                                        boundary=option == "--boundary", filtered=index == 1))
-            for key, values in signatures[0].items():
-                if signatures[1][key] != values:
-                    raise ValueError(f"{option} filter changed outcome {key}")
-    print("PASS readmission: 210 graphs x 2 modes x 4 metrics, filter on and off")
+                runs[variant] = check(output, lengths, divisors,
+                                      boundary=option == "--boundary", variant=variant)
+            for key, values in runs["default"][0].items():
+                previous = 0
+                for variant in variants[1:]:
+                    signature, rejected = runs[variant]
+                    if signature[key] != values:
+                        raise ValueError(f"{option} {variant} changed outcome {key}")
+                    short, prefix = rejected[key]
+                    if short != runs["root"][1][key][0] or prefix < previous:
+                        raise ValueError(f"{option} {variant} inconsistent rejections {key}")
+                    previous = prefix
+            # Verify that these fixtures actually exercise both sides of the filter.
+            if option in ("--fork", "--stem", "--deep"):
+                misses = []
+                for variant in variants[1:]:
+                    sig, rejects = runs[variant]
+                    misses.append(sum(v[-3] - sum(rejects[k]) - v[-2]
+                                      for k, v in sig.items() if k[2] == "AdaptiveLease"))
+                expected = {"--fork": [True, False, False],
+                            "--stem": [True, True, False],
+                            "--deep": [True, True, True]}
+                if [x > 0 for x in misses] != expected[option]:
+                    raise ValueError(f"{option} unexpected residual misses {misses}")
+    print("PASS readmission: 270 graphs x 2 modes x 4 metrics x 4 variants")
 
 
 if __name__ == "__main__":

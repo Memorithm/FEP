@@ -266,8 +266,16 @@ impl<'a> GuardOracle<'a> {
                 {
                     let k = 4.max(depth - 3);
                     let bucket = match other {
-                        Some(t) if cfg!(root_filter) && self.expire && t.ports.len() < k => 0,
+                        Some(t)
+                            if cfg!(any(root_filter, branch_filter, third_filter))
+                                && self.expire
+                                && t.ports.len() < k =>
+                        {
+                            0
+                        }
                         Some(t) if cfg!(root_filter) && self.expire && t.root != r.root => 1,
+                        _ if self.expire && cfg!(branch_filter) && matched < 1 => 1,
+                        _ if self.expire && cfg!(third_filter) && matched < 3 => 1,
                         _ => 2,
                     };
                     self.lookup[bucket] += 1;
@@ -490,19 +498,29 @@ fn main() {
     {
         print!("graph,probe,cache,steps,rebuilt,allocs,reallocs,requested_bytes,peak_live_bytes,secondary_lookups");
         #[cfg(lookup_audit)]
-        print!(",short_rejects,root_rejects,key_checks,key_hits,extension_checks");
+        print!(
+            ",short_rejects,{},key_checks,key_hits,extension_checks",
+            if cfg!(any(branch_filter, third_filter)) {
+                "prefix_rejects"
+            } else {
+                "root_rejects"
+            }
+        );
         println!();
     }
     #[cfg(not(heap))]
     println!("graph,probe,cache,round,batch,thread_cpu_ns");
-    #[cfg(all(heap, adaptive))]
+    #[cfg(adaptive)]
     if let Some(arg) = std::env::args().nth(1) {
+        let sample = std::env::args().nth(2).as_deref() == Some("--sample");
         let (lengths, divisors): (&[usize], &[usize]) = match arg.as_str() {
             "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),
             "--validation" => (&[32, 65, 96, 129, 256, 384, 513, 768], &[1, 2, 5]),
             "--boundary" => (&[64, 101, 193, 320, 520], &[1, 8, 15, 16, 31, 32]),
             "--returns" => (&[23, 48, 79, 159, 257, 401, 511, 640], &[1, 2, 4]),
             "--fork" => (&[24, 49, 98, 197, 394], &[1, 2, 3]),
+            "--stem" => (&[24, 49, 98, 197, 394], &[1, 2, 3]),
+            "--deep" => (&[24, 49, 98, 197, 394], &[1, 2, 3]),
             _ => panic!("unknown graph series"),
         };
         for &n in lengths {
@@ -513,6 +531,9 @@ fn main() {
                     n / divisor
                 };
                 for loops in [false, true] {
+                    if sample && (n != 197 || n != m || !loops) {
+                        continue;
+                    }
                     let mut rows = vec![vec![]; n + m];
                     for (start, len) in [(0, n), (n, m)] {
                         for i in 1..len {
@@ -526,9 +547,27 @@ fn main() {
                             };
                         }
                     }
-                    let roots = if arg == "--fork" {
+                    let roots = if matches!(arg.as_str(), "--fork" | "--stem" | "--deep") {
                         rows.push(vec![0, n]);
-                        vec![n + m]
+                        let stem = match arg.as_str() {
+                            "--stem" => 2,
+                            "--deep" => 3,
+                            _ => 0,
+                        };
+                        for _ in 0..stem {
+                            rows.push(vec![rows.len() - 1]);
+                        }
+                        let mut roots = vec![rows.len() - 1];
+                        // With only a common stem, reuse is positive and the
+                        // secondary cache is never seeded. Add a disjoint arm.
+                        if stem != 0 {
+                            roots.push(rows.len());
+                            for _ in 1..n {
+                                rows.push(vec![rows.len() + 1]);
+                            }
+                            rows.push(if loops { vec![0, n] } else { vec![] });
+                        }
+                        roots
                     } else {
                         vec![0, n]
                     };

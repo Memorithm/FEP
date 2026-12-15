@@ -184,14 +184,30 @@ enum Access {
     Child { parent: usize, port: usize },
 }
 
-#[cfg(not(root_filter))]
+#[cfg(any(
+    all(root_filter, branch_filter),
+    all(root_filter, third_filter),
+    all(branch_filter, third_filter)
+))]
+compile_error!("choose only one secondary prefix filter");
+
+#[cfg(any(root_filter, branch_filter, third_filter))]
+const ANCHOR_DEPTH: usize = if cfg!(third_filter) {
+    3
+} else if cfg!(branch_filter) {
+    1
+} else {
+    0
+};
+
+#[cfg(not(any(root_filter, branch_filter, third_filter)))]
 #[derive(Clone, Debug)]
 struct Representative {
     access: Access,
     depth: usize,
 }
 
-#[cfg(not(root_filter))]
+#[cfg(not(any(root_filter, branch_filter, third_filter)))]
 impl Representative {
     fn new(_: &Witnesses, access: Access, depth: usize) -> Self {
         Self { access, depth }
@@ -201,28 +217,34 @@ impl Representative {
     }
 }
 
-#[cfg(root_filter)]
+#[cfg(any(root_filter, branch_filter, third_filter))]
 #[derive(Clone, Debug)]
 struct Representative {
     // Depth zero identifies roots, so no enum tag is needed here.
     depth: usize,
-    root: usize,
+    // Root number at depth zero. For positive depths inherit either
+    // the root number or the canonical index at ANCHOR_DEPTH.
+    anchor: usize,
     parent: usize,
     port: usize,
 }
 
-#[cfg(root_filter)]
+#[cfg(any(root_filter, branch_filter, third_filter))]
 impl Representative {
     fn new(paths: &Witnesses, access: Access, depth: usize) -> Self {
         match access {
             Access::Root(root) => Self {
-                root,
+                anchor: root,
                 depth,
                 parent: 0,
                 port: 0,
             },
             Access::Child { parent, port } => Self {
-                root: paths.entries[parent].root,
+                anchor: if depth == ANCHOR_DEPTH {
+                    paths.len()
+                } else {
+                    paths.entries[parent].anchor
+                },
                 depth,
                 parent,
                 port,
@@ -232,7 +254,7 @@ impl Representative {
 
     fn access(&self) -> Access {
         if self.depth == 0 {
-            Access::Root(self.root)
+            Access::Root(self.anchor)
         } else {
             Access::Child {
                 parent: self.parent,
@@ -504,15 +526,23 @@ impl<P: TryProbe> Controller<'_, P> {
                     self.cooldown -= 1;
                 } else if let Some((route, nodes)) = &mut self.spare {
                     // A positive prefix requires both enough ports and
-                    // the same discovery root. Rejections are still misses:
+                    // the same initial path. Rejections are still misses:
                     // cooldown, eviction and swaps must not change.
-                    #[cfg(root_filter)]
+                    #[cfg(any(root_filter, branch_filter, third_filter))]
                     let reject = if expires && route.ports.len() < checkpoint {
                         Some(0)
                     } else if expires
                         && match access {
                             Access::Child { parent, .. } => {
-                                paths.entries[parent].root != route.root
+                                // The checkpoint is at least four, even for
+                                // an absent last port. Its parent and the
+                                // cached child at anchor+1 therefore exist.
+                                let expected = paths.entries[parent].anchor;
+                                if ANCHOR_DEPTH == 0 {
+                                    expected != route.root
+                                } else {
+                                    nodes[ANCHOR_DEPTH + 1].0 != expected
+                                }
                             }
                             Access::Root(_) => unreachable!("positive checkpoint"),
                         }
@@ -521,7 +551,7 @@ impl<P: TryProbe> Controller<'_, P> {
                     } else {
                         None
                     };
-                    #[cfg(not(root_filter))]
+                    #[cfg(not(any(root_filter, branch_filter, third_filter)))]
                     let reject: Option<usize> = None;
                     #[cfg(lookup_audit)]
                     {
@@ -1372,7 +1402,7 @@ mod guarded_tests {
                     .unwrap();
             }
             assert_eq!(c.cooldown, 6);
-            let expected = if !cfg!(root_filter) {
+            let expected = if !cfg!(any(root_filter, branch_filter, third_filter)) {
                 [0, 0, 1, 0, 0]
             } else if depth == 4 {
                 [1, 0, 0, 0, 0]
