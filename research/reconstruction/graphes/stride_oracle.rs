@@ -30,8 +30,10 @@ impl Schedule {
             0
         } else if cfg!(branch_filter) {
             1
-        } else {
+        } else if cfg!(third_filter) {
             3
+        } else {
+            checkpoint - 2
         };
         if cached.ports.len() < checkpoint
             || cached.root != current.root

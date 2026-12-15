@@ -188,7 +188,8 @@ reste le défaut au vu des temps CPU mesurés.
 La [suspension expérimentale à pas constant](research/reconstruction/graphes/STRIDE_BACKOFF.md)
 évite 11 790 consultations sur 120 580 dans le banc de 306 graphes.
 La CI compare cinq configurations. La suspension vérifie maintenant la
-longueur et l'ancêtre du chemin pour préserver les réutilisations possibles.
+longueur et, si nécessaire, le grand-parent du point de contrôle.
+Ce calcul à la demande préserve les réutilisations sur le banc.
 Elle reste désactivée par défaut.
 
 ## Reproductibilité FEP 6.0

@@ -191,24 +191,23 @@ enum Access {
 ))]
 compile_error!("choose only one secondary prefix filter");
 
-#[cfg(any(root_filter, branch_filter, third_filter, stride_backoff))]
-const ANCHOR_DEPTH: usize =
-    if cfg!(third_filter) || cfg!(all(stride_backoff, not(any(root_filter, branch_filter)))) {
-        3
-    } else if cfg!(branch_filter) {
-        1
-    } else {
-        0
-    };
+#[cfg(any(root_filter, branch_filter, third_filter))]
+const ANCHOR_DEPTH: usize = if cfg!(third_filter) {
+    3
+} else if cfg!(branch_filter) {
+    1
+} else {
+    0
+};
 
-#[cfg(not(any(root_filter, branch_filter, third_filter, stride_backoff)))]
+#[cfg(not(any(root_filter, branch_filter, third_filter)))]
 #[derive(Clone, Debug)]
 struct Representative {
     access: Access,
     depth: usize,
 }
 
-#[cfg(not(any(root_filter, branch_filter, third_filter, stride_backoff)))]
+#[cfg(not(any(root_filter, branch_filter, third_filter)))]
 impl Representative {
     fn new(_: &Witnesses, access: Access, depth: usize) -> Self {
         Self { access, depth }
@@ -218,7 +217,7 @@ impl Representative {
     }
 }
 
-#[cfg(any(root_filter, branch_filter, third_filter, stride_backoff))]
+#[cfg(any(root_filter, branch_filter, third_filter))]
 #[derive(Clone, Debug)]
 struct Representative {
     // Depth zero identifies roots, so no enum tag is needed here.
@@ -230,7 +229,7 @@ struct Representative {
     port: usize,
 }
 
-#[cfg(any(root_filter, branch_filter, third_filter, stride_backoff))]
+#[cfg(any(root_filter, branch_filter, third_filter))]
 impl Representative {
     fn new(paths: &Witnesses, access: Access, depth: usize) -> Self {
         match access {
@@ -594,12 +593,30 @@ impl<P: TryProbe> Controller<'_, P> {
                             let Access::Child { parent, .. } = access else {
                                 unreachable!("positive checkpoint");
                             };
-                            let stored = if ANCHOR_DEPTH == 0 {
-                                route.root
-                            } else {
-                                nodes[ANCHOR_DEPTH + 1].0
+                            #[cfg(any(root_filter, branch_filter, third_filter))]
+                            let (expected, stored) = {
+                                let stored = if ANCHOR_DEPTH == 0 {
+                                    route.root
+                                } else {
+                                    nodes[ANCHOR_DEPTH + 1].0
+                                };
+                                (paths.entries[parent].anchor, stored)
                             };
-                            (paths.entries[parent].anchor != stored).then_some(1)
+                            // At k >= 4 the parent is itself a child. Its parent
+                            // identifies the prefix at k-2, as does slot k-1
+                            // of the spare. Equality still requires a full probe.
+                            #[cfg(not(any(root_filter, branch_filter, third_filter)))]
+                            let (expected, stored) = {
+                                let Access::Child {
+                                    parent: grandparent,
+                                    ..
+                                } = paths.entries[parent].access()
+                                else {
+                                    unreachable!("checkpoint parent has positive depth");
+                                };
+                                (grandparent, nodes[checkpoint - 1].0)
+                            };
+                            (expected != stored).then_some(1)
                         }
                     } else {
                         None
@@ -1436,58 +1453,66 @@ mod guarded_tests {
     #[cfg(stride_backoff)]
     #[test]
     fn paused_writes_preserve_every_prefix_at_the_checkpoint_boundary() {
-        // Force two misses at 8 and 12. The next write is at 16, so k=13.
-        // On root 0 vary both the spare length and the first differing port.
-        for shared in 0..=16 {
-            let mut paths = Witnesses::default();
-            for root in 0..2 {
-                for depth in 0..=20 {
-                    let access = if depth == 0 {
-                        Access::Root(root)
-                    } else {
-                        Access::Child {
-                            parent: paths.len() - 1,
-                            port: root,
-                        }
+        // A fixed stride of four forces two misses before the paused write.
+        for start in 4..=8 {
+            let end = start + 12;
+            let checkpoint = end - 3;
+            // On root 0 vary both the spare length and the first differing port.
+            for shared in 0..=end {
+                let mut paths = Witnesses::default();
+                for root in 0..2 {
+                    for depth in 0..=20 {
+                        let access = if depth == 0 {
+                            Access::Root(root)
+                        } else {
+                            Access::Child {
+                                parent: paths.len() - 1,
+                                port: root,
+                            }
+                        };
+                        paths
+                            .entries
+                            .push(Representative::new(&paths, access, depth));
+                    }
+                }
+                let mut target = shared;
+                for depth in shared + 1..=end {
+                    let access = Access::Child {
+                        parent: target,
+                        port: 2,
                     };
+                    target = paths.len();
                     paths
                         .entries
                         .push(Representative::new(&paths, access, depth));
                 }
-            }
-            let mut target = shared;
-            for depth in shared + 1..=16 {
-                let access = Access::Child {
-                    parent: target,
-                    port: 2,
-                };
-                target = paths.len();
-                paths
-                    .entries
-                    .push(Representative::new(&paths, access, depth));
-            }
-            for len in 4..=20 {
-                let mut idle = Idle;
-                let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
-                c.reset().unwrap();
-                for index in [len, 25, len, 25] {
-                    c.prepare(&paths, paths.entries[index].access(), Operation::Read)
+                for len in 4..=20 {
+                    let mut idle = Idle;
+                    let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+                    c.reset().unwrap();
+                    for index in [len, 21 + start, len, 21 + start] {
+                        c.prepare(&paths, paths.entries[index].access(), Operation::Read)
+                            .unwrap();
+                    }
+                    c.reset().unwrap();
+                    for index in [21 + start + 4, 21 + start + 8] {
+                        c.prepare(&paths, paths.entries[index].access(), Operation::Write)
+                            .unwrap();
+                    }
+                    assert_eq!(c.run.left, 2);
+                    let before = c.preparation.rebuilt_ports;
+                    c.prepare(&paths, paths.entries[target].access(), Operation::Write)
                         .unwrap();
+                    let matched = shared.min(len);
+                    let reused = if matched >= checkpoint { matched } else { 0 };
+                    assert_eq!(c.preparation.rebuilt_ports - before, (end - reused) as u64);
+                    assert_eq!(c.scratch, paths.route(target).unwrap());
+                    #[cfg(any(root_filter, branch_filter, third_filter))]
+                    let width = ANCHOR_DEPTH;
+                    #[cfg(not(any(root_filter, branch_filter, third_filter)))]
+                    let width = checkpoint - 2;
+                    assert_eq!(c.run.left, u8::from(len < checkpoint || shared < width));
                 }
-                c.reset().unwrap();
-                for index in [29, 33] {
-                    c.prepare(&paths, paths.entries[index].access(), Operation::Write)
-                        .unwrap();
-                }
-                assert_eq!(c.run.left, 2);
-                let before = c.preparation.rebuilt_ports;
-                c.prepare(&paths, paths.entries[target].access(), Operation::Write)
-                    .unwrap();
-                let matched = shared.min(len);
-                let reused = if matched >= 13 { matched } else { 0 };
-                assert_eq!(c.preparation.rebuilt_ports - before, (16 - reused) as u64);
-                assert_eq!(c.scratch, paths.route(target).unwrap());
-                assert_eq!(c.run.left, u8::from(len < 13 || shared < ANCHOR_DEPTH));
             }
         }
     }

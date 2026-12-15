@@ -69,16 +69,21 @@ Le pas propose désormais une pause. Pour l'appliquer à une demande de
 profondeur d, le contrôleur vérifie une condition nécessaire de succès
 au point k = max(4, d − 3). Il saute la consultation uniquement si le
 chemin secondaire est plus court que k ou si son préfixe diffère à la
-profondeur a. Par défaut avec stride_backoff, a = 3. Les options explicites
-root_filter et branch_filter choisissent respectivement 0 et 1.
+profondeur a. Par défaut avec stride_backoff, a = k − 2. Les options explicites
+root_filter, branch_filter et third_filter gardent leurs profondeurs
+fixes respectives 0, 1 et 3.
 
 ### Justification locale
 
 Un succès à k impose une longueur au moins égale à k et le même chemin
 jusqu'à k. Comme a < k, les deux chemins ont alors le même représentant
-à a. Pour a positif, son indice est conservé dans le parent de la commande
-au point k et dans la clé du chemin secondaire à a+1. Même un port terminal
-absent possède ce parent. À a = 0, on compare les numéros de racine.
+à a. Sans filtre explicite, le contrôleur lit le parent de la commande à k
+puis le parent de ce représentant. Ce dernier indice désigne le préfixe à
+k − 2. Sur le chemin secondaire, il suffit de lire le parent dans la clé à
+k − 1. La longueur a déjà été vérifiée et k ≥ 4, donc les deux accès
+existent même si le port terminal est absent. Aucun ancêtre supplémentaire
+n’est propagé à la découverte. Les filtres explicites conservent leur
+ancêtre fixe ou le numéro de racine pour a = 0.
 Une différence exclut donc un succès. En cas de doute, la pause est
 annulée avant la consultation exacte sur la commande en cours.
 
@@ -95,9 +100,10 @@ donne pas de borne sur le temps CPU.
 - Le test same_stride_root_switch_resumes_on_both_read_and_write exige
   zéro port reconstruit dans la trace initiale en lecture et en écriture.
 - Le test paused_writes_preserve_every_prefix_at_the_checkpoint_boundary
-  croise 17 longueurs de chemin secondaire (4 à 20) et 17 longueurs de
-  préfixe commun (0 à 16). Il vérifie la route, le travail et la pause
-  pour les 289 cas, dont la frontière de réutilisation à 13 ports.
+  croise 17 longueurs de chemin secondaire (4 à 20) et tous les préfixes
+  communs de longueur 0 à d pour d de 16 à 20. Il vérifie la route, le
+  travail et la pause dans 17 × (17 + 18 + 19 + 20 + 21) = 1 615 cas
+  par configuration. Les seuils de réutilisation vont de 13 à 17 ports.
 - En mode lookup_audit, chaque saut est contrôlé par une comparaison
   exacte supplémentaire exclue des compteurs. Le modèle indépendant
   compare les vecteurs de ports au lieu des identifiants d'ancêtres.
@@ -202,5 +208,44 @@ for f in probe.rs cache_bench.rs stride_oracle.rs; do
 done
 flags=(--edition=2021 -D warnings -O --cfg guarded --cfg expiry --cfg adaptive --cfg stride_backoff)
 rustc "${flags[@]}" "$d/cache_bench.rs" -o "$d/off"
+mkdir "$d/fixed"
+for f in probe.rs cache_bench.rs stride_oracle.rs; do
+  git show "58a098720d2661e90f76ca6a3f1a82c7752be58f:$src/$f" > "$d/fixed/$f"
+done
+rustc "${flags[@]}" "$d/fixed/cache_bench.rs" -o "$d/paced"
+```
+
+## Contrôle à la demande du 15 décembre 2026
+
+[Durées brutes](../../../results/reconstruction/lazy_stride_cpu.csv).
+Le point de comparaison est maintenant la version corrigée à profondeur
+fixe 3 (58a0987). Les deux variantes activent la suspension. Pour reproduire,
+utiliser le bloc précédent avec le compilateur Rust 1.89.0, puis les deux
+commandes suivantes et la boucle de chronométrage de la section Reproduction.
+
+```bash
+rustc "${flags[@]}" "$d/fixed/cache_bench.rs" -o "$d/off"
 rustc "${flags[@]}" "$src/cache_bench.rs" -o "$d/paced"
 ```
+
+Pour chaque graphe et mode, on apparie les lignes AdaptiveLease de même
+exécution et tour. Chaque cellule donne la médiane des 48 rapports du
+temps CPU par opération (thread_cpu_ns divisé par batch) de la variante
+à la demande sur celui de la variante fixe.
+
+| Graphe | Rejeu | Parcours |
+|---|---:|---:|
+| fork | 0,981 | 1,011 |
+| stem | 0,825 | 0,946 |
+| deep | 0,891 | 0,930 |
+| fanout512 | 0,825 | 0,958 |
+| star2048 | 0,914 | 0,905 |
+| unequal512_128 | 0,723 | 0,910 |
+| arms512 | 0,904 | 1,002 |
+
+Les sept médianes de rejeu et cinq des sept médianes de parcours sont
+inférieures à 1. Les parcours fork et arms512 augmentent de 1,1 % et
+0,2 % environ. Ces mesures locales, en présence d'autres vérifications,
+ne démontrent ni un gain systématique ni un avantage sur le mode par
+défaut. Les préfixes comparés changent de longueur. Sur d'autres traces,
+la décision de reprendre une consultation peut donc différer.
