@@ -230,6 +230,7 @@ struct GuardOracle<'a> {
     adaptive: bool,
     tick: usize,
     until: usize,
+    stale: usize,
     skip: usize,
     rebuilt: usize,
     checks: usize,
@@ -260,6 +261,7 @@ impl<'a> GuardOracle<'a> {
                 self.checks += 1;
                 if prefix(other) >= 4.max(depth - 3) {
                     reuse = 4.max(depth - 3);
+                    self.stale = self.tick + 32;
                     self.until = if self.adaptive {
                         self.tick
                             + (self.until - self.tick + reuse)
@@ -274,12 +276,17 @@ impl<'a> GuardOracle<'a> {
             }
             if swap {
                 if self.spare.is_none() {
+                    self.stale = self.tick + 32;
                     self.until = self.tick + if self.adaptive { 32 } else { lease };
                 }
                 self.spare = Some(self.last);
             }
         }
-        if self.expire && self.spare.is_some() && self.tick == self.until {
+        if self.expire
+            && self.spare.is_some()
+            && (self.tick == self.until
+                || (self.adaptive && lease == 32 && self.tick == self.stale))
+        {
             self.spare = None;
             self.until = self.tick + 32;
             self.skip = 0;
@@ -317,8 +324,11 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
                 {
                     resets += 1;
                     #[cfg(adaptive)]
-                    if resets == 2 && adapt.spare.is_some() && adapt.until > adapt.tick + 32 {
-                        adapt.until = adapt.tick + 16 * (adapt.until - adapt.tick);
+                    if resets == 2 {
+                        adapt.adaptive = adapt.spare.is_some() && adapt.until > adapt.tick + 32;
+                        if adapt.adaptive {
+                            adapt.until = adapt.tick + 16 * (adapt.until - adapt.tick);
+                        }
                     }
                 }
                 continue;
@@ -451,11 +461,16 @@ fn main() {
         let (lengths, divisors): (&[usize], &[usize]) = match arg.as_str() {
             "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),
             "--validation" => (&[32, 65, 96, 129, 256, 384, 513, 768], &[1, 2, 5]),
-            _ => panic!("expected --sweep or --validation"),
+            "--boundary" => (&[64, 101, 193, 320, 520], &[1, 8, 15, 16, 31, 32]),
+            _ => panic!("expected --sweep, --validation or --boundary"),
         };
         for &n in lengths {
             for &divisor in divisors {
-                let m = n / divisor;
+                let m = if arg == "--boundary" {
+                    n - divisor
+                } else {
+                    n / divisor
+                };
                 for loops in [false, true] {
                     let mut rows = vec![vec![]; n + m];
                     for (start, len) in [(0, n), (n, m)] {

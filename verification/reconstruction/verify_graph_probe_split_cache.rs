@@ -38,6 +38,7 @@ struct Lab<'a> {
     expiry: bool,
     routed: u64,
     deadline: u64,
+    last_use: u64,
     releases: u64,
     admissions: u64,
     guard: bool,
@@ -68,6 +69,7 @@ impl<'a> Lab<'a> {
             expiry: false,
             routed: 0,
             deadline: 0,
+            last_use: 0,
             releases: 0,
             admissions: 0,
             guard: false,
@@ -98,12 +100,11 @@ impl<'a> Lab<'a> {
         match operation {
             Operation::Reset => {
                 self.stats.resets += 1;
-                if self.adaptive
-                    && self.stats.resets == 2
-                    && self.slots[1].is_some()
-                    && self.deadline > self.routed + 32
-                {
-                    self.deadline = self.routed + 16 * (self.deadline - self.routed);
+                if self.adaptive && self.stats.resets == 2 {
+                    self.adaptive = self.slots[1].is_some() && self.deadline > self.routed + 32;
+                    if self.adaptive {
+                        self.deadline = self.routed + 16 * (self.deadline - self.routed);
+                    }
                 }
             }
             Operation::Read => self.stats.reads += 1,
@@ -158,6 +159,7 @@ impl<'a> Lab<'a> {
                             } else {
                                 32
                             };
+                        self.last_use = self.routed;
                         self.admissions += 1;
                     }
                     self.slots.swap(0, 1);
@@ -165,6 +167,7 @@ impl<'a> Lab<'a> {
             }
             if self.expiry && self.slots[1].is_some() {
                 if used {
+                    self.last_use = self.routed;
                     self.deadline = if self.adaptive {
                         (self.deadline + common as u64).clamp(
                             self.routed + 32,
@@ -173,7 +176,9 @@ impl<'a> Lab<'a> {
                     } else {
                         self.routed + if self.stats.resets > 1 { 2048 } else { 32 }
                     };
-                } else if self.routed == self.deadline {
+                } else if self.routed == self.deadline
+                    || (self.adaptive && self.stats.resets < 2 && self.routed - self.last_use >= 32)
+                {
                     self.slots[1] = None;
                     self.skip = 0;
                     self.releases += 1;

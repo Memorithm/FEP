@@ -1,11 +1,13 @@
 # Durée de conservation selon les préfixes réutilisés
 
+> Mesures historiques de la [version 6fc8bbd](https://github.com/Memorithm/FEP/commit/6fc8bbd084a11d5c1d6035784a70137c90aed280). Voir la [règle actuelle et ses mesures](RETENTION.md).
+
 `CachePolicy::AdaptiveLease` garde les critères d'admission, de suspension et
 de réadmission d'[Expiring](EXPIRING.md). Shared demeure le défaut.
 Les consommateurs externes qui énumèrent les variantes de CachePolicy dans
 un match exhaustif doivent ajouter AdaptiveLease.
 
-## Règle
+## Règle initiale
 
 Un chemin nouvellement admis reçoit 32 commandes, y compris au décodage.
 Une commande routée sans réutilisation secondaire retire une unité. À zéro
