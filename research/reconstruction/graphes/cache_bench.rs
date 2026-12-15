@@ -242,6 +242,10 @@ struct GuardOracle<'a> {
     lookup: [u64; 5],
     #[cfg(all(lookup_audit, stride_backoff))]
     pauses: [u64; 5],
+    #[cfg(all(lookup_audit, shallow_cache))]
+    shallow: [u64; 2],
+    #[cfg(all(lookup_audit, shallow_run))]
+    last_boundary: usize,
 }
 #[cfg(all(heap, guarded))]
 impl<'a> GuardOracle<'a> {
@@ -257,6 +261,26 @@ impl<'a> GuardOracle<'a> {
         };
         let depth = r.ports.len();
         self.tick += 1;
+        // Absolute distance from the last break, independent of the
+        // controller's saturating streak counter.
+        #[cfg(all(lookup_audit, shallow_run))]
+        if !(1..=2).contains(&depth) {
+            self.last_boundary = self.tick;
+        }
+        #[cfg(all(lookup_audit, shallow_run))]
+        let ready = self.tick - self.last_boundary >= 8;
+        #[cfg(all(lookup_audit, shallow_cache, not(shallow_run)))]
+        let ready = true;
+        #[cfg(all(lookup_audit, shallow_cache))]
+        if ready
+            && self.expire
+            && (1..=2).contains(&depth)
+            && self.last.is_some_and(|last| last.ports.len() == depth)
+            && self.spare.is_none()
+            && self.tick > self.until
+        {
+            self.shallow[depth - 1] += 1;
+        }
         #[cfg(stride_backoff)]
         self.schedule.begin(
             self.last.map_or(0, |p| p.ports.len()),
@@ -401,6 +425,14 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
             Event::Reset => {
                 {
                     resets += 1;
+                    #[cfg(all(lookup_audit, shallow_run, expiry))]
+                    {
+                        expiry.last_boundary = expiry.tick;
+                    }
+                    #[cfg(all(lookup_audit, shallow_run, adaptive))]
+                    {
+                        adapt.last_boundary = adapt.tick;
+                    }
                     #[cfg(all(stride_backoff, adaptive))]
                     {
                         adapt.schedule = Default::default();
@@ -462,6 +494,8 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         assert_eq!(expiry.rebuilt as u64, preps[1].rebuilt_ports);
         #[cfg(lookup_audit)]
         assert_eq!(expiry.lookup, preps[1].lookup);
+        #[cfg(all(lookup_audit, shallow_cache))]
+        assert_eq!(expiry.shallow, preps[1].shallow);
         checks[1] = expiry.checks;
     }
     assert!(resets >= 1);
@@ -475,6 +509,8 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         assert_eq!(adapt.lookup, preps[2].lookup);
         #[cfg(all(lookup_audit, stride_backoff))]
         assert_eq!(adapt.pauses, preps[2].pauses);
+        #[cfg(all(lookup_audit, shallow_cache))]
+        assert_eq!(adapt.shallow, preps[2].shallow);
         checks[2] = adapt.checks;
     }
     checks

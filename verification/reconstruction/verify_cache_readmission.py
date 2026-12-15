@@ -44,7 +44,7 @@ def audit_pauses(output, series, variant, reference):
         raise ValueError(f"pause fixture mismatch {series}")
 
 
-def compare_shallow(baseline, candidate, series):
+def compare_shallow(baseline, candidate, series, gated=False):
     # The only permitted difference is the two extra audit columns.
     def indexed(output):
         rows = list(csv.DictReader(io.StringIO(output)))
@@ -72,7 +72,8 @@ def compare_shallow(baseline, candidate, series):
         if series == "stars" and key[2] == "AdaptiveLease":
             if min(one, two) == 0 or int(row["secondary_lookups"]) != 0:
                 raise ValueError(f"unexpected star coverage {key}")
-        if key[0] == "star2048" and key[2] == "AdaptiveLease" and (one, two) != (7143, 51153):
+        target = (7125, 51147) if gated else (7143, 51153)
+        if key[0] == "star2048" and key[2] == "AdaptiveLease" and (one, two) != target:
             raise ValueError(f"short route coverage changed {key}")
 
 
@@ -94,7 +95,7 @@ def check(output, lengths, divisors, boundary=False, variant="default"):
                                          field, "key_checks", "key_hits", "extension_checks"))
         if min(attempts, short, root, checks, hits, extra) < 0:
             raise ValueError(f"negative lookup count {key}")
-        if variant in ("default", "paced", "window", "shallow") and (short or root):
+        if variant in ("default", "paced", "window", "shallow", "gated") and (short or root):
             raise ValueError(f"unexpected filter {key}")
         if attempts != short + root + checks or hits > checks or extra > 3 * hits:
             raise ValueError(f"inconsistent lookup counts {key}")
@@ -127,14 +128,16 @@ def main():
         if len(reference) != len(rows) or len(reference) != 310:
             raise ValueError("incomplete or duplicate pause fixtures")
         saved = 0
-        for label in (*variants, "paced", "window", "shallow"):
+        for label in (*variants, "paced", "window", "shallow", "gated"):
             flags = [] if label == "default" else ["--cfg", label + "_filter"]
-            if label in ("paced", "window", "shallow"):
+            if label in ("paced", "window", "shallow", "gated"):
                 flags = ["--cfg", "stride_backoff"]
-                if label in ("window", "shallow"):
+                if label in ("window", "shallow", "gated"):
                     flags += ["--cfg", "direct_window"]
-                if label == "shallow":
+                if label in ("shallow", "gated"):
                     flags += ["--cfg", "shallow_cache"]
+                if label == "gated":
+                    flags += ["--cfg", "shallow_run"]
             binary = Path(tmp) / label
             tests = Path(tmp) / (label + "-tests")
             compiler = ["rustc", "--edition=2021", "-O", "--cfg", "lookup_audit", *flags]
@@ -144,16 +147,16 @@ def main():
             subprocess.run([*compiler, "--test", "-C", "overflow-checks=yes",
                             SRC / "probe.rs", "-o", tests], check=True, timeout=120)
             subprocess.run([tests], check=True, timeout=60)
-            if label in ("paced", "window", "shallow"):
+            if label in ("paced", "window", "shallow", "gated"):
                 dev = subprocess.check_output([binary], text=True, timeout=180)
                 audit_pauses(dev, "dev", label, reference)
                 if label == "window":
                     window_dev = dev
                     window_stars = subprocess.check_output([binary, "--stars"], text=True, timeout=180)
-                if label == "shallow":
-                    compare_shallow(window_dev, dev, "dev")
+                if label in ("shallow", "gated"):
+                    compare_shallow(window_dev, dev, "dev", label == "gated")
                     stars = subprocess.check_output([binary, "--stars"], text=True, timeout=180)
-                    compare_shallow(window_stars, stars, "stars")
+                    compare_shallow(window_stars, stars, "stars", label == "gated")
             binaries.append(binary)
         for option, lengths, divisors in [
             ("--stride", [37, 83, 123, 241, 349, 517], [1, 2, 4]),
@@ -166,14 +169,14 @@ def main():
             ("--boundary", [64, 101, 193, 320, 520], [1, 8, 15, 16, 31, 32]),
         ]:
             runs = {}
-            for variant, binary in zip((*variants, "paced", "window", "shallow"), binaries, strict=True):
+            for variant, binary in zip((*variants, "paced", "window", "shallow", "gated"), binaries, strict=True):
                 output = subprocess.check_output([binary, option], text=True, timeout=180)
-                if variant in ("paced", "window", "shallow"):
+                if variant in ("paced", "window", "shallow", "gated"):
                     audit_pauses(output, option[2:], variant, reference)
                 if variant == "window":
                     window_output = output
-                if variant == "shallow":
-                    compare_shallow(window_output, output, option)
+                if variant in ("shallow", "gated"):
+                    compare_shallow(window_output, output, option, variant == "gated")
                 runs[variant] = check(output, lengths, divisors,
                                       boundary=option == "--boundary", variant=variant)
             for key, values in runs["default"][0].items():
@@ -213,7 +216,7 @@ def main():
                     raise ValueError(f"{option} unexpected residual misses {misses}")
         if saved == 0:
             raise ValueError("pacing did not suppress any lookups")
-    print(f"PASS readmission: 306 graphs x 2 modes x 4 metrics x 7 variants, {saved} avoided lookups")
+    print(f"PASS readmission: 306 graphs x 2 modes x 4 metrics x 8 variants, {saved} avoided lookups")
 
 
 if __name__ == "__main__":

@@ -187,7 +187,7 @@ reste le défaut au vu des temps CPU mesurés.
 
 La [suspension expérimentale à pas constant](research/reconstruction/graphes/STRIDE_BACKOFF.md)
 évite 11 790 consultations sur 120 580 dans le banc de 306 graphes.
-La CI compare sept configurations. Les [compteurs de suspension](results/reconstruction/pause_audit.csv)
+La CI compare huit configurations. Les [compteurs de suspension](results/reconstruction/pause_audit.csv)
 attribuent 4 083 recherches évitées à une longueur insuffisante et 7 707 à
 un préfixe divergent. La suspension vérifie la
 longueur et, si nécessaire, le grand-parent du point de contrôle.
@@ -199,7 +199,9 @@ sur le temps CPU reste expérimental.
 Le [traitement des routes courtes](research/reconstruction/graphes/SHALLOW_CACHE.md)
 peut réécrire en place un ou deux ports quand la réserve et le délai
 de réadmission sont inactifs. Cette option de recherche reste désactivée
-par défaut. La CI compare aussi cinq tailles de graphes en étoile.
+par défaut. La variante `shallow_run` attend huit commandes courtes
+consécutives avant de permettre cette réécriture. La CI compare aussi
+cinq tailles de graphes en étoile.
 
 ## Reproductibilité FEP 6.0
 

@@ -446,7 +446,12 @@ impl WriteRun {
     }
 }
 
+#[cfg(all(shallow_run, not(shallow_cache)))]
+compile_error!("shallow_run requires shallow_cache");
+
 struct Controller<'a, P: TryProbe> {
+    #[cfg(shallow_run)]
+    short_run: u8,
     probe: &'a mut P,
     limits: Limits,
     stats: Stats,
@@ -504,6 +509,10 @@ impl<P: TryProbe> Controller<'_, P> {
 
     fn reset(&mut self) -> Result<(), ErrorKind<P::Error>> {
         self.charge(Operation::Reset, 0)?;
+        #[cfg(shallow_run)]
+        {
+            self.short_run = 0;
+        }
         #[cfg(stride_backoff)]
         {
             self.run = WriteRun::default();
@@ -557,8 +566,21 @@ impl<P: TryProbe> Controller<'_, P> {
         // No checkpoint below depth four. With neither a spare nor a
         // readmission delay, there is no lease to advance. Only overwrite
         // existing slots so the ordinary growth policy stays in charge.
+        #[cfg(shallow_run)]
+        let short = {
+            // Eight accepted short commands, counting this one. Changes
+            // between one and two ports do not break a shallow sequence.
+            self.short_run = if (1..=2).contains(&depth) {
+                (self.short_run + 1).min(8)
+            } else {
+                0
+            };
+            self.short_run == 8
+        };
+        #[cfg(all(shallow_cache, not(shallow_run)))]
+        let short = depth == 1 || depth == 2;
         #[cfg(shallow_cache)]
-        if (depth == 1 || depth == 2)
+        if short
             && self.scratch.ports.len() == depth
             && self.spare.is_none()
             && self.lifetime == 0
@@ -1334,6 +1356,8 @@ pub fn reconstruct_with_cache<P: TryProbe>(
         cooldown: 0,
         #[cfg(stride_backoff)]
         run: WriteRun::default(),
+        #[cfg(shallow_run)]
+        short_run: 0,
         write_active: false,
         spare: matches!(
             cache_policy,
@@ -1459,6 +1483,10 @@ mod guarded_tests {
                         let (mut idle, mut baseline) = (Idle, Idle);
                         let mut fast = controller(&mut idle, policy);
                         let mut slow = controller(&mut baseline, CachePolicy::Shared);
+                        #[cfg(shallow_run)]
+                        {
+                            fast.short_run = 7;
+                        }
                         for (op, access) in [
                             (Operation::Read, a),
                             (Operation::Write, b),
@@ -1510,6 +1538,40 @@ mod guarded_tests {
         assert_eq!(c.preparation.shallow, [0, 1]);
     }
 
+    #[cfg(all(shallow_run, lookup_audit))]
+    #[test]
+    fn short_runs_are_broken_only_by_accepted_boundaries() {
+        let paths = fixture();
+        let mut idle = Idle;
+        let mut c = controller(&mut idle, CachePolicy::Expiring);
+        let at = |i: usize| paths.entries[i].access();
+        for boundary in [0, 3, 7] {
+            for i in [1, 2, 1, 2, 1, 2, 2] {
+                c.prepare(&paths, at(i), Operation::Read).unwrap();
+            }
+            assert_eq!(c.short_run, 7);
+            let before = c.preparation.shallow;
+            c.limits.max_route_len = 2;
+            assert!(c.prepare(&paths, at(7), Operation::Write).is_err());
+            c.limits = Limits::UNBOUNDED;
+            c.limits.max_calls = c.stats.calls;
+            assert!(c.reset().is_err());
+            c.limits = Limits::UNBOUNDED;
+            assert_eq!(c.short_run, 7);
+            c.prepare(&paths, at(2), Operation::Write).unwrap();
+            assert_eq!(c.preparation.shallow, [before[0], before[1] + 1]);
+            for _ in 0..300 {
+                c.prepare(&paths, at(2), Operation::Read).unwrap();
+            }
+            assert_eq!(c.short_run, 8);
+            c.prepare(&paths, at(boundary), Operation::Write).unwrap();
+            assert_eq!(c.short_run, 0);
+        }
+        c.prepare(&paths, at(2), Operation::Read).unwrap();
+        c.reset().unwrap();
+        assert_eq!(c.short_run, 0);
+    }
+
     fn fixture() -> Witnesses {
         let mut paths = Witnesses::default();
         for root in 0..3 {
@@ -1542,6 +1604,8 @@ mod guarded_tests {
             cooldown: 0,
             #[cfg(stride_backoff)]
             run: WriteRun::default(),
+            #[cfg(shallow_run)]
+            short_run: 0,
             write_active: false,
             spare: None,
             scratch: Route {
