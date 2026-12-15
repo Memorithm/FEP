@@ -77,6 +77,8 @@ pub enum CachePolicy {
     /// proportion to the reused prefix, with phase-specific caps.
     /// Discovery expires after 32 consecutive routed commands without a hit.
     /// Without surplus credit at decoding, use Expiring for the rest of the run.
+    /// Extend a confirmed secondary match by up to three ports. During
+    /// adaptive decoding a miss does not start a new six-request pause.
     /// After adaptive eviction, pre-size newly admitted buffers geometrically.
     AdaptiveLease,
 }
@@ -450,9 +452,30 @@ impl<P: TryProbe> Controller<'_, P> {
                         hit = true;
                         std::mem::swap(route, &mut self.scratch);
                         std::mem::swap(nodes, &mut self.cached);
+                        // Extend only a confirmed hit. At most three suffix
+                        // entries remain, nearest ancestor last. Credit still
+                        // depends on the checkpoint, not the longer match.
+                        if adaptive {
+                            while let Some(&next) = self.suffix.last() {
+                                if !CacheKey::matches(
+                                    &self.cached,
+                                    &self.scratch,
+                                    cursor_depth + 1,
+                                    next,
+                                ) {
+                                    break;
+                                }
+                                self.suffix.pop();
+                                cursor_depth += 1;
+                            }
+                        }
                         break Some(cursor_depth);
                     }
-                    self.cooldown = 6;
+                    self.cooldown = if adaptive && self.stats.resets > 1 {
+                        0
+                    } else {
+                        6
+                    };
                 }
             }
             self.suffix.push(access);
@@ -1238,6 +1261,49 @@ mod guarded_tests {
                 assert_eq!(c.lifetime, 2048);
             }
         }
+    }
+
+    #[test]
+    fn extend_only_the_matching_suffix_without_extra_credit() {
+        let paths = fixture();
+        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access;
+        for stored in 4..=7 {
+            let mut idle = Idle;
+            let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+            c.reset().unwrap();
+            c.prepare(&paths, at(0, stored), Operation::Read).unwrap();
+            c.prepare(&paths, at(1, 7), Operation::Write).unwrap();
+            let before = c.preparation.rebuilt_ports;
+            c.prepare(&paths, at(0, 7), Operation::Read).unwrap();
+            assert_eq!(c.preparation.rebuilt_ports - before, (7 - stored) as u64);
+            assert_eq!(c.lifetime, 35);
+            assert_eq!(c.scratch.ports, vec![0; 7]);
+            assert_eq!(c.cached.len(), 8);
+        }
+    }
+
+    #[test]
+    fn divergence_stops_extension_and_decoding_can_retry_immediately() {
+        let paths = fixture();
+        let at = |root: usize| paths.entries[root * 8 + 7].access;
+        let mut idle = Idle;
+        let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+        c.reset().unwrap();
+        for root in [0, 1, 0] {
+            c.prepare(&paths, at(root), Operation::Read).unwrap();
+        }
+        c.reset().unwrap();
+        c.prepare(&paths, at(2), Operation::Read).unwrap();
+        assert_eq!(c.cooldown, 0);
+        let before = c.preparation.rebuilt_ports;
+        c.prepare(
+            &paths,
+            Access::Child { parent: 6, port: 9 },
+            Operation::Read,
+        )
+        .unwrap();
+        assert_eq!(c.preparation.rebuilt_ports - before, 1);
+        assert_eq!(c.scratch.ports, vec![0, 0, 0, 0, 0, 0, 9]);
     }
 
     #[test]

@@ -259,7 +259,8 @@ impl<'a> GuardOracle<'a> {
                 self.skip -= 1;
             } else if let Some(other) = self.spare {
                 self.checks += 1;
-                if prefix(other) >= 4.max(depth - 3) {
+                let matched = prefix(other);
+                if matched >= 4.max(depth - 3) {
                     reuse = 4.max(depth - 3);
                     self.stale = self.tick + 32;
                     self.until = if self.adaptive {
@@ -269,9 +270,12 @@ impl<'a> GuardOracle<'a> {
                     } else {
                         self.tick + lease
                     };
+                    if self.adaptive {
+                        reuse = matched;
+                    }
                     swap = true;
                 } else {
-                    self.skip = 6;
+                    self.skip = if self.adaptive && lease > 32 { 0 } else { 6 };
                 }
             }
             if swap {
@@ -462,7 +466,8 @@ fn main() {
             "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),
             "--validation" => (&[32, 65, 96, 129, 256, 384, 513, 768], &[1, 2, 5]),
             "--boundary" => (&[64, 101, 193, 320, 520], &[1, 8, 15, 16, 31, 32]),
-            _ => panic!("expected --sweep, --validation or --boundary"),
+            "--returns" => (&[23, 48, 79, 159, 257, 401, 511, 640], &[1, 2, 4]),
+            _ => panic!("expected --sweep, --validation, --boundary or --returns"),
         };
         for &n in lengths {
             for &divisor in divisors {
@@ -478,7 +483,11 @@ fn main() {
                             rows[start + i - 1] = vec![start + i];
                         }
                         if loops {
-                            rows[start + len - 1] = vec![0, n, n + m - 1];
+                            rows[start + len - 1] = if arg == "--returns" {
+                                vec![n, 0, n / 2, n + m / 2]
+                            } else {
+                                vec![0, n, n + m - 1]
+                            };
                         }
                     }
                     bench(

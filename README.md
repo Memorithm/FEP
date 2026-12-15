@@ -174,11 +174,11 @@ Les réallocations peuvent augmenter sur les bras alternés.
 
 ### Durée de conservation adaptative
 
-[AdaptiveLease](research/reconstruction/graphes/RETENTION.md) libère le chemin
-secondaire après 32 commandes sans réutilisation en découverte. Sur 132 graphes
-à deux bras, la politique réduit les réallocations et les octets demandés
-dans 56 cas face à Expiring. Les pics sont identiques dans tous les cas.
-Shared reste le choix par défaut.
+[AdaptiveLease](research/reconstruction/graphes/PREFIX_EXTENSION.md) réutilise
+jusqu'à trois ports supplémentaires après confirmation du préfixe secondaire.
+Sur 180 graphes à deux bras, la politique reconstruit moins de ports dans
+177 cas et autant dans trois cas face à Expiring. Les consultations secondaires
+augmentent dans 33 cas. Shared reste le choix par défaut.
 
 ## Reproductibilité FEP 6.0
 

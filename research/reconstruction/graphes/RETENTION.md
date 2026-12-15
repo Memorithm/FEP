@@ -1,5 +1,7 @@
 # Mémoire secondaire et expiration en découverte
 
+> La [suite des essais](PREFIX_EXTENSION.md) étend le contrôle aux ports reconstruits sur 180 graphes. Les chiffres ci-dessous décrivent la version de la PR #145.
+
 ## Règle en cours d'exécution
 
 Le [contrôleur](probe.rs) conserve le crédit de réutilisation décrit dans

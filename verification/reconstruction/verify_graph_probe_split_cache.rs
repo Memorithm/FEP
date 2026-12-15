@@ -135,15 +135,20 @@ impl<'a> Lab<'a> {
                 } else if self.slots[1].is_some() {
                     self.extra_checks += 1;
                     let level = 4.max(d - 3);
-                    if prefix(&self.slots[1]) >= level {
-                        common = level;
+                    let matched = prefix(&self.slots[1]);
+                    if matched >= level {
+                        common = if self.adaptive { matched } else { level };
                         used = true;
                         self.slots.swap(0, 1);
                         self.wins += 1;
                         self.retries += u64::from(self.retry);
                         self.retry = false;
                     } else {
-                        self.skip = 6;
+                        self.skip = if self.adaptive && self.stats.resets > 1 {
+                            0
+                        } else {
+                            6
+                        };
                         self.retry = true;
                     }
                 }
@@ -169,7 +174,7 @@ impl<'a> Lab<'a> {
                 if used {
                     self.last_use = self.routed;
                     self.deadline = if self.adaptive {
-                        (self.deadline + common as u64).clamp(
+                        (self.deadline + 4.max(d - 3) as u64).clamp(
                             self.routed + 32,
                             self.routed + if self.stats.resets > 1 { 4096 } else { 256 },
                         )
