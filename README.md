@@ -176,7 +176,9 @@ Les réallocations peuvent augmenter sur les bras alternés.
 
 [AdaptiveLease](research/reconstruction/graphes/ADAPTIVE_LEASE.md) ajuste la durée
 selon les préfixes réutilisés. Sur arms512, les réallocations passent de 71
-à 56 par rapport à Expiring. Sur 24 graphes supplémentaires, elles augmentent dans cinq cas.
+à 56 par rapport à Expiring. Après correction des réadmissions,
+sur 72 graphes à deux bras, les réallocations diminuent dans 36 cas et
+restent identiques dans les 36 autres. Le pic du tas augmente dans huit cas.
 Shared reste le choix par défaut.
 
 ## Reproductibilité FEP 6.0

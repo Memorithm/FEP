@@ -75,6 +75,7 @@ pub enum CachePolicy {
     Expiring,
     /// Start with 32 commands. Secondary hits extend retention in
     /// proportion to the reused prefix, with phase-specific caps.
+    /// After eviction, pre-size newly admitted buffers to geometric capacities.
     AdaptiveLease,
 }
 
@@ -282,6 +283,7 @@ struct Controller<'a, P: TryProbe> {
     preparation: PreparationStats,
     cache_policy: CachePolicy,
     lifetime: u16,
+    presize_on_admission: bool,
     cooldown: u8,
     write_active: bool,
     spare: Option<(Route, Vec<Access>)>,
@@ -462,6 +464,7 @@ impl<P: TryProbe> Controller<'_, P> {
                 self.lifetime -= 1;
                 if self.lifetime == 0 {
                     self.spare = None;
+                    self.presize_on_admission = adaptive;
                     self.cooldown = 0;
                     self.lifetime = 32;
                     seed = false;
@@ -474,13 +477,25 @@ impl<P: TryProbe> Controller<'_, P> {
             }
         }
         let common = if seed {
+            // After an adaptive eviction, avoid growing both empty vectors
+            // by successive pushes on readmission. The full suffix already
+            // exists, so depth + 1 fits. Keep geometric slack for later steps.
+            let presize = self.presize_on_admission;
             let (route, nodes) = self.spare.get_or_insert_with(|| {
                 (
                     Route {
                         root: 0,
-                        ports: vec![],
+                        ports: Vec::with_capacity(if presize {
+                            depth.next_power_of_two()
+                        } else {
+                            0
+                        }),
                     },
-                    vec![],
+                    Vec::with_capacity(if presize {
+                        (depth + 1).next_power_of_two()
+                    } else {
+                        0
+                    }),
                 )
             });
             std::mem::swap(route, &mut self.scratch);
@@ -951,6 +966,7 @@ pub fn reconstruct_with_cache<P: TryProbe>(
     let mut controller = Controller {
         cache_policy,
         lifetime: 0,
+        presize_on_admission: false,
         cooldown: 0,
         write_active: false,
         spare: matches!(
@@ -1075,6 +1091,7 @@ mod guarded_tests {
             preparation: PreparationStats::default(),
             cache_policy,
             lifetime: 0,
+            presize_on_admission: false,
             cooldown: 0,
             write_active: false,
             spare: None,

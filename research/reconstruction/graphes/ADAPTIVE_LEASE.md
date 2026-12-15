@@ -28,7 +28,64 @@ si son préfixe dépasse strictement celui du premier. La [borne de Guarded](GUA
 face à Shared subsiste pour les ports reconstruits. Les délais n'imposent
 aucune borne comparative de temps, de mémoire ou de réallocations.
 
-## Résultats de développement
+## Réadmission après expiration
+
+La première version [c5da0a6](https://github.com/Memorithm/FEP/commit/c5da0a64a94ab1fdcdc85ef317c1a25ba13fbbdf)
+a servi à produire les mesures historiques ci-dessous. Après une expulsion,
+la version actuelle mémorise un booléen. Lors de chaque nouvelle admission
+d'AdaptiveLease, elle réserve en une fois chaque vecteur neuf avant de
+l'échanger avec le chemin actif. Pour une profondeur d, les capacités
+demandées sont les puissances de deux immédiatement supérieures ou égales
+à d ports et d + 1 nœuds. La profondeur est déjà connue et le suffixe
+est matérialisé. Ces tailles suffisent pour cette reconstruction entière.
+Une extension future peut encore réallouer. Aucun tampon n'est conservé
+après son expulsion. Première admission, délais et sélection des chemins
+restent identiques.
+
+Sur le [lot initial corrigé](../../../results/reconstruction/readmission_sweep.csv),
+les cinq cas auparavant défavorables ont tous des retours.
+
+| Bras | Expiring | AdaptiveLease initial | Après correction |
+|---|---:|---:|---:|
+| 31 / 10 | 29 | 33 | 23 |
+| 127 / 42 | 47 | 57 | 41 |
+| 255 / 85 | 56 | 68 | 48 |
+| 383 / 127 | 61 | 75 | 54 |
+| 641 / 213 | 70 | 98 | 62 |
+
+Les 48 graphes de validation croisent huit longueurs avec trois rapports
+et deux choix de retours après fixation de la règle. Voir les mesures
+[avant](../../../results/reconstruction/readmission_before.csv) et
+[après](../../../results/reconstruction/readmission_validation.csv).
+Les deux modes donnent les mêmes compteurs. Chaque graphe est compté une
+fois. Les différences sont calculées par rapport à Expiring, sur Rust 1.89.0
+Linux x86_64. Les octets cumulés additionnent les tailles demandées.
+
+| Lot | Mesure | Moins | Égal | Plus |
+|---|---|---:|---:|---:|
+| 24 | Réallocations | 12 | 12 | 0 |
+| 24 | Octets cumulés | 8 | 12 | 4 |
+| 24 | Pic du tas | 1 | 20 | 3 |
+| 48 | Réallocations | 24 | 24 | 0 |
+| 48 | Octets cumulés | 15 | 24 | 9 |
+| 48 | Pic du tas | 4 | 39 | 5 |
+
+Face à la version initiale d'AdaptiveLease, le total sur les 72 graphes
+baisse de 370 réallocations et de 245 376 octets demandés. Tous les pics
+et les nombres de ports reconstruits sont identiques à cette version.
+Face à Expiring, la somme des demandes augmente de 58 880 octets.
+Aucune garantie générale de vitesse ou de pic mémoire. Shared reste le défaut.
+
+La CI [compare les réallocations](../../../verification/reconstruction/verify_cache_readmission.py)
+à Expiring sur chaque graphe et dans chaque mode. Le contrôle porte sur
+les appels à realloc du banc Linux x86_64. Il ne couvre pas le coût CPU.
+Relancer depuis la racine avec `python3 -B verification/reconstruction/verify_cache_readmission.py`.
+Pour obtenir les 48 graphes avec le banc compilé plus bas, passer
+`--validation` à la place de `--sweep`. Pour reproduire les données avant
+correction, compiler une copie du banc actuel avec le fichier probe.rs
+de c5da0a6 dans le même répertoire.
+
+## Résultats historiques de développement
 
 Le premier prototype sans transfert de délai donnait 131 réallocations
 sur arms512. Le transfert a été choisi après cette observation. Les seuils
@@ -46,7 +103,7 @@ Sur arms512 les tailles cumulées demandées passent de 402 472 à 345 256
 octets. Les temps CPU avec parcours sont proches, avec des intervalles
 interquartiles qui se chevauchent. Aucun gain CPU établi face à Expiring.
 
-## Généralisation
+## Série initiale avant correction
 
 Une [série complémentaire](../../../results/reconstruction/adaptive_sweep.csv)
 fixée après le choix des paramètres combine six longueurs (31, 63, 127,

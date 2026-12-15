@@ -447,10 +447,15 @@ fn main() {
     #[cfg(not(heap))]
     println!("graph,probe,cache,round,batch,thread_cpu_ns");
     #[cfg(all(heap, adaptive))]
-    if std::env::args().nth(1).as_deref() == Some("--sweep") {
-        // Fixed holdout sizes. Both equal and unequal arms, with and without returns.
-        for n in [31, 63, 127, 255, 383, 641] {
-            for m in [n, n / 3] {
+    if let Some(arg) = std::env::args().nth(1) {
+        let (lengths, divisors): (&[usize], &[usize]) = match arg.as_str() {
+            "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),
+            "--validation" => (&[32, 65, 96, 129, 256, 384, 513, 768], &[1, 2, 5]),
+            _ => panic!("expected --sweep or --validation"),
+        };
+        for &n in lengths {
+            for &divisor in divisors {
+                let m = n / divisor;
                 for loops in [false, true] {
                     let mut rows = vec![vec![]; n + m];
                     for (start, len) in [(0, n), (n, m)] {
