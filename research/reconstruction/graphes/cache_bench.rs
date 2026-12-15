@@ -533,6 +533,10 @@ fn bench(name: &str, g: Graph, batch: usize) {
                 for value in preps[i].pauses {
                     print!(",{value}");
                 }
+                #[cfg(all(shallow_cache, lookup_audit))]
+                for value in preps[i].shallow {
+                    print!(",{value}");
+                }
                 println!();
             }
         }
@@ -569,12 +573,29 @@ fn main() {
         );
         #[cfg(all(lookup_audit, stride_backoff))]
         print!(",pause_short,pause_divergent,resumed_miss,resumed_hit,window_lookups");
+        #[cfg(all(shallow_cache, lookup_audit))]
+        print!(",shallow_one,shallow_two");
         println!();
     }
     #[cfg(not(heap))]
     println!("graph,probe,cache,round,batch,thread_cpu_ns");
     #[cfg(adaptive)]
     if let Some(arg) = std::env::args().nth(1) {
+        if arg == "--stars" {
+            for n in [63, 257, 1009, 2048, 4093] {
+                let mut star = vec![vec![0, 1]; n];
+                star[0] = (1..n).collect();
+                bench(
+                    &format!("star{n}"),
+                    Graph {
+                        roots: vec![0],
+                        sources: star,
+                    },
+                    8,
+                );
+            }
+            return;
+        }
         let sample = std::env::args().nth(2).as_deref() == Some("--sample");
         let (lengths, divisors): (&[usize], &[usize]) = match arg.as_str() {
             "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),

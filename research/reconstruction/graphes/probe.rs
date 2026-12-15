@@ -168,6 +168,8 @@ pub struct PreparationStats {
     // Optional bench counters, absent in ordinary builds.
     #[cfg(lookup_audit)]
     pub(crate) lookup: [u64; 5],
+    #[cfg(all(shallow_cache, lookup_audit))]
+    pub(crate) shallow: [u64; 2],
     // Short, divergent, resumed miss, resumed hit, direct-window lookup.
     #[cfg(all(lookup_audit, stride_backoff))]
     pub(crate) pauses: [u64; 5],
@@ -552,6 +554,56 @@ impl<P: TryProbe> Controller<'_, P> {
             }
         }
         self.preparation.unchanged_routes += u64::from(unchanged);
+        // No checkpoint below depth four. With neither a spare nor a
+        // readmission delay, there is no lease to advance. Only overwrite
+        // existing slots so the ordinary growth policy stays in charge.
+        #[cfg(shallow_cache)]
+        if (depth == 1 || depth == 2)
+            && self.scratch.ports.len() == depth
+            && self.spare.is_none()
+            && self.lifetime == 0
+            && matches!(
+                self.cache_policy,
+                CachePolicy::AdaptiveLease | CachePolicy::Expiring
+            )
+            && self.suffix.capacity() > depth
+        {
+            let Access::Child { parent, port } = access else {
+                unreachable!("positive depth");
+            };
+            #[cfg(lookup_audit)]
+            {
+                self.preparation.shallow[depth - 1] += 1;
+            }
+            let mut rebuilt = usize::from(!unchanged);
+            if self.cached[depth] != CacheKey(parent) {
+                let root = if depth == 2 {
+                    let Access::Child {
+                        parent: root,
+                        port: first,
+                    } = paths.entries[parent].access()
+                    else {
+                        unreachable!("positive parent depth");
+                    };
+                    self.cached[1] = CacheKey(root);
+                    self.scratch.ports[0] = first;
+                    root
+                } else {
+                    parent
+                };
+                let Access::Root(number) = paths.entries[root].access() else {
+                    unreachable!("root depth");
+                };
+                self.cached[0] = CacheKey(number);
+                self.scratch.root = number;
+                self.cached[depth] = CacheKey(parent);
+                rebuilt = depth;
+            }
+            self.scratch.ports[depth - 1] = port;
+            self.preparation.rebuilt_ports += rebuilt as u64;
+            self.preparation.reused_ports += (depth - rebuilt) as u64;
+            return Ok(());
+        }
         self.materialize_cached(paths, access, depth);
         Ok(())
     }
@@ -1384,6 +1436,80 @@ mod guarded_tests {
             }
         );
     }
+    #[cfg(all(shallow_cache, lookup_audit))]
+    #[test]
+    fn shallow_overwrites_match_generic_routes_and_keys() {
+        let mut paths = fixture();
+        // Another child of root zero with a distinct first port.
+        paths.entries.push(Representative::new(
+            &paths,
+            Access::Child { parent: 0, port: 7 },
+            1,
+        ));
+        for policy in [CachePolicy::AdaptiveLease, CachePolicy::Expiring] {
+            for parents in [&[0, 8, 16][..], &[1, 9, 17, 24][..]] {
+                let accesses: Vec<_> = parents
+                    .iter()
+                    .flat_map(|&parent| {
+                        [0, 1, 7, usize::MAX].map(|port| Access::Child { parent, port })
+                    })
+                    .collect();
+                for &a in &accesses {
+                    for &b in &accesses {
+                        let (mut idle, mut baseline) = (Idle, Idle);
+                        let mut fast = controller(&mut idle, policy);
+                        let mut slow = controller(&mut baseline, CachePolicy::Shared);
+                        for (op, access) in [
+                            (Operation::Read, a),
+                            (Operation::Write, b),
+                            (Operation::Read, b),
+                            (Operation::Read, a),
+                        ] {
+                            fast.prepare(&paths, access, op).unwrap();
+                            slow.prepare(&paths, access, op).unwrap();
+                            assert_eq!(fast.stats, slow.stats);
+                            assert_eq!(fast.scratch, slow.scratch);
+                            assert!(fast.cached == slow.cached);
+                            let mut observed = fast.preparation;
+                            observed.shallow = [0; 2];
+                            assert_eq!(observed, slow.preparation);
+                        }
+                        assert_eq!(fast.preparation.shallow.iter().sum::<u64>(), 3);
+                    }
+                }
+            }
+        }
+    }
+
+    #[cfg(all(shallow_cache, lookup_audit))]
+    #[test]
+    fn shallow_requests_preserve_lease_and_rejection_semantics() {
+        let paths = fixture();
+        let mut idle = Idle;
+        let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
+        let a = paths.entries[2].access();
+        c.prepare(&paths, a, Operation::Read).unwrap();
+        c.spare = Some((c.scratch.clone(), c.cached.clone()));
+        c.lifetime = 1;
+        c.prepare(&paths, a, Operation::Read).unwrap();
+        assert!(c.spare.is_none());
+        assert_eq!(c.lifetime, 32);
+        for remaining in (0..32).rev() {
+            c.prepare(&paths, a, Operation::Write).unwrap();
+            assert_eq!(c.lifetime, remaining);
+        }
+        assert_eq!(c.preparation.shallow, [0, 0]);
+        c.limits.max_route_len = 1;
+        let before = (c.stats, c.preparation, c.scratch.clone());
+        assert!(c
+            .prepare(&paths, paths.entries[10].access(), Operation::Read)
+            .is_err());
+        assert_eq!((c.stats, c.preparation, c.scratch.clone()), before);
+        c.limits = Limits::UNBOUNDED;
+        c.prepare(&paths, a, Operation::Read).unwrap();
+        assert_eq!(c.preparation.shallow, [0, 1]);
+    }
+
     fn fixture() -> Witnesses {
         let mut paths = Witnesses::default();
         for root in 0..3 {
