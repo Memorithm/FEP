@@ -234,6 +234,8 @@ struct GuardOracle<'a> {
     skip: usize,
     rebuilt: usize,
     checks: usize,
+    #[cfg(lookup_audit)]
+    lookup: [u64; 5],
 }
 #[cfg(all(heap, guarded))]
 impl<'a> GuardOracle<'a> {
@@ -260,6 +262,23 @@ impl<'a> GuardOracle<'a> {
             } else if let Some(other) = self.spare {
                 self.checks += 1;
                 let matched = prefix(other);
+                #[cfg(lookup_audit)]
+                {
+                    let k = 4.max(depth - 3);
+                    let bucket = match other {
+                        Some(t) if cfg!(root_filter) && self.expire && t.ports.len() < k => 0,
+                        Some(t) if cfg!(root_filter) && self.expire && t.root != r.root => 1,
+                        _ => 2,
+                    };
+                    self.lookup[bucket] += 1;
+                    if matched >= k {
+                        assert_eq!(bucket, 2);
+                        self.lookup[3] += 1;
+                        if self.adaptive {
+                            self.lookup[4] += (depth - k).min(matched - k + 1) as u64;
+                        }
+                    }
+                }
                 if matched >= 4.max(depth - 3) {
                     reuse = 4.max(depth - 3);
                     self.stale = self.tick + 32;
@@ -371,11 +390,15 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
     #[cfg(guarded)]
     {
         assert_eq!(guard.rebuilt as u64, preps[3].rebuilt_ports);
+        #[cfg(lookup_audit)]
+        assert_eq!(guard.lookup, preps[3].lookup);
         checks[3] = guard.checks;
     }
     #[cfg(expiry)]
     {
         assert_eq!(expiry.rebuilt as u64, preps[1].rebuilt_ports);
+        #[cfg(lookup_audit)]
+        assert_eq!(expiry.lookup, preps[1].lookup);
         checks[1] = expiry.checks;
     }
     assert!(resets >= 1);
@@ -385,6 +408,8 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
     {
         assert!(rebuilt <= preps[0].rebuilt_ports as usize);
         assert_eq!(adapt.rebuilt as u64, preps[2].rebuilt_ports);
+        #[cfg(lookup_audit)]
+        assert_eq!(adapt.lookup, preps[2].lookup);
         checks[2] = adapt.checks;
     }
     checks
@@ -424,7 +449,7 @@ fn bench(name: &str, g: Graph, batch: usize) {
                 let l = heap::begin();
                 once(i);
                 assert_eq!(a, heap::end(l));
-                println!(
+                print!(
                     "{name},{mode},{:?},{},{},{},{},{},{},{}",
                     MODES[i],
                     stats.route_steps,
@@ -435,6 +460,11 @@ fn bench(name: &str, g: Graph, batch: usize) {
                     a[3],
                     checks[i]
                 );
+                #[cfg(lookup_audit)]
+                for value in preps[i].lookup {
+                    print!(",{value}");
+                }
+                println!();
             }
         }
         #[cfg(not(heap))]
@@ -457,7 +487,12 @@ fn bench(name: &str, g: Graph, batch: usize) {
 }
 fn main() {
     #[cfg(heap)]
-    println!("graph,probe,cache,steps,rebuilt,allocs,reallocs,requested_bytes,peak_live_bytes,secondary_lookups");
+    {
+        print!("graph,probe,cache,steps,rebuilt,allocs,reallocs,requested_bytes,peak_live_bytes,secondary_lookups");
+        #[cfg(lookup_audit)]
+        print!(",short_rejects,root_rejects,key_checks,key_hits,extension_checks");
+        println!();
+    }
     #[cfg(not(heap))]
     println!("graph,probe,cache,round,batch,thread_cpu_ns");
     #[cfg(all(heap, adaptive))]
@@ -467,7 +502,8 @@ fn main() {
             "--validation" => (&[32, 65, 96, 129, 256, 384, 513, 768], &[1, 2, 5]),
             "--boundary" => (&[64, 101, 193, 320, 520], &[1, 8, 15, 16, 31, 32]),
             "--returns" => (&[23, 48, 79, 159, 257, 401, 511, 640], &[1, 2, 4]),
-            _ => panic!("expected --sweep, --validation, --boundary or --returns"),
+            "--fork" => (&[24, 49, 98, 197, 394], &[1, 2, 3]),
+            _ => panic!("unknown graph series"),
         };
         for &n in lengths {
             for &divisor in divisors {
@@ -490,10 +526,16 @@ fn main() {
                             };
                         }
                     }
+                    let roots = if arg == "--fork" {
+                        rows.push(vec![0, n]);
+                        vec![n + m]
+                    } else {
+                        vec![0, n]
+                    };
                     bench(
                         &format!("arms_{n}_{m}_{}", usize::from(loops)),
                         Graph {
-                            roots: vec![0, n],
+                            roots,
                             sources: rows,
                         },
                         8,

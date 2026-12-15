@@ -165,6 +165,9 @@ pub struct PreparationStats {
     pub unchanged_routes: u64,
     /// Largest cached path, including its root. Zero before any routed command.
     pub max_cached_nodes: usize,
+    // Optional bench counters, absent in ordinary builds.
+    #[cfg(lookup_audit)]
+    pub(crate) lookup: [u64; 5],
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -181,10 +184,62 @@ enum Access {
     Child { parent: usize, port: usize },
 }
 
+#[cfg(not(root_filter))]
 #[derive(Clone, Debug)]
 struct Representative {
     access: Access,
     depth: usize,
+}
+
+#[cfg(not(root_filter))]
+impl Representative {
+    fn new(_: &Witnesses, access: Access, depth: usize) -> Self {
+        Self { access, depth }
+    }
+    fn access(&self) -> Access {
+        self.access
+    }
+}
+
+#[cfg(root_filter)]
+#[derive(Clone, Debug)]
+struct Representative {
+    // Depth zero identifies roots, so no enum tag is needed here.
+    depth: usize,
+    root: usize,
+    parent: usize,
+    port: usize,
+}
+
+#[cfg(root_filter)]
+impl Representative {
+    fn new(paths: &Witnesses, access: Access, depth: usize) -> Self {
+        match access {
+            Access::Root(root) => Self {
+                root,
+                depth,
+                parent: 0,
+                port: 0,
+            },
+            Access::Child { parent, port } => Self {
+                root: paths.entries[parent].root,
+                depth,
+                parent,
+                port,
+            },
+        }
+    }
+
+    fn access(&self) -> Access {
+        if self.depth == 0 {
+            Access::Root(self.root)
+        } else {
+            Access::Child {
+                parent: self.parent,
+                port: self.port,
+            }
+        }
+    }
 }
 
 /// Compact discovery paths, in the same canonical order as the graph vertices.
@@ -204,7 +259,7 @@ impl Witnesses {
     }
 
     pub fn route(&self, vertex: usize) -> Option<Route> {
-        let access = self.entries.get(vertex)?.access;
+        let access = self.entries.get(vertex)?.access();
         let mut route = Route {
             root: 0,
             ports: vec![],
@@ -231,7 +286,7 @@ impl Witnesses {
                 }
                 Access::Child { parent, port } => {
                     route.ports.push(port);
-                    access = self.entries[parent].access;
+                    access = self.entries[parent].access();
                 }
             }
         }
@@ -448,7 +503,35 @@ impl<P: TryProbe> Controller<'_, P> {
                 if self.cooldown > 0 {
                     self.cooldown -= 1;
                 } else if let Some((route, nodes)) = &mut self.spare {
-                    if CacheKey::matches(nodes, route, cursor_depth, access) {
+                    // A positive prefix requires both enough ports and
+                    // the same discovery root. Rejections are still misses:
+                    // cooldown, eviction and swaps must not change.
+                    #[cfg(root_filter)]
+                    let reject = if expires && route.ports.len() < checkpoint {
+                        Some(0)
+                    } else if expires
+                        && match access {
+                            Access::Child { parent, .. } => {
+                                paths.entries[parent].root != route.root
+                            }
+                            Access::Root(_) => unreachable!("positive checkpoint"),
+                        }
+                    {
+                        Some(1)
+                    } else {
+                        None
+                    };
+                    #[cfg(not(root_filter))]
+                    let reject: Option<usize> = None;
+                    #[cfg(lookup_audit)]
+                    {
+                        self.preparation.lookup[reject.unwrap_or(2)] += 1;
+                    }
+                    if reject.is_none() && CacheKey::matches(nodes, route, cursor_depth, access) {
+                        #[cfg(lookup_audit)]
+                        {
+                            self.preparation.lookup[3] += 1;
+                        }
                         hit = true;
                         std::mem::swap(route, &mut self.scratch);
                         std::mem::swap(nodes, &mut self.cached);
@@ -457,6 +540,10 @@ impl<P: TryProbe> Controller<'_, P> {
                         // depends on the checkpoint, not the longer match.
                         if adaptive {
                             while let Some(&next) = self.suffix.last() {
+                                #[cfg(lookup_audit)]
+                                {
+                                    self.preparation.lookup[4] += 1;
+                                }
                                 if !CacheKey::matches(
                                     &self.cached,
                                     &self.scratch,
@@ -482,7 +569,7 @@ impl<P: TryProbe> Controller<'_, P> {
             match access {
                 Access::Root(_) => break None,
                 Access::Child { parent, .. } => {
-                    access = paths.entries[parent].access;
+                    access = paths.entries[parent].access();
                     cursor_depth = paths.entries[parent].depth;
                 }
             }
@@ -644,7 +731,9 @@ impl<P: TryProbe> Controller<'_, P> {
             let depth = paths.depth(access).ok_or(ErrorKind::CounterOverflow)?;
             self.write(paths, access)?;
             let vertex = paths.len();
-            paths.entries.push(Representative { access, depth });
+            paths
+                .entries
+                .push(Representative::new(paths, access, depth));
             self.stats.representative_routes = paths.len();
             Ok(Some(Link::Fresh(vertex)))
         } else {
@@ -793,9 +882,9 @@ impl<P: TryProbe> Controller<'_, P> {
                 let cutoff = thresholds.get(code).copied().unwrap_or(0);
                 if index & step != 0 && index < cutoff {
                     let access = if inverted.get(code).copied().unwrap_or(false) {
-                        paths.entries[code].access
+                        paths.entries[code].access()
                     } else {
-                        representative.access
+                        representative.access()
                     };
                     self.write(paths, access)?;
                 }
@@ -880,13 +969,13 @@ impl<P: TryProbe> Controller<'_, P> {
             let inverted = mark_policy == MarkPolicy::ShorterTerminal
                 && shorter_terminal(paths, class.code, class.step, cutoff);
             if inverted {
-                self.write(paths, paths.entries[class.code].access)?;
+                self.write(paths, paths.entries[class.code].access())?;
             } else {
                 let mut vertex = one_code;
                 // Enumerate this class's targeted mask directly. Other frontier
                 // classes are disjoint, so their marks cannot affect these reads.
                 while vertex < cutoff {
-                    self.write(paths, paths.entries[vertex].access)?;
+                    self.write(paths, paths.entries[vertex].access())?;
                     let Some(next) = vertex
                         .checked_add(class.step)
                         .and_then(|next| next.checked_add(class.step))
@@ -1090,7 +1179,7 @@ mod guarded_tests {
         let paths = fixture();
         let mut idle = Idle;
         let mut c = controller(&mut idle, CachePolicy::Guarded);
-        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access;
+        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access();
         for root in [0, 1, 2] {
             c.prepare(&paths, at(root, 3), Operation::Read).unwrap();
             assert!(c.spare.is_none());
@@ -1138,7 +1227,9 @@ mod guarded_tests {
                         port: root,
                     }
                 };
-                paths.entries.push(Representative { access, depth });
+                paths
+                    .entries
+                    .push(Representative::new(&paths, access, depth));
             }
         }
         paths
@@ -1170,7 +1261,7 @@ mod guarded_tests {
         let paths = fixture();
         let mut idle = Idle;
         let mut c = controller(&mut idle, CachePolicy::Expiring);
-        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access;
+        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access();
         c.reset().unwrap();
         c.prepare(&paths, at(0, 3), Operation::Read).unwrap();
         c.prepare(&paths, at(1, 7), Operation::Write).unwrap();
@@ -1230,7 +1321,7 @@ mod guarded_tests {
     #[test]
     fn idle_limit_precedes_credit_and_allows_last_chance_hit() {
         let paths = fixture();
-        let at = |root: usize| paths.entries[root * 8 + 7].access;
+        let at = |root: usize| paths.entries[root * 8 + 7].access();
         for rescue in [false, true] {
             let mut idle = Idle;
             let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
@@ -1263,10 +1354,39 @@ mod guarded_tests {
         }
     }
 
+    #[cfg(lookup_audit)]
+    #[test]
+    fn reject_impossible_matches_without_changing_the_miss_penalty() {
+        let mut paths = fixture();
+        let last = Access::Child {
+            parent: 23,
+            port: 2,
+        };
+        paths.entries.push(Representative::new(&paths, last, 8));
+        for depth in [4, 7] {
+            let mut idle = Idle;
+            let mut c = controller(&mut idle, CachePolicy::Expiring);
+            c.reset().unwrap();
+            for index in [depth, 15, 24] {
+                c.prepare(&paths, paths.entries[index].access(), Operation::Read)
+                    .unwrap();
+            }
+            assert_eq!(c.cooldown, 6);
+            let expected = if !cfg!(root_filter) {
+                [0, 0, 1, 0, 0]
+            } else if depth == 4 {
+                [1, 0, 0, 0, 0]
+            } else {
+                [0, 1, 0, 0, 0]
+            };
+            assert_eq!(c.preparation.lookup, expected);
+        }
+    }
+
     #[test]
     fn extend_only_the_matching_suffix_without_extra_credit() {
         let paths = fixture();
-        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access;
+        let at = |root: usize, depth: usize| paths.entries[root * 8 + depth].access();
         for stored in 4..=7 {
             let mut idle = Idle;
             let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
@@ -1285,7 +1405,7 @@ mod guarded_tests {
     #[test]
     fn divergence_stops_extension_and_decoding_can_retry_immediately() {
         let paths = fixture();
-        let at = |root: usize| paths.entries[root * 8 + 7].access;
+        let at = |root: usize| paths.entries[root * 8 + 7].access();
         let mut idle = Idle;
         let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
         c.reset().unwrap();
@@ -1313,7 +1433,7 @@ mod guarded_tests {
         for hits in [0, 1, 80] {
             let mut c = controller(&mut idle, CachePolicy::AdaptiveLease);
             c.reset().unwrap();
-            let at = |root: usize| paths.entries[root * 8 + 7].access;
+            let at = |root: usize| paths.entries[root * 8 + 7].access();
             for i in 0..hits + 2 {
                 c.prepare(&paths, at(i % 2), Operation::Read).unwrap();
             }
