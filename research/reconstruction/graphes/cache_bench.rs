@@ -1,6 +1,8 @@
 //! Single-threaded Linux x86_64 benchmark. See CACHE_BENCH.md.
 #[allow(dead_code)]
 mod probe;
+#[cfg(all(stride_backoff, heap, guarded))]
+mod stride_oracle;
 use probe::*;
 use std::hint::black_box;
 
@@ -232,12 +234,16 @@ struct GuardOracle<'a> {
     until: usize,
     stale: usize,
     skip: usize,
+    #[cfg(stride_backoff)]
+    schedule: stride_oracle::Schedule,
     rebuilt: usize,
     checks: usize,
+    #[cfg(lookup_audit)]
+    lookup: [u64; 5],
 }
 #[cfg(all(heap, guarded))]
 impl<'a> GuardOracle<'a> {
-    fn observe(&mut self, r: &'a Route, lease: usize) {
+    fn observe(&mut self, r: &'a Route, lease: usize, _write: bool) {
         let prefix = |s: Option<&Route>| {
             s.filter(|t| t.root == r.root).map_or(0, |t| {
                 t.ports
@@ -249,6 +255,12 @@ impl<'a> GuardOracle<'a> {
         };
         let depth = r.ports.len();
         self.tick += 1;
+        #[cfg(stride_backoff)]
+        self.schedule.begin(
+            self.last.map_or(0, |p| p.ports.len()),
+            depth,
+            _write && self.adaptive && lease > 32,
+        );
         let mut reuse = prefix(self.last);
         if depth >= 4 && reuse < 4.max(depth - 3) {
             let mut swap = reuse == 0
@@ -258,20 +270,61 @@ impl<'a> GuardOracle<'a> {
             if self.skip > 0 {
                 self.skip -= 1;
             } else if let Some(other) = self.spare {
-                self.checks += 1;
-                if prefix(other) >= 4.max(depth - 3) {
-                    reuse = 4.max(depth - 3);
-                    self.stale = self.tick + 32;
-                    self.until = if self.adaptive {
-                        self.tick
-                            + (self.until - self.tick + reuse)
-                                .clamp(32, if lease > 32 { 4096 } else { 256 })
+                #[cfg(stride_backoff)]
+                let due = self.schedule.due();
+                #[cfg(not(stride_backoff))]
+                let due = true;
+                if due {
+                    self.checks += 1;
+                    let matched = prefix(other);
+                    #[cfg(lookup_audit)]
+                    {
+                        let k = 4.max(depth - 3);
+                        let bucket = match other {
+                            Some(t)
+                                if cfg!(any(root_filter, branch_filter, third_filter))
+                                    && self.expire
+                                    && t.ports.len() < k =>
+                            {
+                                0
+                            }
+                            Some(t) if cfg!(root_filter) && self.expire && t.root != r.root => 1,
+                            _ if self.expire && cfg!(branch_filter) && matched < 1 => 1,
+                            _ if self.expire && cfg!(third_filter) && matched < 3 => 1,
+                            _ => 2,
+                        };
+                        self.lookup[bucket] += 1;
+                        if matched >= k {
+                            assert_eq!(bucket, 2);
+                            self.lookup[3] += 1;
+                            if self.adaptive {
+                                self.lookup[4] += (depth - k).min(matched - k + 1) as u64;
+                            }
+                        }
+                    }
+                    if matched >= 4.max(depth - 3) {
+                        #[cfg(stride_backoff)]
+                        {
+                            self.schedule = Default::default();
+                        }
+                        reuse = 4.max(depth - 3);
+                        self.stale = self.tick + 32;
+                        self.until = if self.adaptive {
+                            self.tick
+                                + (self.until - self.tick + reuse)
+                                    .clamp(32, if lease > 32 { 4096 } else { 256 })
+                        } else {
+                            self.tick + lease
+                        };
+                        if self.adaptive {
+                            reuse = matched;
+                        }
+                        swap = true;
                     } else {
-                        self.tick + lease
-                    };
-                    swap = true;
-                } else {
-                    self.skip = 6;
+                        #[cfg(stride_backoff)]
+                        self.schedule.missed();
+                        self.skip = if self.adaptive && lease > 32 { 0 } else { 6 };
+                    }
                 }
             }
             if swap {
@@ -287,6 +340,10 @@ impl<'a> GuardOracle<'a> {
             && (self.tick == self.until
                 || (self.adaptive && lease == 32 && self.tick == self.stale))
         {
+            #[cfg(stride_backoff)]
+            {
+                self.schedule = Default::default();
+            }
             self.spare = None;
             self.until = self.tick + 32;
             self.skip = 0;
@@ -323,6 +380,10 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
             Event::Reset => {
                 {
                     resets += 1;
+                    #[cfg(all(stride_backoff, adaptive))]
+                    {
+                        adapt.schedule = Default::default();
+                    }
                     #[cfg(adaptive)]
                     if resets == 2 {
                         adapt.adaptive = adapt.spare.is_some() && adapt.until > adapt.tick + 32;
@@ -350,11 +411,15 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
         let q = suffix + usize::from(b > a);
         checks[2] += q;
         #[cfg(guarded)]
-        guard.observe(r, 32);
+        guard.observe(r, 32, false);
         #[cfg(expiry)]
-        expiry.observe(r, if resets > 1 { 2048 } else { 32 });
+        expiry.observe(r, if resets > 1 { 2048 } else { 32 }, false);
         #[cfg(adaptive)]
-        adapt.observe(r, if resets > 1 { 2048 } else { 32 });
+        adapt.observe(
+            r,
+            if resets > 1 { 2048 } else { 32 },
+            matches!(event, Event::Write(_)),
+        );
         #[cfg(not(guarded))]
         if resets == 1 {
             checks[3] += q;
@@ -367,11 +432,15 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
     #[cfg(guarded)]
     {
         assert_eq!(guard.rebuilt as u64, preps[3].rebuilt_ports);
+        #[cfg(lookup_audit)]
+        assert_eq!(guard.lookup, preps[3].lookup);
         checks[3] = guard.checks;
     }
     #[cfg(expiry)]
     {
         assert_eq!(expiry.rebuilt as u64, preps[1].rebuilt_ports);
+        #[cfg(lookup_audit)]
+        assert_eq!(expiry.lookup, preps[1].lookup);
         checks[1] = expiry.checks;
     }
     assert!(resets >= 1);
@@ -381,6 +450,8 @@ fn secondary(g: &Graph, preps: &[PreparationStats; 4]) -> [usize; 4] {
     {
         assert!(rebuilt <= preps[0].rebuilt_ports as usize);
         assert_eq!(adapt.rebuilt as u64, preps[2].rebuilt_ports);
+        #[cfg(lookup_audit)]
+        assert_eq!(adapt.lookup, preps[2].lookup);
         checks[2] = adapt.checks;
     }
     checks
@@ -420,7 +491,7 @@ fn bench(name: &str, g: Graph, batch: usize) {
                 let l = heap::begin();
                 once(i);
                 assert_eq!(a, heap::end(l));
-                println!(
+                print!(
                     "{name},{mode},{:?},{},{},{},{},{},{},{}",
                     MODES[i],
                     stats.route_steps,
@@ -431,6 +502,11 @@ fn bench(name: &str, g: Graph, batch: usize) {
                     a[3],
                     checks[i]
                 );
+                #[cfg(lookup_audit)]
+                for value in preps[i].lookup {
+                    print!(",{value}");
+                }
+                println!();
             }
         }
         #[cfg(not(heap))]
@@ -453,16 +529,34 @@ fn bench(name: &str, g: Graph, batch: usize) {
 }
 fn main() {
     #[cfg(heap)]
-    println!("graph,probe,cache,steps,rebuilt,allocs,reallocs,requested_bytes,peak_live_bytes,secondary_lookups");
+    {
+        print!("graph,probe,cache,steps,rebuilt,allocs,reallocs,requested_bytes,peak_live_bytes,secondary_lookups");
+        #[cfg(lookup_audit)]
+        print!(
+            ",short_rejects,{},key_checks,key_hits,extension_checks",
+            if cfg!(any(branch_filter, third_filter)) {
+                "prefix_rejects"
+            } else {
+                "root_rejects"
+            }
+        );
+        println!();
+    }
     #[cfg(not(heap))]
     println!("graph,probe,cache,round,batch,thread_cpu_ns");
-    #[cfg(all(heap, adaptive))]
+    #[cfg(adaptive)]
     if let Some(arg) = std::env::args().nth(1) {
+        let sample = std::env::args().nth(2).as_deref() == Some("--sample");
         let (lengths, divisors): (&[usize], &[usize]) = match arg.as_str() {
             "--sweep" => (&[31, 63, 127, 255, 383, 641], &[1, 3]),
+            "--stride" => (&[37, 83, 123, 241, 349, 517], &[1, 2, 4]),
             "--validation" => (&[32, 65, 96, 129, 256, 384, 513, 768], &[1, 2, 5]),
             "--boundary" => (&[64, 101, 193, 320, 520], &[1, 8, 15, 16, 31, 32]),
-            _ => panic!("expected --sweep, --validation or --boundary"),
+            "--returns" => (&[23, 48, 79, 159, 257, 401, 511, 640], &[1, 2, 4]),
+            "--fork" => (&[24, 49, 98, 197, 394], &[1, 2, 3]),
+            "--stem" => (&[24, 49, 98, 197, 394], &[1, 2, 3]),
+            "--deep" => (&[24, 49, 98, 197, 394], &[1, 2, 3]),
+            _ => panic!("unknown graph series"),
         };
         for &n in lengths {
             for &divisor in divisors {
@@ -472,19 +566,52 @@ fn main() {
                     n / divisor
                 };
                 for loops in [false, true] {
+                    if sample && (n != 197 || n != m || !loops) {
+                        continue;
+                    }
                     let mut rows = vec![vec![]; n + m];
                     for (start, len) in [(0, n), (n, m)] {
                         for i in 1..len {
                             rows[start + i - 1] = vec![start + i];
                         }
                         if loops {
-                            rows[start + len - 1] = vec![0, n, n + m - 1];
+                            rows[start + len - 1] = if arg == "--stride" {
+                                vec![n + m - 1, n / 3, n, 0, n + m / 3]
+                            } else if arg == "--returns" {
+                                vec![n, 0, n / 2, n + m / 2]
+                            } else {
+                                vec![0, n, n + m - 1]
+                            };
                         }
                     }
+                    let roots = if matches!(arg.as_str(), "--fork" | "--stem" | "--deep") {
+                        rows.push(vec![0, n]);
+                        let stem = match arg.as_str() {
+                            "--stem" => 2,
+                            "--deep" => 3,
+                            _ => 0,
+                        };
+                        for _ in 0..stem {
+                            rows.push(vec![rows.len() - 1]);
+                        }
+                        let mut roots = vec![rows.len() - 1];
+                        // With only a common stem, reuse is positive and the
+                        // secondary cache is never seeded. Add a disjoint arm.
+                        if stem != 0 {
+                            roots.push(rows.len());
+                            for _ in 1..n {
+                                rows.push(vec![rows.len() + 1]);
+                            }
+                            rows.push(if loops { vec![0, n] } else { vec![] });
+                        }
+                        roots
+                    } else {
+                        vec![0, n]
+                    };
                     bench(
                         &format!("arms_{n}_{m}_{}", usize::from(loops)),
                         Graph {
-                            roots: vec![0, n],
+                            roots,
                             sources: rows,
                         },
                         8,

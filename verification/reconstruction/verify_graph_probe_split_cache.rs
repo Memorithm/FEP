@@ -4,6 +4,9 @@
 #[path = "../../research/reconstruction/graphes/probe.rs"]
 #[allow(dead_code)]
 mod probe;
+#[cfg(stride_backoff)]
+#[path = "../../research/reconstruction/graphes/stride_oracle.rs"]
+mod stride_oracle;
 
 use probe::*;
 const POLICIES: [ResetPolicy; 3] = [
@@ -43,6 +46,8 @@ struct Lab<'a> {
     admissions: u64,
     guard: bool,
     skip: usize,
+    #[cfg(stride_backoff)]
+    schedule: stride_oracle::Schedule,
     skips: u64,
     retries: u64,
     retry: bool,
@@ -74,6 +79,8 @@ impl<'a> Lab<'a> {
             admissions: 0,
             guard: false,
             skip: 0,
+            #[cfg(stride_backoff)]
+            schedule: Default::default(),
             skips: 0,
             retries: 0,
             retry: false,
@@ -100,6 +107,10 @@ impl<'a> Lab<'a> {
         match operation {
             Operation::Reset => {
                 self.stats.resets += 1;
+                #[cfg(stride_backoff)]
+                {
+                    self.schedule = Default::default();
+                }
                 if self.adaptive && self.stats.resets == 2 {
                     self.adaptive = self.slots[1].is_some() && self.deadline > self.routed + 32;
                     if self.adaptive {
@@ -127,24 +138,47 @@ impl<'a> Lab<'a> {
             let mut common = prefix(&self.slots[slot]);
             let d = route.ports.len();
             self.routed += 1;
+            #[cfg(stride_backoff)]
+            self.schedule.begin(
+                self.last.as_ref().map_or(0, |p| p.ports.len()),
+                d,
+                operation == Operation::Write && self.adaptive && self.stats.resets > 1,
+            );
             let mut used = false;
             if self.guard && d >= 4 && common < 4.max(d - 3) {
                 if self.skip > 0 {
                     self.skip -= 1;
                     self.skips += 1;
                 } else if self.slots[1].is_some() {
-                    self.extra_checks += 1;
-                    let level = 4.max(d - 3);
-                    if prefix(&self.slots[1]) >= level {
-                        common = level;
-                        used = true;
-                        self.slots.swap(0, 1);
-                        self.wins += 1;
-                        self.retries += u64::from(self.retry);
-                        self.retry = false;
-                    } else {
-                        self.skip = 6;
-                        self.retry = true;
+                    #[cfg(stride_backoff)]
+                    let due = self.schedule.due();
+                    #[cfg(not(stride_backoff))]
+                    let due = true;
+                    if due {
+                        self.extra_checks += 1;
+                        let level = 4.max(d - 3);
+                        let matched = prefix(&self.slots[1]);
+                        if matched >= level {
+                            common = if self.adaptive { matched } else { level };
+                            used = true;
+                            self.slots.swap(0, 1);
+                            self.wins += 1;
+                            self.retries += u64::from(self.retry);
+                            #[cfg(stride_backoff)]
+                            {
+                                self.schedule = Default::default();
+                            }
+                            self.retry = false;
+                        } else {
+                            self.skip = if self.adaptive && self.stats.resets > 1 {
+                                0
+                            } else {
+                                6
+                            };
+                            #[cfg(stride_backoff)]
+                            self.schedule.missed();
+                            self.retry = true;
+                        }
                     }
                 }
                 if common == 0
@@ -169,7 +203,7 @@ impl<'a> Lab<'a> {
                 if used {
                     self.last_use = self.routed;
                     self.deadline = if self.adaptive {
-                        (self.deadline + common as u64).clamp(
+                        (self.deadline + 4.max(d - 3) as u64).clamp(
                             self.routed + 32,
                             self.routed + if self.stats.resets > 1 { 4096 } else { 256 },
                         )
@@ -181,6 +215,10 @@ impl<'a> Lab<'a> {
                 {
                     self.slots[1] = None;
                     self.skip = 0;
+                    #[cfg(stride_backoff)]
+                    {
+                        self.schedule = Default::default();
+                    }
                     self.releases += 1;
                     self.deadline = self.routed + 32;
                 }
