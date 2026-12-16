@@ -14,6 +14,14 @@
   ],
   "json_replays": [
     {
+      "script": "verification/boolean/verify_p0_word_metrics_consolidation.js",
+      "expected": "results/boolean/p0_word_metrics_consolidation.json"
+    },
+    {
+      "script": "verification/reconstruction/verify_p0_consolidation.js",
+      "expected": "results/reconstruction/p0_consolidation.json"
+    },
+    {
       "script": "verification/transition_monoid/verify_symmetric_group.js",
       "expected": "results/transition_monoid/symmetric_group.json"
     },
