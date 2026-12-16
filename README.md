@@ -6,8 +6,9 @@ Projet autonome de recherche mathématique. Objectif : découvrir les propriét�
 
 ## Version courante : 1.0 (FEP 6.0), niveau 1
 
-- Manuel cumulatif (32 pages, chapitres 1 à 16) : [`docs/FEP_Release_1.0_Niveau_1_manuel.pdf`](docs/FEP_Release_1.0_Niveau_1_manuel.pdf).
-  Chapitre 15 : théorème du spectre ponctuel pour tout n ≥ 6. Chapitre 16 : voies 2 à 7 (antiassociativité, séparation, noyau complet, identités, version probabiliste, dualité).
+- [Manuel cumulatif de niveau 1](docs/FEP_Release_1.0_Niveau_1_manuel.pdf) (49 pages) : les 44 pages antérieures sont conservées ; les pages 45 à 49 forment le chapitre 22, [Reconstruction d’un parenthésage par interrogations de phase](research/reconstruction/CONSOLIDATION_P0.md).
+- [Annexe non normative : Métriques des mots de M_K](docs/FEP_P0_annexe_metriques.pdf) (10 pages), [source A1–A14](research/boolean/CONSOLIDATION_P0_WORD_METRICS.md).
+- [Guide de lecture de la consolidation P0](docs/FEP_NIVEAU1_LECTURE_P0.md) : distinction des trois objets, exemple et limites.
 
 ### Niveau 0
 
